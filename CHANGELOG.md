@@ -2,6 +2,14 @@
 
 All notable changes to NetBase are documented here.
 
+## 0.9.22 — 2026-12-02
+
+A card's note shows once when you point at it (GitHub issue #5).
+
+### Fixed
+
+- **In card view, pointing at a note (📝) or a place (📍) showed it twice.** The card opens its own popup with the whole note, and the line also carried the browser's tooltip, which appeared on top of the popup. The lines on a card no longer carry the tooltip; the popup shows them in full, as before. The list view keeps the tooltip, since it has no popup.
+
 ## 0.9.21 — 2026-11-20
 
 The record of a diagnosed scan keeps its promise, and can be kept across pages (GitHub issue #4).

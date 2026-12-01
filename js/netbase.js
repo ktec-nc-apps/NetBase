@@ -878,8 +878,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                   <div class="dc-maker" v-if="vendorShort(g.rep)">{{ vendorShort(g.rep) }}</div>
                   <div class="dc-name" :class="{unnamed: !listName(g.rep).named}">{{ listName(g.rep).text }}</div>
                   <div class="dc-type"><span class="tchip">{{ typeText(g.rep.type) }}</span></div>
-                  <div class="dc-loc" v-if="whereText(g.rep)" :title="whereText(g.rep)">📍 {{ whereText(g.rep) }}</div>
-                  <div class="dc-note" v-if="g.rep.notes" :title="g.rep.notes">📝 {{ g.rep.notes }}</div>
+                  <div class="dc-loc" v-if="whereText(g.rep)">📍 {{ whereText(g.rep) }}</div>
+                  <div class="dc-note" v-if="g.rep.notes">📝 {{ g.rep.notes }}</div>
                   <div class="dc-ip mono">{{ g.rep.ip }}</div>
                 </div>
               </div>

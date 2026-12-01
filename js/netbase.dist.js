@@ -832,8 +832,14 @@ const _hoisted_155 = {
 }
 const _hoisted_156 = { class: "dc-type" }
 const _hoisted_157 = { class: "tchip" }
-const _hoisted_158 = ["title"]
-const _hoisted_159 = ["title"]
+const _hoisted_158 = {
+  key: 1,
+  class: "dc-loc"
+}
+const _hoisted_159 = {
+  key: 2,
+  class: "dc-note"
+}
 const _hoisted_160 = { class: "dc-ip mono" }
 const _hoisted_161 = {
   key: 0,
@@ -4799,18 +4805,10 @@ return function render(_ctx, _cache) {
                                         _createElementVNode("span", _hoisted_157, _toDisplayString(_ctx.typeText(g.rep.type)), 1 /* TEXT */)
                                       ]),
                                       (_ctx.whereText(g.rep))
-                                        ? (_openBlock(), _createElementBlock("div", {
-                                            key: 1,
-                                            class: "dc-loc",
-                                            title: _ctx.whereText(g.rep)
-                                          }, "📍 " + _toDisplayString(_ctx.whereText(g.rep)), 9 /* TEXT, PROPS */, _hoisted_158))
+                                        ? (_openBlock(), _createElementBlock("div", _hoisted_158, "📍 " + _toDisplayString(_ctx.whereText(g.rep)), 1 /* TEXT */))
                                         : _createCommentVNode("v-if", true),
                                       (g.rep.notes)
-                                        ? (_openBlock(), _createElementBlock("div", {
-                                            key: 2,
-                                            class: "dc-note",
-                                            title: g.rep.notes
-                                          }, "📝 " + _toDisplayString(g.rep.notes), 9 /* TEXT, PROPS */, _hoisted_159))
+                                        ? (_openBlock(), _createElementBlock("div", _hoisted_159, "📝 " + _toDisplayString(g.rep.notes), 1 /* TEXT */))
                                         : _createCommentVNode("v-if", true),
                                       _createElementVNode("div", _hoisted_160, _toDisplayString(g.rep.ip), 1 /* TEXT */)
                                     ], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_151))
