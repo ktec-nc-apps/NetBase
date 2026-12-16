@@ -140,7 +140,7 @@ OC.L10N.register(
         "Type": "Jenis",
         "Open ports": "Porta terbuka",
         "Last seen": "Terakhir terlihat",
-        "Filter by name, IP, MAC or vendor": "Saring menurut nama, IP, MAC atau pabrikan",
+        "Filter by name, IP, MAC, vendor or type": "Saring menurut nama, IP, MAC, pabrikan atau jenis",
         "Online only": "Hanya yang daring",
         "All records": "Semua rekaman",
         "Online": "Daring",

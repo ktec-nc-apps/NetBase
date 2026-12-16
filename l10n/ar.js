@@ -140,7 +140,7 @@ OC.L10N.register(
         "Type": "النوع",
         "Open ports": "المنافذ المفتوحة",
         "Last seen": "آخر ظهور",
-        "Filter by name, IP, MAC or vendor": "تصفية بالاسم أو IP أو MAC أو المصنّع",
+        "Filter by name, IP, MAC, vendor or type": "تصفية بالاسم أو IP أو MAC أو المصنّع أو النوع",
         "Online only": "المتصلة فقط",
         "All records": "كل السجلات",
         "Online": "متصل",

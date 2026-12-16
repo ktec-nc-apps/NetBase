@@ -140,7 +140,7 @@ OC.L10N.register(
         "Type": "Тип",
         "Open ports": "Открытые порты",
         "Last seen": "Последний раз замечено",
-        "Filter by name, IP, MAC or vendor": "Фильтр по имени, IP, MAC или производителю",
+        "Filter by name, IP, MAC, vendor or type": "Фильтр по имени, IP, MAC, производителю или типу",
         "Online only": "Только в сети",
         "All records": "Все записи",
         "Online": "В сети",

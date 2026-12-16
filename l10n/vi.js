@@ -140,7 +140,7 @@ OC.L10N.register(
         "Type": "Loại",
         "Open ports": "Cổng mở",
         "Last seen": "Thấy lần cuối",
-        "Filter by name, IP, MAC or vendor": "Lọc theo tên, IP, MAC hoặc nhà sản xuất",
+        "Filter by name, IP, MAC, vendor or type": "Lọc theo tên, IP, MAC, nhà sản xuất hoặc loại",
         "Online only": "Chỉ trực tuyến",
         "All records": "Tất cả bản ghi",
         "Online": "Trực tuyến",

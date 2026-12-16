@@ -139,7 +139,7 @@
         "Type": "種別",
         "Open ports": "開放ポート",
         "Last seen": "最終検出",
-        "Filter by name, IP, MAC or vendor": "名前・IP・MAC・ベンダーで絞り込む",
+        "Filter by name, IP, MAC, vendor or type": "名前・IP・MAC・ベンダー・種別で絞り込む",
         "Online only": "オンラインのみ",
         "All records": "すべての機器",
         "Online": "オンライン",

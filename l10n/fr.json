@@ -139,7 +139,7 @@
         "Type": "Type",
         "Open ports": "Ports ouverts",
         "Last seen": "Vu pour la dernière fois",
-        "Filter by name, IP, MAC or vendor": "Filtrer par nom, IP, MAC ou fabricant",
+        "Filter by name, IP, MAC, vendor or type": "Filtrer par nom, IP, MAC, fabricant ou type",
         "Online only": "En ligne uniquement",
         "All records": "Tous les enregistrements",
         "Online": "En ligne",

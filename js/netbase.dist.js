@@ -4187,7 +4187,7 @@ return function render(_ctx, _cache) {
                 _withDirectives(_createElementVNode("input", {
                   class: "filter",
                   "onUpdate:modelValue": _cache[9] || (_cache[9] = $event => ((_ctx.filter) = $event)),
-                  placeholder: _ctx.t('Filter by name, IP, MAC or vendor')
+                  placeholder: _ctx.t('Filter by name, IP, MAC, vendor or type')
                 }, null, 8 /* PROPS */, _hoisted_23), [
                   [_vModelText, _ctx.filter]
                 ]),
@@ -14164,7 +14164,9 @@ return function render(_ctx, _cache) {
         const needle = this.filter.trim().toLowerCase();
         let list = this.devices.filter((d) => (!this.onlyOnline || d.online));
         if (needle) {
-          list = list.filter((d) => [d.name, d.ip, d.mac, d.vendor, d.hostname, d.notes, d.location, d.room, d.mount]
+          // The type is searched by its code ("printer") and by what the page shows
+          // for it in this language ("Drucker"), a custom type by its own text.
+          list = list.filter((d) => [d.name, d.ip, d.mac, d.vendor, d.hostname, d.notes, d.location, d.room, d.mount, d.type, this.typeText(d.type)]
             .filter(Boolean).some((v) => String(v).toLowerCase().includes(needle)));
         }
         const key = this.sortKey;

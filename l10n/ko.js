@@ -140,7 +140,7 @@ OC.L10N.register(
         "Type": "종류",
         "Open ports": "열린 포트",
         "Last seen": "마지막 발견",
-        "Filter by name, IP, MAC or vendor": "이름, IP, MAC, 제조사로 거르기",
+        "Filter by name, IP, MAC, vendor or type": "이름, IP, MAC, 제조사, 종류로 거르기",
         "Online only": "온라인만",
         "All records": "모든 기록",
         "Online": "온라인",

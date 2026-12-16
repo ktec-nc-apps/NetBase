@@ -140,7 +140,7 @@ OC.L10N.register(
         "Type": "Typ",
         "Open ports": "Otevřené porty",
         "Last seen": "Naposledy viděno",
-        "Filter by name, IP, MAC or vendor": "Filtrovat podle názvu, IP, MAC nebo výrobce",
+        "Filter by name, IP, MAC, vendor or type": "Filtrovat podle názvu, IP, MAC, výrobce nebo typu",
         "Online only": "Jen online",
         "All records": "Všechny záznamy",
         "Online": "Online",

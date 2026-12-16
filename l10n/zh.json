@@ -139,7 +139,7 @@
         "Type": "类型",
         "Open ports": "开放端口",
         "Last seen": "最后发现",
-        "Filter by name, IP, MAC or vendor": "按名称、IP、MAC 或厂商筛选",
+        "Filter by name, IP, MAC, vendor or type": "按名称、IP、MAC、厂商或类型筛选",
         "Online only": "仅在线",
         "All records": "全部记录",
         "Online": "在线",

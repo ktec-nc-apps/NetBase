@@ -139,7 +139,7 @@
         "Type": "प्रकार",
         "Open ports": "खुले पोर्ट",
         "Last seen": "अंतिम बार देखा गया",
-        "Filter by name, IP, MAC or vendor": "नाम, IP, MAC या निर्माता से छाँटें",
+        "Filter by name, IP, MAC, vendor or type": "नाम, IP, MAC, निर्माता या प्रकार से छाँटें",
         "Online only": "केवल ऑनलाइन",
         "All records": "सभी रिकॉर्ड",
         "Online": "ऑनलाइन",

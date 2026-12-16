@@ -140,7 +140,7 @@ OC.L10N.register(
         "Type": "Tür",
         "Open ports": "Açık bağlantı noktaları",
         "Last seen": "Son görülme",
-        "Filter by name, IP, MAC or vendor": "Ada, IP'ye, MAC'e veya üreticiye göre süz",
+        "Filter by name, IP, MAC, vendor or type": "Ada, IP'ye, MAC'e, üreticiye veya türe göre süz",
         "Online only": "Yalnızca çevrimiçi",
         "All records": "Tüm kayıtlar",
         "Online": "Çevrimiçi",

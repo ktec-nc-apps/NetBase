@@ -655,7 +655,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           <!-- What belongs to this tab alone. On a phone it takes a line of its
                own, so the buttons every tab has keep their place beside the title. -->
           <div class="tab-actions" v-if="tab==='devices'">
-            <input class="filter" v-model="filter" :placeholder="t('Filter by name, IP, MAC or vendor')">
+            <input class="filter" v-model="filter" :placeholder="t('Filter by name, IP, MAC, vendor or type')">
             <label class="switch" :title="t('On: only devices seen in the last scan. Off: every device on record.')">
               <input type="checkbox" v-model="onlyOnline">
               <span class="track"><span class="thumb"></span></span>
@@ -4802,7 +4802,9 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         const needle = this.filter.trim().toLowerCase();
         let list = this.devices.filter((d) => (!this.onlyOnline || d.online));
         if (needle) {
-          list = list.filter((d) => [d.name, d.ip, d.mac, d.vendor, d.hostname, d.notes, d.location, d.room, d.mount]
+          // The type is searched by its code ("printer") and by what the page shows
+          // for it in this language ("Drucker"), a custom type by its own text.
+          list = list.filter((d) => [d.name, d.ip, d.mac, d.vendor, d.hostname, d.notes, d.location, d.room, d.mount, d.type, this.typeText(d.type)]
             .filter(Boolean).some((v) => String(v).toLowerCase().includes(needle)));
         }
         const key = this.sortKey;

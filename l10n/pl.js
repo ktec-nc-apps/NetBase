@@ -140,7 +140,7 @@ OC.L10N.register(
         "Type": "Rodzaj",
         "Open ports": "Otwarte porty",
         "Last seen": "Ostatnio widziane",
-        "Filter by name, IP, MAC or vendor": "Filtruj po nazwie, IP, MAC lub producencie",
+        "Filter by name, IP, MAC, vendor or type": "Filtruj po nazwie, IP, MAC, producencie lub typie",
         "Online only": "Tylko w sieci",
         "All records": "Wszystkie wpisy",
         "Online": "Online",
