@@ -2,6 +2,14 @@
 
 All notable changes to NetBase are documented here.
 
+## 0.9.23 — 2026-12-16
+
+The device search also finds a device by its type (GitHub issue #7).
+
+### Added
+
+- **Search by device type.** The search box above the devices now also matches the type: its code (`printer`), the name the page shows for it in your language (`Drucker`), and, for a custom type, its own text. The hint in the box says so ("Filter by name, IP, MAC, vendor or type"), in all 22 languages. Thanks to phantomias42 for the suggestion.
+
 ## 0.9.22 — 2026-12-02
 
 A card's note shows once when you point at it (GitHub issue #5).
