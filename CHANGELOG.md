@@ -2,6 +2,15 @@
 
 All notable changes to NetBase are documented here.
 
+## Unreleased (development branch)
+
+A sweep of a large range no longer overflows the kernel's neighbour table, so a device that answers ARP but is never talked to is listed.
+
+### Fixed
+
+- **A sweep of a /16 listed hardly more than the gateway.** NetBase probed 1500 addresses a second in slices of 512. An address that does not answer keeps its entry in the kernel's neighbour table for about 3.4 seconds, so five thousand entries were wanted at once where the usual limit is 1024: the kernel found the table full tens of thousands of times, threw out entries before they could be read and did not ask for the addresses that found no room. Here a second router of the same make, idle and never talked to, was never listed. A slice now takes at most 40 % of the table, the sweep keeps to the pace the table drains at (75 % of it over those 3.4 seconds; with the usual limit a /16 takes about five minutes, with a larger one it is as quick as before), and a slice that still finds the table full is done again, smaller, after the kernel has taken the failed entries back; the diagnosis says when the table stayed full. The hint is still there: a larger table (`net.ipv4.neigh.default.gc_thresh3`) makes a big sweep quicker.
+- **A printer's network chip dropped the ARP requests of a sweep.** They went out 256 at a time; a Brother printer here answered none of them, not even the retries, which the kernel sends bunched the same way. Sent 64 at a time it answered only the retry, a second late; sent 16 at a time, it answered the first request. They now go out 16 at a time. A device already on file was found anyway by the connection test that follows a sweep; one not yet on file was missed.
+
 ## 0.9.23 — 2026-12-16
 
 The device search also finds a device by its type (GitHub issue #7).

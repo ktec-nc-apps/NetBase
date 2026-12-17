@@ -380,7 +380,10 @@ class ScanService {
 	}
 
 	private function stepSweep(ScanEntity $scan, array &$queue, array $options): void {
-		$chunk = (int)$options['chunk'];
+		$budget = DiscoveryService::sweepBudget($this->discovery->neighbourLimits()['gc3']);
+		// A slice never takes more of the neighbour table than it can hold (see sweepBudget), and
+		// one that found the table full is done again with a smaller one.
+		$chunk = min((int)$options['chunk'], $budget['chunk'], (int)($queue['shrink'] ?? PHP_INT_MAX));
 		$cursor = (int)$scan->getCursor();
 		$total = (int)$scan->getTotal();
 
@@ -406,8 +409,36 @@ class ScanService {
 		}
 		$near = array_values(array_diff($ips, $beyond));
 		if ($near !== []) {
+			// The entries of the slice before are still in the table until the kernel may take them
+			// back: wait as long as sending this one at the table's pace takes.
+			$wait = (float)($queue['sweepAt'] ?? 0) + (float)($queue['sweepN'] ?? 0) / $budget['rate'] - microtime(true);
+			if ($wait > 0) {
+				usleep((int)(min($wait, 4.0) * 1000000));
+			}
+			$fulls = $this->discovery->neighbourFulls();
+			$queue['sweepAt'] = microtime(true);
+			$queue['sweepN'] = count($near);
 			$this->discovery->primeNeighbours($near, (int)$options['rate']);
 			usleep((int)($options['settle'] * 1000));
+			// The table was full while this slice was probed: some of its addresses were never asked
+			// for. Give the kernel the time to take the failed entries back, and do the slice again,
+			// smaller — three times at most, then go on (and say so in the diagnosis).
+			$now = $this->discovery->neighbourFulls();
+			if ($fulls !== null && $now !== null && $now > $fulls) {
+				$tries = (int)($queue['retry'] ?? 0);
+				if ($tries < 3 && $chunk > 64) {
+					$queue['retry'] = $tries + 1;
+					$queue['shrink'] = max(64, intdiv($chunk, 2));
+					$this->note('sweep ' . $near[0] . ' - ' . $near[count($near) - 1] . ': the neighbour table was full ' . ($now - $fulls)
+						. ' times; the slice is done again with ' . $queue['shrink'] . ' addresses');
+					$this->absorbNeighbours($queue, $options, false);
+					$queue['sweepAt'] = microtime(true) + 3.5;
+					return;
+				}
+				$this->note('sweep ' . $near[0] . ' - ' . $near[count($near) - 1] . ': the neighbour table was full ' . ($now - $fulls)
+					. ' times and stays so; some of these addresses may not have been asked for. A larger table (sysctl net.ipv4.neigh.default.gc_thresh3) avoids it');
+			}
+			$queue['retry'] = 0;
 		}
 		if ($beyond !== []) {
 			$reached = $this->discovery->reachBeyond($beyond);

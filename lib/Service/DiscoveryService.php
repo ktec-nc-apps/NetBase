@@ -250,6 +250,45 @@ class DiscoveryService {
 		];
 	}
 
+	/**
+	 * How much a sweep may put into the neighbour table, and how fast.
+	 *
+	 * An address that does not answer keeps its entry for about 3.4 s (the kernel asks three
+	 * times, a second apart, then marks it failed); only then may the kernel take it back. So
+	 * what a sweep leaves in the table at any moment is what it sent in the last 3.4 s. Send
+	 * more than gc_thresh3 in that time and the kernel throws entries out — those of the
+	 * addresses just probed too, before they could be read — and, with the table full, does not
+	 * ask for the addresses that find no room at all: on a /16 with the usual limit of 1024 the
+	 * sweep found the gateway and little else (a second router of the same make, idle and
+	 * never talked to, was never listed). A slice stays within 40 % of the table and the sweep
+	 * keeps to what 75 % of it holds over those 3.4 s.
+	 *
+	 * @return array{chunk: int, rate: float} addresses per slice, addresses per second at most
+	 */
+	public static function sweepBudget(int $gc3): array {
+		$gc3 = max(256, $gc3);
+		return ['chunk' => max(64, (int)floor($gc3 * 0.4)), 'rate' => max(60.0, 0.75 * $gc3 / 3.4)];
+	}
+
+	/** How many times the kernel found the neighbour table full (all CPUs added up); null if it cannot be read. */
+	public function neighbourFulls(): ?int {
+		$lines = @file('/proc/net/stat/arp_cache');
+		if (!is_array($lines) || count($lines) < 2) {
+			return null;
+		}
+		$head = preg_split('/\s+/', trim($lines[0])) ?: [];
+		$col = array_search('table_fulls', $head, true);
+		if ($col === false) {
+			return null;
+		}
+		$sum = 0;
+		for ($i = 1, $n = count($lines); $i < $n; $i++) {
+			$f = preg_split('/\s+/', trim($lines[$i])) ?: [];
+			$sum += isset($f[$col]) ? (int)hexdec($f[$col]) : 0;
+		}
+		return $sum;
+	}
+
 	// ---------------------------------------------------------------- neighbours
 
 	/** Rows currently occupying the neighbour table, resolved or not. */
@@ -432,10 +471,18 @@ class DiscoveryService {
 	 * @param list<string> $ips
 	 * @return int packets emitted
 	 */
+	/**
+	 * Frames sent back to back. A printer's network chip takes a short burst of ARP requests, not
+	 * a long one: 254 at once and the Brother MFC here never answered (nor to its retries, which
+	 * the kernel sends bunched the same way); 64 at once and it answered the retry a second late;
+	 * 16 at once, the first time. So they go out a few at a time, smoothly.
+	 */
+	public const PRIME_BATCH = 16;
+
 	public function primeNeighbours(array $ips, int $ratePerSecond = 4000): int {
 		$sent = 0;
 		$batch = [];
-		$batchSize = 256;
+		$batchSize = self::PRIME_BATCH;
 		$perBatchUs = $ratePerSecond > 0 ? (int)round($batchSize / $ratePerSecond * 1_000_000) : 0;
 
 		foreach ($ips as $ip) {

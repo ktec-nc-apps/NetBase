@@ -56,7 +56,7 @@ $check('it tries the ports home devices keep open (NAS 5000, Sonos 1400, Cast 80
 $check('DiscoveryService has offLinkOnly()', str_contains($disc, 'public function offLinkOnly('));
 
 // ---- 2. the sweep -----------------------------------------------------------
-$sweep = $fn($scan, 'private function stepSweep(', 3000);
+$sweep = $fn($scan, 'private function stepSweep(', 6000);
 $check('the sweep splits the slice into on-link and off-link', str_contains($sweep, '$this->discovery->offLinkOnly($ips)'));
 $check('it probes the off-link part', str_contains($sweep, '$this->discovery->reachBeyond($beyond)'));
 $check('it primes only the on-link part', str_contains($sweep, 'primeNeighbours($near'));
