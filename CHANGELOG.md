@@ -2,9 +2,9 @@
 
 All notable changes to NetBase are documented here.
 
-## Unreleased (development branch)
+## 0.9.24 — 2026-12-18
 
-A sweep of a large range no longer overflows the kernel's neighbour table, so a device that answers ARP but is never talked to is listed.
+A sweep of a large range no longer overflows the kernel's neighbour table, so a device that answers ARP but is never talked to is listed; the hint before a sweep says how long it takes.
 
 ### Added
 
