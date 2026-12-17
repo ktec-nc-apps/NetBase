@@ -795,8 +795,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
               <div class="bar" :class="{ waiting: phaseWaiting(scan) }"><div class="fill" v-if="!phaseWaiting(scan)" :style="{width: scan.percent + '%'}"></div></div>
               <div class="progress-text"><span>{{ progressText(scan) }}</span><span class="spacer"></span><span v-if="!phaseWaiting(scan)">{{ scan.percent }}%</span></div>
             </div>
-            <p class="hint" v-if="advice && !advice.ok">
-              ⚠ {{ t('This target has {hosts} addresses but the kernel ARP table holds {gc3}. The sweep still works, but the kernel will log overflow warnings. To avoid that, an administrator can run:', { hosts: advice.hosts, gc3: advice.gc3 }) }}
+            <p class="hint" v-if="advice && advice.slow && scanWhat === 'network' && !scanning">
+              ⏱ {{ t("This range has {hosts} addresses and the kernel's ARP table holds {gc3} entries. To leave no device out, a sweep keeps to the pace at which the table drains: about {time}. A larger table makes it quicker; an administrator can run:", { hosts: advice.hosts, gc3: advice.gc3, time: sweepTime(advice.seconds) }) }}
               <code>{{ advice.advice }}</code>
             </p>
           </div>
@@ -6005,6 +6005,21 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         } catch (e) { this.fail(e); }
       },
 
+      /** How long a sweep takes, for the hint: minutes, or hours with a decimal from two hours on. */
+      sweepTime(seconds) {
+        const m = Math.max(1, Math.round((seconds || 0) / 60));
+        return m < 120 ? T('{n} min', { n: m }) : T('{n} h', { n: Math.round(m / 6) / 10 });
+      },
+      /** The hint above the scan buttons follows the range being typed (and the speed), a moment after the typing stops. */
+      queueAdvice() {
+        clearTimeout(this._adviceTimer);
+        if (!(this.status && this.status.can && this.status.can.scan) || this.scanning) return;
+        this._adviceTimer = setTimeout(async () => {
+          const targets = this.scanTargets.split(',').map((x) => x.trim()).filter(Boolean);
+          try { this.advice = await api('scan/advice?' + qs({ targets, pace: this.pace })); } catch (e) { /* the hint is optional */ }
+        }, 400);
+      },
+
       async startScan(override = {}) {
         if (this.scanning) return;
         // A new scan clears whatever the last one, or another tool, left in the
@@ -6019,7 +6034,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         const options = { ...this.opts, pace: this.pace, arpOnly: this.scanWhat === 'arp', diagnose: this.scanDiag, ...override };
         this.scanKind = override.ports ? 'ports' : 'refresh';
         try {
-          this.advice = await api('scan/advice?' + qs({ targets }));
+          this.advice = await api('scan/advice?' + qs({ targets, pace: this.pace }));
           const r = await api('scan', { method: 'POST', body: JSON.stringify({ targets, options }) });
           this.scan = r.scan;
           this.scanning = true;
@@ -6040,7 +6055,10 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           // The devices online in the range just scanned (counted by the
           // server), not the whole list: other networks stay as they were.
           const range = (this.scan.targets || []).join(', ');
-          this.note(T('Scan finished: {n} devices online in {range}', { n: this.scan.found, range }));
+          let finished = T('Scan finished: {n} devices online in {range}', { n: this.scan.found, range });
+          // addresses the sweep may not have asked for (the kernel's neighbour table stayed full)
+          if (this.scan.missed > 0) finished += ' — ' + T("{n} addresses may not have been asked for, because the kernel's ARP table stayed full. Scan again, or have an administrator enlarge the table.", { n: this.scan.missed });
+          this.note(finished);
         }
         // A diagnosis is for one scan: shown once it ends, and switched off.
         if (this.scan && this.scan.diag) {
@@ -10689,6 +10707,9 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       },
     },
     watch: {
+      scanTargets() { this.queueAdvice(); },
+      pace() { this.queueAdvice(); },
+      scanWhat() { this.queueAdvice(); },
       // A well-known port already says which protocol it speaks, so the
       // choice is made for the person typing — and left editable.
       openPort(value) {

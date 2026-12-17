@@ -553,9 +553,10 @@ class ApiController extends Controller {
 	// ---------------------------------------------------------------- scanning
 
 	#[NoAdminRequired]
-	public function scanAdvice(array $targets = []): JSONResponse {
+	public function scanAdvice(array $targets = [], string $pace = ''): JSONResponse {
 		return $this->guard(fn () => $this->scanService->neighbourAdvice(
-			$targets !== [] ? $targets : array_column($this->discovery->suggestedTargets(), 'cidr')
+			$targets !== [] ? $targets : array_column($this->discovery->suggestedTargets(), 'cidr'),
+			$pace !== '' ? $pace : \OCA\NetBase\Service\ScanService::PACE_DEFAULT
 		), 'scan');
 	}
 

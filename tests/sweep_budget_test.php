@@ -41,4 +41,19 @@ $ok(\OCA\NetBase\Service\DiscoveryService::PRIME_BATCH <= 16, 'ARP requests go o
 $disc = file_get_contents(__DIR__ . '/../lib/Service/DiscoveryService.php');
 $ok(str_contains($disc, '$batchSize = self::PRIME_BATCH;'), 'primeNeighbours uses that batch size');
 
+// the estimate told before a scan starts
+$D = \OCA\NetBase\Service\DiscoveryService::class;
+$ok(abs($D::sweepSeconds(65534, 1024, 1500) - 337) <= 20, 'a /16 on a table of 1024: about 337 s as measured on this server (' . $D::sweepSeconds(65534, 1024, 1500) . ')');
+$ok($D::sweepSeconds(254, 1024, 1500) <= 2, 'a /24 takes a moment (' . $D::sweepSeconds(254, 1024, 1500) . ' s)');
+$ok($D::sweepSeconds(65534, 16384, 1500) < 90, 'a /16 on a table of 16384 is as quick as the pace chosen (' . $D::sweepSeconds(65534, 16384, 1500) . ' s)');
+$ok($D::sweepSeconds(65534, 16384, 200) > 350, 'a slow pace chosen by the person holds the sweep back (' . $D::sweepSeconds(65534, 16384, 200) . ' s)');
+$scan = file_get_contents(__DIR__ . '/../lib/Service/ScanService.php');
+$ok(str_contains($scan, "'seconds' => \$seconds") && str_contains($scan, "'slow' => \$seconds > 60"), 'the advice carries the estimate and whether it is worth telling');
+$ok(str_contains($scan, "\$queue['missed'] = (int)(\$queue['missed'] ?? 0) + count(\$near);") && str_contains($scan, "\$out['scan']['missed']"), 'a slice that stayed unasked is counted and told when the scan ends');
+$api = file_get_contents(__DIR__ . '/../lib/Controller/ApiController.php');
+$ok(str_contains($api, 'public function scanAdvice(array $targets = [], string $pace = \'\')'), 'the advice is asked for with the pace');
+$js = file_get_contents(__DIR__ . '/../js/netbase.js');
+$ok(str_contains($js, 'advice && advice.slow && scanWhat') && !str_contains($js, 'but the kernel will log overflow warnings'), 'the page shows the estimate, and the old warning is gone');
+$ok(str_contains($js, 'this.scan.missed > 0'), 'the page tells the addresses that may not have been asked for');
+
 exit($fail ? 1 : 0);

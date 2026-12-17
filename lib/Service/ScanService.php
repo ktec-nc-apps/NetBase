@@ -334,6 +334,10 @@ class ScanService {
 		$this->scans->update($scan);
 
 		$out = ['scan' => $scan->jsonSerialize(), 'devices' => $this->devicesJson()];
+		// the addresses a sweep may not have asked for (the neighbour table stayed full): told when it ends
+		if ($scan->getState() === 'done' && (int)($queue['missed'] ?? 0) > 0) {
+			$out['scan']['missed'] = (int)$queue['missed'];
+		}
 		if ($scan->getState() !== 'running' && isset($queue['diag'])) {
 			$out['scan']['diag'] = implode("\n", $queue['diag']);
 		}
@@ -435,6 +439,7 @@ class ScanService {
 					$queue['sweepAt'] = microtime(true) + 3.5;
 					return;
 				}
+				$queue['missed'] = (int)($queue['missed'] ?? 0) + count($near);
 				$this->note('sweep ' . $near[0] . ' - ' . $near[count($near) - 1] . ': the neighbour table was full ' . ($now - $fulls)
 					. ' times and stays so; some of these addresses may not have been asked for. A larger table (sysctl net.ipv4.neigh.default.gc_thresh3) avoids it');
 			}
@@ -2278,16 +2283,20 @@ class ScanService {
 	 *
 	 * @return array{ok: bool, hosts: int, gc3: int, advice: string}
 	 */
-	public function neighbourAdvice(array $targets): array {
+	public function neighbourAdvice(array $targets, string|int $pace = self::PACE_DEFAULT): array {
 		$hosts = 0;
 		foreach ($targets as $target) {
 			$hosts += $this->planSize((string)$target);
 		}
 		$limits = $this->discovery->neighbourLimits();
+		$seconds = DiscoveryService::sweepSeconds($hosts, $limits['gc3'], $this->paceRate($pace));
 		return [
 			'ok' => $hosts <= $limits['gc3'],
 			'hosts' => $hosts,
 			'gc3' => $limits['gc3'],
+			// what the sweep of this range takes, and whether that is worth telling before it starts
+			'seconds' => $seconds,
+			'slow' => $seconds > 60,
 			'suggested' => max(1024, 2 ** (int)ceil(log(max(1024, $hosts * 2), 2))),
 			'advice' => 'sysctl -w net.ipv4.neigh.default.gc_thresh3=' . max(1024, 2 ** (int)ceil(log(max(1024, $hosts * 2), 2)))
 				. ' net.ipv4.neigh.default.gc_thresh2=' . (int)(max(1024, 2 ** (int)ceil(log(max(1024, $hosts * 2), 2))) / 2),

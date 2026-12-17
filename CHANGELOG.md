@@ -6,6 +6,11 @@ All notable changes to NetBase are documented here.
 
 A sweep of a large range no longer overflows the kernel's neighbour table, so a device that answers ARP but is never talked to is listed.
 
+### Added
+
+- **The hint before a sweep says how long it takes.** Under the scan settings, as soon as the range is typed (or the speed changed), a sweep that takes more than a minute shows how long — about 6 minutes for a /16 on the usual neighbour table of 1024 entries — and what an administrator can run to make it quicker (a larger table). It replaces the old warning ("the kernel will log overflow warnings"), which was no longer true and appeared only once the scan had begun. In all 22 languages.
+- **A sweep that could not ask for every address says so.** If the kernel's neighbour table stayed full even after the slice was done again, the notice that ends the scan tells how many addresses may not have been asked for, and suggests scanning again or enlarging the table. Before, this was in the diagnosis only.
+
 ### Fixed
 
 - **A sweep of a /16 listed hardly more than the gateway.** NetBase probed 1500 addresses a second in slices of 512. An address that does not answer keeps its entry in the kernel's neighbour table for about 3.4 seconds, so five thousand entries were wanted at once where the usual limit is 1024: the kernel found the table full tens of thousands of times, threw out entries before they could be read and did not ask for the addresses that found no room. Here a second router of the same make, idle and never talked to, was never listed. A slice now takes at most 40 % of the table, the sweep keeps to the pace the table drains at (75 % of it over those 3.4 seconds; with the usual limit a /16 takes about five minutes, with a larger one it is as quick as before), and a slice that still finds the table full is done again, smaller, after the kernel has taken the failed entries back; the diagnosis says when the table stayed full. The hint is still there: a larger table (`net.ipv4.neigh.default.gc_thresh3`) makes a big sweep quicker.
