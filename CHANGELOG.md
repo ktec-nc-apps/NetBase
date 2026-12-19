@@ -2,7 +2,7 @@
 
 All notable changes to NetBase are documented here.
 
-## Unreleased (development branch)
+## 0.9.25 — 2026-12-19
 
 An unnamed Buffalo access point is recognised as one.
 
