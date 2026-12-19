@@ -2,6 +2,14 @@
 
 All notable changes to NetBase are documented here.
 
+## Unreleased (development branch)
+
+An unnamed Buffalo access point is recognised as one.
+
+### Fixed
+
+- **A Buffalo WAPM-1266R (and kin) with no name given was listed as a "Server".** A routine scan sees SSH, telnet and a web page on it (its management page on port 22401 is outside the common list), and with nothing else to go by it fell through to "Server" on the open SSH port; only a name typed in ("WAPM-1266R") made it an access point. A Buffalo device with SSH and telnet and a web page, and with no DNS service (a router), file sharing (a NAS) or SNMP (a managed switch), is now an access point. A type picked by hand is, as always, left alone.
+
 ## 0.9.24 — 2026-12-18
 
 A sweep of a large range no longer overflows the kernel's neighbour table, so a device that answers ARP but is never talked to is listed; the hint before a sweep says how long it takes.

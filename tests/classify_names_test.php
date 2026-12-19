@@ -34,6 +34,14 @@ $case = static function (string $want, string $host, string $vendor, string $por
 	if (!$ok) { $fail++; }
 };
 
+// an unnamed Buffalo WAPM-1266R (10.0.0.12 here; a routine scan sees 22,23,80,443) used to be a "server" on its open SSH port
+$case('ap', '', 'BUFFALO.INC', '22,23,80,443');
+$case('ap', '', 'BUFFALO.INC', '22,23,80,443,22401');
+$case('switch', '', 'BUFFALO.INC', '22,23,80,443,161');  // a managed switch answers SNMP: still a switch
+$case('nas', '', 'BUFFALO.INC', '22,23,80,443,445');     // file sharing: still a NAS
+$case('server', '', 'BUFFALO.INC', '22,80');             // no telnet: unchanged
+$case('server', '', 'Acme Corp', '22,23,80,443');        // another maker's box with the same ports is not guessed
+$case('ap', '', 'BUFFALO.INC', '22,23,80,443', 'WAPM-1266R'); // named: as before
 // the three that were wrong on a real site
 $case('switch', 'BSL-WS-G2116M', 'BUFFALO.INC', '80');
 $case('plug', 'Tapo_P110M', 'TP-LINK TECHNOLOGIES CO.,LTD.');

@@ -2049,6 +2049,14 @@ class ScanService {
 			return 'switch';
 		}
 
+		// A Buffalo business access point (WAPM-1266R and kin) with no name given: SSH and telnet both open, a
+		// web page, and no DNS (a router), file sharing (a NAS) or SNMP (a managed switch, above). A routine scan
+		// sees only these ports (its management page on 22401 is outside the common list). Without this an
+		// unnamed WAPM-1266R fell through to "Server" on its open SSH port.
+		if (str_contains($vendor, 'buffalo') && $has(22) && $has(23) && $has(80, 443) && !$has(53, 445, 161)) {
+			return 'ap';
+		}
+
 		$vendorMap = [
 			'printer' => 'brother|epson|seiko epson|canon|ricoh|oki electric|kyocera|fuji xerox|fujifilm business|sharp corporation|konica minolta|zebra|star micronics',
 			// Only makers whose boxes on a LAN are nearly always routers. Buffalo, TP-Link,
