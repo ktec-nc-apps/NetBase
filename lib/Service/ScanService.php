@@ -61,6 +61,9 @@ class ScanService {
 	 */
 	public const HEARD_FOR = 1200;
 
+	/** After how long without a step a running scan counts as left behind, in seconds. */
+	private const STANDING = 300;
+
 	/**
 	 * How many addresses with a new MAC have their name asked in one read of
 	 * the ARP table. A lookup through a container network's DNS takes a few
@@ -221,7 +224,14 @@ class ScanService {
 		// that re-scanning one LAN marked every device of another LAN offline,
 		// though nothing there had been looked at (reported on the forum, #59:
 		// two LANs, .20 and .40, each going offline when the other was scanned).
-		$within = self::idsWithin($this->devices->findAll(100000), $plan);
+		$this->endStanding();
+		$before = $this->devices->findAll(100000);
+		$within = self::idsWithin($before, $plan);
+		// Kept with the scan, for the case that it does not get to the end.
+		$queue['wasOnline'] = array_values(array_intersect($within, array_map(
+			static fn (DeviceEntity $d): int => (int)$d->getId(),
+			array_filter($before, static fn (DeviceEntity $d): bool => (bool)$d->getOnline()),
+		)));
 		$this->devices->markOffline($within);
 		$this->note('set offline until they answer: ' . count($within) . ' devices in the range');
 		// What can only be heard, and was heard lately, is still here. It has
@@ -304,6 +314,7 @@ class ScanService {
 			$this->logger->error('NetBase scan failed: ' . $e->getMessage(), ['exception' => $e, 'app' => 'netbase']);
 			$scan->setState('error');
 			$scan->setMessage($e->getMessage());
+			$this->devices->markOnlineAgain($queue['wasOnline'] ?? []);
 			$this->note('the scan failed: ' . $e->getMessage());
 		}
 
@@ -346,12 +357,31 @@ class ScanService {
 
 	public function cancel(int $scanId): void {
 		$scan = $this->scans->find($scanId);
-		if ($scan === null) {
-			return;
+		if ($scan !== null && $scan->getState() === 'running') {
+			$this->breakOff($scan);
 		}
+	}
+
+	/**
+	 * End a scan before it is through.
+	 *
+	 * It set the devices in its range offline until they answer, and the ones it
+	 * had not come to yet would stay so. What was online before is again; what
+	 * it did find stays found.
+	 */
+	private function breakOff(ScanEntity $scan): void {
 		$scan->setState('cancelled');
 		$scan->setFinished(time());
 		$this->scans->update($scan);
+		$queue = json_decode((string)$scan->getQueue(), true);
+		$this->devices->markOnlineAgain(is_array($queue['wasOnline'] ?? null) ? $queue['wasOnline'] : []);
+	}
+
+	/** End the scans whose page was closed: nothing moves them any more. */
+	public function endStanding(): void {
+		foreach ($this->scans->standing(time() - self::STANDING) as $scan) {
+			$this->breakOff($scan);
+		}
 	}
 
 	// ---------------------------------------------------------------- phases

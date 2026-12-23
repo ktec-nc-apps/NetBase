@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\NetBase\Service;
 
 use OCP\IConfig;
+use OCP\IRequest;
 use OCP\ISession;
 use OCP\IURLGenerator;
 use OCP\IUserSession;
@@ -25,7 +26,9 @@ use Psr\Log\LoggerInterface;
  *
  * On a closed network — one that cannot reach the internet at all — there is
  * nowhere for a stolen session to be driven from, and often no mail server to
- * send a code through, so the shell opens directly. When the instance is
+ * send a code through, so the shell opens directly. A server that cannot reach
+ * out can still be reached from outside, though: somebody asking from a public
+ * address always needs the code. When the instance is
  * online but the administrator has no email address on file, nothing is sent
  * and the caller is told to set one first.
  *
@@ -70,6 +73,7 @@ class ShellGateService {
 		// follows that setting rather than the account's own language.
 		private L10nService $l10n,
 		private LoggerInterface $logger,
+		private IRequest $request,
 	) {
 	}
 
@@ -79,7 +83,7 @@ class ShellGateService {
 	 * @return array{mode: string, email?: string}
 	 */
 	public function begin(): array {
-		if ($this->isClosedNetwork()) {
+		if (!$this->askedFromOutside() && $this->isClosedNetwork()) {
 			$this->clearCode();
 			$this->issueTicket('closed');
 			return ['mode' => 'open'];
@@ -196,6 +200,22 @@ class ShellGateService {
 		// Nothing answered. If nothing could even be asked, treat the network as
 		// open: requiring a code is the safe answer to a question left unput.
 		return $asked;
+	}
+
+	/**
+	 * Does this request come from outside the local network?
+	 *
+	 * What a proxy in front says about who asked counts too, whether Nextcloud
+	 * trusts it or not: it can only make the answer stricter here.
+	 */
+	private function askedFromOutside(): bool {
+		$from = array_merge([$this->request->getRemoteAddress()], explode(',', $this->request->getHeader('X-Forwarded-For')));
+		foreach ($from as $address) {
+			if (filter_var(trim($address), FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** The signed-in administrator's own email address, or '' if none is set. */

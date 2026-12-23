@@ -19,6 +19,12 @@ require __DIR__ . '/../lib/Service/ShellGateService.php';
 
 use OCA\NetBase\Service\ShellGateService;
 
+/** A server that reaches nothing outside, with an administrator without an address. */
+class ClosedGate extends ShellGateService {
+	public function isClosedNetwork(): bool { return true; }
+	public function adminEmail(): string { return ''; }
+}
+
 /** A session that lives only in an array, for the length of the test. */
 $session = new class implements \OCP\ISession {
 	public array $store = [];
@@ -104,6 +110,30 @@ $at = strpos($src, 'public function isClosedNetwork');
 $body = $at !== false ? substr($src, $at, 2500) : '';
 $check('any single answer means a code is required', substr_count($body, 'return false;') >= 3);
 $check('the addresses are IPs, not names', preg_match('/REACH_NTP = \[\'\d+\.\d+\.\d+\.\d+\'/', $src) === 1);
+
+// Asked for from a public address, the code is needed even where the server
+// itself cannot reach out.
+$request = new class {
+	public string $from = '';
+	public string $for = '';
+};
+if (property_exists(ShellGateService::class, 'request')) {
+	$stub = eval('return new class($request) implements \\OCP\\IRequest { public function __construct(public object $r) {} public function getRemoteAddress(): string { return $this->r->from; } public function getHeader(string $name): string { return $name === "X-Forwarded-For" ? $this->r->for : ""; } ' . implode('', array_map(
+		static fn (ReflectionMethod $m): string => in_array($m->getName(), ['getRemoteAddress', 'getHeader'], true) ? '' : 'public function ' . $m->getName() . '(' . implode(',', array_map(static fn ($p) => ($p->getType() ?? '') . ' $' . $p->getName() . ($p->isDefaultValueAvailable() ? '=' . var_export($p->getDefaultValue(), true) : ''), $m->getParameters())) . ')' . ($m->getReturnType() !== null ? ':' . $m->getReturnType() : '') . '{ throw new \\LogicException("not used"); }',
+		(new ReflectionClass(\OCP\IRequest::class))->getMethods(),
+	)) . '};');
+}
+$closed = (new ReflectionClass(ClosedGate::class))->newInstanceWithoutConstructor();
+$prop->setValue($closed, $session);
+if (isset($stub)) { (new ReflectionProperty(ShellGateService::class, 'request'))->setValue($closed, $stub); }
+foreach ([['192.168.1.5', '', 'open'], ['fd00::5', '', 'open'], ['203.0.113.7', '', 'no-email'], ['2a00:1450::5', '', 'no-email'],
+	['10.0.0.2', '8.8.4.4, 10.0.0.2', 'no-email'], ['10.0.0.2', '192.168.1.5', 'open']] as [$from, $for, $want]) {
+	$session->store = [];
+	$request->from = $from; $request->for = $for;
+	// 203.0.113.0/24 is set aside for examples; PHP counts it as public.
+	$got = $closed->begin()['mode'];
+	$check("a closed network, asked from $from" . ($for !== '' ? " for $for" : '') . ': ' . ($want === 'open' ? 'opens' : 'needs the code'), $got === $want && $closed->hasTicket() === ($want === 'open'), $got);
+}
 
 $lint = shell_exec('php -l ' . escapeshellarg(__DIR__ . '/../lib/Service/ShellGateService.php') . ' 2>&1');
 $check('ShellGateService lints clean', strpos((string)$lint, 'No syntax errors') !== false);

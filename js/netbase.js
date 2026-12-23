@@ -1637,7 +1637,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                 <p class="dim tiny">{{ t('This key lasts until you close the browser — this session only.') }}</p>
               </template>
               <div class="tool-row" v-else-if="acctMode === 'saved'">
-                <select v-model.number="mailAccountId" class="grow">
+                <select v-model.number="mailAccountId" class="grow" @change="leaveMailbox()">
                   <option :value="0">{{ t('Not chosen yet') }}</option>
                   <optgroup v-if="mailAccounts.length" :label="t('Saved connections')">
                     <option v-for="c in mailAccounts" :key="c.id" :value="c.id">{{ c.name }} — {{ c.kind.toUpperCase() }} {{ c.host }}</option>
@@ -1693,7 +1693,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
               <h3>{{ t('Receive') }}</h3>
               <div class="tool-row">
                 <button class="btn" :disabled="busy.mailbox || !mailCanReceive || (acctMode === 'saved' ? !mailAccountId : !mailAdhoc.host)" :class="{working: busy.mailbox}" @click="runMailbox">{{ t('Sign in to the mailbox') }}</button>
-                <button class="btn primary" :disabled="busy.mailread || !mailCanReceive || (acctMode === 'saved' ? !mailAccountId : !mailAdhoc.host)" :class="{working: busy.mailread}" @click="loadMail(0)">📬 {{ t('Read the mail') }}</button>
+                <button class="btn primary" :disabled="busy.mailread || !mailCanReceive || (acctMode === 'saved' ? !mailAccountId : !mailAdhoc.host)" :class="{working: busy.mailread}" @click="enterMailbox()">📬 {{ t('Read the mail') }}</button>
                 <span class="dim tiny" v-if="!mailCanReceive">{{ t('An SMTP-only connection has no mailbox to read.') }}</span>
               </div>
               <div v-if="mailboxResult" class="kv">
@@ -1716,7 +1716,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                   <span class="spacer"></span>
                   <button class="btn sm primary" @click="openCompose('new')">✉️ {{ t('New message') }}</button>
                   <button class="btn sm" :disabled="busy.mailread" @click="loadMail(0)">⟳ {{ t('Refresh') }}</button>
-                  <button class="btn sm" @click="mailList = null; mailOpen = null">{{ t('Close') }}</button>
+                  <button class="btn sm" @click="leaveMailbox()">{{ t('Close') }}</button>
                 </div>
                 <div class="tool-row">
                   <label class="inline-check" v-if="mailList.kind === 'imap'"><input type="checkbox" v-model="mailMarkSeen" @change="saveMailMarkSeen"> {{ t('Mark a message as read when it is opened') }}</label>
@@ -1746,7 +1746,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                           <button class="btn sm" :disabled="busy.mailact" @click="mailAct(mailRow && mailRow.flagged ? 'unflag' : 'flag')">{{ mailRow && mailRow.flagged ? '☆ ' + t('Remove the flag') : '★ ' + t('Flag') }}</button>
                           <select v-model="mailMoveTo" class="short" :aria-label="t('Move to…')">
                             <option value="">{{ t('Move to…') }}</option>
-                            <option v-for="f in mailList.folders" :key="f.name" :value="f.name" :disabled="f.name === mailFolder">{{ f.label }}</option>
+                            <option v-for="f in mailList.folders" :key="f.name" :value="f.name" :disabled="f.name === mailList.folder">{{ f.label }}</option>
                           </select>
                           <button class="btn sm" :disabled="busy.mailact || !mailMoveTo" @click="mailAct('move', mailMoveTo)">{{ t('Move') }}</button>
                         </template>
@@ -2107,7 +2107,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
               <span class="dim tiny" v-if="j.state === 'failed'">{{ j.error }}</span>
               <span class="dim tiny" v-else-if="j.state === 'stopped'">{{ t('Stopped') }}</span>
               <span class="dim tiny" v-else-if="j.skipped">{{ t('Skipped') }}</span>
-              <span class="dim tiny" v-else>{{ fmtBytes(j.done) }}{{ j.resumedAt ? ' · ' + t('resumed from {size}', {size: fmtBytes(j.resumedAt)}) : '' }}</span>
+              <span class="dim tiny" v-else>{{ fmtBytes(j.done) }}{{ j.resumedAt ? ' · ' + t('resumed from {size}', {size: fmtBytes(j.resumedAt)}) : '' }}{{ j.note ? ' · ' + j.note : '' }}</span>
               <button class="btn xs" v-if="j.state === 'failed' || j.state === 'stopped'" @click="retryJobs([j])">↻ {{ t('Retry') }}</button>
             </div>
           </div>
@@ -2480,7 +2480,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           <table v-else class="reg-table">
             <thead><tr><th>{{ t('Name') }}</th><th>{{ t('Type') }}</th><th v-for="f in whereFields" :key="f.key">{{ t(f.label) }}</th><th>{{ t('Notes') }}</th><th class="reg-id">{{ t('IPv4') }} / {{ t('MAC address') }}</th><th></th></tr></thead>
             <tbody>
-              <tr v-for="r in editRegRows" :key="r.id" :class="{'reg-del': r.remove}">
+              <tr v-for="r in editRegRows" :key="r.id" :class="{'reg-del': r.remove}" :title="r.error">
                 <td><input v-model="r.label" :placeholder="r.hostname || r.ip" :disabled="r.remove"></td>
                 <td><div class="type-pick">
                   <select v-if="r.type !== customType" v-model="r.type" :disabled="r.remove" :aria-label="t('Type')" @change="focusOwnType($event)"><optgroup v-for="cg in typeOptions" :key="cg.label" :label="cg.label"><option v-for="o in cg.items" :key="o.v" :value="o.v">{{ o.label }}</option></optgroup><option :value="customType">{{ t('Other (enter your own)') }}</option></select>
@@ -2508,7 +2508,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           </table>
         </div>
         <div class="drawer-foot">
-          <span class="dim" v-if="editRegRows.some((r) => r.remove)">{{ t('{n} to remove', {n: editRegRows.filter((r) => r.remove).length}) }}</span>
+          <span class="bad" v-if="regError" role="alert">{{ regError }}</span>
+          <span class="dim" v-else-if="editRegRows.some((r) => r.remove)">{{ t('{n} to remove', {n: editRegRows.filter((r) => r.remove).length}) }}</span>
           <span class="spacer"></span>
           <button class="btn sm" @click="editReg=false">{{ t('Cancel') }}</button>
           <button class="btn primary" :disabled="busy.reg" :class="{working: busy.reg}" @click="saveRegEditor">{{ busy.reg ? t('Saving…') : t('Save') }}</button>
@@ -2982,7 +2983,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       <div class="devwin-head" @mousedown.prevent="startDrag(w, $event)">
         <span class="ic">🖥</span>
         <strong class="nm">{{ w.title }}</strong>
-        <span class="dim mono tiny addr">{{ w.base }}{{ w.path ? '/' + w.path : '' }}</span>
+        <span class="dim mono tiny addr">{{ w.at || w.base }}{{ w.path ? '/' + w.path : '' }}</span>
         <span class="spacer"></span>
         <!-- Drawn, not typed: the arrows and crosses a font happens to carry are
              hairline thin at this size, and no two systems draw them alike. -->
@@ -3023,6 +3024,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         <ul>
           <li>{{ t('A console that stays connected, which some switches offer') }}</li>
           <li>{{ t('Anything needing Java or ActiveX in the browser') }}</li>
+          <li v-if="!w.compat">{{ t('Without compatibility mode: pages built from frames, results shown in a hidden frame, print windows, reading back a drawn picture, and a database kept in the browser') }}</li>
         </ul>
         <button class="btn xs" @click.stop="w.help = false">{{ t('Close') }}</button>
       </div>
@@ -3039,7 +3041,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
            is on the page, and the clipboard going the other way, because a
            device password is nearly always pasted. -->
       <div class="devwin-bar" v-if="!w.busy && !w.error" @mousedown.stop>
-        <button class="btn xs" :title="t('Copy this device\'s own address')" @click.stop="copyText(w.base + (w.path ? '/' + w.path : ''), t('Address copied'))">
+        <button class="btn xs" :title="t('Copy this device\'s own address')" @click.stop="copyText((w.at || w.base) + (w.path ? '/' + w.path : ''), t('Address copied'))">
           <span class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.2"/><path d="M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6"/></svg></span><span class="lb">{{ t('Address') }}</span>
         </button>
         <button class="btn xs" :title="t('Copy whatever is selected on the page, or the whole page if nothing is')" @click.stop="copyFromWindow(w)">
@@ -3049,6 +3051,9 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 4.5H7A1.5 1.5 0 0 0 5.5 6v13A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V6A1.5 1.5 0 0 0 17 4.5h-2"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M8.5 12h7"/><path d="M8.5 15.5h4.5"/></svg></span><span class="lb">{{ t('Paste') }}</span>
         </button>
         <span class="spacer"></span>
+        <button v-if="canCompat(w) && !w.compat" class="btn xs" :title="t('For a page that stays blank or does not work in this window')" @mousedown.prevent @click.stop="setCompat(w, true)">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.5 19.5 6.5V12c0 4.3-3 7.3-7.5 8.5C7.5 19.3 4.5 16.3 4.5 12V6.5z"/></svg></span><span class="lb">{{ t('Compatibility mode') }}</span>
+        </button>
         <!-- Device interfaces are drawn for a screen of their own era. Some
              are unreadably small in a window; some waste half of it. -->
         <button class="btn xs" :title="t('Take a picture of this page')" @mousedown.prevent @click.stop="shootWindow(w)">
@@ -3060,18 +3065,28 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           <button class="btn xs zoom-now" :title="t('Back to 100%')" @mousedown.prevent @click.stop="resetZoom(w)">{{ Math.round(w.zoom * 100) }}%</button>
           <button class="btn xs ib" :title="t('Larger')" :aria-label="t('Larger')" :disabled="!canZoom(w, 1)" @mousedown.prevent @click.stop="zoomWindow(w, 1)"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
         </span>
-        <span class="dim mono tiny">{{ w.base.replace(/^https?:\/\//, '') }}</span>
+        <span class="dim mono tiny">{{ (w.at || w.base).replace(/^https?:\/\//, '') }}</span>
+      </div>
+      <div v-if="w.compat && !w.busy && !w.error" class="devwin-warn">
+        <span>⚠ {{ t('Compatibility mode is on: this device’s page can act with your Nextcloud permissions.') }}</span>
+        <button v-if="status.isAdmin" class="btn xs" @mousedown.stop @click.stop="setCompat(w, false)">{{ t('Turn off') }}</button>
+      </div>
+      <div v-else-if="w.framed && !w.busy && !w.error" class="devwin-warn">
+        <span v-if="w.framed === 'answer'">{{ t('This page puts the device’s answer into a hidden frame, which works only in compatibility mode. What you send reaches the device, but its answer is not shown.') }}</span>
+        <span v-else>{{ t('This page is built from frames, which can only be shown in compatibility mode.') }}</span>
+        <button v-if="canCompat(w)" class="btn xs" @mousedown.stop @click.stop="setCompat(w, true)">{{ t('Turn on') }}</button>
+        <span v-else>{{ t('Ask an administrator to turn it on.') }}</span>
       </div>
       <div v-if="w.busy" class="devwin-note dim">{{ t('Connecting…') }}</div>
       <div v-else-if="w.error" class="devwin-note error">⚠ {{ w.error }}</div>
-      <!-- The page is sandboxed against navigating anything but itself, so a device
-           that tries to break out of frames cannot take the browser with it, and a
-           policy pins everything it loads or sends to the proxy path, so it cannot
-           reach a Nextcloud endpoint. The name is how its own "replace everything"
-           links find this window. -->
+      <!-- The page has no origin of its own (this sandbox, and the same in the
+           proxy's own header), so it cannot use the Nextcloud session, unless an
+           administrator put the device into compatibility mode. It cannot take
+           the browser with it either. The name is how its own "replace
+           everything" links find this window. -->
       <div v-else class="devwin-body">
-        <iframe :src="w.src" class="devwin-frame" :title="w.title" :data-window="w.id" name="_netbase_window" @load="onWindowLoad(w, $event)"
-                sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-same-origin"></iframe>
+        <iframe :key="w.frame" :sandbox="'allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads' + (w.compat ? ' allow-same-origin' : '')"
+                :src="w.src" class="devwin-frame" :title="w.title" :data-window="w.id" name="_netbase_window" @load="onWindowLoad(w, $event)"></iframe>
         <!-- A slow line or a sleepy device leaves the frame blank; this sits over
              it until the page loads, so it is clear it is still working. -->
         <div v-if="w.loading" class="devwin-loading">
@@ -3091,14 +3106,14 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
          and the answer is already known: whichever of its ports are open. -->
     <!-- One line of text, or a yes, asked in the page rather than by the
          browser: a native prompt() freezes an embedded window. -->
-    <div v-if="ask.open" class="drawer-backdrop centred topmost">
+    <div v-if="ask.open" class="drawer-backdrop centred topmost" :style="ask.above ? { zIndex: windowTop + 10 } : null">
       <div class="modal narrow">
         <div class="drawer-head">
           <span class="ic big">{{ ask.icon }}</span>
           <div><strong>{{ ask.title }}</strong><div class="dim">{{ ask.subject }}</div></div>
         </div>
         <div class="drawer-body">
-          <p v-if="ask.body" class="dim">{{ ask.body }}</p>
+          <p v-if="ask.body" class="dim" style="overflow-wrap: anywhere">{{ ask.body }}</p>
           <template v-if="ask.input">
             <p v-if="ask.label" class="dim">{{ ask.label }}</p>
             <input ref="askBox" v-model="ask.value" type="text" class="grow mono" autocomplete="off" @keyup.enter="askOk()">
@@ -3249,7 +3264,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       <div class="modal wide compose">
         <div class="drawer-head">
           <span class="ic big">✉️</span>
-          <div><strong>{{ {new: t('New message'), reply: t('Reply to sender'), all: t('Reply to all'), forward: t('Forward')}[compose.mode] }}</strong><div class="dim mono">{{ t('From') }}: {{ composeFrom }}</div></div>
+          <div><strong>{{ {new: t('New message'), reply: t('Reply to sender'), all: t('Reply to all'), forward: t('Forward')}[compose.mode] }}</strong><div class="dim mono">{{ t('From') }}: {{ compose.from }}</div></div>
         </div>
         <div class="drawer-body">
           <div class="compose-grid">
@@ -3268,8 +3283,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
               <button class="btn xs ib" :title="t('Remove')" :aria-label="t('Remove')" @click="compose.attach.splice(i, 1)">✕</button></span>
             <button class="btn xs" @click="attachFromNextcloud">📎 {{ t('Attach a file from Nextcloud') }}</button>
           </div>
-          <label class="inline-check" v-if="mailList && mailList.kind === 'imap'"><input type="checkbox" v-model="compose.saveSent"> {{ t('Keep a copy in the Sent folder') }}</label>
-          <p class="dim tiny" v-if="mailList && mailList.kind === 'imap' && !compose.saveSent">{{ t('Some servers, Gmail among them, keep sent mail by themselves; there a copy here would be a second one.') }}</p>
+          <label class="inline-check" v-if="compose.imap"><input type="checkbox" v-model="compose.saveSent"> {{ t('Keep a copy in the Sent folder') }}</label>
+          <p class="dim tiny" v-if="compose.imap && !compose.saveSent">{{ t('Some servers, Gmail among them, keep sent mail by themselves; there a copy here would be a second one.') }}</p>
         </div>
         <div class="drawer-foot">
           <span class="spacer"></span>
@@ -3507,7 +3522,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       <div class="devwin-head" @mousedown.prevent="startDrag(w, $event)">
         <span class="ic">📄</span>
         <strong class="nm">{{ w.name }}<template v-if="textChanged(w)"> ●</template></strong>
-        <span class="dim mono tiny addr">{{ w.path }}</span>
+        <span class="dim mono tiny addr">{{ w.where ? w.where + ' · ' : '' }}{{ w.path }}</span>
         <span class="spacer"></span>
         <span class="dim tiny">{{ w.encoding }} · {{ w.newline === 'crlf' ? 'CRLF' : 'LF' }} · {{ fmtBytes(w.bytes) }}</span>
         <button class="btn xs ib" :title="t('Reload')" :aria-label="t('Reload')" @click.stop="reloadText(w)">
@@ -3998,10 +4013,10 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
             <!-- Asking this one device what a sweep has no time to ask: every
                  port it has, and which of those are really web pages. -->
             <button class="btn sm" v-if="allowed('scan')" :disabled="!!deep.busy || offNetwork(selected)" @click="scanAllPorts(selected)">
-              🔎 {{ deep.busy === 'ports' ? t('Scanning… {done}%', { done: deep.percent }) : t('Scan every port') }}
+              🔎 {{ deep.busy === 'ports' && deep.id === selected.id ? t('Scanning… {done}%', { done: deep.percent }) : t('Scan every port') }}
             </button>
             <button class="btn sm" v-if="allowed('scan')" :disabled="!!deep.busy || !selected.ports.length || offNetwork(selected)" @click="findWebPages(selected)">
-              🌐 {{ deep.busy === 'web' ? t('Looking…') : t('Find web pages') }}
+              🌐 {{ deep.busy === 'web' && deep.id === selected.id ? t('Looking…') : t('Find web pages') }}
             </button>
             <!-- A device's page is not always on a port the scan noticed, and
                  a maker is free to put it anywhere, so the number can simply
@@ -4029,7 +4044,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
             <button class="btn sm" v-if="(selected.mac || selected.wakeMac) && allowed('wol')" :disabled="wolBusy || (wolMethod === 'ssh' && !wolConn)" :class="{working: wolBusy}" @click="wake(selected)">⏻ {{ t('Wake on LAN') }}</button>
           </div>
           <!-- What the two searches came back with, for this device. -->
-          <div class="deep-result" ref="deepResult" v-if="deep.note || deep.pages.length">
+          <div class="deep-result" ref="deepResult" v-if="deep.id === selected.id && (deep.note || deep.pages.length)">
             <p class="hint" v-if="deep.note">{{ deep.note }}</p>
             <div class="kv" v-if="deep.pages.length">
               <div v-for="page in deep.pages" :key="page.port">
@@ -4236,7 +4251,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         openPort: '', openScheme: 'http',
         // One device asked about itself: which search is running, how far it
         // has got, and what it came back with.
-        deep: { busy: '', percent: 0, note: '', pages: [] },
+        deep: { id: 0, busy: '', percent: 0, note: '', pages: [] },
         filter: '', onlyOnline: true, sortKey: 'ip', sortDir: 1,
         cardTip: null, cardTipTimer: null,
         deviceView: (function(){try{return localStorage.getItem('netbase.deviceView')==='card'?'card':'list';}catch(e){return 'list';}})(),
@@ -4267,7 +4282,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         // undetermined (?) hidden by default so the list leads with what is free
         // or clearly taken, not the ones that could not be checked.
         availShowTaken: true, availShowUnknown: false,
-        editReg: false, editRegRows: [],
+        editReg: false, editRegRows: [], regError: '',
         arpHelp: false,
         addDev: { open: false, ip: '', label: '', mac: '', busy: false, error: '' },
         // NETBASE-STORE-REMOVED: pingHost: '', pingResult: null, traceResult: null,
@@ -4376,7 +4391,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         // as long as the page is open and goes nowhere else: not to
         // localStorage, not to the settings, not to RegiBase. Reloading the
         // page asks again, which is the whole point of it.
-        asRoot: false, sudoDraft: '', sudoPassword: '', sudoUser: 'root', sudoOn: false, sudoFrom: '',
+        asRoot: false, sudoDraft: '', sudoPassword: '', sudoUser: 'root', sudoOn: false, sudoFrom: '', sudoAt: null,
         sudoUserChoices: ['root', 'www-data', 'nginx', 'apache', 'http', 'nobody'],
         // When the page was last touched while acting as root, and how many
         // minutes are left before it is given up.
@@ -5787,7 +5802,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
        */
       async scanAllPorts(device) {
         if (this.deep.busy || !device) return;
-        this.deep = { busy: 'ports', percent: 0, note: '', pages: [] };
+        this.deep = { id: device.id, busy: 'ports', percent: 0, note: '', pages: [] };
         const open = [];
         try {
           let from = 1;
@@ -5826,7 +5841,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
        */
       async findWebPages(device) {
         if (this.deep.busy || !device || !device.ports.length) return;
-        this.deep = { busy: 'web', percent: 0, note: '', pages: [] };
+        this.deep = { id: device.id, busy: 'web', percent: 0, note: '', pages: [] };
         try {
           const answer = await api('device/web', {
             method: 'POST',
@@ -6021,7 +6036,11 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       },
 
       async startScan(override = {}) {
-        if (this.scanning) return;
+        if (this.scanning || this._scanStarting) return;
+        this._scanStarting = true;
+        // The one before puts its devices back first: this one takes note of
+        // which are online when it begins.
+        await this._scanEnding;
         // A new scan clears whatever the last one, or another tool, left in the
         // notice bar, so "scan finished" from before is never shown over a scan
         // that is only just under way.
@@ -6039,17 +6058,34 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           this.scan = r.scan;
           this.scanning = true;
           api('settings', { method: 'POST', body: JSON.stringify({ settings: { lastTargets: this.scanTargets } }) }).catch(() => {});
-          this.pump();
-        } catch (e) { this.fail(e); this.scanning = false; }
+          this.pump(r.scan.id);
+        } catch (e) { this.fail(e); this.scanning = false; } finally { this._scanStarting = false; }
       },
-      async pump() {
-        while (this.scanning && this.scan && this.scan.state === 'running') {
+      async pump(id) {
+        // An answer about a scan that was stopped must not touch the next one.
+        const mine = () => this.scanning && !!this.scan && this.scan.id === id;
+        let missed = 0;
+        while (mine() && this.scan.state === 'running') {
           try {
-            const r = await api('scan/' + this.scan.id + '/step', { method: 'POST', body: '{}' });
+            const r = await api('scan/' + id + '/step', { method: 'POST', body: '{}' });
+            if (!mine()) return;
+            missed = 0;
             this.scan = r.scan;
             this.devices = r.devices || this.devices;
-          } catch (e) { this.fail(e); break; }
+          } catch (e) {
+            if (!mine()) return;
+            // One lost request is not the end of a scan. A refusal is, and so
+            // is a server that stays away.
+            const refused = e.sessionLost || (e.status >= 400 && e.status < 500 && e.status !== 408 && e.status !== 429);
+            if (refused || ++missed > 4) {
+              await this.cancelScan();
+              this.fail(e);
+              return;
+            }
+            await new Promise((done) => setTimeout(done, Math.min(8000, 1000 * 2 ** (missed - 1))));
+          }
         }
+        if (!mine()) return;
         this.scanning = false;
         if (this.scan && this.scan.state === 'done') {
           // The devices online in the range just scanned (counted by the
@@ -6071,8 +6107,14 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       },
       async cancelScan() {
         if (!this.scan) return;
+        const id = this.scan.id;
         this.scanning = false;
-        try { await api('scan/' + this.scan.id, { method: 'DELETE' }); } catch (e) { /* already gone */ }
+        this._scanEnding = (async () => {
+          try { await api('scan/' + id, { method: 'DELETE' }); } catch (e) { /* the server ends it itself after a while */ }
+          // What had not been looked at yet is online again.
+          await this.loadDevices();
+        })();
+        await this._scanEnding;
       },
       // Clear the kernel neighbour (ARP) table through the admin-installed helper,
       // then refresh so the list shows only what answers now.
@@ -6159,34 +6201,63 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       // drawer at a time. "Named" is anything you have saved — given a name, or
       // otherwise marked as known.
       openRegEditor() {
+        this.regError = '';
         this.editRegRows = this.devices
           .filter((d) => d.known || d.label)
           .slice()
           .sort((a, b) => String(a.label || a.hostname || a.ip).localeCompare(String(b.label || b.hostname || b.ip)))
           .map((d) => {
             const pick = this.typePick(d.type);
-            return { id: d.id, ip: d.ip, mac: d.mac, hostname: d.hostname, label: d.label || '', type: pick.type, typeText: pick.text, oldType: d.type, notes: d.notes || '', location: d.location || '', room: d.room || '', mount: d.mount || '', own: { location: false, room: false, mount: false }, remove: false };
+            return { was: null, error: '', id: d.id, ip: d.ip, mac: d.mac, hostname: d.hostname, label: d.label || '', type: pick.type, typeText: pick.text, oldType: d.type, notes: d.notes || '', location: d.location || '', room: d.room || '', mount: d.mount || '', own: { location: false, room: false, mount: false }, remove: false };
           });
+        this.editRegRows.forEach((r) => { r.was = this.regValues(r); });
         this.editReg = true;
+      },
+      /** What one row would save. */
+      regValues(r) {
+        return { label: r.label, notes: r.notes, location: r.location, room: r.room, mount: r.mount, dtype: this.typeToSave(r.type, r.typeText, r.oldType) };
       },
       async saveRegEditor() {
         this.busy.reg = true;
+        this.regError = '';
         try {
-          for (const r of this.editRegRows) {
-            if (r.remove) {
-              await api('devices/' + r.id, { method: 'DELETE' }).catch(() => {});
-              continue;
+          const failed = [];
+          for (const r of this.editRegRows.slice()) {
+            r.error = '';
+            // Only what was changed here is sent, so that what somebody else
+            // changed in the meantime stays.
+            const now = this.regValues(r);
+            const changed = Object.fromEntries(Object.entries(now).filter(([k, v]) => v !== r.was[k]));
+            if (!r.remove && !Object.keys(changed).length) continue;
+            try {
+              if (r.remove) {
+                await api('devices/' + r.id, { method: 'DELETE' });
+                this.editRegRows = this.editRegRows.filter((x) => x.id !== r.id);
+              } else {
+                await api('devices/' + r.id, { method: 'PATCH', body: JSON.stringify({ ...changed, known: true }) });
+                r.was = now;
+              }
+            } catch (e) {
+              r.error = String((e && e.message) || e);
+              failed.push(r.label || r.hostname || r.ip);
+              // Nothing after it would be accepted either.
+              if (e && e.sessionLost) break;
             }
-            await api('devices/' + r.id, {
-              method: 'PATCH',
-              body: JSON.stringify({ label: r.label, notes: r.notes, location: r.location, room: r.room, mount: r.mount, dtype: this.typeToSave(r.type, r.typeText, r.oldType), known: true }),
-            }).catch(() => {});
           }
           await this.loadDevices();
+          if (failed.length) {
+            const first = this.editRegRows.find((r) => r.error);
+            this.regError = T('Not saved: {names}', { names: failed.join(', ') }) + (first ? ' — ' + first.error : '');
+            return;
+          }
           this.editReg = false;
         } finally { this.busy.reg = false; }
       },
       async removeDevice(d) {
+        if (!await this.askFor({
+          icon: '🗑️', title: T('Forget this device'), subject: d.label || d.name || d.hostname || d.ip, input: false, danger: true, above: true,
+          body: T('Its name, notes and place are deleted. A scan lists the device again if it still answers.'), confirm: T('Forget this device'),
+        })) return;
         try {
           await api('devices/' + d.id, { method: 'DELETE' });
           this.devices = this.devices.filter((x) => x.id !== d.id);
@@ -6331,7 +6402,9 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         const w = {
           id: ++this.windowSeq, base, url: '', src: '', error: '', busy: true, full: false, escapes: 0, field: null, zoom: 1, fit: false, shooting: false, toast: null,
           loading: false, loadSecs: 0, loadTimer: null,
-          here: '', trail: [], trailAt: -1, rewinding: false, help: false, diag: null, z: ++this.windowTop,
+          compat: false, key: '', frame: 0, framed: false, pending: {},
+          here: '', path: '', at: '', trail: [], trailAt: -1, rewinding: false, help: false, diag: null, z: ++this.windowTop,
+          heard: false, checking: 0, broughtBack: 0, asking: false, refusedAt: 0, framedAt: 0, loadAt: 0, seen: '',
           title: (device.name || device.ip) + ' · ' + port,
           x: this.narrow ? 0 : Math.max(20, Math.round(window.innerWidth / 2 - 520) + offset),
           y: this.narrow ? 0 : 90 + offset,
@@ -6345,14 +6418,59 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         try {
           // The address is issued by the server, signed: the window itself is
           // kept away from Nextcloud, so it cannot ask on its own behalf.
-          const res = await api('proxy/ticket', { method: 'POST', body: JSON.stringify({ base }) });
-          live.url = res.url;
-          live.src = res.url + '?_nb=' + Date.now();
-          this.startWindowLoad(live);
+          await this.loadWindowTicket(live);
         } catch (e) {
           live.error = e.message || String(e);
         }
         live.busy = false;
+      },
+      /** A fresh address for a window, and whether its frame is sandboxed. */
+      async loadWindowTicket(w, path = '') {
+        const res = await api('proxy/ticket', { method: 'POST', body: JSON.stringify({ base: w.base }) });
+        // Closed while the answer was on its way: nothing to load, no clock to start.
+        if (!this.windows.some((x) => x.id === w.id)) return;
+        w.url = res.url;
+        // The window starts over: what it had been through belongs to the
+        // address it had before, and "Back" would lead to that.
+        Object.assign(w, { here: '', path: '', at: '', trail: [], trailAt: -1, rewinding: false, escapes: 0, error: '', seen: '' });
+        w.compat = !!res.compat;
+        w.key = res.key;
+        // A new frame: its sandbox is fixed by what it has when it loads.
+        w.frame += 1;
+        w.framed = false;
+        this.sendWindow(w, res.url + path);
+      },
+      /** Show an address of the proxy's in a window. The mark at its end makes it a new address, so the frame loads it again. */
+      sendWindow(w, href) {
+        const [address, hash] = href.split('#');
+        w.error = '';
+        w.src = address + (address.includes('?') ? '&' : '?') + '_nb=' + Date.now() + (hash === undefined ? '' : '#' + hash);
+        this.startWindowLoad(w);
+      },
+      /** Whether compatibility mode can be offered: it is kept by IP address. */
+      canCompat(w) {
+        return !!this.status.isAdmin && /^https?:\/\/(\[[0-9a-fA-F:]+\]|\d{1,3}(\.\d{1,3}){3})(:\d+)?$/.test(w.base);
+      },
+      async setCompat(w, on) {
+        if (on) {
+          const yes = await this.askFor({
+            icon: '⚠️', title: T('Compatibility mode'), subject: w.base.replace(/^https?:\/\//, ''), input: false, danger: true, above: true,
+            body: T('This device’s page will be able to act with the Nextcloud permissions of whoever opens it. Turn it on only for a device you trust.') + ' '
+              + T('It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.'),
+            confirm: T('Turn on'),
+          });
+          if (!yes || !await this.confirmPassword()) return;
+        }
+        try {
+          await api('proxy/compat', { method: on ? 'POST' : 'DELETE', body: JSON.stringify({ base: w.base }) });
+          await this.loadWindowTicket(w);
+        } catch (e) { this.windowToast(w, e.message || String(e), 'error'); }
+      },
+      /** Nextcloud's own password box, where this account is asked for one. */
+      confirmPassword() {
+        const box = window.OC && OC.PasswordConfirmation;
+        if (!box || !box.requiresPasswordConfirmation()) return Promise.resolve(true);
+        return new Promise((done) => box.requirePasswordConfirmation(() => done(true), {}, () => done(false)));
       },
       // A slow line or a sleepy device can leave the frame blank for a while;
       // this shows that it is working, and how long it has been, until the page
@@ -6360,6 +6478,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       startWindowLoad(w) {
         if (!w) return;
         w.loading = true;
+        w.loadAt = Date.now();
         w.loadSecs = 0;
         clearInterval(w.loadTimer);
         const t0 = Date.now();
@@ -6387,7 +6506,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       onWindowLoad(w, event) {
         const frame = event && event.target;
         let here = '';
-        try { here = frame.contentWindow.location.pathname + frame.contentWindow.location.search; } catch (e) { this.endWindowLoad(w); return; }
+        try { here = frame.contentWindow.location.pathname + frame.contentWindow.location.search; } catch (e) { this.endWindowLoad(w); this.applyZoom(w); this.checkInside(w); return; }
         if (!here || !w.url) { this.endWindowLoad(w); return; }
         const prefix = w.url.replace(/\/$/, '');
         // A ticket of its own, which the server issues when a device sends the
@@ -6424,6 +6543,33 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         this.startWindowLoad(w);                         // a correction reload is coming; keep showing progress
         frame.contentWindow.location.replace(prefix + here);
       },
+      /**
+       * The same net under a sandboxed window, which cannot be looked into.
+       *
+       * A page served by NetBase says so when asked. When nothing in the window
+       * does, it is either a file shown as it is — the server knows — or a page
+       * that has gone somewhere else. Then the last page that was the device's
+       * is brought back, and the person is told. A page that leaves again at
+       * once would only go round in circles, and is not.
+       */
+      async checkInside(w) {
+        if (w.compat || !w.url) return;
+        const src = w.src, check = w.checking = (w.checking || 0) + 1;
+        const stale = () => w.checking !== check || w.src !== src || !this.windows.some((x) => x.id === w.id);
+        w.heard = false;
+        this.tellPage(w, { netbase: 'hello' });
+        await new Promise((done) => setTimeout(done, 1500));
+        if (stale() || w.heard) return;
+        let file = true;
+        try { file = (await api('proxy/shown', { method: 'POST', body: JSON.stringify({ base: w.seen || w.base }) })).file; } catch (e) { /* not known: left as it is */ }
+        if (stale() || w.heard) return;
+        if (file) { w.framed = false; return; }
+        if (Date.now() - w.broughtBack < 15000) { w.error = T('This page keeps leaving the device window.'); return; }
+        w.broughtBack = Date.now();
+        w.rewinding = true;
+        this.sendWindow(w, w.here || w.url);
+        this.windowToast(w, T('The page tried to leave this window, so NetBase brought it back. If this keeps happening, the page may need compatibility mode.'), 'info', 12000);
+      },
       canZoom(w, direction) {
         const at = ZOOM_STEPS.indexOf(w.zoom);
         const next = (at < 0 ? ZOOM_STEPS.indexOf(1) : at) + direction;
@@ -6449,7 +6595,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         try {
           const target = win || this.windowFrame(w);
           const frame = document.querySelector('.devwin-frame[data-window="' + w.id + '"]');
-          if (!target || !target.document || !frame) return;
+          if (!target) { this.tellPage(w, { netbase: 'zoom', fit: true, zoom: w.zoom }); return; }
+          if (!target.document || !frame) return;
           const root = target.document.documentElement;
           const body = target.document.body;
           // Measured at its own size, or the last factor is measured with it.
@@ -6483,7 +6630,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         w.shooting = true;
         try {
           const frame = document.querySelector('.devwin-frame[data-window="' + w.id + '"]');
-          const token = w.url.replace(/\/$/, '').split('/').pop();
+          const token = (w.here || w.url).slice(this.proxyRoot(w).length).split('/')[0];
           const url = BASE + 'api/window/shot?' + qs({
             token,
             path: w.path || '',
@@ -6535,9 +6682,53 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       applyZoom(w, win) {
         try {
           const target = win || this.windowFrame(w);
-          if (!target || !target.document || !target.document.documentElement) return;
+          if (!target) { this.tellPage(w, { netbase: 'zoom', fit: !!w.fit, zoom: w.zoom }); return; }
+          if (!target.document || !target.document.documentElement) return;
           target.document.documentElement.style.zoom = w.zoom === 1 ? '' : String(w.zoom);
         } catch (e) { /* a document we may not touch */ }
+      },
+      /** Ask a sandboxed page to do what cannot be done by reaching into it. */
+      tellPage(w, message) {
+        const el = document.querySelector('.devwin-frame[data-window="' + w.id + '"]');
+        // "*": the page has no origin to name. Only that frame receives it.
+        if (el && el.contentWindow) el.contentWindow.postMessage(message, '*');
+      },
+      /** tellPage(), where one answer is awaited; answers nobody asked for are ignored. */
+      askPage(w, answer, message, keep = true) {
+        if (w.pending[answer]) clearTimeout(w.pending[answer].wait);
+        const wait = setTimeout(() => { delete w.pending[answer]; this.note(T('The page cannot be read yet')); }, 3000);
+        w.pending[answer] = { wait, keep };
+        this.tellPage(w, message);
+      },
+      answered(w, answer) {
+        const asked = w.pending[answer];
+        if (!asked) return null;
+        clearTimeout(asked.wait);
+        delete w.pending[answer];
+        return asked.keep;
+      },
+      /** What a sandboxed page says back. Only the window's own page is listened to. */
+      onPageAnswer(event, data) {
+        const frame = [...document.querySelectorAll('.devwin-frame')].find((f) => f.contentWindow === event.source);
+        const w = frame && this.windows.find((x) => String(x.id) === frame.getAttribute('data-window'));
+        if (!w) return;
+        if (data.netbase === 'framed') { w.framed = true; w.framedAt = Date.now(); return; }
+        if (data.netbase === 'answerframe') { if (w.framed !== true) { w.framed = 'answer'; w.framedAt = Date.now(); } return; }
+        // Any answer shows that the window still holds a page of the proxy's.
+        if (data.netbase !== 'hello' || data.key === w.key) w.heard = true;
+        if (data.netbase === 'empty') { this.windowToast(w, T('The device sent an empty page. Its web interface may be at another address or port.'), 'info', 12000); return; }
+        if (data.netbase === 'zoomed') { if (w.fit && Number(data.zoom) > 0) w.zoom = Number(data.zoom); return; }
+        const kept = this.answered(w, data.netbase);
+        if (kept === null) return;
+        if (data.netbase === 'hello') {
+          if (data.key === w.key) this.askPage(w, 'pasted', { netbase: 'paste', text: kept });
+        } else if (data.netbase === 'pasted') {
+          this.note(data.ok ? T('Pasted') : T('Put the cursor in a field on the page first'));
+        } else if (data.netbase === 'copied') {
+          const text = String(data.text || '').replace(/\n{3,}/g, '\n\n').trim();
+          if (!text) { this.note(T('There is no text on this page')); return; }
+          this.copyText(text, T('Page text copied'));
+        }
       },
       /** The frame of a window, while it is still showing what we put there. */
       windowFrame(w) {
@@ -6553,7 +6744,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
        */
       copyFromWindow(w) {
         const win = this.windowFrame(w);
-        if (!win) { this.note(T('The page cannot be read yet')); return; }
+        if (!win) { this.askPage(w, 'copied', { netbase: 'copy' }); return; }
         let text = '';
         try {
           const picked = String(win.getSelection ? win.getSelection() : '');
@@ -6573,13 +6764,13 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
        */
       async pasteIntoWindow(w) {
         const win = this.windowFrame(w);
-        if (!win) { this.note(T('The page cannot be read yet')); return; }
         let text = '';
         try { text = await navigator.clipboard.readText(); } catch (e) {
           this.note(T('The browser did not allow the clipboard to be read'));
           return;
         }
         if (!text) { this.note(T('The clipboard is empty')); return; }
+        if (!win) { this.askPage(w, 'hello', { netbase: 'hello' }, text); return; }
         // Whatever had the focus last, falling back to whatever has it now.
         let field = w.field;
         try {
@@ -6633,11 +6824,17 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       },
       onWindowMessage(event) {
         const data = event && event.data;
+        // A sandboxed page says "null"; who it is comes from the frame it sits in.
+        const ours = event.origin === location.origin || event.origin === 'null';
+        if (data && ['zoomed', 'copied', 'pasted', 'hello', 'framed', 'answerframe', 'empty'].indexOf(data.netbase) >= 0) {
+          if (ours) this.onPageAnswer(event, data);
+          return;
+        }
         // A click inside the window: the next page is on its way. Shown as
         // loading until a page (or a frame's page) says it has arrived, so a slow
         // device does not look as if the click did nothing. A download fires the
         // first and never the second, hence the limit.
-        if (data && data.netbase === 'busy' && event.origin === location.origin) {
+        if (data && data.netbase === 'busy' && ours) {
           const w = this.windowOfSource(event.source);
           if (!w || w.error) return;
           if (data.state === 'loading') {
@@ -6652,7 +6849,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           }
           return;
         }
-        if (data && data.netbase === 'diag' && data.ev && event.origin === location.origin) {
+        if (data && data.netbase === 'diag' && data.ev && ours) {
           // From the page itself or from a frame inside it: the window is the one
           // whose frame the sender sits in.
           const frames = [...document.querySelectorAll('.devwin-frame')];
@@ -6666,28 +6863,103 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           if (w && w.diag && w.diag.on && w.diag.events.length < 600) w.diag.events.push(data.ev);
           return;
         }
-        if (!data || (data.netbase !== 'frames' && data.netbase !== 'here')) return;
+        if (data && data.netbase === 'elsewhere' && ours) {
+          const w = this.windowOfSource(event.source);
+          if (w) this.openElsewhere(w, String(data.to || ''));
+          return;
+        }
+        if (!data || !ours || (data.netbase !== 'frames' && data.netbase !== 'here')) return;
         const frame = [...document.querySelectorAll('.devwin-frame')].find((f) => f.contentWindow === event.source);
         if (!frame) return;
-        const w = this.windows.find((x) => x.src === frame.getAttribute('src'));
-        if (!w) return;
+        const w = this.windows.find((x) => String(x.id) === frame.getAttribute('data-window'));
+        if (!w || !w.url) return;
         // The window says where it has got to, so the address line follows the
         // page the way a browser's would, and a reload comes back to it.
         // The cache-buster is ours, not the page's; it has no place in a trail.
-        const href = data.href ? data.href.replace(/([?&])_nb=\d+&?/, '$1').replace(/[?&]$/, '') : '';
-        if (href && w.url && href.startsWith(w.url.replace(/\/$/, ''))) {
+        const href = data.href ? String(data.href).replace(/([?&])_nb=\d+&?/, '$1').replace(/[?&]$/, '') : '';
+        const place = this.proxyPlace(w, href);
+        if (place) {
+          w.heard = true;
+          // What the page before this one needed says nothing about this one.
+          if (w.here !== href && w.framedAt < w.loadAt) w.framed = false;
+          if (data.netbase === 'frames' && !w.compat) { w.framed = true; w.framedAt = Date.now(); }
           w.here = href;
-          w.path = href.slice(w.url.length).replace(/\?.*$/, '');
+          w.path = place.path;
+          w.at = place.base;
+          w.seen = place.seen;
           // The window keeps its own trail, because a page held at arm's
           // length cannot be asked to go back by the app around it.
-          if (w.rewinding) {
-            w.rewinding = false;
+          const back = w.rewinding && w.trailAt >= 0;
+          w.rewinding = false;
+          if (back) {
+            // Where "Back" has led; a page that sends itself on counts as that place.
+            w.trail[w.trailAt] = href;
           } else if (w.trail[w.trailAt] !== href) {
             w.trail = w.trail.slice(0, w.trailAt + 1);
             w.trail.push(href);
             w.trailAt = w.trail.length - 1;
           }
         }
+      },
+      /** The part of the proxy's addresses that comes before the ticket. */
+      proxyRoot(w) { return w.url.slice(0, w.url.indexOf('/proxy/') + 7); },
+      /**
+       * What device address an address of the proxy's stands for.
+       *
+       * A device that moves its page to https, or to another port, is served
+       * under a second ticket, so the ticket itself is read. It has to be the
+       * same device: a page cannot make the window say it is another one.
+       */
+      proxyPlace(w, href) {
+        const root = this.proxyRoot(w);
+        if (root.length < 8 || href.indexOf(root) !== 0) return null;
+        const m = /^([^/?#]+)\/?([^?#]*)/.exec(href.slice(root.length));
+        if (!m) return null;
+        const path = m[2].indexOf('__nb/') === 0 ? '' : m[2];
+        if (href.indexOf(w.url.replace(/\/$/, '')) === 0) return { base: w.base, path, seen: w.base };
+        try {
+          const claim = m[1].split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+          const base = String(JSON.parse(atob(claim)).b);
+          const host = new URL(base).hostname;
+          if (host === new URL(w.base).hostname) return { base, path, seen: base };
+          // A router that sends you to its own name. The server made sure of it
+          // before it gave the ticket; here it cannot be, so the window goes on
+          // showing the address it was opened by.
+          if (/[a-z]/i.test(host) && host[0] !== '[') return { base: w.base, path, seen: base };
+        } catch (e) { /* not a ticket */ }
+        return null;
+      },
+      /**
+       * A page in a window leads to another device.
+       *
+       * It is not opened on the page's word: NetBase may hold a password for
+       * that device. The person is asked, here and not in the page, and what
+       * opens then is a window like any other.
+       */
+      async openElsewhere(w, to) {
+        let base = '', path = '';
+        try {
+          const u = new URL(to);
+          if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
+          base = u.protocol + '//' + u.host;
+          path = (u.pathname + u.search + u.hash).replace(/^\//, '');
+        } catch (e) { return; }
+        this.endWindowLoad(w);
+        w.heard = true;
+        // One question at a time, never in place of another that is open, and
+        // not again right after a no.
+        if (w.asking || this.ask.open || Date.now() - w.refusedAt < 10000) return;
+        w.asking = true;
+        const yes = await this.askFor({
+          icon: '🔗', title: T('Open another device?'), subject: (w.at || w.base).replace(/^https?:\/\//, ''), input: false, above: true,
+          body: T('The page in this window leads to another device: {address}. If NetBase remembers a password for it, it will be signed in with that. Open it only if this is where you meant to go.', { address: base + '/' + path }),
+          confirm: T('Open'),
+        });
+        w.asking = false;
+        if (!yes) { w.refusedAt = Date.now(); return; }
+        w.base = base;
+        w.title = base.replace(/^https?:\/\//, '');
+        try { await this.loadWindowTicket(w, path); } catch (e) { this.windowToast(w, e.message || String(e), 'error'); }
       },
       // ---- one right-button menu for the whole app (modelled on EditBase) ----
       // The native menu is refused everywhere inside NetBase, except inside an
@@ -6841,6 +7113,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       closeWindow(w) {
         if (w.diag && w.diag.on) this.finishDiag(w, false);
         clearInterval(w.loadTimer);
+        clearTimeout(w.navGuard);
+        for (const asked of Object.values(w.pending)) clearTimeout(asked.wait);
         this.windows = this.windows.filter((x) => x.id !== w.id);
       },
       /**
@@ -7275,7 +7549,14 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           return;
         }
         if (!text) { this.windowToast(w, T('The clipboard is empty'), 'error', 2500); return; }
-        this.ptyType(w, text);
+        // Through the terminal, which tells a shell that asked to know that this
+        // is pasted text: several lines then wait for Enter instead of running
+        // one after the other as they arrive. Text cannot end that mark itself,
+        // and a Ctrl or Meta that is armed waits for a key.
+        const { ctrl, meta } = w;
+        w.ctrl = false; w.meta = false;
+        live.term.paste(text.replace(/\x1b\[20[01]~/g, ''));
+        w.ctrl = ctrl; w.meta = meta;
         live.term.focus();
       },
       /**
@@ -7838,16 +8119,15 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         if (w.trailAt < 1) return;
         w.trailAt -= 1;
         w.rewinding = true;
-        const at = w.trail[w.trailAt];
-        w.src = at + (at.includes('?') ? '&' : '?') + '_nb=' + Date.now();
+        this.sendWindow(w, w.trail[w.trailAt]);
       },
       homeWindow(w) {
         if (!w.url) return;
-        w.src = w.url + '?_nb=' + Date.now();
+        this.sendWindow(w, w.url);
       },
       reloadWindow(w) {
         const at = w.here || w.url;
-        if (at) { w.src = at + (at.includes('?') ? '&' : '?') + '_nb=' + Date.now(); this.startWindowLoad(w); }
+        if (at) this.sendWindow(w, at);
       },
       toggleFull(w) {
         if (w.full) {
@@ -8143,7 +8423,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         if (this.adhocActive && (saved.connection.kind === 'ftp' || saved.connection.kind === 'sftp')) {
           this.adhocActive = false;
           this.filesConn = saved.connection.id;
-          this.browse(this.filesPath || '');
+          this.browse(this.filesPath || '', this.filesHere());
         }
         if (!this.filesConn && ['ftp', 'sftp', 'scp'].includes(saved.connection.kind)) {
           // Saved into the list its own type is kept in, and the screen moves
@@ -8159,7 +8439,10 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         // vanished. Moving the screen matters twice over here — leaving the
         // toggle on "enter it by hand" while an id was set would test the saved
         // account while the typed one was on screen.
+        // The same record may lead to another mailbox now.
+        if (this.mailList && this.mailList.at.id && this.mailList.at.id === saved.connection.id) this.leaveMailbox();
         if (!this.mailAccountId && ['imap', 'pop3', 'smtp'].includes(saved.connection.kind)) {
+          if (this.acctMode !== 'saved') this.leaveMailbox();
           this.acctMode = 'saved';
           this.mailAccountId = saved.connection.id;
         }
@@ -8168,8 +8451,9 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         if (!conn || !conn.id) return;
         const r = await this.guarded('conn', () => api('connections/' + conn.id, { method: 'DELETE' }));
         if (!r) return;
-        if (this.filesConn === conn.id) { this.filesConn = 0; this.filesData = null; }
+        if (this.filesConn === conn.id) { this.filesConn = 0; this.leaveServer(); }
         if (this.mailAccountId === conn.id) this.mailAccountId = 0;
+        if (this.mailList && this.mailList.at.id === conn.id) this.leaveMailbox();
         this.connModal = false;
         await this.loadConnections();
       },
@@ -8318,9 +8602,33 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
        * before it, so an account picked earlier cannot quietly take over a
        * test whose details are plainly being typed.
        */
-      mailTarget(extra) {
+      mailHere() {
         const id = this.acctMode === 'saved' ? this.mailAccountId : 0;
-        return { id, connection: id ? {} : { ...this.mailAdhoc }, ...extra };
+        return { id, connection: id ? {} : { ...this.mailAdhoc } };
+      },
+      /**
+       * The body of a request about mail.
+       *
+       * What is done to a message goes to the account and the folder its list
+       * was read from (mailList.at, mailList.folder), never to what is chosen at
+       * the moment: message numbers mean something else in every mailbox.
+       */
+      mailTarget(extra, at = this.mailHere()) {
+        return { id: at.id, connection: { ...at.connection }, ...extra };
+      },
+      /** Close the open mailbox; an answer still on its way is not shown any more. */
+      leaveMailbox() {
+        this._mailTurn = (this._mailTurn || 0) + 1;
+        this.mailList = null;
+        this.mailOpen = null;
+        this.mailFolder = '';
+        this.mailSearch = '';
+      },
+      /** Open the mailbox of the account chosen above. */
+      enterMailbox() {
+        const at = this.mailHere();
+        if (this.mailList && JSON.stringify(this.mailList.at) !== JSON.stringify(at)) this.leaveMailbox();
+        return this.loadMail(0, false, at);
       },
       async runSend() {
         const body = this.mailTarget({ to: this.sendTo, subject: this.sendSubject, body: this.sendBody });
@@ -8328,24 +8636,35 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         if (this.sendResult) this.note(this.sendResult.ok ? T('The server accepted the message') : T('Sending failed: {error}', { error: this.sendResult.error }));
       },
       /** The newest messages, or older ones added under them. */
-      async loadMail(offset, more = false) {
-        const body = this.mailTarget({ folder: this.mailFolder, offset, limit: 50, search: this.mailSearch.trim() });
+      async loadMail(offset, more = false, at = (this.mailList && this.mailList.at) || this.mailHere()) {
+        const turn = this._mailTurn = (this._mailTurn || 0) + 1;
+        const folder = more && this.mailList ? this.mailList.folder : this.mailFolder;
+        const body = this.mailTarget({ folder, offset, limit: 50, search: this.mailSearch.trim() }, at);
         const r = await this.guarded('mailread', () => api('mail/messages', { method: 'POST', body: JSON.stringify(body) }));
-        if (!r) return;
+        if (turn !== this._mailTurn) return;
+        if (!r) {
+          // The list on screen is still the one of the folder before.
+          if (this.mailList) this.mailFolder = this.mailList.folder;
+          return;
+        }
         if (more && this.mailList) {
-          this.mailList = { ...r, offset: this.mailList.offset, messages: this.mailList.messages.concat(r.messages) };
+          this.mailList = { ...r, at, offset: this.mailList.offset, messages: this.mailList.messages.concat(r.messages) };
         } else {
-          this.mailList = r;
+          this.mailList = { ...r, at };
           this.mailOpen = null;
         }
         this.mailFolder = r.folder;
       },
       async openMail(m) {
+        const list = this.mailList;
+        if (!list) return;
         this.mailOpen = null;
-        const mark = this.mailMarkSeen && this.mailList && this.mailList.kind === 'imap' && m.seen === false;
-        const body = this.mailTarget({ folder: this.mailFolder, ref: m.ref, markSeen: mark });
+        const turn = this._mailRead = (this._mailRead || 0) + 1;
+        const mark = this.mailMarkSeen && list.kind === 'imap' && m.seen === false;
+        const body = this.mailTarget({ folder: list.folder, ref: m.ref, markSeen: mark }, list.at);
         const r = await this.guarded('mailopen', () => api('mail/message', { method: 'POST', body: JSON.stringify(body) }));
-        if (!r) return;
+        // Another message, or another mailbox, is on screen by now.
+        if (!r || turn !== this._mailRead || !this.mailList || this.mailList.folder !== list.folder || this.mailList.at !== list.at) return;
         this.mailOpen = r;
         this.mailShow = r.html ? 'html' : 'text';
         this.mailMoveTo = '';
@@ -8366,9 +8685,13 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       },
       openCompose(mode) {
         const o = this.mailOpen;
-        const me = String(this.composeFrom || '').toLowerCase();
+        const list = this.mailList;
+        const from = String(this.composeFrom || '');
+        const me = from.toLowerCase();
         const c = { open: true, mode, to: '', cc: '', bcc: '', showCc: false, subject: '', body: '', attach: [], saveSent: !/gmail|googlemail/i.test(String(this.mailAdhoc.sendHost || this.mailAdhoc.host || '')),
-          inReplyTo: '', references: '', answered: null, forwarded: null, busy: false };
+          inReplyTo: '', references: '', answered: null, forwarded: null, busy: false,
+          // Sent from the account whose mailbox it was started in, whatever is chosen by the time it goes.
+          at: (list && list.at) || this.mailHere(), from, imap: !!list && list.kind === 'imap', row: this.mailRow };
         if (o && mode !== 'new') {
           const when = o.date ? new Date(o.date * 1000).toLocaleString() : (o.dateText || '');
           const quote = String(o.quote || o.text || '').replace(/\r\n?/g, '\n').replace(/\s+$/, '');
@@ -8376,8 +8699,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
             c.subject = /^\s*(fwd?|fw|wg|tr|rv)\s*:/i.test(o.subject || '') ? o.subject : 'Fwd: ' + (o.subject || '');
             c.body = '\n\n---------- ' + T('Forwarded message') + ' ----------\n' + T('From') + ': ' + (o.from || '') + '\n' + T('Date') + ': ' + when + '\n'
               + T('Mail subject') + ': ' + (o.subject || '') + '\n' + T('To') + ': ' + (o.to || '') + '\n\n' + quote + '\n';
-            c.attach = (o.attachments || []).map((a) => ({ kind: 'original', folder: this.mailFolder, ref: o.ref, index: a.index, name: a.name, size: a.size }));
-            if (this.mailList.kind === 'imap') c.forwarded = { folder: this.mailFolder, ref: o.ref };
+            c.attach = (o.attachments || []).map((a) => ({ kind: 'original', folder: list.folder, ref: o.ref, index: a.index, name: a.name, size: a.size }));
+            if (list.kind === 'imap') c.forwarded = { folder: list.folder, ref: o.ref };
           } else {
             const target = (o.replyToList && o.replyToList.length ? o.replyToList : o.fromList) || [];
             c.to = target.map((a) => this.mailAddr(a)).join(', ');
@@ -8391,7 +8714,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
             c.body = '\n\n' + T('On {date}, {from} wrote:', { date: when, from: this.mailName(o.from) }) + '\n' + quote.split('\n').map((l) => '> ' + l).join('\n') + '\n';
             c.inReplyTo = o.messageId || '';
             c.references = o.references || '';
-            if (this.mailList.kind === 'imap') c.answered = { folder: this.mailFolder, ref: o.ref };
+            if (list.kind === 'imap') c.answered = { folder: list.folder, ref: o.ref };
           }
         }
         this.compose = c;
@@ -8411,13 +8734,13 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           const body = this.mailTarget({
             to: c.to, cc: c.cc, bcc: c.bcc, subject: c.subject, body: c.body, inReplyTo: c.inReplyTo, references: c.references,
             attach: c.attach.map((a) => (a.kind === 'original' ? { kind: 'original', folder: a.folder, ref: a.ref, index: a.index } : { kind: 'nextcloud', path: a.path })),
-            saveSent: !!(this.mailList && this.mailList.kind === 'imap' && c.saveSent), answered: c.answered, forwarded: c.forwarded,
-          });
+            saveSent: !!(c.imap && c.saveSent), answered: c.answered, forwarded: c.forwarded,
+          }, c.at);
           const r = await api('mail/compose', { method: 'POST', body: JSON.stringify(body) });
           c.open = false;
           this.note([T('The message was sent.'), r.savedTo ? T('A copy is in {folder}.', { folder: this.mailFolderLabel(r.savedTo) }) : '', r.note || ''].filter(Boolean).join(' '));
-          if (this.mailRow && c.answered) this.mailRow.answered = true;
-          if (this.mailRow && c.forwarded) this.mailRow.forwarded = true;
+          if (c.row && c.answered) c.row.answered = true;
+          if (c.row && c.forwarded) c.row.forwarded = true;
         } catch (e) {
           this.fail(e);
         } finally {
@@ -8427,27 +8750,32 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       mailFolderLabel(name) { const f = ((this.mailList && this.mailList.folders) || []).find((x) => x.name === name); return f ? f.label : name; },
       async mailAct(action, target = '') {
         const o = this.mailOpen;
-        if (!o) return;
-        const pop = this.mailList.kind !== 'imap';
+        const list = this.mailList;
+        const row = this.mailRow;
+        if (!o || !list) return;
+        const pop = list.kind !== 'imap';
         const trash = this.mailTrash();
-        if (action === 'delete' && (pop || !trash || trash === this.mailFolder)) {
+        if (action === 'delete' && (pop || !trash || trash === list.folder)) {
           if (!await this.askFor({ icon: '🗑️', title: T('Delete'), subject: o.subject || T('(no subject)'), input: false, danger: true,
             body: T('This message is removed from the server for good. It cannot be undone.'), confirm: T('Delete') })) return;
         }
-        const r = await this.guarded('mailact', () => api('mail/action', { method: 'POST', body: JSON.stringify(this.mailTarget({ action, folder: this.mailFolder, refs: [o.ref], target })) }));
+        const r = await this.guarded('mailact', () => api('mail/action', { method: 'POST', body: JSON.stringify(this.mailTarget({ action, folder: list.folder, refs: [o.ref], target }, list.at)) }));
         if (!r) return;
-        const row = this.mailRow;
         if (action === 'seen' || action === 'unseen') { if (row) row.seen = action === 'seen'; return; }
         if (action === 'flag' || action === 'unflag') { if (row) row.flagged = action === 'flag'; return; }
         // moved or deleted: it leaves this folder's list
-        this.mailList.messages = this.mailList.messages.filter((m) => m.ref !== o.ref);
-        this.mailList.total = Math.max(0, this.mailList.total - 1);
-        this.mailOpen = null;
+        const same = !!this.mailList && this.mailList.at === list.at && this.mailList.folder === list.folder;
+        if (same) {
+          this.mailList.messages = this.mailList.messages.filter((m) => m.ref !== o.ref);
+          this.mailList.total = Math.max(0, this.mailList.total - 1);
+          if (this.mailOpen && this.mailOpen.ref === o.ref) this.mailOpen = null;
+        }
         this.note(r.movedTo ? T('Moved to {folder}.', { folder: this.mailFolderLabel(r.movedTo) }) : T('Deleted.'));
-        if (pop) this.loadMail(0);
+        if (pop && same) this.loadMail(0);
       },
       async saveMailAttachment(a) {
-        const body = this.mailTarget({ folder: this.mailFolder, ref: this.mailOpen.ref, part: a.index, target: this.filesTarget || 'NetBase' });
+        const list = this.mailList;
+        const body = this.mailTarget({ folder: list.folder, ref: this.mailOpen.ref, part: a.index, target: this.filesTarget || 'NetBase' }, list.at);
         const r = await this.guarded('mailatt', () => api('mail/attachment', { method: 'POST', body: JSON.stringify(body) }));
         if (r) this.note(T('{name} saved to {folder}', { name: r.name || a.name, folder: r.path || (this.filesTarget || 'NetBase') }));
       },
@@ -8489,6 +8817,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         if (this.acctMode === mode) return;
         this.acctMode = mode;
         this.mailAccountId = 0;
+        this.leaveMailbox();
         this.sendResult = null;
         this.mailboxResult = null;
       },
@@ -8514,18 +8843,46 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
        * The sudo password rides along only when the reader asked to act as
        * root, and only on this request; nothing here keeps a copy.
        */
-      fileTarget(extra) {
+      fileTarget(extra, at = this.filesAt()) {
         this.touchRoot();
-        const out = { id: this.filesConn, connection: this.filesConn ? {} : { ...this.adhoc }, ...extra };
-        if (this.asRoot && this.sudoOn) {
+        const out = { id: at.id, connection: { ...at.connection }, ...extra };
+        // Only to the server it was typed for.
+        if (this.asRoot && this.sudoOn && this.sudoAt && this.sameServer(this.sudoAt, at)) {
           out.sudoPassword = this.sudoPassword;
           out.sudoUser = String(this.sudoUser || 'root').trim();
         }
         // Which protocol the screen is set to. A connection saved as SSH can be
         // opened over SFTP or over SCP, and only SCP can act as root — without
         // this the server chose SFTP and "act as root" did nothing at all.
-        out.prefer = this.filesKind;
+        out.prefer = at.prefer;
         return out;
+      },
+      /** The server chosen in the form above: what Connect opens. */
+      filesHere() {
+        return { id: this.filesConn, connection: this.filesConn ? {} : { ...this.adhoc }, prefer: this.filesKind };
+      },
+      /**
+       * The server the folder on screen was read from.
+       *
+       * Everything done to what is listed goes there. The form can say something
+       * else by then, and a window or a job that was started here keeps the
+       * answer, so that connecting to another server does not redirect it.
+       */
+      filesAt() { return (this.filesData && this.filesData.at) || this.filesHere(); },
+      sameServer(a, b) { return JSON.stringify([a.id, a.connection, a.prefer]) === JSON.stringify([b.id, b.connection, b.prefer]); },
+      /** Close the folder on screen. An answer still on its way is not shown, and root on that server ends. */
+      leaveServer() {
+        this._browseTurn = (this._browseTurn || 0) + 1;
+        this.filesData = null;
+        this.remotePicked = {};
+        if (this.searchBox.open) this.closeSearch();
+        if (this.sudoOn) {
+          this.stopRootWatch();
+          this.sudoOn = false;
+          this.sudoPassword = '';
+          this.sudoFrom = '';
+          this.asRoot = false;
+        }
       },
       /** Open what was double-clicked: a folder walks into it. */
       openEntry(entry) {
@@ -8696,7 +9053,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       },
       openSearch() {
         if (!this.filesData) return;
-        this.searchBox = { open: true, path: this.filesData.path, pattern: this.searchBox.pattern || '', busy: false, done: false, results: [], more: false, stop: null };
+        this.searchBox = { open: true, at: this.filesAt(), path: this.filesData.path, pattern: this.searchBox.pattern || '', busy: false, done: false, results: [], more: false, stop: null };
         this.$nextTick(() => { if (this.$refs.searchInput) this.$refs.searchInput.focus(); });
       },
       async runSearch() {
@@ -8705,7 +9062,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         const controller = new AbortController();
         box.busy = true; box.done = false; box.results = []; box.more = false; box.stop = () => controller.abort();
         try {
-          const r = await this.runFileOp({ action: 'search', path: box.path, pattern: box.pattern.trim() }, controller.signal);
+          const r = await this.runFileOp({ action: 'search', path: box.path, pattern: box.pattern.trim() }, controller.signal, box.at);
           box.results = r.results || [];
           box.more = !!r.more;
           box.done = true;
@@ -8808,7 +9165,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         const one = rows.length === 1 ? rows[0] : null;
         const perms = one ? String(one.permissions || '') : '';
         this.fileOp = {
-          open: true, kind, rows, paths: rows.map((r) => this.joinPath(here, r.name)),
+          open: true, kind, rows, at: this.filesAt(), paths: rows.map((r) => this.joinPath(here, r.name)),
           dest: here, ncDest: this.filesTarget || 'NetBase', where: 'server', format: 'zip',
           name: one ? one.name : 'archive',
           mode: /^[0-7]{3,4}$/.test(perms) ? perms.replace(/^0(?=[0-7]{3}$)/, '') : (one && one.directory ? '755' : '644'),
@@ -8827,7 +9184,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         this.archInfo = null;
         this.fileOp.archLoading = true;
         try {
-          const r = await this.runFileOp({ action: 'archivers', paths: [] });
+          const r = await this.runFileOp({ action: 'archivers', paths: [] }, undefined, this.fileOp.at);
           this.archInfo = { key, formats: r.formats || null, shell: !!r.shell };
         } catch (e) {
           this.archInfo = { key, formats: null, shell: false };
@@ -8858,7 +9215,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       openTextConv(side, rows) {
         const here = (this.filesData && this.filesData.path) || '/';
         this.textConv = {
-          open: true, side, rows, files: [], loading: true, from: 'auto', to: 'UTF-8', newline: 'keep', bom: 'keep', output: 'copy',
+          open: true, side, rows, at: this.filesAt(), files: [], loading: true, from: 'auto', to: 'UTF-8', newline: 'keep', bom: 'keep', output: 'copy',
           busy: false, progress: '', lost: [],
           paths: rows.map((r) => (side === 'remote' ? this.joinPath(here, r.name) : r.path)),
         };
@@ -8868,7 +9225,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       async textConvCall(body) {
         if (this.textConv.side === 'local') return api('nc-files/op', { method: 'POST', body: JSON.stringify(body) });
         const progress = this.fileOp.progress;
-        try { return await this.runFileOp(body); } finally { this.textConv.progress = this.fileOp.progress; this.fileOp.progress = progress; }
+        try { return await this.runFileOp(body, undefined, this.textConv.at); } finally { this.textConv.progress = this.fileOp.progress; this.fileOp.progress = progress; }
       },
       async inspectTextConv() {
         const c = this.textConv;
@@ -8957,7 +9314,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         f.busy = true;
         f.progress = '';
         try {
-          const r = await this.doFileOp(body);
+          const r = await this.doFileOp(body, f.at);
           if (r) f.open = false;
         } finally {
           f.busy = false;
@@ -8970,14 +9327,14 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
        * the reader chooses once, and the same work is sent again with that
        * choice. Whatever was skipped or refused is said, not swallowed.
        */
-      async doFileOp(body) {
+      async doFileOp(body, at = this.filesAt()) {
         let r;
         try {
-          r = await this.runFileOp(body);
+          r = await this.runFileOp(body, undefined, at);
           if (r.conflicts && r.conflicts.length) {
             const choice = await this.askClash(r.conflicts, ['overwrite', 'rename', 'skip']);
             if (!choice) return null;
-            r = await this.runFileOp({ ...body, onExists: choice });
+            r = await this.runFileOp({ ...body, onExists: choice }, undefined, at);
           }
         } catch (e) {
           this.fail(e);
@@ -8999,13 +9356,13 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         return r;
       },
       /** The work, streamed: progress lines while it runs, then the outcome. */
-      async runFileOp(body, signal = undefined) {
+      async runFileOp(body, signal = undefined, at = this.filesAt()) {
         const res = await fetch(BASE + 'api/files/op', {
           signal,
           method: 'POST',
           headers: { 'Content-Type': 'application/json', requesttoken: TOKEN },
           credentials: 'same-origin',
-          body: JSON.stringify(this.fileTarget(body)),
+          body: JSON.stringify(this.fileTarget(body, at)),
         });
         if (!res.ok || !res.body) {
           let why = '';
@@ -9060,11 +9417,17 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       },
       async newRemoteFile() {
         if (!this.filesData) return;
+        const at = this.filesAt();
+        const dir = this.filesData.path;
         const name = await this.askFor({ icon: '📄', title: T('New file'), label: T('Name for the new file'), confirm: T('Create') });
         if (!name) return;
-        await this.doFileOp({ action: 'newfile', paths: [this.joinPath(this.filesData.path, name)] });
+        await this.doFileOp({ action: 'newfile', paths: [this.joinPath(dir, name)] }, at);
       },
       async deleteMany(rows) {
+        // Settled before anything is asked or deleted: the reader may be in
+        // another folder, or on another server, long before the last one is gone.
+        const at = this.filesAt();
+        const dir = this.filesData.path;
         const says = [T('Delete {n} items from the server?', { n: rows.length })];
         if (rows.some((r) => r.directory)) says.push(T('Folders go with everything inside them.'));
         says.push(T('This cannot be undone.'));
@@ -9072,29 +9435,32 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         const failed = [];
         for (const row of rows) {
           try {
-            await api('files/manage', { method: 'POST', body: JSON.stringify(this.fileTarget({ action: row.directory ? 'rmdir' : 'delete', path: this.joinPath(this.filesData.path, row.name) })) });
+            await api('files/manage', { method: 'POST', body: JSON.stringify(this.fileTarget({ action: row.directory ? 'rmdir' : 'delete', path: this.joinPath(dir, row.name) }, at)) });
           } catch (e) {
             failed.push(row.name + ': ' + String((e && e.message) || e));
           }
         }
         if (failed.length) this.note(failed.join(' / '));
-        this.remotePicked = {};
+        if (!this.filesData) return;
+        if (this.filesData.path === dir) this.remotePicked = {};
         this.browse(this.filesData.path);
       },
       async chownMany(action, rows) {
+        const at = this.filesAt();
+        const dir = this.filesData.path;
         const owner = action === 'chown';
         const who = await this.askFor({ icon: '👤', title: owner ? T('Change owner') : T('Change group'), subject: T('{n} chosen', { n: rows.length }), label: owner ? T('New owner') : T('New group') });
         if (!who) return;
         const failed = [];
         for (const row of rows) {
           try {
-            await api('files/manage', { method: 'POST', body: JSON.stringify(this.fileTarget({ action, path: this.joinPath(this.filesData.path, row.name), extra: who.trim() })) });
+            await api('files/manage', { method: 'POST', body: JSON.stringify(this.fileTarget({ action, path: this.joinPath(dir, row.name), extra: who.trim() }, at)) });
           } catch (e) {
             failed.push(row.name + ': ' + String((e && e.message) || e));
           }
         }
         if (failed.length) this.note(failed.join(' / '));
-        this.browse(this.filesData.path);
+        if (this.filesData) this.browse(this.filesData.path);
       },
       /** Take the password for this page, then show the folder again as root. */
       async useSudo() {
@@ -9102,6 +9468,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         this.sudoUser = String(this.sudoUser).trim();
         this.sudoPassword = this.sudoDraft;
         this.sudoDraft = '';
+        this.sudoAt = this.filesAt();
         this.sudoOn = true;
         this.startRootWatch();
         // Acting as somebody starts in their home ("~": www-data's /var/www),
@@ -9230,7 +9597,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         this.filesPick = '';
         this.adhocActive = false;
         this.filesConn = 0;
-        this.filesData = null;
+        this.leaveServer();
         this.transferNote = '';
       },
       /**
@@ -9256,7 +9623,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         this.filesPick = '';
         this.filesConn = 0;
         this.adhocActive = false;
-        this.filesData = null;
+        this.leaveServer();
         this.adhocKindChanged(previous);
       },
       filesPicked() {
@@ -9267,7 +9634,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           // wait for the button that says so.
           this.filesConn = Number(value.slice(1)) || 0;
           this.adhocActive = false;
-          this.filesData = null;
+          this.leaveServer();
           return;
         }
         if (value) {
@@ -9298,17 +9665,19 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         this.browseLocal(this.filesTarget || '', true);
         if (this.filesSaved) {
           this.adhocActive = false;
-          return this.browse(this.adhoc.path || '');
+          return this.browse(this.adhoc.path || '', this.filesHere());
         }
         return this.quickConnect();
       },
       async quickConnect() {
         this.filesConn = 0;
         this.adhocActive = true;
-        await this.browse(this.adhoc.path || '');
+        // The folder on screen may be another server's, read with what the form said before.
+        if (this.filesData && !this.sameServer(this.filesData.at, this.filesHere())) this.leaveServer();
+        await this.browse(this.adhoc.path || '', this.filesHere());
         if (!this.filesData) this.adhocActive = false;
       },
-      disconnect() { this.stopRootWatch(); this.sudoOn = false; this.sudoFrom = ''; this.sudoPassword = ''; this.asRoot = false; this.adhocActive = false; this.filesConn = 0; this.filesPick = ''; this.filesData = null; this.transferNote = ''; },
+      disconnect() { this.stopRootWatch(); this.sudoOn = false; this.sudoFrom = ''; this.sudoPassword = ''; this.asRoot = false; this.adhocActive = false; this.filesConn = 0; this.filesPick = ''; this.leaveServer(); this.transferNote = ''; },
       /** Hand the one-off details to the editor so they can be named and kept. */
       saveAdhoc() {
         this.openConn(null, this.adhoc.kind);
@@ -9459,8 +9828,10 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         if (!this.filesData) return;
         const rows = this.pickedRows(side);
         if (!rows.length) return;
+        const at = this.filesAt();
         for (const row of rows) {
           this.queue.push({
+            at,
             id: ++this.windowSeq,
             direction: side === 'local' ? 'up' : 'down',
             folder: !!row.directory,
@@ -9532,8 +9903,9 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         if (job.direction === 'down' && job.folder) {
           const r = await api('files/download', {
             method: 'POST',
-            body: JSON.stringify(this.fileTarget({ path: job.remote, target: this.filesTarget, folder: true })),
+            body: JSON.stringify(this.fileTarget({ path: job.remote, target: job.local, folder: true }, job.at)),
           });
+          if (r.truncated || r.unread) job.note = this.zipShort(r);
           job.done = r.bytes || 0;
           job.total = r.bytes || 0;
           return;
@@ -9544,13 +9916,13 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           direction: job.direction,
           remote: job.remote,
           local: job.local,
-          target: this.filesTarget,
+          target: job.direction === 'down' ? job.local : this.filesTarget,
           folder: job.folder,
           onExists: job.onExists || 'ask',
           keepTime: !!this.settings.filesKeepTime,
           // KB/s. Not "limit": Nextcloud itself holds a parameter of that name to 1–500.
           rate: Number(job.direction === 'up' ? this.settings.filesLimitUp : this.settings.filesLimitDown) || 0,
-        });
+        }, job.at);
         const res = await fetch(BASE + 'api/files/transfer', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', requesttoken: TOKEN },
@@ -9600,7 +9972,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       /** Put failed or stopped transfers back in the queue, to go again from the start of the question. */
       retryJobs(jobs) {
         for (const j of jobs) {
-          this.queue.push({ ...j, id: ++this.windowSeq, state: 'waiting', done: 0, rate: 0, left: null, error: '', exists: null, onExists: '', skipped: false, resumedAt: 0 });
+          this.queue.push({ ...j, id: ++this.windowSeq, state: 'waiting', done: 0, rate: 0, left: null, error: '', note: '', exists: null, onExists: '', skipped: false, resumedAt: 0 });
         }
         this.queueDone = this.queueDone.filter((j) => !jobs.includes(j));
         this.runQueue();
@@ -9637,10 +10009,13 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
        */
       async openText(entry) {
         const path = this.joinPath(this.filesData.path, entry.name);
-        const r = await this.guarded('text', () => api('files/read', { method: 'POST', body: JSON.stringify(this.textQuery(path)) }));
+        const at = this.filesAt();
+        const r = await this.guarded('text', () => api('files/read', { method: 'POST', body: JSON.stringify(this.textQuery(path, at)) }));
         if (!r) return;
         const offset = (this.textWins.length % 6) * 26;
         this.textWins.push({
+          // Saved back to where it was read from, whatever is connected by then.
+          at, where: this.serverName(at),
           id: ++this.windowSeq, path: r.path, name: r.name, text: r.text, original: r.text,
           encoding: r.encoding, newline: r.newline, bytes: r.bytes, saving: false, note: '',
           z: ++this.windowTop,
@@ -9657,18 +10032,24 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
        * password and the sudo password are in here, and in the address they
        * ended up in the web server's log (review 2026-10-04, high 1).
        */
-      textQuery(path) {
-        return this.fileTarget({ path });
+      textQuery(path, at) {
+        return this.fileTarget({ path }, at);
+      },
+      serverName(at) {
+        const c = at.id ? this.connById(at.id) : at.connection;
+        return (c && (c.name || c.host)) || '';
       },
       textChanged(w) { return w.text !== w.original; },
       async saveText(w) {
         w.saving = true;
         w.note = '';
+        // What is typed while this is on its way is not saved by it.
+        const sent = w.text;
         try {
-          const body = this.fileTarget({ path: w.path, text: w.text, encoding: w.encoding, newline: w.newline });
+          const body = this.fileTarget({ path: w.path, text: sent, encoding: w.encoding, newline: w.newline }, w.at);
           delete body.folder;
           const r = await api('files/text', { method: 'POST', body: JSON.stringify(body) });
-          w.original = w.text;
+          w.original = sent;
           w.bytes = r.bytes;
           w.note = T('Saved · {size}', { size: this.fmtBytes(r.bytes) });
           if (this.filesData) this.browse(this.filesData.path);
@@ -9679,7 +10060,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         }
       },
       async reloadText(w) {
-        const r = await this.guarded('text', () => api('files/read', { method: 'POST', body: JSON.stringify(this.textQuery(w.path)) }));
+        if (!await this.mayLoseText(w)) return;
+        const r = await this.guarded('text', () => api('files/read', { method: 'POST', body: JSON.stringify(this.textQuery(w.path, w.at)) }));
         if (!r) return;
         w.text = r.text;
         w.original = r.text;
@@ -9688,7 +10070,18 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         w.bytes = r.bytes;
         w.note = '';
       },
-      closeText(w) { this.textWins = this.textWins.filter((x) => x !== w); },
+      async closeText(w) {
+        if (!await this.mayLoseText(w)) return;
+        this.textWins = this.textWins.filter((x) => x.id !== w.id);
+      },
+      /** Ask before text that was typed and not saved is given up. */
+      async mayLoseText(w) {
+        if (!this.textChanged(w)) return true;
+        return !!await this.askFor({
+          icon: '📄', title: T('Unsaved changes'), subject: w.name, input: false, danger: true, above: true,
+          body: T('What was typed since the last save will be lost.'), confirm: T('Discard the changes'),
+        });
+      },
       /**
        * What to ask the far end for one folder, whichever way it was reached.
        *
@@ -9696,17 +10089,21 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
        * listing to count what is inside, and must not disturb the view while
        * it asks.
        */
-      listQuery(path) {
+      listQuery(path, at = this.filesAt()) {
         // The body of a POST, as JSON, for the same reason as textQuery(): the
         // passwords in it must not go into the address (review 2026-10-04, high 1).
-        return this.fileTarget({ path: path || '' });
+        return this.fileTarget({ path: path || '' }, at);
       },
-      async browse(path) {
+      async browse(path, at = this.filesAt()) {
         if (!this.filesConn && !this.adhocActive) { this.filesData = null; return; }
         this.touchRoot();
-        const body = JSON.stringify(this.listQuery(path));
+        const turn = this._browseTurn = (this._browseTurn || 0) + 1;
+        const body = JSON.stringify(this.listQuery(path, at));
         const r = await this.guarded('browse', () => api('files/list', { method: 'POST', body }));
         if (!r) return null;
+        // Something else was opened, or the server left, since this was asked.
+        if (turn !== this._browseTurn) return r;
+        r.at = at;
         this.filesData = r;
         this.filesPath = r.path;
         if (this.syncBrowse && !this.syncing) await this.mirror('remote', r.path);
@@ -9733,9 +10130,12 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         this.transferNote = T('{name} saved to {folder} ({size}, {n} files)', {
           name: r.name, folder: this.filesTarget || '/', size: this.fmtBytes(r.bytes), n: r.files,
         });
-        if (r.truncated) {
-          this.note(T('The folder was larger than one download allows, so only part of it was taken.'));
-        }
+        if (r.truncated || r.unread) this.note(this.zipShort(r));
+      },
+      /** What a folder fetched as one ZIP is without, in words. */
+      zipShort(r) {
+        return [r.truncated ? T('The folder was larger than one download allows, so only part of it was taken.') : '',
+          r.unread ? T('{n} files could not be read and are not in the ZIP file.', { n: r.unread }) : ''].filter(Boolean).join(' ');
       },
       /**
        * Ask for one line of text, or for a plain yes, and wait for the answer.
@@ -9744,6 +10144,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
        * Hands back what was typed, true for a bare yes, or null if cancelled.
        */
       askFor(options) {
+        if (this.askSettle) this.askClose(null);
         this.ask = {
           open: true, icon: '', title: '', subject: '', body: '', label: '',
           value: '', confirm: T('Save'), danger: false, input: true, ...options,
@@ -9767,7 +10168,9 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         if (value) this.askClose(value);
       },
       async fileAction(action, entry) {
-        let path = entry ? this.joinPath(this.filesData.path, entry.name) : '';
+        const at = this.filesAt();
+        const dir = this.filesData.path;
+        let path = entry ? this.joinPath(dir, entry.name) : '';
         let extra = '';
         if (action === 'mkdir') {
           const name = await this.askFor({
@@ -9775,14 +10178,14 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
             label: T('Name for the new folder'), confirm: T('Create'),
           });
           if (!name) return;
-          path = this.joinPath(this.filesData.path, name);
+          path = this.joinPath(dir, name);
         } else if (action === 'rename') {
           const name = await this.askFor({
             icon: entry.directory ? '📁' : '📄', title: T('Rename'), subject: entry.name,
             label: T('New name'), value: entry.name,
           });
           if (!name || name === entry.name) return;
-          extra = this.joinPath(this.filesData.path, name);
+          extra = this.joinPath(dir, name);
         } else if (action === 'chmod') {
           // The far end reads this as octal, so it is asked for as octal, and
           // the box starts at what the file has now rather than at a guess.
@@ -9816,7 +10219,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           // deleted rather than deleted blind.
           let inside = 0;
           if (action === 'rmdir') {
-            const held = await this.guarded('fileact', () => api('files/list', { method: 'POST', body: JSON.stringify(this.listQuery(path)) }));
+            const held = await this.guarded('fileact', () => api('files/list', { method: 'POST', body: JSON.stringify(this.listQuery(path, at)) }));
             if (!held) return;
             inside = (held.entries || []).length;
           }
@@ -9830,8 +10233,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
             return;
           }
         }
-        const r = await this.guarded('fileact', () => api('files/manage', { method: 'POST', body: JSON.stringify(this.fileTarget({ action, path, extra })) }));
-        if (r) this.browse(this.filesData.path);
+        const r = await this.guarded('fileact', () => api('files/manage', { method: 'POST', body: JSON.stringify(this.fileTarget({ action, path, extra }, at)) }));
+        if (r && this.filesData) this.browse(this.filesData.path);
       },
 
       // ---- SSH / Telnet / NTP ----
@@ -9878,12 +10281,12 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       },
       /** The same chooser, walking the server's folders instead of Nextcloud's. */
       pickRemoteFolder(start, onPick) {
-        this.picker = { open: true, title: 'Choose a folder on the server', path: '', parent: null, entries: [], foldersOnly: true, onPick, remote: true };
+        this.picker = { open: true, title: 'Choose a folder on the server', path: '', parent: null, entries: [], foldersOnly: true, onPick, remote: true, at: this.fileOp.open && this.fileOp.at ? this.fileOp.at : this.filesAt() };
         this.pickerOpen(start || (this.filesData ? this.filesData.path : '') || '');
       },
       async pickerOpen(path) {
         if (this.picker.remote) {
-          const got = await this.guarded('picker', () => api('files/list', { method: 'POST', body: JSON.stringify(this.listQuery(path)) }));
+          const got = await this.guarded('picker', () => api('files/list', { method: 'POST', body: JSON.stringify(this.listQuery(path, this.picker.at)) }));
           if (!got) return;
           this.picker.path = got.path;
           this.picker.parent = got.parent || null;
@@ -10256,7 +10659,17 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       },
       async tickCounters() {
         let now;
-        try { now = await api('bench/counters'); } catch (e) { this.toggleLive(); this.fail(e); return; }
+        const timer = this.liveTimer;
+        // A slow server is asked again only once it has answered.
+        if (!timer || this._ticking === timer) return;
+        this._ticking = timer;
+        try { now = await api('bench/counters'); } catch (e) {
+          // Stopped here, and only if it is still this run: it may have been
+          // switched off, or off and on again, in the meantime.
+          if (this.liveTimer && this.liveTimer === timer) { this.toggleLive(); this.fail(e); }
+          return;
+        } finally { if (this._ticking === timer) this._ticking = null; }
+        if (this.liveTimer !== timer) return;
         const names = Object.keys(now.interfaces).filter((n) => n !== 'lo');
         this.liveIfaces = names;
         if (!this.liveIface || !names.includes(this.liveIface)) {
@@ -10723,7 +11136,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       selected(now, before) {
         if (now && before && now.id === before.id) return;
         this.openPort = ''; this.openScheme = 'http';
-        this.deep = { busy: '', percent: 0, note: '', pages: [] };
+        // A search still going belongs to its own device, which shows it again.
+        if (!this.deep.busy && !(now && now.id === this.deep.id)) this.deep = { id: 0, busy: '', percent: 0, note: '', pages: [] };
       },
       // The registry is bundled and the answer is local, so there is no reason
       // to make anyone press a button once the prefix is there.

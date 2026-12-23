@@ -141,12 +141,14 @@ class Stream
         $orig = $path;
         $url = parse_url($path) + ['port' => 22];
 
-        $keys = ['scheme', 'host', 'port', 'user', 'pass', 'path', 'query', 'fragment'];
-        foreach ($keys as $key) {
-            if (isset($url[$key])) {
-                $$key = $url[$key];
-            }
-        }
+        $scheme = isset($url['scheme']) ? $url['scheme'] : null;
+        $host = isset($url['host']) ? $url['host'] : null;
+        $port = $url['port'];
+        $user = isset($url['user']) ? $url['user'] : null;
+        $pass = isset($url['pass']) ? $url['pass'] : null;
+        $path = isset($url['path']) ? $url['path'] : $path;
+        $query = isset($url['query']) ? $url['query'] : null;
+        $fragment = isset($url['fragment']) ? $url['fragment'] : null;
 
         if (isset($query)) {
             $path .= '?' . $query;
@@ -315,7 +317,7 @@ class Stream
             call_user_func($this->notification, STREAM_NOTIFY_PROGRESS, STREAM_NOTIFY_SEVERITY_INFO, '', 0, strlen($result), $this->size);
         }
 
-        if (empty($result)) { // ie. false or empty string
+        if ($result === false || $result === '') {
             $this->eof = true;
             return false;
         }

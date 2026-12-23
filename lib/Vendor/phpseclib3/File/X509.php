@@ -277,6 +277,34 @@ class X509
     private static $urlFetchCallback = null;
 
     /**
+     * URL fetch connection timeout, in seconds
+     *
+     * @var int|float
+     */
+    private static $urlFetchConnectTimeout = 5;
+
+    /**
+     * URL fetch timeout, in seconds, for the whole request
+     *
+     * @var int|float
+     */
+    private static $urlFetchTimeout = 10;
+
+    /**
+     * Largest URL fetch response, in bytes, headers included
+     *
+     * @var int
+     */
+    private static $urlFetchMaxSize = 65536;
+
+    /**
+     * When the URL fetches for the current chain of issuers have to be done by
+     *
+     * @var float|null
+     */
+    private static $urlFetchDeadline = null;
+
+    /**
      * Default Constructor.
      *
      * @return X509
@@ -456,6 +484,10 @@ class X509
             unset($this->signatureSubject);
 
             return $cert;
+        }
+
+        if (!is_string($cert)) {
+            return false;
         }
 
         if ($mode != self::FORMAT_DER) {
@@ -1048,11 +1080,16 @@ class X509
             return false;
         }
 
+        // IPv6 addresses in URLs are enclosed in square brackets
+        $host = $components['host'];
+        if (strlen($host) > 2 && $host[0] == '[' && $host[strlen($host) - 1] == ']') {
+            $host = substr($host, 1, -1);
+        }
+        $ip = @inet_pton($host);
+
         if ($names = $this->getExtension('id-ce-subjectAltName')) {
             foreach ($names as $name) {
                 foreach ($name as $key => $value) {
-                    $value = preg_quote($value);
-                    $value = str_replace('\*', '[^.]*', $value);
                     switch ($key) {
                         case 'dNSName':
                             /* From RFC2818 "HTTP over TLS":
@@ -1062,7 +1099,7 @@ class X509
                                field in the Subject field of the certificate MUST be used. Although
                                the use of the Common Name is existing practice, it is deprecated and
                                Certification Authorities are encouraged to use the dNSName instead. */
-                            if (preg_match('#^' . $value . '$#', $components['host'])) {
+                            if ($this->matchesWildcard($value, $components['host'])) {
                                 return true;
                             }
                             break;
@@ -1072,7 +1109,7 @@ class X509
                                In some cases, the URI is specified as an IP address rather than a
                                hostname. In this case, the iPAddress subjectAltName must be present
                                in the certificate and must exactly match the IP in the URI. */
-                            if (preg_match('#(?:\d{1-3}\.){4}#', $components['host'] . '.') && preg_match('#^' . $value . '$#', $components['host'])) {
+                            if ($ip !== false && @inet_pton($value) === $ip) {
                                 return true;
                             }
                     }
@@ -1082,11 +1119,45 @@ class X509
         }
 
         if ($value = $this->getDNProp('id-at-commonName')) {
-            $value = str_replace(['.', '*'], ['\.', '[^.]*'], $value[0]);
-            return preg_match('#^' . $value . '$#', $components['host']) === 1;
+            return $this->matchesWildcard($value[0], $components['host']);
         }
 
         return false;
+    }
+
+    /**
+     * Check a host against a name from a certificate
+     *
+     * Names are compared case-insensitively. Per RFC 9525 section 6.3, a wildcard is only honored when it's
+     * the only one in the name and it's the entire left-most label (eg. *.example.com). It then matches
+     * exactly one label, which can't be empty. Names with wildcards anywhere else (eg. f*.example.com,
+     * www.*.example.com or *.*.example.com) are invalid and match nothing.
+     *
+     * This used to be done by turning the name into a regex, with each * becoming [^.]*. That allowed
+     * wildcards anywhere and names with lots of them (eg. *a*a*a*a*a.example.com) made for regexes that
+     * backtracked so much that PCRE gave up.
+     *
+     * @param string $name
+     * @param string $host
+     * @return bool
+     */
+    private function matchesWildcard($name, $host)
+    {
+        if (strpos($name, '*') === false) {
+            return strcasecmp($name, $host) == 0;
+        }
+
+        if (substr_count($name, '*') != 1 || strlen($name) < 3 || substr($name, 0, 2) != '*.') {
+            return false;
+        }
+
+        // the left-most label of the host is what the wildcard matches. strpos() returning 0 means it's empty
+        $pos = strpos($host, '.');
+        if (!$pos) {
+            return false;
+        }
+
+        return strcasecmp(substr($name, 1), substr($host, $pos)) == 0;
     }
 
     /**
@@ -1132,11 +1203,21 @@ class X509
      * resolved IP, preventing DNS-rebinding bypass).
      *
      * @param string $url
+     * @param float|null $deadline when the fetch has to be done by, if not setURLFetchTimeout() from now
      * @return bool|string
      */
-    private static function fetchURL($url)
+    private static function fetchURL($url, $deadline = null)
     {
         if (self::$disable_url_fetch) {
+            return false;
+        }
+
+        // looking up the host and asking the callback count against the timeout too
+        $now = microtime(true);
+        if (!isset($deadline)) {
+            $deadline = $now + self::$urlFetchTimeout;
+        }
+        if ($now >= $deadline) {
             return false;
         }
 
@@ -1175,10 +1256,15 @@ class X509
             $target = $host;
         }
 
-        $data = '';
         switch ($parts['scheme']) {
             case 'http':
-                $fsock = @fsockopen($target, $port);
+                // as in SSH2, no single wait is longer than an hour, so that an INF timeout still
+                // converts to a valid socket timeout
+                $timeout = min($deadline - microtime(true), 3600);
+                if ($timeout <= 0) {
+                    return false;
+                }
+                $fsock = @fsockopen($target, $port, $errno, $errstr, min(self::$urlFetchConnectTimeout, $timeout));
                 if (!$fsock) {
                     return false;
                 }
@@ -1186,27 +1272,42 @@ class X509
                 if (isset($parts['query'])) {
                     $path .= '?' . $parts['query'];
                 }
-                fputs($fsock, "GET $path HTTP/1.0\r\n");
-                fputs($fsock, "Host: $host\r\n\r\n");
-                $line = fgets($fsock, 1024);
-                if ($line === false || strlen($line) < 3) {
-                    return false;
-                }
-                if (!preg_match('#HTTP/1.\d (\d{3})#', $line, $temp) || $temp[1] != '200') {
-                    return false;
-                }
+                // the Host header has the URL's port too, when it names one (RFC 7230 section 5.4)
+                $authority = isset($parts['port']) ? "$host:$port" : $host;
+                fwrite($fsock, "GET $path HTTP/1.0\r\nHost: $authority\r\nConnection: close\r\n\r\n");
 
-                // skip the rest of the headers in the http response
-                while (!feof($fsock) && fgets($fsock, 1024) != "\r\n") {
-                }
-
+                // read the whole response, giving up once it takes too long or gets too big
+                $response = '';
                 while (!feof($fsock)) {
-                    $temp = fread($fsock, 1024);
-                    if ($temp === false) {
+                    $timeout = min($deadline - microtime(true), 3600);
+                    if ($timeout <= 0) {
                         return false;
                     }
-                    $data .= $temp;
+                    stream_set_timeout($fsock, (int) $timeout, (int) (1000000 * ($timeout - (int) $timeout)));
+                    $temp = fread($fsock, 1024);
+                    $meta = stream_get_meta_data($fsock);
+                    // on Windows, PHP 8.3+ says a read timed out when it returned buffered data and
+                    // nothing more had come in (https://github.com/php/php-src/issues/25148), so a
+                    // read has only timed out when it got nothing
+                    if ($temp === false || ($temp === '' && $meta['timed_out'])) {
+                        return false;
+                    }
+                    $response .= $temp;
+                    if (strlen($response) > self::$urlFetchMaxSize) {
+                        return false;
+                    }
+                    // anything but a 200 can be turned down as soon as the status line is in
+                    if (strpos($response, "\r\n") !== false && (!preg_match('#^HTTP/1\.\d (\d{3})#', $response, $matches) || $matches[1] != '200')) {
+                        return false;
+                    }
                 }
+
+                // the headers end with an empty line
+                $pos = strpos($response, "\r\n\r\n");
+                if ($pos === false) {
+                    return false;
+                }
+                $data = substr($response, $pos + 4);
 
                 break;
             //case 'ftp':
@@ -1249,7 +1350,11 @@ class X509
             return false;
         }
 
-        $cert = static::fetchURL($url);
+        // the fetches for a chain of issuers share one timeout
+        if ($count == 0) {
+            self::$urlFetchDeadline = microtime(true) + self::$urlFetchTimeout;
+        }
+        $cert = static::fetchURL($url, self::$urlFetchDeadline);
         if (!is_string($cert)) {
             return false;
         }
@@ -1269,10 +1374,26 @@ class X509
             return false;
         }
 
+        // the fetched certificate is going to be used as an issuer so it has to be a CA
+        $basicConstraints = $parent->getExtension('id-ce-basicConstraints');
+        if (!is_array($basicConstraints) || empty($basicConstraints['cA'])) {
+            return false;
+        }
+        $keyUsage = $parent->getExtension('id-ce-keyUsage');
+        if (is_array($keyUsage) && !in_array('keyCertSign', $keyUsage)) {
+            return false;
+        }
+
         if (!$parent->validateSignatureCountable($caonly, ++$count)) {
             return false;
         }
 
+        // the issuer is kept so that it needn't be downloaded again but it's only added once
+        foreach ($this->CAs as $ca) {
+            if ($ca['signature'] === $parent->currentCert['signature']) {
+                return true;
+            }
+        }
         $this->CAs[] = $parent->currentCert;
         //$this->loadCA($cert);
 
@@ -1304,11 +1425,17 @@ class X509
      *
      * Performs said validation whilst keeping track of how many times validation method is called
      *
+     * Once an intermediate has been fetched via the authority info access extension the cert is validated
+     * again, with $fetched set, against the CA store that now has the intermediate. If the intermediate
+     * didn't issue the cert it isn't fetched again: that would be the same URL, the same intermediate and
+     * a fresh timeout every time, for as long as the server kept sending it.
+     *
      * @param bool $caonly
      * @param int $count
+     * @param bool $fetched
      * @return mixed
      */
-    private function validateSignatureCountable($caonly, $count)
+    private function validateSignatureCountable($caonly, $count, $fetched = false)
     {
         if (!is_array($this->currentCert) || !isset($this->signatureSubject)) {
             return null;
@@ -1363,10 +1490,20 @@ class X509
                         }
                     }
                     if (count($this->CAs) == $i && $caonly) {
-                        return $this->testForIntermediate($caonly, $count) && $this->validateSignature($caonly);
+                        return !$fetched && $this->testForIntermediate($caonly, $count) && $this->validateSignatureCountable($caonly, $count, true);
                     }
                 } elseif (!isset($signingCert) || $caonly) {
-                    return $this->testForIntermediate($caonly, $count) && $this->validateSignature($caonly);
+                    return !$fetched && $this->testForIntermediate($caonly, $count) && $this->validateSignatureCountable($caonly, $count, true);
+                }
+                // CAs were loaded but none of them issued this cert and it isn't self-signed
+                if (!isset($signingCert)) {
+                    return false;
+                }
+                if ($count > 0) {
+                    $basicConstraints = $this->getExtension('id-ce-basicConstraints', $signingCert);
+                    if (is_array($basicConstraints) && isset($basicConstraints['pathLenConstraint']) && $basicConstraints['pathLenConstraint']->compare(new BigInteger($count)) < 0) {
+                        return false;
+                    }
                 }
                 return $this->validateSignatureHelper(
                     $signingCert['tbsCertificate']['subjectPublicKeyInfo']['algorithm']['algorithm'],
@@ -3914,6 +4051,13 @@ class X509
                 if ($this->revokedCertificate($rclist, $serial) === false) { // If not yet revoked
                     if (($i = $this->revokedCertificate($rclist, $serial, true)) !== false) {
                         if (!empty($date)) {
+                            // resolve relative dates like "+1 year" now. otherwise they'd be resolved every
+                            // time the CRL is encoded, so the revocationDate signCRL() signs could differ from
+                            // the one saveCRL() writes
+                            if (is_string($date)) {
+                                $date = new \DateTimeImmutable($date, new \DateTimeZone(@date_default_timezone_get()));
+                                $date = $date->format('D, d M Y H:i:s O');
+                            }
                             $rclist[$i]['revocationDate'] = $this->timeField($date);
                         }
 
@@ -4134,5 +4278,46 @@ class X509
     public static function setURLFetchCallback($callback)
     {
         self::$urlFetchCallback = $callback;
+    }
+
+    /**
+     * Sets how long to wait for a URL fetch to connect, in seconds
+     *
+     * Defaults to 5 seconds, or less when less of setURLFetchTimeout()'s time is left.
+     *
+     * @param int|float $timeout
+     */
+    public static function setURLFetchConnectTimeout($timeout)
+    {
+        self::$urlFetchConnectTimeout = $timeout;
+    }
+
+    /**
+     * Sets how long a URL fetch can take, in seconds
+     *
+     * Covers the whole request, from looking up the host to reading the response,
+     * and when a fetched issuer needs its own issuer fetched, that fetch only gets
+     * the time that's left. Host name lookups can't be cut short, though, so a
+     * slow DNS server can still make a fetch take longer. Defaults to 10 seconds.
+     * With INF there's no limit, apart from giving up on a server that sends
+     * nothing for an hour.
+     *
+     * @param int|float $timeout
+     */
+    public static function setURLFetchTimeout($timeout)
+    {
+        self::$urlFetchTimeout = $timeout;
+    }
+
+    /**
+     * Sets the largest response a URL fetch accepts, in bytes
+     *
+     * Covers the headers as well as the certificate. Defaults to 64 KB.
+     *
+     * @param int $size
+     */
+    public static function setURLFetchMaxSize($size)
+    {
+        self::$urlFetchMaxSize = $size;
     }
 }

@@ -81,6 +81,26 @@ class ToolService {
 		return $host;
 	}
 
+	/**
+	 * The same check, answering with the addresses that were looked at, for a
+	 * connection that is then held to them: a name can answer differently a
+	 * moment later.
+	 *
+	 * @return list<string>
+	 */
+	public function reachAt(string $host): array {
+		$host = $this->validateHost(trim($host, '[]'));
+		$addresses = $this->addressesOf($host);
+		if ($this->config->getAppValue('netbase', 'allow_self_targets', 'no') !== 'yes') {
+			foreach ($addresses as $ip) {
+				if (self::isSelfOrLinkLocal($ip)) {
+					throw new \InvalidArgumentException($this->l->t('NetBase does not connect to this server itself or to link-local addresses. An administrator can allow it in the NetBase settings.'));
+				}
+			}
+		}
+		return $addresses;
+	}
+
 	/** @return list<string> every address a host name resolves to (the literal itself for an IP) */
 	public function addressesOf(string $host): array {
 		if (filter_var($host, FILTER_VALIDATE_IP) !== false) {

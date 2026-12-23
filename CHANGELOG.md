@@ -2,6 +2,33 @@
 
 All notable changes to NetBase are documented here.
 
+## 0.9.26 — 2026-12-23
+
+Security fixes, and fixes for file transfer, mail and scanning. **Please update.**
+
+**Before you update:** a device's page now runs apart from Nextcloud. Pages built from frames (some older routers, switches and printers) stay empty until an administrator turns on **compatibility mode** for that device; the window says so and has the button. Turn it on only for a device you trust: its page can then act with the Nextcloud permissions of whoever opens it.
+
+### Security
+
+- Security fixes. phpseclib is now 3.0.60.
+
+### Changed
+
+- **Device windows.** A link to another device asks before it is opened. A page that tries to leave the window is brought back, and NetBase says so. Passwords, cookies and page data NetBase remembers for a device are dropped when it has not been opened for 90 days. A window ends as soon as the account is disabled or may no longer use the tool. A saved picture of a page no longer shows parts loaded from other sites.
+- **Turning on compatibility mode, and changing how Wake-on-LAN is sent (the method or the command),** ask for the administrator's password. Waking a device asks for nothing, as before.
+- **Opening a shell from a public address** always needs the code sent by e-mail.
+- **File transfer.** Renaming to a name that is already taken is refused. Replacing a file in Nextcloud needs room for the old and the new one together, and is refused before it starts if there is not enough.
+- **Terminal.** Several pasted lines wait for Enter, in shells that support it.
+- Forgetting a device, and closing an editor with unsaved changes, ask first. Choosing another mail account closes the open mailbox. A scan that has not moved for five minutes is ended.
+
+### Fixed
+
+- **A transfer that broke off, or did not fit on the disk, was shown as done.** What arrived is now compared with what was sent, and the file that was to be replaced is kept when the new one is not complete. Files that could not be read are counted when a folder is downloaded as a ZIP.
+- **Deleting, moving, replying, saving and changing owners could reach the wrong place** when another server, account or folder was chosen in the meantime. They now go to the one the list was read from.
+- **A stopped or broken-off scan left devices offline** that it had not looked at yet. They are online again, and one lost request no longer ends a scan.
+- **Device windows.** Scripts and stylesheets a device sends without a type, or as plain text, work (a Canon PRO-10 here). Links to an address that begins like the device's own (192.168.1.1 and 192.168.1.10) are told apart. Background pictures are shown. Servers whose addresses contain `/index.php/` work.
+- **Saving the list of named devices** says which ones could not be saved, and no longer overwrites what somebody else changed meanwhile.
+
 ## 0.9.25 — 2026-12-19
 
 An unnamed Buffalo access point is recognised as one.

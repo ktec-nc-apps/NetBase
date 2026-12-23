@@ -6,6 +6,7 @@ namespace OCA\NetBase\Service;
 
 use OCA\NetBase\Db\EndpointEntity;
 use OCP\Files\File;
+use OCP\Files\FileInfo;
 use OCP\Files\Folder;
 use OCP\Files\IRootFolder;
 use OCP\Files\NotFoundException;
@@ -206,7 +207,17 @@ class TransferService {
 				}
 				throw new \RuntimeException($this->l->t('SFTP sign-in was refused for %1$s@%2$s', [$user, $host]));
 			}
-			return ['kind' => 'sftp', 'handle' => $sftp, 'banner' => (string)$sftp->getServerIdentification(), 'system' => null];
+			return ['kind' => 'sftp', 'handle' => $sftp, 'banner' => (string)$sftp->getServerIdentification(), 'system' => null,
+				'again' => static function () use ($sftp, $user, $secret): bool {
+					// What had arrived of an answer stays in the object over a new
+					// sign-in, and would be read as the start of the next one.
+					\Closure::bind(function (): void {
+						if (property_exists($this, 'packet_buffer')) {
+							$this->packet_buffer = '';
+						}
+					}, $sftp, get_class($sftp))();
+					return (bool)@$sftp->login($user, $secret);
+				}];
 		}
 
 		if ($kind === 'scp') {
@@ -274,7 +285,7 @@ class TransferService {
 	 */
 	private function sweepTemps(): void {
 		$old = time() - self::STALE_TEMP;
-		foreach (['netbase-scp-', 'netbase-zip-'] as $prefix) {
+		foreach (['netbase-scp-', 'netbase-zip-', 'netbase-text-'] as $prefix) {
 			foreach ((array)@glob(sys_get_temp_dir() . '/' . $prefix . '*') as $file) {
 				if (is_file($file) && (int)@filemtime($file) < $old) {
 					@unlink($file);
@@ -548,7 +559,12 @@ class TransferService {
 				continue;
 			}
 			if (($op['output'] ?? 'copy') === 'overwrite') {
-				$node->putContent($r['bytes']);
+				try {
+					$this->putWhole($node, $r['bytes'], $data);
+				} catch (\RuntimeException $e) {
+					$errors[] = $this->l->said($e);
+					continue;
+				}
 				$saved = $path;
 			} else {
 				$parent = $node->getParent();
@@ -556,7 +572,14 @@ class TransferService {
 				if ($parent->nodeExists($copy)) {
 					$copy = $this->uniqueName($parent, $copy);
 				}
-				$parent->newFile($copy, $r['bytes']);
+				$made = $parent->newFile($copy);
+				try {
+					$this->putWhole($made, $r['bytes'], null);
+				} catch (\RuntimeException $e) {
+					$this->dropFile($made);
+					$errors[] = $this->l->said($e);
+					continue;
+				}
 				$saved = ltrim(($this->dirOf($path) === '' ? '' : $this->dirOf($path) . '/') . $copy, '/');
 			}
 			$done++;
@@ -665,9 +688,13 @@ class TransferService {
 		$count = 0;
 		$bytes = 0;
 		$truncated = false;
+		$unread = [];
 		$open = true;
 		try {
-			$this->addFolderToZip($session, $zip, $remotePath, '', 0, $count, $bytes, $truncated);
+			$this->addFolderToZip($session, $zip, $remotePath, '', 0, $count, $bytes, $truncated, $unread);
+			if ($count === 0 && $unread !== []) {
+				throw new \RuntimeException($this->l->t('Could not read %s', [$unread[0]]));
+			}
 			if ($count === 0) {
 				// An empty archive is a puzzle to receive. Say so instead.
 				throw new \RuntimeException($this->l->t('There is nothing to download in %s', [$remotePath]));
@@ -680,20 +707,8 @@ class TransferService {
 				throw new \RuntimeException('The ZIP file could not be finished');
 			}
 			$open = false;
-			$file = $folder->newFile($target);
-			$in = @fopen($tmp, 'rb');
-			$out = $file->fopen('w');
-			if (!is_resource($in) || !is_resource($out)) {
-				throw new \RuntimeException('Could not write the ZIP file into your Nextcloud files');
-			}
-			try {
-				stream_copy_to_stream($in, $out);
-			} finally {
-				fclose($in);
-				fclose($out);
-			}
 			$size = (int)@filesize($tmp);
-			$this->refreshSize($file);
+			$this->storeInNextcloud($folder, $target, $tmp, false);
 			$this->endpoints->touch($endpoint, 'Downloaded ' . $remotePath . ' as ZIP');
 			return [
 				'path' => $folder->getInternalPath() . '/' . $target,
@@ -702,6 +717,7 @@ class TransferService {
 				'files' => $count,
 				'seconds' => round(microtime(true) - $started, 3),
 				'truncated' => $truncated,
+				'unread' => count($unread),
 			];
 		} finally {
 			if ($open) {
@@ -715,10 +731,14 @@ class TransferService {
 	/**
 	 * One folder's worth of the archive, and then its folders in turn.
 	 *
+	 * What cannot be read is named in $unread, so that the answer can say the
+	 * archive is not the whole folder.
+	 *
 	 * @param array<string, mixed> $session
+	 * @param list<string> $unread
 	 */
 	private function addFolderToZip(array $session, \ZipArchive|\PharData $zip, string $remote, string $inside, int $depth,
-		int &$count, int &$bytes, bool &$truncated): void {
+		int &$count, int &$bytes, bool &$truncated, array &$unread): void {
 		if ($depth > self::ZIP_DEPTH || $truncated) {
 			$truncated = $truncated || $depth > self::ZIP_DEPTH;
 			return;
@@ -732,7 +752,7 @@ class TransferService {
 			$here = $inside === '' ? basename($remote) . '/' . $nm : $inside . '/' . $nm;
 			$there = $remote . '/' . $nm;
 			if (!empty($entry['directory'])) {
-				$this->addFolderToZip($session, $zip, $there, $here, $depth + 1, $count, $bytes, $truncated);
+				$this->addFolderToZip($session, $zip, $there, $here, $depth + 1, $count, $bytes, $truncated, $unread);
 				continue;
 			}
 			if ($count >= self::ZIP_FILES || $bytes >= self::ZIP_BYTES) {
@@ -741,6 +761,7 @@ class TransferService {
 			}
 			$data = $this->readWholeFile($session, $there);
 			if ($data === null) {
+				$unread[] = $there;
 				continue;
 			}
 			$zip->addFromString($here, $data);
@@ -762,10 +783,13 @@ class TransferService {
 				fclose($tmp);
 				return null;
 			}
+			// php://temp moves to a file on disk when it grows; a full disk there
+			// must not pass for the end of the file.
+			$got = (int)ftell($tmp);
 			rewind($tmp);
 			$out = stream_get_contents($tmp);
 			fclose($tmp);
-			return $out === false ? null : $out;
+			return $out === false || strlen($out) !== $got ? null : $out;
 		}
 		$handle = $session['handle'];
 		$data = @$handle->get($path);
@@ -786,13 +810,21 @@ class TransferService {
 		try {
 			$file = $folder->newFile($target);
 			$written = 0;
+			$expected = null;
 			$handle = $file->fopen('w');
 			if (!is_resource($handle)) {
 				throw new \RuntimeException('Could not open the destination file in Nextcloud');
 			}
 			try {
 				if ($session['kind'] === 'ftp') {
-					if (!@ftp_fget($session['handle'], $handle, $remotePath, FTP_BINARY)) {
+					$expected = $this->remoteSize($session, $remotePath);
+					$passed = ByteCount::on($handle);
+					$ok = @ftp_fget($session['handle'], $handle, $remotePath, FTP_BINARY);
+					$passed->off();
+					if ((int)ftell($handle) < $passed->bytes) {
+						throw $this->notAllSaved($target);
+					}
+					if (!$ok) {
 						throw new \RuntimeException($this->l->t('The server refused to send %s', [$remotePath]));
 					}
 				} else {
@@ -804,19 +836,24 @@ class TransferService {
 					}
 					// Chunked, because phpseclib 2 returns the whole file as a
 					// string when no local file is given.
-					for ($offset = 0; $offset < $size; $offset += self::CHUNK) {
+					$expected = (int)$size;
+					for ($offset = 0; $offset < $size; $offset += strlen($chunk)) {
 						$chunk = @$sftp->get($remotePath, false, $offset, min(self::CHUNK, $size - $offset));
-						if ($chunk === false) {
+						if (!is_string($chunk) || $chunk === '') {
 							throw new \RuntimeException($this->l->t('The transfer stopped at %d bytes', [$offset]));
 						}
-						fwrite($handle, $chunk);
+						$this->writeAll($handle, $chunk, $target);
 					}
 				}
 				$written = (int)ftell($handle);
 			} finally {
 				fclose($handle);
 			}
+			if ($expected !== null && $written < $expected) {
+				throw $this->cameShort($written, $expected);
+			}
 			$this->refreshSize($file);
+			$this->checkSaved($file, $written);
 			$this->endpoints->touch($endpoint, 'Downloaded ' . $name);
 			return [
 				'ok' => true, 'name' => $target, 'path' => $folder->getInternalPath() . '/' . $target,
@@ -883,6 +920,7 @@ class TransferService {
 			} finally {
 				fclose($handle);
 			}
+			$this->checkSent($session, $remotePath, $sent, $node);
 			$this->endpoints->touch($endpoint, 'Uploaded ' . $node->getName());
 			return ['ok' => true, 'remote' => $remotePath, 'bytes' => $sent, 'seconds' => round(microtime(true) - $started, 3)];
 		} finally {
@@ -1013,7 +1051,12 @@ class TransferService {
 		}
 		$folder = $this->userFolder($userId, (string)($job['target'] ?? 'NetBase'));
 		$name = basename($remote);
-		$entry = $this->entryOf($session, $remote);
+		try {
+			$entry = $this->entryOf($session, $remote);
+		} catch (\RuntimeException) {
+			// A file may be fetched from a folder that may not be listed.
+			$entry = null;
+		}
 		$total = $this->remoteSize($session, $remote) ?? (int)($entry['size'] ?? 0);
 		$remoteTime = isset($entry['modified']) ? (int)$entry['modified'] : null;
 		$target = str_replace(['/', "\0"], '_', $name) ?: 'download';
@@ -1059,6 +1102,11 @@ class TransferService {
 				$how = 'write';
 			}
 		}
+		// Looked at before a byte is asked for: a file that will not fit is
+		// better refused now than after it has crossed the network.
+		if ($how === 'write' && $existing instanceof File) {
+			$this->checkRoomFor($existing, $total);
+		}
 		$part = null;
 		if ($how === 'write') {
 			// Not ".part": Nextcloud treats a name ending so as its own upload in
@@ -1072,17 +1120,25 @@ class TransferService {
 			$out = $file->fopen('w');
 		}
 		if (!is_resource($out)) {
+			if ($how !== 'append') {
+				$this->dropFile($file);
+			}
 			throw new \RuntimeException('Could not open the destination file in Nextcloud');
 		}
 		$done = $offset;
 		$finished = false;
+		$passed = null;
 		try {
 			if ($session['kind'] === 'ftp') {
 				// The non-blocking form hands back control between chunks, which
 				// is the only place FTP will let anything be counted.
+				// The extension does not say when the disk takes only part of
+				// what it writes, so what goes in is counted, and compared below
+				// with what is there.
+				$passed = ByteCount::on($out);
 				$state = @ftp_nb_fget($session['handle'], $out, $remote, FTP_BINARY, $offset);
 				while ($state === FTP_MOREDATA) {
-					$done = $offset + (int)ftell($out);
+					$done = $offset + $passed->bytes;
 					self::throttle($limit, $done - $offset, $started);
 					if (!$tick($done)) {
 						throw new \RuntimeException('The transfer was stopped');
@@ -1092,7 +1148,11 @@ class TransferService {
 				if ($state !== FTP_FINISHED) {
 					throw new \RuntimeException($this->l->t('The server refused to send %s', [$remote]));
 				}
-				$done = $offset + (int)ftell($out);
+				$done = $offset + $passed->bytes;
+				$expected = $this->remoteSize($session, $remote);
+				if ($expected !== null && $done < $expected) {
+					throw $this->cameShort($done, $expected);
+				}
 			} else {
 				$handle = $session['handle'];
 				if ($total <= 0 && $entry === null) {
@@ -1105,12 +1165,12 @@ class TransferService {
 				if (method_exists($handle, 'setProgress')) {
 					$handle->setProgress($tick);
 				}
-				for ($at = $offset; $at < $total; $at += self::CHUNK) {
+				for ($at = $offset; $at < $total; $at += strlen($chunk)) {
 					$chunk = @$handle->get($remote, false, $at, min(self::CHUNK, $total - $at));
-					if ($chunk === false) {
+					if (!is_string($chunk) || $chunk === '') {
 						throw new \RuntimeException($this->l->t('The transfer stopped at %d bytes', [$at]));
 					}
-					fwrite($out, $chunk);
+					$this->writeAll($out, $chunk, $target);
 					$done = $at + strlen($chunk);
 					self::throttle($limit, $done - $offset, $started);
 					if (!$tick($done)) {
@@ -1118,6 +1178,10 @@ class TransferService {
 					}
 				}
 			}
+			$passed?->off();
+			fclose($out);
+			$this->refreshSize($file);
+			$this->checkSaved($file, $done, $target);
 			$finished = true;
 		} finally {
 			// Stop closes the browser's end of the stream. The request ignores the
@@ -1125,29 +1189,19 @@ class TransferService {
 			// finally closes the handle (and Nextcloud's lock on the file) and removes
 			// the half-written file. With ignore_user_abort(false) PHP was killed
 			// mid-write and not even a finally ran (review A1).
-			fclose($out);
+			if (is_resource($out)) {
+				fclose($out);
+			}
 			if (!$finished && $how !== 'append') {
-				try {
-					$folder->get($part ?? $target)->delete();
-				} catch (\Throwable) {
-					// A half-written file is worse than none; if it cannot go,
-					// say nothing more about it than the failure itself.
-				}
+				// A half-written file is worse than none.
+				$this->dropFile($file);
 			}
 		}
 		if ($part !== null && $existing instanceof File) {
-			$in = $file->fopen('r');
-			$into = $existing->fopen('w');
-			if (!is_resource($in) || !is_resource($into)) {
-				throw new \RuntimeException('Could not write into your Nextcloud files');
-			}
-			stream_copy_to_stream($in, $into);
-			fclose($in);
-			fclose($into);
-			$file->delete();
+			$this->replaceContents($folder, $existing, $file, $done);
+			$this->dropFile($file);
 			$file = $existing;
 		}
-		$this->refreshSize($file);
 		if (!empty($job['keepTime']) && $remoteTime !== null) {
 			try {
 				$file->touch($remoteTime);
@@ -1278,6 +1332,7 @@ class TransferService {
 		} finally {
 			fclose($in);
 		}
+		$this->checkSent($session, $remote, $sent, $node);
 		if (!empty($job['keepTime'])) {
 			$this->setRemoteTime($session, $remote, (int)$node->getMTime());
 		}
@@ -1428,21 +1483,11 @@ class TransferService {
 		$session = $this->open($endpoint, $sudoPassword, $prefer);
 		$started = microtime(true);
 		try {
-			if ($session['kind'] === 'ftp') {
-				$tmp = fopen('php://temp', 'w+b');
-				if (!is_resource($tmp)) {
-					throw new \RuntimeException('No temporary buffer could be made on this server');
-				}
-				fwrite($tmp, $text);
-				rewind($tmp);
-				$ok = @ftp_fput($session['handle'], $path, $tmp, FTP_BINARY);
-				fclose($tmp);
-				if (!$ok) {
-					throw new \RuntimeException($this->l->t('The server refused: %1$s %2$s', ['save', $path]));
-				}
-			} elseif (!@$session['handle']->put($path, $text)) {
-				throw new \RuntimeException($this->l->t('The server refused: %1$s %2$s', ['save', $path]));
-			}
+			// What is there now, so that a save the server cannot finish does not
+			// leave the file cut short. A file that is not there has nothing to keep.
+			$size = $this->remoteSize($session, $path);
+			$before = $size !== null && $size > self::TEXT_BYTES * 2 ? null : $this->readWholeFile($session, $path);
+			$this->writeBytes($session, $path, $text, $before);
 			$this->endpoints->touch($endpoint, 'Saved ' . basename($path));
 			return ['ok' => true, 'path' => $path, 'bytes' => strlen($text), 'seconds' => round(microtime(true) - $started, 3)];
 		} finally {
@@ -1595,6 +1640,7 @@ class TransferService {
 			} finally {
 				fclose($in);
 			}
+			$this->checkSent($session, $target, $sent, $child);
 			if (!empty($job['keepTime'])) {
 				$this->setRemoteTime($session, $target, (int)$child->getMTime());
 			}
@@ -1613,9 +1659,18 @@ class TransferService {
 			throw new \InvalidArgumentException('Refusing to act on the root directory');
 		}
 		$session = $this->open($endpoint, $sudoPassword, $prefer);
+		$this->listed = [];
 		try {
 			$ftp = $session['kind'] === 'ftp';
 			$handle = $session['handle'];
+			// FTP and mv both replace a file that has the new name already, and
+			// say nothing about it.
+			if ($action === 'rename') {
+				$to = $this->cleanPath($extra);
+				if ($to !== $path && $this->entryOf($session, $to) !== null) {
+					throw new \RuntimeException($this->l->t('%s is already there.', [basename($to)]));
+				}
+			}
 			$ok = match ($action) {
 				'mkdir' => $ftp ? @ftp_mkdir($handle, $path) !== false : @$handle->mkdir($path),
 				// A folder goes with everything under it. Plain rmdir only ever
@@ -1973,16 +2028,14 @@ class TransferService {
 				}
 				$emit(['stage' => 'progress', 'name' => basename($src), 'done' => $done, 'total' => count($plan)]);
 				if ($action === 'move') {
-					if ($there !== null && !$this->removeRemoteFile($session, $target)) {
-						throw new \RuntimeException($this->l->t('The server refused: %1$s %2$s', ['delete', $target]));
-					}
-					if (!$this->renameRemote($session, $src, $target)) {
-						throw new \RuntimeException($this->l->t('The server refused: %1$s %2$s', ['move', $src]));
-					}
+					$left = $this->putInPlace($session, $src, $target, $there !== null, 'move');
 				} else {
-					$this->copyRemote($session, $sh, $src, $target, $isDir, $there !== null, $emit);
+					$left = $this->copyRemote($session, $sh, $src, $target, $isDir, $there, $emit);
 				}
 				$done++;
+				if ($left !== '') {
+					$errors[] = $left;
+				}
 			} catch (\RuntimeException $e) {
 				$errors[] = $this->l->said($e);
 			}
@@ -1991,7 +2044,20 @@ class TransferService {
 		return ['done' => $done, 'skipped' => $skipped, 'errors' => $errors];
 	}
 
-	private function copyRemote(array $session, ?\Closure $sh, string $src, string $target, bool $isDir, bool $merge, callable $emit): void {
+	/** @return string what was left behind, in words, or '' */
+	private function copyRemote(array $session, ?\Closure $sh, string $src, string $target, bool $isDir, ?array $there, callable $emit): string {
+		$merge = $there !== null;
+		if ($sh !== null && !$isDir && $merge && empty($there['link'])) {
+			// Over a file that is there: copied beside it first, so that a copy
+			// that fails half-way leaves the old file as it was.
+			$part = $this->nameBeside($target, 'tmp');
+			[$ok, $out] = $this->longRun($session, $sh, 'cp -a -f -- ' . escapeshellarg($src) . ' ' . escapeshellarg($part), $emit, basename($src));
+			if (!$ok) {
+				$this->removeRemoteFile($session, $part);
+				throw new \RuntimeException($out !== '' ? $out : $this->l->t('The server refused: %1$s %2$s', ['copy', $src]));
+			}
+			return $this->finishPart($session, $part, $target, true);
+		}
 		if ($sh !== null) {
 			// Into an existing folder of the same name, the contents are merged —
 			// what every file manager does — rather than nesting a second copy inside it.
@@ -2000,31 +2066,33 @@ class TransferService {
 			if (!$ok) {
 				throw new \RuntimeException($out !== '' ? $out : $this->l->t('The server refused: %1$s %2$s', ['copy', $src]));
 			}
-			return;
+			return '';
 		}
 		if (!$isDir) {
-			$this->copyThroughHere($session, $src, $target);
-			return;
+			return $this->copyThroughHere($session, $src, $target, $there);
 		}
 		$count = 0;
-		$this->copyFolderThroughHere($session, $src, $target, 0, $count, $emit);
+		$left = '';
+		$this->copyFolderThroughHere($session, $src, $target, 0, $count, $emit, $left);
+		return $left;
 	}
 
-	private function copyThroughHere(array $session, string $src, string $target): void {
+	private function copyThroughHere(array $session, string $src, string $target, ?array $there): string {
 		$tmp = tempnam(sys_get_temp_dir(), 'netbase-scp-');
 		if ($tmp === false) {
 			throw new \RuntimeException('No temporary file could be made on this server');
 		}
 		try {
-			if (!$this->fetchTo($session, $src, $tmp) || !$this->sendFrom($session, $tmp, $target)) {
+			if (!$this->fetchTo($session, $src, $tmp)) {
 				throw new \RuntimeException($this->l->t('The server refused: %1$s %2$s', ['copy', $src]));
 			}
+			return $this->sendOver($session, $tmp, $target, $there);
 		} finally {
 			@unlink($tmp);
 		}
 	}
 
-	private function copyFolderThroughHere(array $session, string $src, string $target, int $depth, int &$count, callable $emit): void {
+	private function copyFolderThroughHere(array $session, string $src, string $target, int $depth, int &$count, callable $emit, string &$left): void {
 		if ($depth > self::ZIP_DEPTH) {
 			throw new \RuntimeException($this->l->t('%s is nested too deeply to copy.', [$src]));
 		}
@@ -2037,10 +2105,14 @@ class TransferService {
 				continue;
 			}
 			if (!empty($e['directory'])) {
-				$this->copyFolderThroughHere($session, $src . '/' . $name, $target . '/' . $name, $depth + 1, $count, $emit);
+				$this->copyFolderThroughHere($session, $src . '/' . $name, $target . '/' . $name, $depth + 1, $count, $emit, $left);
 				continue;
 			}
-			$this->copyThroughHere($session, $src . '/' . $name, $target . '/' . $name);
+			$there = $this->entryOf($session, $target . '/' . $name);
+			if ($there !== null && !empty($there['directory'])) {
+				throw new \RuntimeException($this->l->t('%s: a file and a folder cannot replace each other.', [$name]));
+			}
+			$left = $this->copyThroughHere($session, $src . '/' . $name, $target . '/' . $name, $there) ?: $left;
 			$count++;
 			$emit(['stage' => 'progress', 'name' => $name, 'files' => $count]);
 		}
@@ -2091,6 +2163,7 @@ class TransferService {
 		$folder = null;
 		$target = '';
 		$overwrite = false;
+		$replace = false;
 		if ($where === 'nextcloud') {
 			$folder = $this->userFolder($userId, (string)($op['dest'] ?? 'NetBase'));
 			if ($folder->nodeExists($name)) {
@@ -2118,9 +2191,8 @@ class TransferService {
 				}
 				if ($onExists === 'rename' || !empty($there['directory'])) {
 					$target = $this->uniqueRemote($session, $this->dirOf($target), $name);
-				} elseif (!$this->removeRemoteFile($session, $target)) {
-					// zip adds to an archive that is already there instead of replacing it.
-					throw new \RuntimeException($this->l->t('The server refused: %1$s %2$s', ['delete', $target]));
+				} else {
+					$replace = true;
 				}
 			}
 		}
@@ -2133,11 +2205,17 @@ class TransferService {
 			$dir = $parent === '' ? '.' : ($parent[0] === '-' ? './' . $parent : $parent);
 			$make = static fn (string $out): string => 'o=' . escapeshellarg($out) . '; case "$o" in /*) ;; *) o="$PWD/$o" ;; esac; cd ' . escapeshellarg($dir) . ' && ' . $command;
 			if ($where === 'server') {
-				[$ok, $out] = $this->longRun($session, $sh, $make($target), $emit, basename($target));
+				// Made beside its place and moved there when it is whole: zip adds
+				// to an archive that is already there instead of replacing it, and
+				// one that fails half-way must not cost the archive before it.
+				$part = $this->nameBeside($target, 'tmp', $ext);
+				[$ok, $out] = $this->longRun($session, $sh, $make($part), $emit, basename($target));
 				if (!$ok) {
+					$this->removeRemoteFile($session, $part);
 					throw new \RuntimeException($out !== '' ? $out : $this->l->t('The server refused: %1$s %2$s', ['compress', $target]));
 				}
-				return ['done' => 1, 'skipped' => 0, 'errors' => [], 'where' => 'server', 'path' => $target, 'name' => basename($target)];
+				$left = $this->finishPart($session, $part, $target, $replace);
+				return ['done' => 1, 'skipped' => 0, 'errors' => $left === '' ? [] : [$left], 'where' => 'server', 'path' => $target, 'name' => basename($target)];
 			}
 			$stage = $this->remoteStage($session);
 			try {
@@ -2171,10 +2249,8 @@ class TransferService {
 		try {
 			$built = $this->buildHere($session, $paths, $format, $work);
 			if ($where === 'server') {
-				if (!$this->sendFrom($session, $built, $target)) {
-					throw new \RuntimeException($this->l->t('The server refused the upload'));
-				}
-				return ['done' => 1, 'skipped' => 0, 'errors' => [], 'where' => 'server', 'path' => $target, 'name' => basename($target)];
+				$left = $this->sendOver($session, $built, $target, $replace ? $there : null);
+				return ['done' => 1, 'skipped' => 0, 'errors' => $left === '' ? [] : [$left], 'where' => 'server', 'path' => $target, 'name' => basename($target)];
 			}
 			$this->storeInNextcloud($folder, $name, $built, $overwrite);
 			return ['done' => 1, 'skipped' => 0, 'errors' => [], 'where' => 'nextcloud', 'path' => $folder->getPath() . '/' . $name, 'name' => $name];
@@ -2205,10 +2281,14 @@ class TransferService {
 		$count = 0;
 		$bytes = 0;
 		$truncated = false;
+		$unread = [];
 		foreach ($paths as $p) {
 			$entry = $this->entryOf($session, $p);
 			if ($entry !== null && !empty($entry['directory'])) {
-				$this->addFolderToZip($session, $box, $p, '', 0, $count, $bytes, $truncated);
+				$this->addFolderToZip($session, $box, $p, '', 0, $count, $bytes, $truncated, $unread);
+				if ($unread !== []) {
+					throw new \RuntimeException($this->l->t('Could not read %s', [$unread[0]]));
+				}
 			} else {
 				$data = $this->readWholeFile($session, $p);
 				if ($data === null) {
@@ -2308,18 +2388,28 @@ class TransferService {
 					$target = $this->uniqueRemote($session, $destDir, $stem);
 				}
 			}
-			$command = $tools === null ? null : ArchiveFormats::openCommand($format, $archive, $target, $tools);
+			$there = $target === $this->joinRemote($destDir, $stem) ? $there : null;
+			// Opened beside its place: a damaged archive must not empty the file
+			// it was meant to replace.
+			$part = $this->nameBeside($target, 'tmp');
+			$command = $tools === null ? null : ArchiveFormats::openCommand($format, $archive, $part, $tools);
 			if ($sh !== null && $command !== null) {
 				[$ok, $out] = $this->longRun($session, $sh, $command, $emit, $name);
 				if (!$ok) {
+					$this->removeRemoteFile($session, $part);
 					throw new \RuntimeException($out !== '' ? $out : $this->l->t('The server refused: %1$s %2$s', ['extract', $name]));
 				}
-				return ['done' => 1, 'skipped' => 0, 'errors' => [], 'path' => $target, 'name' => basename($target)];
+				if ($there !== null) {
+					$this->likeBefore($session, $target, $part, $there);
+				}
+				$left = $this->finishPart($session, $part, $target, $there !== null);
+				return ['done' => 1, 'skipped' => 0, 'errors' => $left === '' ? [] : [$left], 'path' => $target, 'name' => basename($target)];
 			}
 			if (!in_array($format, ArchiveFormats::phpCan()['open'], true)) {
 				throw new \RuntimeException($this->l->t('%s files cannot be opened on this server: the tools for it are not there, and NetBase cannot open them itself.', [$spec['ext']]));
 			}
 			$work = $this->scratchDir();
+			$left = '';
 			try {
 				$packed = $work . '/in' . $spec['ext'];
 				if (!$this->fetchTo($session, $archive, $packed)) {
@@ -2329,13 +2419,11 @@ class TransferService {
 				if (!@copy(($format === 'gz' ? 'compress.zlib://' : 'compress.bzip2://') . $packed, $plain)) {
 					throw new \RuntimeException($this->l->t('%s could not be opened: it is damaged, or not what its name says.', [$name]));
 				}
-				if (!$this->sendFrom($session, $plain, $target)) {
-					throw new \RuntimeException($this->l->t('The server refused the upload'));
-				}
+				$left = $this->sendOver($session, $plain, $target, $there);
 			} finally {
 				$this->dropScratch($work);
 			}
-			return ['done' => 1, 'skipped' => 0, 'errors' => [], 'path' => $target, 'name' => basename($target)];
+			return ['done' => 1, 'skipped' => 0, 'errors' => $left === '' ? [] : [$left], 'path' => $target, 'name' => basename($target)];
 		}
 
 		$folder = $destDir;
@@ -2394,8 +2482,9 @@ class TransferService {
 			}
 			$sent = 0;
 			$skipped = 0;
-			$this->sendTree($session, $work . '/x', $folder, $into === 'folder' || $onExists === 'overwrite', $sent, $skipped);
-			return ['done' => $sent, 'skipped' => $skipped, 'errors' => [], 'path' => $folder, 'name' => basename($folder)];
+			$left = '';
+			$this->sendTree($session, $work . '/x', $folder, $into === 'folder' || $onExists === 'overwrite', $sent, $skipped, $left);
+			return ['done' => $sent, 'skipped' => $skipped, 'errors' => $left === '' ? [] : [$left], 'path' => $folder, 'name' => basename($folder)];
 		} finally {
 			$this->dropScratch($work);
 		}
@@ -2445,9 +2534,12 @@ class TransferService {
 					if (!is_resource($in) || !is_resource($out)) {
 						throw new \RuntimeException('Could not open part of the archive');
 					}
-					stream_copy_to_stream($in, $out);
+					$copied = stream_copy_to_stream($in, $out);
 					fclose($in);
 					fclose($out);
+					if ($copied !== (int)($stat['size'] ?? 0)) {
+						throw new \RuntimeException($this->l->t('%s could not be saved completely. There may not be enough free space.', [$rel]));
+					}
 				}
 			} finally {
 				$zip->close();
@@ -2587,7 +2679,7 @@ class TransferService {
 	}
 
 	/** A local folder's files up to the far end, keeping or replacing what is there. */
-	private function sendTree(array $session, string $local, string $remote, bool $replace, int &$sent, int &$skipped): void {
+	private function sendTree(array $session, string $local, string $remote, bool $replace, int &$sent, int &$skipped, string &$left): void {
 		foreach (scandir($local) ?: [] as $nm) {
 			if ($nm === '.' || $nm === '..') {
 				continue;
@@ -2599,16 +2691,14 @@ class TransferService {
 				if ($existing === null && !$this->makeRemoteDir($session, $there)) {
 					throw new \RuntimeException($this->l->t('The server refused: %1$s %2$s', ['mkdir', $there]));
 				}
-				$this->sendTree($session, $here, $there, $replace, $sent, $skipped);
+				$this->sendTree($session, $here, $there, $replace, $sent, $skipped, $left);
 				continue;
 			}
 			if ($existing !== null && (!$replace || !empty($existing['directory']))) {
 				$skipped++;
 				continue;
 			}
-			if (!$this->sendFrom($session, $here, $there)) {
-				throw new \RuntimeException($this->l->t('The server refused the upload'));
-			}
+			$left = $this->sendOver($session, $here, $there, $existing) ?: $left;
 			$sent++;
 		}
 	}
@@ -2699,16 +2789,11 @@ class TransferService {
 					$target = $this->uniqueRemote($session, $this->dirOf($p), basename($target));
 				}
 			}
-			$tmp = tempnam(sys_get_temp_dir(), 'netbase-text-');
 			try {
-				if ($tmp === false || file_put_contents($tmp, $r['bytes']) === false || !$this->sendFrom($session, $tmp, $target)) {
-					$errors[] = $this->l->t('The server refused: %1$s %2$s', ['write', $target]);
-					continue;
-				}
-			} finally {
-				if ($tmp !== false) {
-					@unlink($tmp);
-				}
+				$this->writeBytes($session, $target, $r['bytes'], $target === $p ? $data : null);
+			} catch (\RuntimeException $e) {
+				$errors[] = $this->l->said($e);
+				continue;
 			}
 			$done++;
 			$results[] = ['path' => $p, 'saved' => $target, 'from' => $r['from'], 'to' => $r['to'], 'newline' => $r['newline'], 'bom' => $r['bom'], 'replaced' => $r['lost']];
@@ -3219,21 +3304,62 @@ class TransferService {
 	/** A whole remote file into a file on this server. */
 	private function fetchTo(array $session, string $remote, string $local, bool $asSelf = false): bool {
 		$h = $session['handle'];
-		return match ($session['kind']) {
-			'ftp' => @ftp_get($h, $local, $remote, FTP_BINARY),
-			'scp' => $h->fetchTo($remote, $local, $asSelf),
-			default => @$h->get($remote, $local) !== false,
-		};
+		$ok = false;
+		try {
+			$ok = match ($session['kind']) {
+				'ftp' => @ftp_get($h, $local, $remote, FTP_BINARY),
+				'scp' => $h->fetchTo($remote, $local, $asSelf),
+				default => @$h->get($remote, $local) !== false,
+			};
+		} finally {
+			if (!$ok) {
+				$this->mend($session);
+			}
+		}
+		if (!$ok) {
+			return false;
+		}
+		clearstatcache(true, $local);
+		$got = (int)@filesize($local);
+		$expected = $this->remoteSize($session, $remote);
+		if ($expected !== null && $got < $expected) {
+			throw $this->cameShort($got, $expected);
+		}
+		return true;
 	}
 
 	/** A file on this server out to the far end. */
 	private function sendFrom(array $session, string $local, string $remote): bool {
 		$h = $session['handle'];
-		return match ($session['kind']) {
-			'ftp' => @ftp_put($h, $remote, $local, FTP_BINARY),
-			'scp' => $h->sendFile($local, $remote),
-			default => (bool)@$h->put($remote, $local, constant(get_class($h) . '::SOURCE_LOCAL_FILE')),
-		};
+		$ok = false;
+		try {
+			return $ok = match ($session['kind']) {
+				'ftp' => @ftp_put($h, $remote, $local, FTP_BINARY),
+				'scp' => $h->sendFile($local, $remote),
+				default => (bool)@$h->put($remote, $local, constant(get_class($h) . '::SOURCE_LOCAL_FILE')),
+			};
+		} finally {
+			if (!$ok) {
+				$this->mend($session);
+			}
+		}
+	}
+
+	/**
+	 * Sign in again after a transfer over SFTP that failed.
+	 *
+	 * Blocks are sent several at a time, and phpseclib stops reading at the
+	 * first refusal. The answers to the rest are still on their way, and would be
+	 * taken for the answers to whatever is asked next: a delete that never
+	 * happened would be reported as done, and what follows a failure here is
+	 * deleting the half-sent file and going on with the next.
+	 */
+	private function mend(array $session): void {
+		if ($session['kind'] !== 'sftp' || !isset($session['again'])) {
+			return;
+		}
+		$this->quietly(fn () => $session['handle']->disconnect());
+		$this->quietly($session['again']);
 	}
 
 	private function removeRemoteFile(array $session, string $path): bool {
@@ -3248,43 +3374,464 @@ class TransferService {
 		return $session['kind'] === 'ftp' ? @ftp_mkdir($session['handle'], $path) !== false : (bool)@$session['handle']->mkdir($path);
 	}
 
-	/** Put a finished file into the reader's Nextcloud folder. */
-	private function storeInNextcloud(Folder $folder, string $name, string $local, bool $overwrite): void {
-		$file = $overwrite && $folder->nodeExists($name) ? $folder->get($name) : $folder->newFile($name);
-		if (!$file instanceof File) {
-			throw new \RuntimeException('Could not write into your Nextcloud files');
+	// ---- nothing is called done before all of it is there
+
+	/** Every byte of a chunk into a file, or an error: a full disk takes part of it and says nothing. */
+	private function writeAll($out, string $data, string $name): void {
+		$length = strlen($data);
+		for ($at = 0; $at < $length; $at += $n) {
+			$n = @fwrite($out, $at === 0 ? $data : substr($data, $at));
+			if ($n === false || $n === 0) {
+				throw $this->notAllSaved($name);
+			}
 		}
-		$in = @fopen($local, 'rb');
-		$out = $file->fopen('w');
+	}
+
+	private function notAllSaved(string $name): \RuntimeException {
+		return new \RuntimeException($this->l->t('%s could not be saved completely. There may not be enough free space.', [$name]));
+	}
+
+	private function cameShort(int $got, int $expected): \RuntimeException {
+		return new \RuntimeException($this->l->t('Only %1$s of %2$s bytes arrived. The transfer is not complete.', [(string)$got, (string)$expected]));
+	}
+
+	/**
+	 * Refuse a saved file that is not as large as what was written into it.
+	 *
+	 * The storage is asked for the size; where it gives another or none, the
+	 * file is read back and counted, so that a storage whose sizes lag behind
+	 * does not turn a good transfer into a failed one.
+	 */
+	private function checkSaved(File $file, int $expected, string $name = ''): void {
+		clearstatcache();
+		try {
+			if ($file->getStorage()->filesize($file->getInternalPath()) === $expected) {
+				return;
+			}
+		} catch (\Throwable) {
+			// counted below
+		}
+		$count = 0;
+		$in = $file->fopen('r');
+		if (is_resource($in)) {
+			while (!feof($in)) {
+				$chunk = fread($in, 262144);
+				if ($chunk === false || $chunk === '') {
+					break;
+				}
+				$count += strlen($chunk);
+			}
+			fclose($in);
+		}
+		if ($count !== $expected) {
+			throw $this->notAllSaved($name !== '' ? $name : $file->getName());
+		}
+	}
+
+	/** Refuse to call a file sent when the far end holds less of it, or when the source ended early. */
+	private function checkSent(array $session, string $remote, int $sent, File $source): void {
+		try {
+			clearstatcache();
+			$whole = $source->getStorage()->filesize($source->getInternalPath());
+		} catch (\Throwable) {
+			$whole = false;
+		}
+		if (is_int($whole) && $sent < $whole) {
+			throw $this->cameShort($sent, $whole);
+		}
+		$arrived = $this->remoteSize($session, $remote);
+		if ($arrived !== null && $arrived < $sent) {
+			throw $this->cameShort($arrived, $sent);
+		}
+	}
+
+	/** Free space where this file is kept, or null where the storage cannot say. */
+	private function roomFor(File $file): ?int {
+		try {
+			$free = $file->getStorage()->free_space($file->getInternalPath());
+		} catch (\Throwable) {
+			return null;
+		}
+		if ($free === FileInfo::SPACE_UNLIMITED) {
+			return PHP_INT_MAX;
+		}
+		return (is_int($free) || is_float($free)) && $free >= 0 ? (int)min($free, PHP_INT_MAX) : null;
+	}
+
+	private function noRoom(string $name): \RuntimeException {
+		return new \RuntimeException($this->l->t('There is not enough free space to replace %s safely. The file that was there is unchanged.', [$name]));
+	}
+
+	/** The new version is kept beside the old one until it is whole, so for a moment there are two of it. */
+	private function checkRoomFor(File $existing, int $size): void {
+		$free = $this->roomFor($existing);
+		if ($free !== null && $size > 0 && $free < $size * 2) {
+			throw $this->noRoom($existing->getName());
+		}
+	}
+
+	private function dropFile(File $file): void {
+		try {
+			$file->delete();
+		} catch (\Throwable) {
+			// If it cannot go, there is nothing to add to the failure itself.
+		}
+	}
+
+	/** A finished file's bytes into another file, counted. */
+	private function pourInto(File $into, File|string $from, int $size): void {
+		$in = is_string($from) ? @fopen($from, 'rb') : $from->fopen('r');
+		$out = is_resource($in) ? $into->fopen('w') : false;
 		if (!is_resource($in) || !is_resource($out)) {
+			if (is_resource($in)) {
+				fclose($in);
+			}
 			throw new \RuntimeException('Could not write into your Nextcloud files');
 		}
 		try {
-			stream_copy_to_stream($in, $out);
+			$copied = 0;
+			while (!feof($in)) {
+				$chunk = fread($in, 262144);
+				if ($chunk === false || $chunk === '') {
+					break;
+				}
+				$this->writeAll($out, $chunk, $into->getName());
+				$copied += strlen($chunk);
+			}
 		} finally {
 			fclose($in);
 			fclose($out);
+			$this->refreshSize($into);
 		}
-		$this->refreshSize($file);
+		if ($copied !== $size) {
+			throw $this->notAllSaved($into->getName());
+		}
+		$this->checkSaved($into, $size);
 	}
 
-	/** The entry at a path, from its folder's listing (read once per request). */
+	/**
+	 * Give an existing file new contents, which are complete in $from.
+	 *
+	 * Copied in rather than renamed over, which keeps the file's id, its shares
+	 * and its versions. Opening it for that empties it, so it is not opened
+	 * unless there is room; and where the storage cannot say how much room there
+	 * is, the old contents are set aside first and put back if this fails.
+	 */
+	private function replaceContents(Folder $folder, File $existing, File|string $from, int $size): void {
+		$name = $existing->getName();
+		$free = $this->roomFor($existing);
+		if ($free !== null && $free < $size) {
+			if ($from instanceof File) {
+				$this->dropFile($from);
+			}
+			throw $this->noRoom($name);
+		}
+		$aside = null;
+		if ($free === null) {
+			$old = (int)$existing->getSize();
+			$aside = $folder->newFile($this->uniqueName($folder, $name . '.netbase-old'));
+			try {
+				$this->pourInto($aside, $existing, $old);
+			} catch (\Throwable $e) {
+				$this->dropFile($aside);
+				if ($from instanceof File) {
+					$this->dropFile($from);
+				}
+				throw $this->noRoom($name);
+			}
+		}
+		try {
+			$this->pourInto($existing, $from, $size);
+		} catch (\Throwable $e) {
+			if ($aside !== null) {
+				try {
+					$this->pourInto($existing, $aside, (int)$aside->getSize());
+				} catch (\Throwable) {
+					throw new \RuntimeException($this->l->t('%1$s could not be replaced. The file that was there before is now called %2$s.', [$name, $aside->getName()]));
+				}
+				$this->dropFile($aside);
+				if ($from instanceof File) {
+					$this->dropFile($from);
+				}
+				throw $this->noRoom($name);
+			}
+			if ($from instanceof File) {
+				throw new \RuntimeException($this->l->t('%1$s could not be replaced completely. The complete new file was kept as %2$s.', [$name, $from->getName()]));
+			}
+			throw $e;
+		}
+		if ($aside !== null) {
+			$this->dropFile($aside);
+		}
+	}
+
+	/** Put a finished file into the reader's Nextcloud folder. */
+	private function storeInNextcloud(Folder $folder, string $name, string $local, bool $overwrite): void {
+		clearstatcache(true, $local);
+		$size = (int)@filesize($local);
+		$file = $overwrite && $folder->nodeExists($name) ? $folder->get($name) : null;
+		if ($file instanceof File) {
+			$this->replaceContents($folder, $file, $local, $size);
+			return;
+		}
+		$file = $file === null ? $folder->newFile($name) : null;
+		if (!$file instanceof File) {
+			throw new \RuntimeException('Could not write into your Nextcloud files');
+		}
+		try {
+			$this->pourInto($file, $local, $size);
+		} catch (\Throwable $e) {
+			$this->dropFile($file);
+			throw $e;
+		}
+	}
+
+	/** Short contents into a file of the reader's own, putting $before back if they do not all fit. */
+	private function putWhole(File $file, string $bytes, ?string $before): void {
+		$free = $before === null ? null : $this->roomFor($file);
+		if ($free !== null && $free < strlen($bytes)) {
+			throw $this->noRoom($file->getName());
+		}
+		try {
+			$file->putContent($bytes);
+			$this->checkSaved($file, strlen($bytes));
+			return;
+		} catch (\Throwable) {
+			// said below, once what was there is back
+		}
+		if ($before === null) {
+			throw $this->notAllSaved($file->getName());
+		}
+		try {
+			if ($file->getContent() !== $before) {
+				$file->putContent($before);
+				$this->checkSaved($file, strlen($before));
+			}
+		} catch (\Throwable) {
+			throw $this->notPutBack($file->getName());
+		}
+		throw $this->noRoom($file->getName());
+	}
+
+	private function notPutBack(string $name): \RuntimeException {
+		return new \RuntimeException($this->l->t('%s could not be saved completely, and what was there before could not be put back.', [$name]));
+	}
+
+	// ---- the same, on the far end
+
+	/** A name beside a file, for the new one until it is whole or the old one until it is replaced. */
+	private function nameBeside(string $path, string $kind, string $ext = ''): string {
+		return $this->joinRemote($this->dirOf($path), mb_strcut(basename($path), 0, 200, 'UTF-8') . '.netbase-' . $kind . '-' . bin2hex(random_bytes(3)) . $ext);
+	}
+
+	/** Send a file and compare how much of it arrived, where the server will say. */
+	private function sendChecked(array $session, string $local, string $remote): void {
+		if (!$this->sendFrom($session, $local, $remote)) {
+			throw new \RuntimeException($this->l->t('The server refused the upload'));
+		}
+		clearstatcache(true, $local);
+		$size = (int)@filesize($local);
+		$arrived = $this->remoteSize($session, $remote);
+		if ($arrived !== null && $arrived < $size) {
+			throw $this->cameShort($arrived, $size);
+		}
+	}
+
+	/**
+	 * Send a file to a place that may be taken ($there is what holds it).
+	 *
+	 * Over a file that is there it goes beside it first and takes its place when
+	 * it is whole, so a transfer that breaks off costs nothing. A link is
+	 * written through, as before: the file it leads to is what is meant.
+	 *
+	 * @return string what was left behind, in words, or ''
+	 */
+	private function sendOver(array $session, string $local, string $target, ?array $there): string {
+		if ($there !== null && !empty($there['link'])) {
+			$this->sendChecked($session, $local, $target);
+			return '';
+		}
+		$part = $there === null ? $target : $this->nameBeside($target, 'tmp');
+		try {
+			$this->sendChecked($session, $local, $part);
+		} catch (\Throwable $e) {
+			$this->quietly(fn () => $this->removeRemoteFile($session, $part));
+			throw $e;
+		}
+		if ($there === null) {
+			return '';
+		}
+		$this->likeBefore($session, $target, $part, $there);
+		return $this->finishPart($session, $part, $target, true);
+	}
+
+	/** The permissions of the file about to be replaced, and its owner where a shell can set it. A nicety: a refusal changes nothing. */
+	private function likeBefore(array $session, string $old, string $new, array $entry): void {
+		$this->quietly(function () use ($session, $old, $new, $entry): bool {
+			$sh = $this->shellOf($session);
+			if ($sh !== null) {
+				$o = escapeshellarg($old);
+				$n = escapeshellarg($new);
+				$sh('u=$(stat -c %u:%g ' . $o . ' 2>/dev/null) && chown "$u" ' . $n . '; m=$(stat -c %a ' . $o . ' 2>/dev/null) && chmod "$m" ' . $n);
+				return true;
+			}
+			$mode = (string)($entry['permissions'] ?? '');
+			return preg_match('/^[0-7]{3,4}$/', $mode) === 1 && $this->chmodOne($session, $new, (int)octdec($mode));
+		});
+	}
+
+	/** Run something whose failure is an answer of its own: false. */
+	private function quietly(callable $do): bool {
+		try {
+			return (bool)$do();
+		} catch (\Throwable) {
+			return false;
+		}
+	}
+
+	/** Move a finished file from beside its place into it, removing it if that is refused. */
+	private function finishPart(array $session, string $part, string $target, bool $taken): string {
+		try {
+			return $this->putInPlace($session, $part, $target, $taken, 'save');
+		} catch (\Throwable $e) {
+			$this->quietly(fn () => $this->removeRemoteFile($session, $part));
+			throw $e;
+		}
+	}
+
+	/**
+	 * Rename a file to a name that may be taken.
+	 *
+	 * What holds the name is renamed out of the way, not deleted, and comes back
+	 * if the server refuses the rest; it is deleted when the new file is there.
+	 *
+	 * @return string what was left behind, in words, or ''
+	 */
+	private function putInPlace(array $session, string $from, string $target, bool $taken, string $what): string {
+		$refused = new \RuntimeException($this->l->t('The server refused: %1$s %2$s', [$what, $what === 'save' ? $target : $from]));
+		if (!$taken) {
+			if (!$this->renameRemote($session, $from, $target)) {
+				throw $refused;
+			}
+			return '';
+		}
+		$aside = $this->nameBeside($target, 'old');
+		if (!$this->renameRemote($session, $target, $aside)) {
+			throw new \RuntimeException($this->l->t('The server refused: %1$s %2$s', ['rename', $target]));
+		}
+		if (!$this->quietly(fn () => $this->renameRemote($session, $from, $target))) {
+			if (!$this->quietly(fn () => $this->renameRemote($session, $aside, $target))) {
+				throw new \RuntimeException($this->l->t('%1$s could not be replaced. The file that was there before is now called %2$s.', [$target, $aside]));
+			}
+			throw $refused;
+		}
+		if (!$this->quietly(fn () => $this->removeRemoteFile($session, $aside))) {
+			return $this->l->t('%1$s was replaced, but the old file could not be deleted. It is still there as %2$s.', [$target, $aside]);
+		}
+		return '';
+	}
+
+	/**
+	 * Short contents into a file on the far end, putting $before back if the
+	 * server does not take all of them.
+	 *
+	 * Written into the file rather than replacing it, which keeps its owner and
+	 * permissions: a configuration file saved as root stays its service's own.
+	 */
+	private function writeBytes(array $session, string $path, string $bytes, ?string $before): void {
+		$tmp = tempnam(sys_get_temp_dir(), 'netbase-text-');
+		if ($tmp === false) {
+			throw new \RuntimeException('No temporary file could be made on this server');
+		}
+		try {
+			if (@file_put_contents($tmp, $bytes) !== strlen($bytes)) {
+				throw $this->notAllSaved(basename($path));
+			}
+			try {
+				$this->sendChecked($session, $tmp, $path);
+				return;
+			} catch (\Throwable $e) {
+				if ($before === null || $this->readWholeFile($session, $path) === $before) {
+					throw $e;
+				}
+			}
+			$back = @file_put_contents($tmp, $before) === strlen($before)
+				&& $this->quietly(fn () => $this->sendFrom($session, $tmp, $path))
+				&& $this->readWholeFile($session, $path) === $before;
+			throw $back ? $e : $this->notPutBack(basename($path));
+		} finally {
+			@unlink($tmp);
+		}
+	}
+
+	/**
+	 * The entry at a path, from its folder's listing (read once per request).
+	 *
+	 * null means the folder was read and the name is not in it. A folder that
+	 * cannot be read is not an empty one: the file itself is asked about, and
+	 * if that gives no answer either, the work stops there rather than writing
+	 * over something nobody was told about.
+	 */
 	private function entryOf(array $session, string $path): ?array {
 		$dir = $this->dirOf($path);
+		$name = basename($path);
 		if (!isset($this->listed[$dir])) {
 			try {
 				$this->listed[$dir] = $this->readDir($session, $dir);
 			} catch (\Throwable $e) {
-				$this->listed[$dir] = [];
+				return $this->entryAlone($session, $path);
 			}
 		}
-		$name = basename($path);
 		foreach ($this->listed[$dir] as $e) {
 			if (($e['name'] ?? null) === $name) {
 				return $e;
 			}
+			// A listing in a form that could not be read has the name at the end of the line.
+			if (!empty($e['raw']) && str_ends_with((string)$e['name'], ' ' . $name)) {
+				return ['name' => $name, 'directory' => stripos((string)$e['name'], '<DIR>') !== false, 'size' => null, 'modified' => null];
+			}
 		}
 		return null;
+	}
+
+	/** One entry asked about by name, where its folder cannot be listed. */
+	private function entryAlone(array $session, string $path): ?array {
+		$h = $session['handle'];
+		$name = basename($path);
+		if ($session['kind'] === 'ftp') {
+			$size = @ftp_size($h, $path);
+			if ($size >= 0) {
+				return ['name' => $name, 'directory' => false, 'size' => $size, 'modified' => null];
+			}
+		} elseif ($session['kind'] === 'scp') {
+			$p = escapeshellarg($path);
+			$said = $this->quietlySay(fn () => $h->run('if test -d ' . $p . '; then echo netbase-dir; elif test -e ' . $p . ' || test -L ' . $p
+				. '; then echo netbase-file; elif test -x ' . escapeshellarg($this->dirOf($path) ?: '.') . '; then echo netbase-none; fi'));
+			if (str_contains($said, 'netbase-none')) {
+				return null;
+			}
+			if (preg_match('/netbase-(dir|file)/', $said, $m)) {
+				return ['name' => $name, 'directory' => $m[1] === 'dir', 'size' => $m[1] === 'dir' ? null : $this->remoteSize($session, $path), 'modified' => null];
+			}
+		} elseif (method_exists($h, 'lstat')) {
+			$stat = @$h->lstat($path);
+			if (is_array($stat)) {
+				$isDir = (int)($stat['type'] ?? 0) === 2;
+				return ['name' => $name, 'directory' => $isDir, 'size' => $isDir ? null : (int)($stat['size'] ?? 0), 'modified' => isset($stat['mtime']) ? (int)$stat['mtime'] : null];
+			}
+			if (method_exists($h, 'getLastSFTPError') && str_contains((string)$h->getLastSFTPError(), 'NO_SUCH_FILE')) {
+				return null;
+			}
+		}
+		throw new \RuntimeException($this->l->t('The folder could not be read, so it is not known whether %s is already there. Nothing was changed.', [$name]));
+	}
+
+	private function quietlySay(callable $do): string {
+		try {
+			return (string)$do();
+		} catch (\Throwable) {
+			return '';
+		}
 	}
 
 	/** The folder a path is in: "/" for "/etc", "" for a name relative to where the session starts. */

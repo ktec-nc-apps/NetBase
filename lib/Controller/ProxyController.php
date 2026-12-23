@@ -6,7 +6,9 @@ namespace OCA\NetBase\Controller;
 
 use OCA\NetBase\AppInfo\Application;
 use OCA\NetBase\Http\ProxyResponse;
+use OCA\NetBase\Service\DeviceCompatService;
 use OCA\NetBase\Service\L10nService;
+use OCA\NetBase\Service\PermissionService;
 use OCA\NetBase\Service\ProxyService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -18,6 +20,7 @@ use OCP\AppFramework\Http\IOutput;
 use OCP\AppFramework\Http\RedirectResponse;
 use OCP\IRequest;
 use OCP\IURLGenerator;
+use OCP\IUserManager;
 use OCP\IUserSession;
 use Psr\Log\LoggerInterface;
 
@@ -25,9 +28,10 @@ use Psr\Log\LoggerInterface;
  * Serves a device's own web interface on Nextcloud's origin.
  *
  * The path mirrors the device's, so relative links, stylesheets and scripts
- * inside the page keep working, and the browser treats the whole thing as
- * same-origin — which is what makes it displayable in a window inside NetBase
- * instead of a link that only works on the local network.
+ * inside the page keep working, which is what makes it displayable in a window
+ * inside NetBase instead of a link that only works on the local network. The
+ * page is sandboxed (no origin of its own) unless an administrator has put the
+ * device into compatibility mode.
  */
 class ProxyController extends Controller {
 	public function __construct(
@@ -37,6 +41,9 @@ class ProxyController extends Controller {
 		private IURLGenerator $urls,
 		private IUserSession $userSession,
 		private LoggerInterface $logger,
+		private DeviceCompatService $compat,
+		private IUserManager $users,
+		private PermissionService $permissions,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -49,6 +56,28 @@ class ProxyController extends Controller {
 	#[PublicPage]
 	#[NoCSRFRequired]
 	public function open(string $token, string $path = '') {
+		$compat = false;
+		$response = $this->seal($this->answer($token, $path, $compat), $compat);
+		$this->dropNewSession();
+		return $response;
+	}
+
+	/**
+	 * A sandboxed page's requests come without the person's cookies, so
+	 * Nextcloud begins a session for each and hands the browser its cookie. In
+	 * place of the person's own, that cookie signs them out of Nextcloud. The
+	 * ticket is all these requests need: none is handed out. A request that did
+	 * bring a session, or a remembered sign-in, is left alone, because
+	 * Nextcloud may be renewing it.
+	 */
+	private function dropNewSession(): void {
+		if (!isset($_COOKIE[(string)session_name()]) && !isset($_COOKIE['nc_token']) && !headers_sent()) {
+			header_remove('Set-Cookie');
+		}
+	}
+
+	/** $compat is set when this answer may be given without the sandbox. */
+	private function answer(string $token, string $path, bool &$compat): \OCP\AppFramework\Http\Response {
 		try {
 			$ticket = $this->proxy->redeem($token);
 			// The ticket is a bearer — nothing but the address carries it — so it
@@ -59,10 +88,37 @@ class ProxyController extends Controller {
 			if ($signedIn !== null && $signedIn->getUID() !== $ticket['userId']) {
 				throw new \RuntimeException($this->l->t('This window belongs to another account.'));
 			}
+			// And it is good only while that account may open device pages at
+			// all: disabled, deleted or no longer allowed, its windows end.
+			if (!($this->users->get($ticket['userId'])?->isEnabled() ?? false) || !$this->permissions->canFor($ticket['userId'], 'preview')) {
+				throw new \RuntimeException('This tool is not available to your account on this instance');
+			}
+			// Asked afresh for every request, from what the server holds: nothing
+			// the page or the address says can lift the sandbox.
+			$compat = $this->compat->allows($ticket['base']);
+			$sandboxed = !$compat;
+			if ($sandboxed && $this->request->getMethod() === 'OPTIONS' && $this->request->getHeader('Origin') === 'null'
+				&& $this->request->getHeader('Access-Control-Request-Method') !== '') {
+				return new DataDisplayResponse('', Http::STATUS_NO_CONTENT);
+			}
+			if ($sandboxed && $path === '__nb/store') {
+				if ($this->request->getMethod() === 'POST') {
+					$in = (array)json_decode((string)file_get_contents('php://input'), true);
+					$this->proxy->keepPageValue($ticket['userId'], $ticket['base'], $token, (string)($in['kind'] ?? ''),
+						isset($in['key']) ? (string)$in['key'] : null, isset($in['value']) ? (string)$in['value'] : null);
+				}
+				return new DataDisplayResponse('', Http::STATUS_NO_CONTENT);
+			}
 			if (!empty($ticket['navigationOnly'])) {
+				// A redirect or a refusal, nothing of the device's: sandboxed in any case.
+				$compat = false;
 				return $this->followLink($ticket, $path);
 			}
+			if ($path === ProxyService::ELSEWHERE) {
+				return $this->elsewhere();
+			}
 			$prefix = rtrim($this->urls->linkToRoute('netbase.proxy.open', ['token' => $token, 'path' => '']), '/');
+			$saveAs = $this->saveAs();
 
 			$query = $this->query();
 			$method = strtoupper($this->request->getMethod());
@@ -102,6 +158,8 @@ class ProxyController extends Controller {
 				);
 			}
 
+			$store = $sandboxed ? $this->proxy->pageStore($ticket['userId'], $ticket['base'], $token) : null;
+
 			$forward = [
 				'method' => $method,
 				'post' => $post,
@@ -109,13 +167,28 @@ class ProxyController extends Controller {
 				// Every file the form carried; the request object exposes them one
 				// name at a time, and a device form may use any name it likes.
 				'files' => $method !== 'GET' ? (array)($_FILES ?? []) : [],
-				'headers' => $this->browserHeaders(),
-				'authorization' => (string)$this->request->getHeader('Authorization'),
+				'headers' => $this->browserHeaders($store === null ? null : $store['c']),
+				'store' => $store,
+				'expires' => $ticket['expires'],
+				'opening' => $sandboxed && $this->isNavigation(),
+				// Under a name of its own: see the shim in ProxyService.
+				'authorization' => (string)$this->request->getHeader('X-NetBase-Authorization') ?: (string)$this->request->getHeader('Authorization'),
 			];
+			if ($sandboxed && $saveAs !== null) {
+				$forward['saveAs'] = $saveAs !== '' ? $saveAs : basename($path);
+			}
+
+			if ($sandboxed && !isset($forward['headers']['referer'])) {
+				$last = $this->proxy->lastPage($token);
+				if ($last !== null) {
+					$forward['headers']['referer'] = $prefix . '/' . $last;
+				}
+			}
 
 			// Anything that is not a page — a firmware image, a backup, a camera
 			// stream — goes straight through to the browser as it arrives.
-			$response = new ProxyResponse(function (IOutput $output) use ($ticket, $token, $path, $query, $prefix, $forward): void {
+			$response = new ProxyResponse(function (IOutput $output) use ($ticket, $token, $path, $query, $prefix, $forward, $sandboxed): void {
+				$this->dropNewSession();
 				try {
 					$result = $this->proxy->deliver($ticket['base'], $path, $query, $ticket['userId'], $prefix, $forward, $output);
 				} catch (\Throwable $e) {
@@ -133,7 +206,11 @@ class ProxyController extends Controller {
 				if (!empty($result['streamed'])) {
 					return;
 				}
-				$this->writeBuffered($output, $result, $token, $path);
+				if ($sandboxed && !empty($result['html']) && (int)$result['status'] === 200
+					&& stripos((string)$result['body'], '<meta name="referrer"') !== false) {
+					$this->proxy->lastPage($token, $path);
+				}
+				$this->writeBuffered($output, $result, $token, $path, $sandboxed);
 			});
 			$result = null;
 		} catch (\InvalidArgumentException $e) {
@@ -145,47 +222,125 @@ class ProxyController extends Controller {
 			return $this->problem($this->shown($e), Http::STATUS_BAD_GATEWAY);
 		}
 
-		$response->setContentSecurityPolicy($this->policy());
+		return $response;
+	}
+
+	/** What a sandboxed device page may do. Never allow-same-origin. */
+	private const SANDBOX = 'sandbox allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads';
+
+	/**
+	 * The policy of every answer the proxy gives: pages, files of any type,
+	 * redirects and error pages alike, however they are opened.
+	 *
+	 * The sandbox is written into the header itself. A policy object of any
+	 * class but EmptyContentSecurityPolicy is merged by Nextcloud into its
+	 * default one, which drops directives it does not know.
+	 */
+	private function seal(\OCP\AppFramework\Http\Response $response, bool $compat): \OCP\AppFramework\Http\Response {
+		$policy = $this->policy();
+		$response->setContentSecurityPolicy($policy);
 		$response->cacheFor(0);
+		if ($compat) {
+			return $response;
+		}
+		$response->addHeader('Content-Security-Policy', rtrim($policy->buildPolicy(), ';') . ';' . self::SANDBOX);
+		return $this->cors($response);
+	}
+
+	/**
+	 * A sandboxed page is a stranger to its own address, so its requests are
+	 * cross-origin and have to be allowed. No cookie comes with them; the
+	 * ticket in the address is what authorises, as before.
+	 */
+	private function cors(\OCP\AppFramework\Http\Response $response): \OCP\AppFramework\Http\Response {
+		if ($this->request->getHeader('Origin') === 'null') {
+			$response->addHeader('Access-Control-Allow-Origin', 'null');
+			$response->addHeader('Access-Control-Allow-Credentials', 'true');
+			$response->addHeader('Access-Control-Expose-Headers', 'WWW-Authenticate, Location, Content-Disposition, Content-Range, Accept-Ranges, Content-Language, ETag, Last-Modified, Date');
+			if ($this->request->getMethod() === 'OPTIONS') {
+				$response->addHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS');
+				$response->addHeader('Access-Control-Allow-Headers', (string)preg_replace('/[^A-Za-z0-9_, -]/', '', (string)$this->request->getHeader('Access-Control-Request-Headers')));
+			}
+		}
 		return $response;
 	}
 
 	/**
 	 * The query string as the device should see it. The window adds a
-	 * cache-buster of its own; a device that does not expect it can answer
-	 * with something else entirely, so it is taken off again before the
-	 * request leaves this server.
+	 * cache-buster of its own, and the page a mark for a file to be saved; a
+	 * device that does not expect them can answer with something else
+	 * entirely, so they are taken off again before the request leaves this
+	 * server.
 	 */
 	private function query(): string {
 		return implode('&', array_filter(
 			explode('&', (string)($_SERVER['QUERY_STRING'] ?? '')),
-			static fn (string $pair) => $pair !== '' && !str_starts_with($pair, '_nb='),
+			static fn (string $pair) => $pair !== '' && !str_starts_with($pair, '_nb=') && !str_starts_with($pair, '_nbdl='),
 		));
 	}
 
+	/** The name a page's <a download> gives the file ("" for none), or null when it asks for a page. */
+	private function saveAs(): ?string {
+		if (preg_match('/(?:^|&)_nbdl=([^&]*)/', (string)($_SERVER['QUERY_STRING'] ?? ''), $m) !== 1) {
+			return null;
+		}
+		$name = (string)preg_replace('#[\x00-\x1f\x7f/\\\\]+#', '_', rawurldecode($m[1]));
+		return mb_check_encoding($name, 'UTF-8') ? mb_substr($name, 0, 200) : '';
+	}
+
 	/**
-	 * A ticket made for a link on one device's page to another device.
+	 * Whether the browser is asking for a page to show rather than a script for
+	 * data. Browsers say so, except to a server reached over plain http; there
+	 * the request itself tells: only a page being opened asks for HTML by name,
+	 * and only a script's request for data says "Origin: null" with a GET.
+	 */
+	private function isNavigation(): bool {
+		$mode = strtolower((string)$this->request->getHeader('Sec-Fetch-Mode'));
+		if ($mode !== '') {
+			return $mode === 'navigate';
+		}
+		return str_contains(strtolower((string)$this->request->getHeader('Accept')), 'text/html')
+			&& ($this->request->getMethod() !== 'GET' || (string)$this->request->getHeader('Origin') === '');
+	}
+
+	/**
+	 * A ticket made for a link on a device's page to the same device at another
+	 * port or scheme.
 	 *
-	 * It opens that device only by being followed — a page shown in the window
-	 * — and not through a request a script makes: with an ordinary ticket in
-	 * the link, the page of one device could read another's, with the password
-	 * and the cookies NetBase remembers for it (review 2026-10-04, medium 6).
-	 * Browsers say which of the two a request is; a navigation is sent on to a
-	 * ticket of the ordinary kind for the new device, so its own page then
-	 * works like any other window's.
+	 * It is good only for being followed — a page shown in the window — and not
+	 * for a request a script makes (review 2026-10-04, medium 6). A navigation
+	 * is sent on to a ticket of the ordinary kind, which lasts no longer than
+	 * the window's own.
 	 *
-	 * @param array{base: string, userId: string} $ticket
+	 * @param array{base: string, userId: string, expires: int} $ticket
 	 */
 	private function followLink(array $ticket, string $path) {
-		if (strtolower((string)$this->request->getHeader('Sec-Fetch-Mode')) !== 'navigate') {
+		if (!$this->isNavigation()) {
 			return $this->problem($this->l->t('A link to another device can only be followed as a page.'), Http::STATUS_FORBIDDEN);
 		}
-		$fresh = $this->proxy->issue($ticket['base'], $ticket['userId']);
+		$fresh = $this->proxy->issue($ticket['base'], $ticket['userId'], $ticket['expires'] - time());
 		$query = $this->query();
 		return new RedirectResponse(
 			rtrim($this->urls->linkToRoute('netbase.proxy.open', ['token' => $fresh, 'path' => $path]), '/')
 			. ($path === '' ? '/' : '') . ($query !== '' ? '?' . $query : ''),
 		);
+	}
+
+	/**
+	 * Where a link on a device's page to another device leads: nothing of the
+	 * other device, only a page of NetBase's that says where the link goes. In
+	 * a window it also tells NetBase around it, which asks the person and, on
+	 * a yes, gets a ticket the way any window does — signed in, and with the
+	 * request token no device page has.
+	 */
+	private function elsewhere(): DataDisplayResponse {
+		$to = preg_match('/(?:^|&)to=([^&]*)/', (string)($_SERVER['QUERY_STRING'] ?? ''), $m) === 1 ? rawurldecode($m[1]) : '';
+		if (preg_match('#^https?://[^/?\#\s]+#i', $to) !== 1 || !mb_check_encoding($to, 'UTF-8')) {
+			return $this->problem($this->l->t('Not a valid address'), Http::STATUS_BAD_REQUEST);
+		}
+		$html = $this->problemPage($this->l->t('This link leads to another device: %s', [$to]))
+			. '<script>if(parent!==self){parent.postMessage({netbase:"elsewhere",to:' . json_encode($to, JSON_HEX_TAG | JSON_HEX_AMP) . '},"*")}</script>';
+		return new DataDisplayResponse($html, Http::STATUS_OK, ['Content-Type' => 'text/html; charset=utf-8']);
 	}
 
 	/**
@@ -205,7 +360,7 @@ class ProxyController extends Controller {
 	 *
 	 * @param array<string, mixed> $result
 	 */
-	private function writeBuffered(IOutput $output, array $result, string $token, string $path): void {
+	private function writeBuffered(IOutput $output, array $result, string $token, string $path, bool $sandboxed = false): void {
 		if (!empty($result['needsPassword'])) {
 			$page = $this->passwordPage($token, $path, (string)($result['realm'] ?? ''));
 			$output->setHttpResponseCode(Http::STATUS_OK);
@@ -230,10 +385,8 @@ class ProxyController extends Controller {
 		// box over the recorder's page, and the sign-in never went on.
 		$output->setHeader('HTTP/1.1 ' . $status . ' ' . (ProxyService::REASONS[$status] ?? 'Status'));
 		$output->setHttpResponseCode($status);
-		// No Access-Control-Allow-Origin here any more. The window is shown with
-		// allow-same-origin, so the page's own requests are same-origin and need
-		// none; with "*" any other origin that learnt a ticket could read the
-		// device's pages through it (review 2026-10-04, medium 6).
+		// Cross-origin permission, where a sandboxed page needs it, is added in
+		// cors() and is never "*".
 		// Nextcloud sends no-referrer on everything it serves, which is right
 		// for Nextcloud and wrong here: a camera at one site turns every page
 		// after the sign-in away unless the request says which of its own pages
@@ -241,11 +394,20 @@ class ProxyController extends Controller {
 		// never leaves for anywhere else — and the proxy rewrites it into the
 		// device's own address before sending it on.
 		$output->setHeader('Referrer-Policy: same-origin');
-		$output->setOutput((string)$result['body']);
+		$body = (string)$result['body'];
+		// A page that came back with nothing at all cannot say so itself, and
+		// NetBase cannot look into a sandboxed window. Only for a page being
+		// shown in a frame; a script's empty answer stays empty.
+		if ($sandboxed && ($status === 200 || $status >= 400) && $body === ''
+			&& $this->request->getHeader('Sec-Fetch-Mode') === 'navigate' && $this->request->getHeader('Sec-Fetch-Dest') === 'iframe') {
+			$output->setHeader('Content-Type: text/html; charset=utf-8');
+			$body = '<!doctype html><script>parent.postMessage({netbase:"empty"},"*")</script>' . $this->locate();
+		}
+		$output->setOutput($body);
 	}
 
 	/** What the browser asked for, as far as a device may need to know. */
-	private function browserHeaders(): array {
+	private function browserHeaders(?array $jar = null): array {
 		$wanted = ['accept', 'accept-language', 'range', 'if-none-match', 'if-modified-since', 'content-type', 'x-requested-with'];
 		$headers = [];
 		foreach ($wanted as $name) {
@@ -254,7 +416,9 @@ class ProxyController extends Controller {
 				$headers[$name] = $value;
 			}
 		}
-		$page = $this->pageCookies();
+		// A sandboxed page's cookies are kept here; what the browser holds on
+		// this name belongs to somebody else.
+		$page = $jar === null ? $this->pageCookies() : implode('; ', array_map(static fn ($k, $v) => $k === '' ? $v : $k . '=' . $v, array_keys($jar), $jar));
 		if ($page !== '') {
 			$headers['cookie'] = $page;
 		}
@@ -314,7 +478,10 @@ class ProxyController extends Controller {
 	 * call a Nextcloud endpoint.
 	 */
 	private function policy(): EmptyContentSecurityPolicy {
-		$here = $this->urls->getAbsoluteURL('/apps/netbase/proxy/');
+		// Taken from the route: on a server without pretty addresses it has
+		// "/index.php" in it, and a policy without that blocked every file.
+		$route = rtrim($this->urls->linkToRoute('netbase.proxy.open', ['token' => 'T', 'path' => '']), '/');
+		$here = $this->urls->getAbsoluteURL(substr($route, 0, (int)strrpos($route, '/')) . '/');
 		$policy = new EmptyContentSecurityPolicy();
 		$policy->allowInlineStyle(true);
 		$policy->addAllowedScriptDomain($here);
@@ -375,17 +542,15 @@ class ProxyController extends Controller {
 		return $html;
 	}
 
-	/** NetBase's own pages report their place, so the window's address line is right. */
+	/** NetBase's own pages report their place, so the window's address line is right, and again when asked. */
 	private function locate(): string {
-		return '<script>try{parent.postMessage({netbase:"here",href:location.pathname+location.search},"*")}catch(e){}</script>';
+		return '<script>(function(){function here(){try{parent.postMessage({netbase:"here",href:location.pathname+location.search},"*")}catch(e){}}'
+			. 'addEventListener("message",function(e){if(e.source===parent&&e.data&&e.data.netbase==="hello"){here()}});here()})()</script>';
 	}
 
 	/** The window shows whatever comes back, so an error has to be readable. */
 	private function problem(string $message, int $status): DataDisplayResponse {
-		$response = new DataDisplayResponse($this->problemPage($message), $status, ['Content-Type' => 'text/html; charset=utf-8']);
-		$response->setContentSecurityPolicy($this->policy());
-		$response->cacheFor(0);
-		return $response;
+		return new DataDisplayResponse($this->problemPage($message), $status, ['Content-Type' => 'text/html; charset=utf-8']);
 	}
 
 	private function problemPage(string $message): string {

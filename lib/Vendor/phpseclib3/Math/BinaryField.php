@@ -57,6 +57,16 @@ class BinaryField extends FiniteField
                 avoid denial of service and/or buffer overflow attacks" */
             throw new \OutOfBoundsException('Degrees larger than 571 are not supported');
         }
+        // the other exponents index into a string of m + 1 characters: one past the end grows
+        // the string to that length (2^63 bytes for an exponent from a key that saturates (int))
+        if ($m < 1) {
+            throw new \InvalidArgumentException('The degree must be at least 1');
+        }
+        foreach ($indices as $index) {
+            if ($index < 0 || $index >= $m) {
+                throw new \InvalidArgumentException('The exponents of the reduction polynomial must be between 0 and the degree');
+            }
+        }
         $val = str_repeat('0', $m) . '1';
         foreach ($indices as $index) {
             $val[$index] = '1';
@@ -82,7 +92,9 @@ class BinaryField extends FiniteField
 
         // implements algorithm 2.40 (in section 2.3.5) in "Guide to Elliptic Curve Cryptography"
         // with W = 8
-        $reduce = function ($c) use ($u, $mStart, $m, $t, $finalMask, $pad, $h) {
+        // static so that the closure doesn't capture $this: Integer::$reduce holding a
+        // reference to this BinaryField would keep it (and its cache entries) alive forever
+        $reduce = static function ($c) use ($u, $mStart, $m, $t, $finalMask, $pad, $h) {
             $c = str_pad($c, $pad, "\0", STR_PAD_LEFT);
             for ($i = $mStart; $i >= $m;) {
                 $g = $h >> 3;
@@ -125,7 +137,7 @@ class BinaryField extends FiniteField
      */
     public function newInteger($num)
     {
-        return new Integer($this->instanceID, $num instanceof BigInteger ? $num->toBytes() : $num);
+        return new Integer($this->instanceID, $num instanceof BigInteger ? $num->toBytes() : $num, $this);
     }
 
     /**
@@ -140,7 +152,7 @@ class BinaryField extends FiniteField
             $one = new BigInteger(1);
         }
 
-        return new Integer($this->instanceID, BigInteger::randomRange($one, $this->randomMax)->toBytes());
+        return new Integer($this->instanceID, BigInteger::randomRange($one, $this->randomMax)->toBytes(), $this);
     }
 
     /**
@@ -199,5 +211,13 @@ class BinaryField extends FiniteField
         }
 
         return Strings::bin2bits($x);
+    }
+
+    /**
+     * Destructor
+     */
+    public function __destruct()
+    {
+        Integer::cleanupCache($this->instanceID);
     }
 }

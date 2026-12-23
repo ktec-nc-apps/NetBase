@@ -23,6 +23,7 @@
 
 namespace OCA\NetBase\Vendor\phpseclib3\Crypt\RSA\Formats\Keys;
 
+use OCA\NetBase\Vendor\phpseclib3\Exception\UnsupportedFormatException;
 use OCA\NetBase\Vendor\phpseclib3\Math\BigInteger;
 
 /**
@@ -150,7 +151,7 @@ abstract class Raw
      */
     public static function savePrivateKey(BigInteger $n, BigInteger $e, BigInteger $d, array $primes, array $exponents, array $coefficients, $password = '', array $options = [])
     {
-        if (!empty($password) && is_string($password)) {
+        if (is_string($password) && $password !== '') {
             throw new UnsupportedFormatException('Raw private keys do not support encryption');
         }
 

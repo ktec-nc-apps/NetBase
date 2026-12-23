@@ -51,5 +51,21 @@ $py = 'import importlib.util,sys;s=importlib.util.spec_from_file_location("r",sy
 $out = trim((string)shell_exec('python3 -I -B -c ' . escapeshellarg($py) . ' ' . escapeshellarg($relay)));
 $check('relay is_magic', $out, 'True True True False False False False');
 
+// What is run is changed only with the password confirmed: the general settings
+// refuse it, and the one place that stores it asks for the password.
+interface_exists(\OCP\IConfig::class) || eval('namespace OCP; interface IConfig { public function getAppValue($a, $k, $d = ""); }');
+$wake = (new ReflectionClass(WakeService::class))->newInstanceWithoutConstructor();
+(new ReflectionProperty(WakeService::class, 'config'))->setValue($wake, new class implements \OCP\IConfig {
+	public function getAppValue($a, $k, $d = '') { return ['wol_method' => 'command', 'wol_command' => 'wake {mac}', 'wol_port' => '9'][$k] ?? $d; }
+});
+foreach ([[['wolMethod' => 'command', 'wolCommand' => ' wake {mac}', 'wolPort' => 7, 'wolAddress' => '10.0.0.255'], false], [[], false],
+	[['wolCommand' => 'other'], true], [['wolMethod' => 'ssh'], true], [['wolCommand' => ''], true]] as [$in, $want]) {
+	$check('needs the password: ' . json_encode($in), method_exists($wake, 'changesCommand') ? $wake->changesCommand($in) : null, $want);
+}
+$api = (string)file_get_contents(__DIR__ . '/../lib/Controller/ApiController.php');
+$check('storing it asks for the password and for an administrator', preg_match('/#\[PasswordConfirmationRequired\]\s+public function saveWake\([^{]*\{\s+return \$this->guardAdmin\(/', $api), 1);
+$check('the general settings refuse it', preg_match('/if \(\$this->wake->changesCommand\(\$admin\)\) \{\s+throw [^}]*\}\s+\$this->wake->save\(\$admin\)/', $api), 1);
+$check('and nothing else stores it', substr_count($api, '->wake->save('), 2);
+
 echo $fail === 0 ? "ok\n" : "$fail failed\n";
 exit($fail === 0 ? 0 : 1);

@@ -131,8 +131,9 @@ abstract class Base
         if (!isset($this->order)) {
             throw new \RuntimeException('setOrder needs to be called before this method');
         }
-        if ($x->compare($this->order) > 0 || $x->compare($zero) <= 0) {
-            throw new \RangeException('x must be between 1 and the order of the curve');
+        // n * G is the point at infinity, like 0 * G
+        if ($x->compare($this->order) >= 0 || $x->compare($zero) <= 0) {
+            throw new \RangeException('x must be between 1 and the order of the curve minus 1');
         }
     }
 
@@ -156,6 +157,8 @@ abstract class Base
 
     /**
      * Use a custom defined modular reduction function
+     *
+     * Only curves over prime fields support custom reductions
      *
      * @return object
      */
@@ -204,14 +207,15 @@ abstract class Base
     /**
      * Multiply and Add Points
      *
+     * @param \OCA\NetBase\Vendor\phpseclib3\Math\BinaryField\Integer[] $scalars
      * @return int[]
      */
     public function multiplyAddPoints(array $points, array $scalars)
     {
         $p1 = $this->convertToInternal($points[0]);
         $p2 = $this->convertToInternal($points[1]);
-        $p1 = $this->multiplyPoint($p1, $scalars[0]);
-        $p2 = $this->multiplyPoint($p2, $scalars[1]);
+        $p1 = $this->multiplyPoint($p1, $scalars[0]->toBigInteger());
+        $p2 = $this->multiplyPoint($p2, $scalars[1]->toBigInteger());
         $r = $this->addPoint($p1, $p2);
         return $this->convertToAffine($r);
     }

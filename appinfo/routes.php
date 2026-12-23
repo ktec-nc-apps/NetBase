@@ -10,6 +10,10 @@ return [
 		// in a window; the path mirrors the device's so relative links work
 		['name' => 'api#saveResult', 'url' => '/api/save', 'verb' => 'POST'],
 		['name' => 'api#proxyTicket', 'url' => '/api/proxy/ticket', 'verb' => 'POST'],
+		['name' => 'api#proxyShown', 'url' => '/api/proxy/shown', 'verb' => 'POST'],
+		// Compatibility mode for one device (administrators).
+		['name' => 'api#proxyCompatOn', 'url' => '/api/proxy/compat', 'verb' => 'POST'],
+		['name' => 'api#proxyCompatOff', 'url' => '/api/proxy/compat', 'verb' => 'DELETE'],
 		// A device window's Diagnose button: start, and finish with what was seen.
 		['name' => 'api#deviceDiag', 'url' => '/api/proxy/diag', 'verb' => 'POST'],
 		['name' => 'proxy#open', 'url' => '/proxy/{token}/{path}', 'verb' => 'GET', 'requirements' => ['path' => '.*'], 'defaults' => ['path' => '']],
@@ -33,6 +37,7 @@ return [
 		['name' => 'api#status', 'url' => '/api/status', 'verb' => 'GET'],
 		['name' => 'api#getSettings', 'url' => '/api/settings', 'verb' => 'GET'],
 		['name' => 'api#setSettings', 'url' => '/api/settings', 'verb' => 'POST'],
+		['name' => 'api#saveWake', 'url' => '/api/settings/wake', 'verb' => 'POST'],
 
 		// languages
 		['name' => 'api#getI18n', 'url' => '/api/i18n/{lang}', 'verb' => 'GET'],

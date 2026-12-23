@@ -94,13 +94,14 @@ class ProxyService {
 		$claim = [
 			'b' => $base,
 			'u' => $userId,
-			'e' => time() + max(60, $seconds),
+			'e' => time() + max(1, $seconds),
 		];
 		if ($navigationOnly) {
-			// Made for a link on one device's page to another device: good only
-			// for following that link as a page, never for a request a script
-			// makes (review 2026-10-04, medium 6). The controller turns a
-			// navigation with it into an ordinary ticket for the new device.
+			// Made for a link on a device's page to the same device at another
+			// port or scheme: good only for following that link as a page, never
+			// for a request a script makes (review 2026-10-04, medium 6). The
+			// controller turns a navigation with it into an ordinary ticket.
+			// There is no such ticket for another device: see rewriteUrl().
 			$claim['n'] = 1;
 		}
 		$payload = self::pack((string)json_encode($claim, JSON_UNESCAPED_SLASHES));
@@ -108,7 +109,7 @@ class ProxyService {
 	}
 
 	/**
-	 * @return array{base: string, userId: string, navigationOnly: bool}
+	 * @return array{base: string, userId: string, navigationOnly: bool, expires: int}
 	 * @throws \RuntimeException when the ticket is not ours, or no longer valid
 	 */
 	public function redeem(string $token): array {
@@ -125,10 +126,14 @@ class ProxyService {
 		if (!is_array($claim) || !isset($claim['b'], $claim['u'], $claim['e'])) {
 			throw new \RuntimeException('That window has no valid ticket. Open the device again from the device list.');
 		}
+		// "v" marked a kind of ticket that is not made any more.
+		if (!empty($claim['v'])) {
+			throw new \RuntimeException('That window has no valid ticket. Open the device again from the device list.');
+		}
 		if ((int)$claim['e'] < time()) {
 			throw new \RuntimeException('This window has been open for a long time and its ticket has expired. Open the device again from the device list.');
 		}
-		return ['base' => (string)$claim['b'], 'userId' => (string)$claim['u'], 'navigationOnly' => !empty($claim['n'])];
+		return ['base' => (string)$claim['b'], 'userId' => (string)$claim['u'], 'navigationOnly' => !empty($claim['n']), 'expires' => (int)$claim['e']];
 	}
 
 	private function secret(): string {
@@ -190,6 +195,15 @@ class ProxyService {
 		$rawBody = (string)($request['body'] ?? '');
 		$given = (array)($request['headers'] ?? []);
 		$authorization = (string)($request['authorization'] ?? '');
+		// Set for a sandboxed window: what its page keeps.
+		$store = is_array($request['store'] ?? null) ? $request['store'] : null;
+		$this->sandboxed = $store !== null;
+		// What a link in the page may carry; see rewriteUrl().
+		$this->expires = (int)($request['expires'] ?? 0);
+		// Set when a sandboxed window is opening a page; see noteShown().
+		$opening = !empty($request['opening']) && $userId !== '';
+		// The page asked for this as a file to keep, not as a page to show.
+		$this->saveAs = isset($request['saveAs']) ? (string)$request['saveAs'] : null;
 		// A device that asked for a password earlier is answered without asking
 		// the person again.
 		$credentials = $this->recallAuth($base, $userId);
@@ -247,11 +261,16 @@ class ProxyService {
 				}
 				return strlen($line);
 			},
-			CURLOPT_WRITEFUNCTION => function ($handle, string $chunk) use (&$streaming, &$buffer, &$sendHeaders, &$headers, &$status, $output) {
+			CURLOPT_WRITEFUNCTION => function ($handle, string $chunk) use (&$streaming, &$buffer, &$sendHeaders, &$headers, &$status, $output, $opening, $userId, $base, $path) {
 				if ($sendHeaders === null) {
+					$headers['content-type'] = self::typeByName($path, $status, $headers['content-type'] ?? '');
 					$streaming = $output !== null && $this->passesThrough($status, $headers);
 					$sendHeaders = true;
 					if ($streaming) {
+						// A file to save leaves the page that asked for it in place.
+						if ($opening && $this->saveAs === null && stripos($headers['content-disposition'] ?? '', 'attachment') !== 0) {
+							$this->noteShown($userId, $base, true);
+						}
 						$this->sendHeaders($output, $status, $headers);
 					}
 				}
@@ -443,7 +462,7 @@ class ProxyService {
 			if (!str_contains(strtolower($type), 'charset') && preg_match('#charset\s*=\s*["\']?([a-z0-9_-]+)#i', substr($body, 0, 4096), $m) === 1) {
 				$type = 'text/html; charset=' . $m[1];
 			}
-			$body = $this->rewriteHtml($body, $base, $prefix, $path, $userId);
+			$body = $this->rewriteHtml($body, $base, $prefix, $path, $userId, $store);
 		} elseif (str_contains(strtolower($type), 'css')) {
 			$body = $this->rewriteCss($body, $prefix);
 			$how = 'rewritten';
@@ -453,6 +472,12 @@ class ProxyService {
 		}
 		if ($diag) {
 			$this->diagNote($userId, $base, $method, $path, $query, $status, $headers + ['content-type' => $type], strlen($buffer), $began, $needsPassword ? 'asked for a password' : $how, $try, $error ?? '');
+		}
+
+		if ($opening) {
+			// An error page shown as it is cannot answer either; a redirect is
+			// followed by the page it leads to.
+			$this->noteShown($userId, $base, ($status < 300 || $status >= 400) && !str_contains($body, self::REFERRER_META));
 		}
 
 		$out = [];
@@ -546,10 +571,40 @@ class ProxyService {
 		404 => 'Not Found', 405 => 'Method Not Allowed', 416 => 'Range Not Satisfiable',
 	];
 
+	/** What a file is by its name, for the types a page cannot do without. */
+	private const TYPES = [
+		'js' => 'text/javascript', 'mjs' => 'text/javascript', 'css' => 'text/css',
+		'gif' => 'image/gif', 'png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg',
+		'svg' => 'image/svg+xml', 'ico' => 'image/x-icon',
+	];
+
+	/**
+	 * The type of a file the device sends without one, or with one that says
+	 * nothing. Nextcloud tells the browser not to guess (nosniff), and a script
+	 * or a stylesheet with no type of its own is then refused, though the page
+	 * works on the device itself: a Canon printer here sends all of its files so.
+	 */
+	private static function typeByName(string $path, int $status, string $type): string {
+		$name = self::TYPES[strtolower(pathinfo($path, PATHINFO_EXTENSION))] ?? '';
+		$bare = strtolower(trim(explode(';', $type)[0]));
+		if ($name === '' || $status < 200 || $status >= 300) {
+			return $type;
+		}
+		if ($bare === '') {
+			return $name;
+		}
+		$vague = str_starts_with($name, 'text/') && in_array($bare, ['text/plain', 'application/octet-stream'], true);
+		return $vague ? $name . substr($type, strlen(explode(';', $type)[0])) : $type;
+	}
+
 	/** Whether an answer goes straight through rather than being read whole. */
 	private function passesThrough(int $status, array $headers): bool {
 		if ($status === 401 || $status >= 500) {
 			return false;
+		}
+		if ($this->saveAs !== null && $status >= 200 && $status < 300) {
+			// A file to keep is kept as the device sent it, whatever its type.
+			return true;
 		}
 		$type = strtolower((string)($headers['content-type'] ?? ''));
 		if ($type === '') {
@@ -595,6 +650,15 @@ class ProxyService {
 				continue;
 			}
 			$output->setHeader($name . ': ' . $value);
+		}
+		// The browser's PDF viewer does not run in a sandbox: the file is saved
+		// instead of showing a blocked page.
+		if ($this->saveAs !== null && stripos((string)($headers['content-disposition'] ?? ''), 'attachment') !== 0) {
+			// Without a name of the page's own, the browser takes the address's.
+			$output->setHeader('Content-Disposition: attachment' . ($this->saveAs === '' ? '' : "; filename*=UTF-8''" . rawurlencode($this->saveAs)));
+		} elseif ($this->sandboxed && !isset($headers['content-disposition'])
+			&& str_contains(strtolower((string)($headers['content-type'] ?? '')), 'application/pdf')) {
+			$output->setHeader('Content-Disposition: attachment');
 		}
 		// After the headers: PHP makes a 401 of any response the moment a
 		// WWW-Authenticate header is set on it (see writeBuffered).
@@ -667,6 +731,15 @@ class ProxyService {
 			$cache->remove($key);
 		}
 	}
+
+	/** Whether the window being served is sandboxed. */
+	private bool $sandboxed = false;
+
+	/** When the ticket of the window being served runs out; 0 when not said. */
+	private int $expires = 0;
+
+	/** Set when the page asked for a file to keep: the name it gave, or "". */
+	private ?string $saveAs = null;
 
 	/**
 	 * The address each checked base resolved to, for the length of this
@@ -756,8 +829,7 @@ class ProxyService {
 		// plain way or the digest way, and only curl knows which until it has
 		// been asked.
 		$secret = (string)json_encode(['u' => $user, 'p' => $password]);
-		@file_put_contents($this->authFile($userId, $base), $this->crypto->encrypt($secret), LOCK_EX);
-		@chmod($this->authFile($userId, $base), 0600);
+		self::putState($this->authFile($userId, $base), $this->crypto->encrypt($secret));
 	}
 
 	public function forgetAuth(string $base, string $userId): void {
@@ -770,6 +842,7 @@ class ProxyService {
 		if (!is_readable($file)) {
 			return null;
 		}
+		self::touchState($file);
 		try {
 			$stored = (string)$this->crypto->decrypt((string)file_get_contents($file));
 		} catch (\Throwable $e) {
@@ -812,6 +885,7 @@ class ProxyService {
 		if (!is_readable($file)) {
 			return [];
 		}
+		self::touchState($file);
 		$lines = preg_split('/\R/', (string)file_get_contents($file)) ?: [];
 		return array_values(array_filter($lines, static fn (string $line) => trim($line) !== ''));
 	}
@@ -822,16 +896,9 @@ class ProxyService {
 			return;
 		}
 		$file = $this->cookieFile($userId, $base);
-		$handle = @fopen($file, 'c+');
-		if ($handle === false) {
-			return;
-		}
-		try {
-			if (!flock($handle, LOCK_EX)) {
-				return;
-			}
+		self::changeState($file, static function (string $kept) use ($cookies): string {
 			$known = [];
-			foreach (preg_split('/\R/', (string)stream_get_contents($handle)) ?: [] as $line) {
+			foreach (preg_split('/\R/', $kept) ?: [] as $line) {
 				$key = self::cookieKey($line);
 				if ($key !== '') {
 					$known[$key] = $line;
@@ -843,15 +910,8 @@ class ProxyService {
 					$known[$key] = (string)$line;
 				}
 			}
-			ftruncate($handle, 0);
-			rewind($handle);
-			fwrite($handle, implode("\n", array_slice($known, -100)) . "\n");
-			fflush($handle);
-			@chmod($file, 0600);
-		} finally {
-			flock($handle, LOCK_UN);
-			fclose($handle);
-		}
+			return implode("\n", array_slice($known, -100)) . "\n";
+		});
 	}
 
 	/** Domain, path and name together identify one cookie. */
@@ -879,10 +939,186 @@ class ProxyService {
 		return $dir;
 	}
 
+	/**
+	 * Put a file here in one step: whoever reads it meanwhile gets all of the
+	 * old one or all of the new one, never a part. A page's requests come
+	 * several at once, and a file read half-written cost a window its page or
+	 * a device its sign-in. When it cannot be written whole (a full disk), the
+	 * old one stays.
+	 */
+	private static function putState(string $file, string $content): bool {
+		$new = @tempnam(dirname($file), 'new-');
+		if ($new === false) {
+			return false;
+		}
+		@chmod($new, 0600);
+		if (@file_put_contents($new, $content) !== strlen($content) || !@rename($new, $file)) {
+			@unlink($new);
+			return false;
+		}
+		return true;
+	}
+
+	/**
+	 * Change what a file here holds, one request at a time. The lock is a file
+	 * of its own, because the file itself is replaced.
+	 *
+	 * @param callable(string): ?string $change null leaves the file as it is
+	 */
+	private static function changeState(string $file, callable $change): void {
+		$lock = @fopen($file . '.lock', 'c');
+		if ($lock === false) {
+			return;
+		}
+		try {
+			if (!flock($lock, LOCK_EX)) {
+				return;
+			}
+			self::touchState($file . '.lock');
+			$content = $change(is_file($file) ? (string)@file_get_contents($file) : '');
+			if ($content !== null) {
+				self::putState($file, $content);
+			}
+		} finally {
+			flock($lock, LOCK_UN);
+			fclose($lock);
+		}
+	}
+
+	/** How long what belongs to a window, and what belongs to a device, is kept unused. */
+	private const WINDOW_STATE_DAYS = 1;
+	private const DEVICE_STATE_DAYS = 90;
+
+	/**
+	 * Drop what nobody has used for a long time (the daily TidyJob): what
+	 * belonged to windows whose tickets have run out, and the passwords,
+	 * cookies and page storage of devices not opened for three months.
+	 *
+	 * @return int how many files went
+	 */
+	public function tidy(): int {
+		$gone = 0;
+		foreach (glob($this->stateDir() . '/*') ?: [] as $file) {
+			$end = pathinfo($file, PATHINFO_EXTENSION);
+			$name = basename($file);
+			$days = match (true) {
+				in_array($end, ['auth', 'cookies', 'page'], true) => self::DEVICE_STATE_DAYS,
+				in_array($end, ['win', 'page-at', 'seen', 'lock'], true), str_starts_with($name, 'new-'), str_starts_with($name, 'diag-') => self::WINDOW_STATE_DAYS,
+				default => 0,
+			};
+			if ($days > 0 && is_file($file) && (int)@filemtime($file) < time() - $days * 86400 && @unlink($file)) {
+				$gone++;
+			}
+		}
+		return $gone;
+	}
+
+	/** Still in use: counted from today again. Once a day is enough. */
+	private static function touchState(string $file): void {
+		$at = @filemtime($file);
+		if ($at !== false && $at < time() - 86400) {
+			@touch($file);
+		}
+	}
+
+	/**
+	 * What the proxy last sent for a page being opened in this person's window
+	 * of a device: a page, which answers NetBase when spoken to, or a file
+	 * shown as it is (a text, a picture), which cannot. NetBase cannot look
+	 * into a sandboxed window; when nothing in it answers, this tells such a
+	 * file from a page that has left the window.
+	 */
+	private function noteShown(string $userId, string $base, bool $file): void {
+		self::putState($this->seenFile($userId, $base), $file ? 'file' : 'page');
+	}
+
+	public function showsFile(string $userId, string $base): bool {
+		return @file_get_contents($this->seenFile($userId, $base)) === 'file';
+	}
+
+	/** By host: a device that moves its page to https is still the same window. */
+	private function seenFile(string $userId, string $base): string {
+		return $this->stateDir() . '/' . sha1($userId . '|' . strtolower((string)parse_url($base, PHP_URL_HOST))) . '.seen';
+	}
+
+	/** The page a sandboxed window last showed; set it by giving one. */
+	public function lastPage(string $token, ?string $path = null): ?string {
+		$file = $this->stateDir() . '/' . sha1($token) . '.page-at';
+		if ($path !== null) {
+			self::putState($file, $path);
+			return $path;
+		}
+		return is_readable($file) ? (string)file_get_contents($file) : null;
+	}
+
+	// ------------------------------------------- what a sandboxed page keeps
+
+	/** Proof a sandboxed page gives NetBase before it is handed the clipboard. */
+	public function bridgeKey(string $userId): string {
+		return self::pack($this->crypto->calculateHMAC('bridge|' . $userId, $this->secret()));
+	}
+
+	/** @return array{c: array<string, string>, l: array<string, string>, s: array<string, string>} */
+	public function pageStore(string $userId, string $base, string $token): array {
+		$read = function (string $file): array {
+			if (!is_file($file)) {
+				return [];
+			}
+			self::touchState($file);
+			$raw = (string)@file_get_contents($file);
+			$kept = $this->unpackState($raw);
+			if ($kept === null) {
+				// Not ours to read any more (the server's secret changed, a
+				// damaged file): the page starts afresh rather than not at all.
+				@unlink($file);
+			}
+			return $kept ?? [];
+		};
+		$kept = $read($this->stateDir() . '/' . sha1($userId . '|' . $base) . '.page');
+		$window = $read($this->stateDir() . '/' . sha1($token) . '.win');
+		return ['c' => (array)($kept['c'] ?? []), 'l' => (array)($kept['l'] ?? []), 's' => (array)($window['s'] ?? [])];
+	}
+
+	/** What a page's storage file holds; null when it cannot be read. */
+	private function unpackState(string $raw): ?array {
+		if ($raw === '') {
+			return [];
+		}
+		try {
+			$kept = json_decode((string)$this->crypto->decrypt($raw), true);
+		} catch (\Throwable) {
+			return null;
+		}
+		return is_array($kept) ? $kept : null;
+	}
+
+	/** One change: kind c (cookie), l (localStorage) or s (sessionStorage); null value removes, null key clears. */
+	public function keepPageValue(string $userId, string $base, string $token, string $kind, ?string $key, ?string $value): void {
+		if (!in_array($kind, ['c', 'l', 's'], true) || strlen((string)$key) + strlen((string)$value) > 65536) {
+			return;
+		}
+		$file = $this->stateDir() . '/' . ($kind === 's' ? sha1($token) . '.win' : sha1($userId . '|' . $base) . '.page');
+		self::changeState($file, function (string $raw) use ($kind, $key, $value): ?string {
+			$all = $this->unpackState($raw) ?? [];
+			if ($key === null) {
+				unset($all[$kind]);
+			} elseif ($value === null) {
+				unset($all[$kind][$key]);
+			} else {
+				$all[$kind][$key] = $value;
+			}
+			$packed = $this->crypto->encrypt((string)json_encode($all));
+			return strlen($packed) < 1048576 ? $packed : null;
+		});
+	}
+
 	// ------------------------------------------------------------------ rewriting
 
+	/** Put into every page, just before NetBase's own script. */
+	private const REFERRER_META = '<meta name="referrer" content="same-origin">';
+
 	/** Everything the page points at has to come back through this server. */
-	private function rewriteHtml(string $body, string $base, string $prefix, string $path, string $userId = ''): string {
+	private function rewriteHtml(string $body, string $base, string $prefix, string $path, string $userId = '', ?array $store = null): string {
 		// The address in a <base> would send the page's own links back to the
 		// device, so it goes — but a frameset often says <base target="content">
 		// there, and that is the only thing telling a menu link which frame to
@@ -899,7 +1135,7 @@ class ProxyService {
 
 		// Absolute paths would otherwise hit Nextcloud itself.
 		$body = preg_replace_callback(
-			'#\b(href|src|action|data-src|poster)\s*=\s*(["\'])(/[^"\']*)\2#i',
+			'#\b(href|src|action|background|data-src|poster)\s*=\s*(["\'])(/[^"\']*)\2#i',
 			static fn (array $m) => $m[1] . '=' . $m[2] . $prefix . $m[3] . $m[2],
 			$body,
 		) ?? $body;
@@ -912,7 +1148,7 @@ class ProxyService {
 		// device would clamp it — before the browser ever sees it, because
 		// correcting the DOM afterwards is too late to stop the request.
 		$body = preg_replace_callback(
-			'#\b(href|src|action|data-src|poster)\s*=\s*(["\'])(\.\.[^"\']*)\2#i',
+			'#\b(href|src|action|background|data-src|poster)\s*=\s*(["\'])(\.\.[^"\']*)\2#i',
 			function (array $m) use ($prefix, $path): string {
 				$climbed = $this->resolveAgainst($path, $m[3]);
 				return $m[1] . '=' . $m[2] . ($climbed === null ? $m[3] : $prefix . $climbed) . $m[2];
@@ -992,11 +1228,14 @@ class ProxyService {
 		// camera here needs the request to say which of its own pages it came
 		// from, and Nextcloud's no-referrer left the device turning every page
 		// after the sign-in away. Same-origin keeps it inside this server.
-		$shim = '<meta name="referrer" content="same-origin">' . $this->shim($prefix);
+		$shim = self::REFERRER_META . $this->shim($prefix, $userId, $store);
 		// While someone is diagnosing this device, the page also reports what
 		// it does — after the shim, so what it sees is what the page asked for.
 		if ($userId !== '' && isset($this->diag) && $this->diag->active($userId, $base)) {
 			$shim .= $this->recorder($prefix);
+			if ($store !== null) {
+				$body = self::openScripts($body);
+			}
 		}
 		// After the character set declaration, so it stays where the browser
 		// looks for it, and before anything the page runs itself.
@@ -1009,6 +1248,31 @@ class ProxyService {
 			$body = $shim . $body;
 		}
 		return $body;
+	}
+
+	/**
+	 * Have the page's script files tell their errors while it is diagnosed. A
+	 * sandboxed page is a stranger to its own files, and of a stranger's
+	 * script a browser says only "Script error.", unless it was asked for as
+	 * one that may be read. "_nb" keeps a copy the browser already holds,
+	 * fetched the other way, from being used; the proxy takes it off again.
+	 *
+	 * Written without quotes: the tag may stand inside a script's own string.
+	 */
+	private static function openScripts(string $body): string {
+		return preg_replace_callback(
+			'~<script\b(?![^>]*\bcrossorigin\b)(?=[^>]*\ssrc\s*=)[^>]*>~i',
+			static function (array $m): string {
+				$tag = preg_replace_callback(
+					'~(\ssrc\s*=\s*["\']?)([\w./:%\~@,;+-]+(?:\?[\w./:%\~@,;+=&-]*)?)(?=["\'\s>])~i',
+					static fn (array $s): string => $s[1] . $s[2] . (str_contains($s[2], '?') ? '&' : '?') . '_nb=' . time(),
+					$m[0],
+					1,
+				) ?? $m[0];
+				return '<script crossorigin=anonymous' . substr($tag, 7);
+			},
+			$body,
+		) ?? $body;
 	}
 
 	/**
@@ -1168,6 +1432,33 @@ class ProxyService {
 	}, true);
 	window.addEventListener('unhandledrejection', function (e) { send('rejection', { msg: short(e.reason) }); });
 	document.addEventListener('securitypolicyviolation', function (e) { send('blocked', { url: where(e.blockedURI || ''), rule: e.violatedDirective || '' }); });
+	// A file added by a script, asked for so that its errors can be read (openScripts() does it for the markup).
+	var src = self.origin === 'null' && Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, 'src');
+	if (src && src.set) {
+		Object.defineProperty(HTMLScriptElement.prototype, 'src', {
+			configurable: true, enumerable: src.enumerable, get: src.get,
+			set: function (u) {
+				u = String(u);
+				if (!/^(data|blob):/i.test(u)) {
+					if (this.crossOrigin === null) { this.crossOrigin = 'anonymous'; }
+					u += (u.indexOf('?') < 0 ? '?' : '&') + '_nb=' + Date.now();
+				}
+				src.set.call(this, u);
+			}
+		});
+		['write', 'writeln'].forEach(function (name) {
+			var was = document[name];
+			document[name] = function () {
+				return was.apply(document, Array.prototype.map.call(arguments, function (html) {
+					return String(html).replace(/<script\b(?![^>]*\bcrossorigin\b)(?=[^>]*\ssrc\s*=)[^>]*>/gi, function (tag) {
+						return '<script crossorigin=anonymous' + tag.slice(7).replace(/(\ssrc\s*=\s*["']?)([\w.\/:%~@,;+-]+)(\?[\w.\/:%~@,;+=&-]*)?(?=["'\s>])/i, function (all, head, path, q) {
+							return head + path + (q ? q + '&' : '?') + '_nb=' + Date.now();
+						});
+					});
+				}));
+			};
+		});
+	}
 	var cerr = console.error;
 	console.error = function () {
 		try { send('console', { msg: Array.prototype.map.call(arguments, short).join(' ').slice(0, 300) }); } catch (x) { /* never in the way */ }
@@ -1252,7 +1543,7 @@ JS;
 	}
 
 	/** Sends script-made requests back through the proxy instead of to Nextcloud. */
-	private function shim(string $prefix): string {
+	private function shim(string $prefix, string $userId = '', ?array $store = null): string {
 		$script = <<<'JS'
 (function () {
 	var P = __PREFIX__;
@@ -1413,21 +1704,33 @@ JS;
 			// the way out ("src='../index.js'" became "/apps/netbase/proxy/…/index.js"),
 			// and adding the prefix again here made a LinkStation NAS ask for
 			// /apps/netbase/proxy/…/apps/netbase/proxy/…/index.js (404).
-			.replace(/(\b(?:src|href|action|data|poster)\s*=\s*["'])(\/(?!\/)[^"'>]*)/gi, function (all, head, u) {
+			.replace(/(\b(?:src|href|action|data|poster|background)\s*=\s*["'])(\/(?!\/)[^"'>]*)/gi, function (all, head, u) {
 				return head + fix(u);
 			})
 			// A camera's login page writes its own <script src="../script/…">
 			// with document.write, and that climb eats the ticket exactly as it
 			// would in the markup. Same treatment, same clamp.
-			.replace(/(\b(?:src|href|action|data|poster)\s*=\s*["'])(\.\.[^"'>]*)/gi, function (all, head, u) {
+			.replace(/(\b(?:src|href|action|data|poster|background)\s*=\s*["'])(\.\.[^"'>]*)/gi, function (all, head, u) {
 				return head + fix(u);
 			});
+	}
+	// A sign-in the page sends the device itself is sent under another name and
+	// put back by the proxy: under its own, Nextcloud in between takes it for a
+	// sign-in to Nextcloud, refuses it and counts it as a break-in attempt.
+	var AUTH = 'X-NetBase-Authorization';
+	function forDevice(headers) {
+		if (headers.has('authorization')) {
+			headers.set(AUTH, headers.get('authorization'));
+			headers.delete('authorization');
+		}
+		return headers;
 	}
 	var of = window.fetch;
 	if (of) {
 		window.fetch = function (i, o) {
 			if (typeof i === 'string') { i = fix(i); }
-			else if (i && i.url) { i = new Request(fix(i.url), i); }
+			else if (i && i.url) { i = new Request(fix(i.url), i); forDevice(i.headers); }
+			if (o && o.headers) { o = Object.assign({}, o, { headers: forDevice(new Headers(o.headers)) }); }
 			return of.call(this, i, o);
 		};
 	}
@@ -1452,8 +1755,37 @@ JS;
 	XMLHttpRequest.prototype.open = function () {
 		var a = [].slice.call(arguments);
 		a[1] = fix(a[1]);
-		return oo.apply(this, a);
+		var user = a[3], password = a[4];
+		var named = user !== undefined && user !== null && user !== '';
+		if (named) { a.length = 3; }
+		oo.apply(this, a);
+		if (named) {
+			var pair = unescape(encodeURIComponent(user + ':' + (password === undefined || password === null ? '' : password)));
+			this.setRequestHeader('Authorization', 'Basic ' + btoa(pair));
+		}
 	};
+	var oh = XMLHttpRequest.prototype.setRequestHeader;
+	XMLHttpRequest.prototype.setRequestHeader = function (name, value) {
+		return oh.call(this, String(name).toLowerCase() === 'authorization' ? AUTH : name, value);
+	};
+	// <a download>: a sandboxed page is a stranger to its own address, and
+	// browsers then show the file instead of saving it. The proxy is asked to
+	// say "save this" with the answer. The link is as it was right after.
+	function toSave(link) {
+		if (self.origin !== 'null' || !link || !link.hasAttribute || !link.hasAttribute('download')) { return; }
+		var was = link.getAttribute('href'), url = link.href;
+		if (!was || url.lastIndexOf(location.origin + PROXY_ROOT, 0) !== 0 || /[?&]_nbdl=/.test(url)) { return; }
+		var parts = url.split('#')[0];
+		link.setAttribute('href', parts + (parts.indexOf('?') < 0 ? '?' : '&') + '_nbdl=' + encodeURIComponent(link.getAttribute('download')));
+		setTimeout(function () { link.setAttribute('href', was); }, 0);
+		// No new page comes of it, so nothing else would end the "Loading…".
+		setTimeout(function () { busy('loaded'); }, 1500);
+	}
+	document.addEventListener('click', function (event) {
+		toSave(event.target && event.target.closest ? event.target.closest('a[download]') : null);
+	}, true);
+	var ac = HTMLAnchorElement.prototype.click;
+	HTMLAnchorElement.prototype.click = function () { toSave(this); return ac.call(this); };
 	var ow = window.open;
 	window.open = function () {
 		var a = [].slice.call(arguments);
@@ -1489,7 +1821,7 @@ JS;
 			set: function (value) { descriptor.set.call(this, fix(value)); }
 		});
 	});
-	var attributes = ['src', 'href', 'action', 'data', 'poster', 'target', 'style'];
+	var attributes = ['src', 'href', 'action', 'data', 'poster', 'background', 'target', 'style'];
 	function scrub(node) {
 		if (!node || node.nodeType !== 1 || !node.getAttribute) { return; }
 		if (node.tagName === 'STYLE' && node.textContent && /url\(/i.test(node.textContent)) {
@@ -1652,7 +1984,7 @@ JS;
 	function busy(state) {
 		try {
 			var r = windowRoot();
-			if (r.parent && r.parent !== r) { r.parent.postMessage({ netbase: 'busy', state: state }, location.origin); }
+			if (window.top !== window) { window.top.postMessage({ netbase: 'busy', state: state }, location.origin); }
 		} catch (e) {}
 	}
 	window.addEventListener('beforeunload', function () { busy('loading'); });
@@ -1665,6 +1997,13 @@ JS;
 JS;
 		$script = str_replace('__PREFIX__', json_encode($prefix, JSON_UNESCAPED_SLASHES), $script);
 		$script = str_replace('__WINDOW__', json_encode(self::WINDOW_NAME), $script);
+		if ($store !== null) {
+			$script = str_replace(
+				['__PREFIX__', '__STORE__', '__KEY__'],
+				[json_encode($prefix, JSON_UNESCAPED_SLASHES), json_encode(array_map(static fn (array $a) => (object)$a, $store), JSON_HEX_TAG | JSON_HEX_AMP), json_encode($this->bridgeKey($userId))],
+				(string)file_get_contents(__DIR__ . '/sandbox-shim.js'),
+			) . "\n" . $script;
+		}
 		return '<script>' . $script . '</script>';
 	}
 
@@ -1704,8 +2043,11 @@ JS;
 	}
 
 	private function rewriteUrl(string $url, string $base, string $prefix, string $path, string $userId = ''): string {
-		if (str_starts_with($url, $base)) {
-			return $prefix . substr($url, strlen($base));
+		// The address has to end where the device's does: 192.168.1.1 is also the
+		// beginning of 192.168.1.10 and of 192.168.1.1:8080.
+		if (strncasecmp($url, $base, strlen($base)) === 0 && in_array($url[strlen($base)] ?? '', ['', '/', '?', '#'], true)) {
+			$rest = substr($url, strlen($base));
+			return $prefix . ($rest === '' || $rest[0] !== '/' ? '/' : '') . $rest;
 		}
 		if (str_starts_with($url, '/')) {
 			return $prefix . $url;
@@ -1725,20 +2067,46 @@ JS;
 		}
 		// A device that sends you to another one — a controller to the access
 		// point it manages, a page to the device's own name rather than its
-		// address — should not send you out of the window. If NetBase may open
-		// that address too, it gets a ticket of its own — one good only for
-		// following the link as a page. A ticket of the ordinary kind here let
-		// the page of one device read another's, with the password and the
-		// cookies remembered for it (review 2026-10-04, medium 6).
-		if ($userId !== '' && preg_match('#^(https?://[^/]+)(/.*)?$#i', $url, $m) === 1) {
+		// address — should not send you out of the window.
+		//
+		// The same device on another port or scheme (http sent on to https) is
+		// still the window that was opened: it gets a ticket of its own, good
+		// only for following the link as a page, and only for as long as the
+		// window's own. Another device gets none: which device is opened is the
+		// person's choice, so the link leads to a page that asks NetBase, and
+		// NetBase asks the person (ProxyController::elsewhere()).
+		if ($userId !== '' && preg_match('~^(https?://[^/?#]+)([/?#].*)?$~is', $url, $m) === 1) {
 			try {
-				$elsewhere = $this->issue($m[1], $userId, 14400, true);
+				$target = $this->validateBase($m[1]);
 			} catch (\Throwable $e) {
 				return $url;
 			}
+			if (!$this->sameDevice($target, $base)) {
+				return $prefix . '/' . self::ELSEWHERE . '?to=' . rawurlencode($url);
+			}
+			$left = $this->expires > 0 ? $this->expires - time() : 14400;
 			$root = substr($prefix, 0, (int)strrpos($prefix, '/') + 1);
-			return $root . $elsewhere . '/' . ltrim($m[2] ?? '', '/');
+			$rest = $m[2] ?? '';
+			return $root . $this->issue($target, $userId, $left, true) . ($rest === '' || $rest[0] !== '/' ? '/' : '') . $rest;
 		}
 		return $url;
+	}
+
+	/** Where, under a window's own address, a link to another device leads. */
+	public const ELSEWHERE = '__nb/elsewhere';
+
+	/**
+	 * Whether an address, checked by validateBase() just now, is the device a
+	 * window shows. A name counts when it leads to the address the window was
+	 * opened by (a router that sends you to its own name). It does not count
+	 * the other way round: where a name leads is for whoever answers for the
+	 * name to say, and it can change.
+	 */
+	private function sameDevice(string $target, string $base): bool {
+		if (strtolower((string)parse_url($target, PHP_URL_HOST)) === strtolower((string)parse_url($base, PHP_URL_HOST))) {
+			return true;
+		}
+		$own = DeviceCompatService::addressOf($base);
+		return $own !== null && (DeviceCompatService::addressOf('http://' . (str_contains($this->checked[$target], ':') ? '[' . $this->checked[$target] . ']' : $this->checked[$target]))) === $own;
 	}
 }

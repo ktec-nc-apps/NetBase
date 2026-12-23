@@ -167,13 +167,17 @@ class ScpSession {
 	 * @return array<string, array<string, mixed>>|false
 	 */
 	public function rawlist(string $path): array|false {
-		$target = $path === '' ? '.' : $path;
+		// The slash at the end makes ls open a folder a link leads to; without it
+		// the answer is the link itself, and the folder looks as if it held
+		// nothing else.
+		$target = $path === '' ? './' : rtrim($path, '/') . '/';
 		$out = $this->run('ls -la --time-style=+%s -- ' . escapeshellarg($target)
 			. ' 2>/dev/null || ls -la -- ' . escapeshellarg($target));
 		if (trim($out) === '') {
 			return false;
 		}
 		$entries = [];
+		$opened = false;
 		foreach (preg_split('/\R/', $out) ?: [] as $line) {
 			// mode, links, owner, group, size, stamp, name.
 			//
@@ -196,6 +200,7 @@ class ScpSession {
 				[$name, $target] = explode(' -> ', $name, 2);
 			}
 			if ($name === '.' || $name === '..') {
+				$opened = true;
 				continue;
 			}
 			$stamp = trim($stampText);
@@ -209,13 +214,15 @@ class ScpSession {
 				'uid' => $m[3],
 			];
 		}
-		return $entries;
+		// A folder that was read always lists itself. Without that line, and with
+		// nothing else, what came back was a refusal and not an empty folder.
+		return $entries === [] && !$opened ? false : $entries;
 	}
 
-	/** The size of one file, or false when there is no such file. */
+	/** The size of one file, or false when there is no such file. For a link, of the file it leads to. */
 	public function filesize(string $path): int|false {
-		$out = trim($this->run('stat -c %s -- ' . escapeshellarg($path)
-			. ' 2>/dev/null || stat -f %z ' . escapeshellarg($path)));
+		$out = trim($this->run('stat -L -c %s -- ' . escapeshellarg($path)
+			. ' 2>/dev/null || stat -L -f %z ' . escapeshellarg($path)));
 		return ctype_digit($out) ? (int)$out : false;
 	}
 
@@ -278,6 +285,7 @@ class ScpSession {
 	 * the disk once rather than the memory limit once.
 	 */
 	public function put(string $path, mixed $source, int $mode = self::SOURCE_CALLBACK): bool {
+		$this->forget($path);
 		if ($mode !== self::SOURCE_CALLBACK || !is_callable($source)) {
 			if ($this->sudoUser === '') {
 				return (bool)@$this->scp->put($path, (string)$source, $this->sourceString());
@@ -307,12 +315,16 @@ class ScpSession {
 				if ($chunk === null || $chunk === '' || $chunk === false) {
 					break;
 				}
-				if (@fwrite($handle, $chunk) === false) {
+				if (@fwrite($handle, $chunk) !== strlen($chunk)) {
+					fclose($handle);
+					@unlink($staging);
 					return false;
 				}
 			}
 		} finally {
-			fclose($handle);
+			if (is_resource($handle)) {
+				fclose($handle);
+			}
 		}
 		// The staging above only reads the file off this server's own disk,
 		// which is quick and tells the reader nothing useful. What is worth
@@ -335,6 +347,14 @@ class ScpSession {
 		return $ok;
 	}
 
+	/** Drop the copy of a file that is about to change: a later read has to see the new one. */
+	private function forget(string $path): void {
+		if (isset($this->fetched[$path])) {
+			@unlink($this->fetched[$path]);
+			unset($this->fetched[$path]);
+		}
+	}
+
 	public function mkdir(string $path): bool {
 		return $this->did('mkdir -- ' . escapeshellarg($path));
 	}
@@ -344,10 +364,13 @@ class ScpSession {
 	}
 
 	public function delete(string $path, bool $recursive = false): bool {
+		$this->forget($path);
 		return $this->did('rm ' . ($recursive ? '-r ' : '') . '-f -- ' . escapeshellarg($path));
 	}
 
 	public function rename(string $from, string $to): bool {
+		$this->forget($from);
+		$this->forget($to);
 		return $this->did('mv -- ' . escapeshellarg($from) . ' ' . escapeshellarg($to));
 	}
 
@@ -426,6 +449,7 @@ class ScpSession {
 
 	/** A file on this server out to the far end, as whichever account is acting. */
 	public function sendFile(string $local, string $remote, ?callable $report = null): bool {
+		$this->forget($remote);
 		return $this->sudoUser === ''
 			? (bool)@$this->scp->put($remote, $local, $this->sourceLocalFile(), $this->alive($report))
 			: $this->putAs($remote, $local, $report);

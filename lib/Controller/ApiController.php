@@ -12,6 +12,7 @@ use OCA\NetBase\Service\DeviceProbeService;
 use OCA\NetBase\Service\TelnetService;
 use OCA\NetBase\Service\BrowserService;
 use OCA\NetBase\Service\ProxyService;
+use OCA\NetBase\Service\DeviceCompatService;
 use OCA\NetBase\Service\DiscoveryService;
 use OCA\NetBase\Service\DnsService;
 use OCA\NetBase\Service\EndpointService;
@@ -42,6 +43,7 @@ use OCP\AppFramework\Http\IOutput;
 use OCP\AppFramework\Http\Response;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
+use OCP\AppFramework\Http\Attribute\PasswordConfirmationRequired;
 use OCP\AppFramework\Http\DataDisplayResponse;
 use OCP\AppFramework\Http\Attribute\UserRateLimit;
 use OCP\AppFramework\Controller;
@@ -76,6 +78,7 @@ class ApiController extends Controller {
 		private DeviceProbeService $deviceProbe,
 		private TelnetService $telnet,
 		private ProxyService $proxy,
+		private DeviceCompatService $compat,
 		private IURLGenerator $urls,
 		private OuiService $oui,
 		private ExecService $exec,
@@ -1250,7 +1253,55 @@ class ApiController extends Controller {
 		// ticket itself — would be replaced instead of appended to.
 		return new JSONResponse([
 			'url' => rtrim($this->urls->linkToRoute('netbase.proxy.open', ['token' => $token, 'path' => '']), '/') . '/',
+			// For the window's frame only: the proxy decides for itself again
+			// with every answer.
+			'compat' => $this->compat->allows($base),
+			'key' => $this->proxy->bridgeKey((string)$this->permissions->uid()),
 		]);
+	}
+
+	/**
+	 * Whether what the proxy last put into this person's window of a device is
+	 * a file shown as it is. The window asks when nothing in it answers: a text
+	 * or a picture cannot, and neither can a page that has left the window.
+	 */
+	#[NoAdminRequired]
+	public function proxyShown(string $base): JSONResponse {
+		return $this->guard(fn () => ['file' => $this->proxy->showsFile($this->uid(), $base)], 'preview');
+	}
+
+	/**
+	 * Turn compatibility mode on for one device: its page is then shown without
+	 * the sandbox and can act with the Nextcloud rights of whoever opens it.
+	 * Administrators only (no NoAdminRequired), with the CSRF check, and the
+	 * password confirmed lately.
+	 */
+	#[PasswordConfirmationRequired]
+	public function proxyCompatOn(string $base): JSONResponse {
+		return $this->guardAdmin(function () use ($base) {
+			$this->compat->enable($this->proxy->validateBase($base), $this->uid());
+			return ['compat' => true];
+		});
+	}
+
+	/**
+	 * How Wake-on-LAN is sent, including the command that is run for it.
+	 * Administrators only, with the password confirmed lately.
+	 */
+	#[PasswordConfirmationRequired]
+	public function saveWake(array $wake): JSONResponse {
+		return $this->guardAdmin(function () use ($wake) {
+			$this->wake->save($wake);
+			return ['ok' => true];
+		});
+	}
+
+	/** Back to the sandbox. Administrators only. */
+	public function proxyCompatOff(string $base): JSONResponse {
+		return $this->guardAdmin(function () use ($base) {
+			$this->compat->disable($base);
+			return ['compat' => false];
+		});
 	}
 
 	/**
@@ -2067,6 +2118,9 @@ class ApiController extends Controller {
 			// Checked before anything is stored, so a mistyped address is refused
 			// with the whole form rather than half of it saved.
 			try {
+				if ($this->wake->changesCommand($admin)) {
+					throw new \InvalidArgumentException('Confirm your password to change how Wake-on-LAN is sent.');
+				}
 				$this->wake->save($admin);
 			} catch (\InvalidArgumentException $e) {
 				return new JSONResponse(['error' => $this->l10n->said($e)], Http::STATUS_BAD_REQUEST);

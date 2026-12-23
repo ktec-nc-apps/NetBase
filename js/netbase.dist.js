@@ -2320,127 +2320,133 @@ const _hoisted_1050 = {
 }
 const _hoisted_1051 = { class: "reg-id" }
 const _hoisted_1052 = /*#__PURE__*/_createElementVNode("th", null, null, -1 /* HOISTED */)
-const _hoisted_1053 = ["onUpdate:modelValue", "placeholder", "disabled"]
-const _hoisted_1054 = { class: "type-pick" }
-const _hoisted_1055 = ["onUpdate:modelValue", "disabled", "aria-label"]
-const _hoisted_1056 = ["label"]
-const _hoisted_1057 = ["value"]
+const _hoisted_1053 = ["title"]
+const _hoisted_1054 = ["onUpdate:modelValue", "placeholder", "disabled"]
+const _hoisted_1055 = { class: "type-pick" }
+const _hoisted_1056 = ["onUpdate:modelValue", "disabled", "aria-label"]
+const _hoisted_1057 = ["label"]
 const _hoisted_1058 = ["value"]
-const _hoisted_1059 = {
+const _hoisted_1059 = ["value"]
+const _hoisted_1060 = {
   key: 1,
   class: "type-own"
 }
-const _hoisted_1060 = ["onUpdate:modelValue", "disabled", "placeholder", "aria-label", "onKeydown"]
-const _hoisted_1061 = ["disabled", "title", "aria-label", "onClick"]
-const _hoisted_1062 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1061 = ["onUpdate:modelValue", "disabled", "placeholder", "aria-label", "onKeydown"]
+const _hoisted_1062 = ["disabled", "title", "aria-label", "onClick"]
+const _hoisted_1063 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M6 9l6 6 6-6" })
 ], -1 /* HOISTED */)
-const _hoisted_1063 = [
-  _hoisted_1062
+const _hoisted_1064 = [
+  _hoisted_1063
 ]
-const _hoisted_1064 = { class: "type-pick" }
-const _hoisted_1065 = ["value", "disabled", "aria-label", "onChange"]
-const _hoisted_1066 = { value: "" }
-const _hoisted_1067 = ["label"]
-const _hoisted_1068 = ["value"]
+const _hoisted_1065 = { class: "type-pick" }
+const _hoisted_1066 = ["value", "disabled", "aria-label", "onChange"]
+const _hoisted_1067 = { value: "" }
+const _hoisted_1068 = ["label"]
 const _hoisted_1069 = ["value"]
-const _hoisted_1070 = {
+const _hoisted_1070 = ["value"]
+const _hoisted_1071 = {
   key: 1,
   class: "type-own"
 }
-const _hoisted_1071 = ["onUpdate:modelValue", "disabled", "placeholder", "aria-label", "onKeydown"]
-const _hoisted_1072 = ["disabled", "title", "aria-label", "onClick"]
-const _hoisted_1073 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1072 = ["onUpdate:modelValue", "disabled", "placeholder", "aria-label", "onKeydown"]
+const _hoisted_1073 = ["disabled", "title", "aria-label", "onClick"]
+const _hoisted_1074 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M6 9l6 6 6-6" })
 ], -1 /* HOISTED */)
-const _hoisted_1074 = [
-  _hoisted_1073
+const _hoisted_1075 = [
+  _hoisted_1074
 ]
-const _hoisted_1075 = ["onUpdate:modelValue", "disabled"]
-const _hoisted_1076 = { class: "reg-id mono dim" }
-const _hoisted_1077 = /*#__PURE__*/_createElementVNode("br", null, null, -1 /* HOISTED */)
-const _hoisted_1078 = ["title", "aria-label", "onClick"]
-const _hoisted_1079 = {
+const _hoisted_1076 = ["onUpdate:modelValue", "disabled"]
+const _hoisted_1077 = { class: "reg-id mono dim" }
+const _hoisted_1078 = /*#__PURE__*/_createElementVNode("br", null, null, -1 /* HOISTED */)
+const _hoisted_1079 = ["title", "aria-label", "onClick"]
+const _hoisted_1080 = {
   key: 0,
   viewBox: "0 0 24 24"
 }
-const _hoisted_1080 = /*#__PURE__*/_createElementVNode("path", { d: "M4 7h16" }, null, -1 /* HOISTED */)
-const _hoisted_1081 = /*#__PURE__*/_createElementVNode("path", { d: "M9 7V5h6v2" }, null, -1 /* HOISTED */)
-const _hoisted_1082 = /*#__PURE__*/_createElementVNode("path", { d: "M6 7l1 13h10l1-13" }, null, -1 /* HOISTED */)
-const _hoisted_1083 = [
-  _hoisted_1080,
+const _hoisted_1081 = /*#__PURE__*/_createElementVNode("path", { d: "M4 7h16" }, null, -1 /* HOISTED */)
+const _hoisted_1082 = /*#__PURE__*/_createElementVNode("path", { d: "M9 7V5h6v2" }, null, -1 /* HOISTED */)
+const _hoisted_1083 = /*#__PURE__*/_createElementVNode("path", { d: "M6 7l1 13h10l1-13" }, null, -1 /* HOISTED */)
+const _hoisted_1084 = [
   _hoisted_1081,
-  _hoisted_1082
+  _hoisted_1082,
+  _hoisted_1083
 ]
-const _hoisted_1084 = {
+const _hoisted_1085 = {
   key: 1,
   viewBox: "0 0 24 24"
 }
-const _hoisted_1085 = /*#__PURE__*/_createElementVNode("path", { d: "M4 12a8 8 0 1 1 2.3 5.6" }, null, -1 /* HOISTED */)
-const _hoisted_1086 = /*#__PURE__*/_createElementVNode("path", { d: "M4 20v-5h5" }, null, -1 /* HOISTED */)
-const _hoisted_1087 = [
-  _hoisted_1085,
-  _hoisted_1086
+const _hoisted_1086 = /*#__PURE__*/_createElementVNode("path", { d: "M4 12a8 8 0 1 1 2.3 5.6" }, null, -1 /* HOISTED */)
+const _hoisted_1087 = /*#__PURE__*/_createElementVNode("path", { d: "M4 20v-5h5" }, null, -1 /* HOISTED */)
+const _hoisted_1088 = [
+  _hoisted_1086,
+  _hoisted_1087
 ]
-const _hoisted_1088 = { class: "drawer-foot" }
-const _hoisted_1089 = {
+const _hoisted_1089 = { class: "drawer-foot" }
+const _hoisted_1090 = {
   key: 0,
+  class: "bad",
+  role: "alert"
+}
+const _hoisted_1091 = {
+  key: 1,
   class: "dim"
 }
-const _hoisted_1090 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1091 = ["disabled"]
-const _hoisted_1092 = {
+const _hoisted_1092 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1093 = ["disabled"]
+const _hoisted_1094 = {
   key: 6,
   class: "drawer-backdrop centred"
 }
-const _hoisted_1093 = { class: "modal" }
-const _hoisted_1094 = { class: "drawer-head" }
-const _hoisted_1095 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "➕", -1 /* HOISTED */)
-const _hoisted_1096 = { class: "dim" }
-const _hoisted_1097 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1098 = ["title", "aria-label"]
-const _hoisted_1099 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1095 = { class: "modal" }
+const _hoisted_1096 = { class: "drawer-head" }
+const _hoisted_1097 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "➕", -1 /* HOISTED */)
+const _hoisted_1098 = { class: "dim" }
+const _hoisted_1099 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1100 = ["title", "aria-label"]
+const _hoisted_1101 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1100 = [
-  _hoisted_1099
+const _hoisted_1102 = [
+  _hoisted_1101
 ]
-const _hoisted_1101 = { class: "drawer-body" }
-const _hoisted_1102 = { class: "fl" }
-const _hoisted_1103 = { class: "fl-label" }
+const _hoisted_1103 = { class: "drawer-body" }
 const _hoisted_1104 = { class: "fl" }
 const _hoisted_1105 = { class: "fl-label" }
 const _hoisted_1106 = { class: "fl" }
 const _hoisted_1107 = { class: "fl-label" }
-const _hoisted_1108 = { class: "dim tiny" }
-const _hoisted_1109 = {
+const _hoisted_1108 = { class: "fl" }
+const _hoisted_1109 = { class: "fl-label" }
+const _hoisted_1110 = { class: "dim tiny" }
+const _hoisted_1111 = {
   key: 0,
   class: "empty-hint"
 }
-const _hoisted_1110 = { class: "drawer-foot" }
-const _hoisted_1111 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1112 = ["disabled"]
-const _hoisted_1113 = { class: "modal wide" }
-const _hoisted_1114 = { class: "drawer-head" }
-const _hoisted_1115 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🧹", -1 /* HOISTED */)
-const _hoisted_1116 = { class: "dim" }
-const _hoisted_1117 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1118 = ["title", "aria-label"]
-const _hoisted_1119 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1112 = { class: "drawer-foot" }
+const _hoisted_1113 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1114 = ["disabled"]
+const _hoisted_1115 = { class: "modal wide" }
+const _hoisted_1116 = { class: "drawer-head" }
+const _hoisted_1117 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🧹", -1 /* HOISTED */)
+const _hoisted_1118 = { class: "dim" }
+const _hoisted_1119 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1120 = ["title", "aria-label"]
+const _hoisted_1121 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1120 = [
-  _hoisted_1119
+const _hoisted_1122 = [
+  _hoisted_1121
 ]
-const _hoisted_1121 = { class: "drawer-body arp-help-body" }
-const _hoisted_1122 = { class: "arp-warn" }
-const _hoisted_1123 = { class: "dim" }
-const _hoisted_1124 = { class: "dim tiny" }
-const _hoisted_1125 = { class: "arp-code" }
-const _hoisted_1126 = ["title"]
-const _hoisted_1127 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1123 = { class: "drawer-body arp-help-body" }
+const _hoisted_1124 = { class: "arp-warn" }
+const _hoisted_1125 = { class: "dim" }
+const _hoisted_1126 = { class: "dim tiny" }
+const _hoisted_1127 = { class: "arp-code" }
+const _hoisted_1128 = ["title"]
+const _hoisted_1129 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
     x: "9",
     y: "9",
@@ -2450,13 +2456,13 @@ const _hoisted_1127 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
   }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
 ], -1 /* HOISTED */)
-const _hoisted_1128 = [
-  _hoisted_1127
+const _hoisted_1130 = [
+  _hoisted_1129
 ]
-const _hoisted_1129 = { class: "dim tiny" }
-const _hoisted_1130 = { class: "arp-code" }
-const _hoisted_1131 = ["title"]
-const _hoisted_1132 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1131 = { class: "dim tiny" }
+const _hoisted_1132 = { class: "arp-code" }
+const _hoisted_1133 = ["title"]
+const _hoisted_1134 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
     x: "9",
     y: "9",
@@ -2466,107 +2472,107 @@ const _hoisted_1132 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
   }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
 ], -1 /* HOISTED */)
-const _hoisted_1133 = [
-  _hoisted_1132
+const _hoisted_1135 = [
+  _hoisted_1134
 ]
-const _hoisted_1134 = { class: "dim tiny" }
-const _hoisted_1135 = { class: "drawer-foot" }
-const _hoisted_1136 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1137 = { class: "modal wide" }
-const _hoisted_1138 = { class: "drawer-head" }
-const _hoisted_1139 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🩺", -1 /* HOISTED */)
-const _hoisted_1140 = { class: "dim" }
-const _hoisted_1141 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1142 = ["title", "aria-label"]
-const _hoisted_1143 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1136 = { class: "dim tiny" }
+const _hoisted_1137 = { class: "drawer-foot" }
+const _hoisted_1138 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1139 = { class: "modal wide" }
+const _hoisted_1140 = { class: "drawer-head" }
+const _hoisted_1141 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🩺", -1 /* HOISTED */)
+const _hoisted_1142 = { class: "dim" }
+const _hoisted_1143 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1144 = ["title", "aria-label"]
+const _hoisted_1145 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1144 = [
-  _hoisted_1143
+const _hoisted_1146 = [
+  _hoisted_1145
 ]
-const _hoisted_1145 = { class: "drawer-body" }
-const _hoisted_1146 = {
+const _hoisted_1147 = { class: "drawer-body" }
+const _hoisted_1148 = {
   key: 0,
   class: "dim"
 }
-const _hoisted_1147 = {
+const _hoisted_1149 = {
   key: 1,
   class: "dim"
 }
-const _hoisted_1148 = ["value"]
-const _hoisted_1149 = { class: "row" }
-const _hoisted_1150 = { class: "modal" }
-const _hoisted_1151 = { class: "drawer-head" }
-const _hoisted_1152 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🗒️", -1 /* HOISTED */)
-const _hoisted_1153 = {
+const _hoisted_1150 = ["value"]
+const _hoisted_1151 = { class: "row" }
+const _hoisted_1152 = { class: "modal" }
+const _hoisted_1153 = { class: "drawer-head" }
+const _hoisted_1154 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🗒️", -1 /* HOISTED */)
+const _hoisted_1155 = {
   key: 0,
   class: "dim"
 }
-const _hoisted_1154 = {
+const _hoisted_1156 = {
   key: 1,
   class: "dim"
 }
-const _hoisted_1155 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1156 = ["title", "aria-label"]
-const _hoisted_1157 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1157 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1158 = ["title", "aria-label"]
+const _hoisted_1159 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1158 = [
-  _hoisted_1157
+const _hoisted_1160 = [
+  _hoisted_1159
 ]
-const _hoisted_1159 = { class: "drawer-body" }
-const _hoisted_1160 = {
-  key: 0,
-  class: "dim"
-}
-const _hoisted_1161 = {
-  key: 0,
-  class: "dim"
-}
+const _hoisted_1161 = { class: "drawer-body" }
 const _hoisted_1162 = {
+  key: 0,
+  class: "dim"
+}
+const _hoisted_1163 = {
+  key: 0,
+  class: "dim"
+}
+const _hoisted_1164 = {
   key: 1,
   class: "grid"
 }
-const _hoisted_1163 = /*#__PURE__*/_createElementVNode("th", null, null, -1 /* HOISTED */)
-const _hoisted_1164 = { class: "pill" }
-const _hoisted_1165 = { class: "mono" }
-const _hoisted_1166 = { class: "dim" }
-const _hoisted_1167 = { class: "row-actions" }
-const _hoisted_1168 = ["onClick"]
-const _hoisted_1169 = ["onClick"]
-const _hoisted_1170 = { class: "log-typed mono" }
-const _hoisted_1171 = {
+const _hoisted_1165 = /*#__PURE__*/_createElementVNode("th", null, null, -1 /* HOISTED */)
+const _hoisted_1166 = { class: "pill" }
+const _hoisted_1167 = { class: "mono" }
+const _hoisted_1168 = { class: "dim" }
+const _hoisted_1169 = { class: "row-actions" }
+const _hoisted_1170 = ["onClick"]
+const _hoisted_1171 = ["onClick"]
+const _hoisted_1172 = { class: "log-typed mono" }
+const _hoisted_1173 = {
   key: 0,
   class: "log-said"
 }
-const _hoisted_1172 = { class: "dim tiny" }
-const _hoisted_1173 = {
+const _hoisted_1174 = { class: "dim tiny" }
+const _hoisted_1175 = {
   key: 0,
   class: "dim"
 }
-const _hoisted_1174 = { class: "drawer-foot" }
-const _hoisted_1175 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1176 = { class: "modal narrow" }
-const _hoisted_1177 = { class: "drawer-head" }
-const _hoisted_1178 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🌐", -1 /* HOISTED */)
-const _hoisted_1179 = { class: "dim" }
-const _hoisted_1180 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1181 = ["title", "aria-label"]
-const _hoisted_1182 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1176 = { class: "drawer-foot" }
+const _hoisted_1177 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1178 = { class: "modal narrow" }
+const _hoisted_1179 = { class: "drawer-head" }
+const _hoisted_1180 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🌐", -1 /* HOISTED */)
+const _hoisted_1181 = { class: "dim" }
+const _hoisted_1182 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1183 = ["title", "aria-label"]
+const _hoisted_1184 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1183 = [
-  _hoisted_1182
+const _hoisted_1185 = [
+  _hoisted_1184
 ]
-const _hoisted_1184 = { class: "drawer-body" }
-const _hoisted_1185 = { class: "dim" }
-const _hoisted_1186 = { class: "dim tiny" }
-const _hoisted_1187 = { class: "arp-code" }
-const _hoisted_1188 = ["title"]
-const _hoisted_1189 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1186 = { class: "drawer-body" }
+const _hoisted_1187 = { class: "dim" }
+const _hoisted_1188 = { class: "dim tiny" }
+const _hoisted_1189 = { class: "arp-code" }
+const _hoisted_1190 = ["title"]
+const _hoisted_1191 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
     x: "9",
     y: "9",
@@ -2576,13 +2582,13 @@ const _hoisted_1189 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
   }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
 ], -1 /* HOISTED */)
-const _hoisted_1190 = [
-  _hoisted_1189
+const _hoisted_1192 = [
+  _hoisted_1191
 ]
-const _hoisted_1191 = { class: "dim tiny" }
-const _hoisted_1192 = { class: "arp-code" }
-const _hoisted_1193 = ["title"]
-const _hoisted_1194 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1193 = { class: "dim tiny" }
+const _hoisted_1194 = { class: "arp-code" }
+const _hoisted_1195 = ["title"]
+const _hoisted_1196 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
     x: "9",
     y: "9",
@@ -2592,269 +2598,269 @@ const _hoisted_1194 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
   }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
 ], -1 /* HOISTED */)
-const _hoisted_1195 = [
-  _hoisted_1194
+const _hoisted_1197 = [
+  _hoisted_1196
 ]
-const _hoisted_1196 = { class: "dim tiny" }
-const _hoisted_1197 = { class: "drawer-foot" }
-const _hoisted_1198 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1199 = {
+const _hoisted_1198 = { class: "dim tiny" }
+const _hoisted_1199 = { class: "drawer-foot" }
+const _hoisted_1200 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1201 = {
   key: 11,
   class: "drawer-backdrop centred"
 }
-const _hoisted_1200 = { class: "modal" }
-const _hoisted_1201 = { class: "drawer-head" }
-const _hoisted_1202 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "⚙", -1 /* HOISTED */)
-const _hoisted_1203 = { class: "dim" }
-const _hoisted_1204 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1205 = ["title", "aria-label"]
-const _hoisted_1206 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1202 = { class: "modal" }
+const _hoisted_1203 = { class: "drawer-head" }
+const _hoisted_1204 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "⚙", -1 /* HOISTED */)
+const _hoisted_1205 = { class: "dim" }
+const _hoisted_1206 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1207 = ["title", "aria-label"]
+const _hoisted_1208 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1207 = [
-  _hoisted_1206
+const _hoisted_1209 = [
+  _hoisted_1208
 ]
-const _hoisted_1208 = { class: "drawer-body" }
-const _hoisted_1209 = {
+const _hoisted_1210 = { class: "drawer-body" }
+const _hoisted_1211 = {
   class: "set-tabs",
   role: "tablist"
 }
-const _hoisted_1210 = ["aria-selected", "title", "onClick"]
-const _hoisted_1211 = { class: "ic" }
-const _hoisted_1212 = { class: "set-group" }
-const _hoisted_1213 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "🎨", -1 /* HOISTED */)
-const _hoisted_1214 = { class: "theme-picks" }
-const _hoisted_1215 = ["onClick"]
-const _hoisted_1216 = /*#__PURE__*/_createElementVNode("i", { class: "bar" }, null, -1 /* HOISTED */)
-const _hoisted_1217 = /*#__PURE__*/_createElementVNode("i", { class: "line" }, null, -1 /* HOISTED */)
-const _hoisted_1218 = /*#__PURE__*/_createElementVNode("i", { class: "line short" }, null, -1 /* HOISTED */)
-const _hoisted_1219 = [
-  _hoisted_1216,
-  _hoisted_1217,
-  _hoisted_1218
+const _hoisted_1212 = ["aria-selected", "title", "onClick"]
+const _hoisted_1213 = { class: "ic" }
+const _hoisted_1214 = { class: "set-group" }
+const _hoisted_1215 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "🎨", -1 /* HOISTED */)
+const _hoisted_1216 = { class: "theme-picks" }
+const _hoisted_1217 = ["onClick"]
+const _hoisted_1218 = /*#__PURE__*/_createElementVNode("i", { class: "bar" }, null, -1 /* HOISTED */)
+const _hoisted_1219 = /*#__PURE__*/_createElementVNode("i", { class: "line" }, null, -1 /* HOISTED */)
+const _hoisted_1220 = /*#__PURE__*/_createElementVNode("i", { class: "line short" }, null, -1 /* HOISTED */)
+const _hoisted_1221 = [
+  _hoisted_1218,
+  _hoisted_1219,
+  _hoisted_1220
 ]
-const _hoisted_1220 = { class: "dim" }
-const _hoisted_1221 = {
+const _hoisted_1222 = { class: "dim" }
+const _hoisted_1223 = {
   key: 0,
   class: "tick"
 }
-const _hoisted_1222 = { class: "dim tiny" }
-const _hoisted_1223 = { class: "fl" }
-const _hoisted_1224 = ["value"]
-const _hoisted_1225 = { value: "auto" }
+const _hoisted_1224 = { class: "dim tiny" }
+const _hoisted_1225 = { class: "fl" }
 const _hoisted_1226 = ["value"]
-const _hoisted_1227 = { class: "dim tiny" }
-const _hoisted_1228 = { class: "fl" }
-const _hoisted_1229 = { class: "ai-widthbox" }
-const _hoisted_1230 = ["min", "max", "aria-label"]
-const _hoisted_1231 = ["aria-label"]
-const _hoisted_1232 = /*#__PURE__*/_createElementVNode("option", { value: "px" }, "px", -1 /* HOISTED */)
-const _hoisted_1233 = /*#__PURE__*/_createElementVNode("option", { value: "%" }, "%", -1 /* HOISTED */)
-const _hoisted_1234 = [
-  _hoisted_1232,
-  _hoisted_1233
+const _hoisted_1227 = { value: "auto" }
+const _hoisted_1228 = ["value"]
+const _hoisted_1229 = { class: "dim tiny" }
+const _hoisted_1230 = { class: "fl" }
+const _hoisted_1231 = { class: "ai-widthbox" }
+const _hoisted_1232 = ["min", "max", "aria-label"]
+const _hoisted_1233 = ["aria-label"]
+const _hoisted_1234 = /*#__PURE__*/_createElementVNode("option", { value: "px" }, "px", -1 /* HOISTED */)
+const _hoisted_1235 = /*#__PURE__*/_createElementVNode("option", { value: "%" }, "%", -1 /* HOISTED */)
+const _hoisted_1236 = [
+  _hoisted_1234,
+  _hoisted_1235
 ]
-const _hoisted_1235 = { class: "dim tiny" }
-const _hoisted_1236 = { class: "set-group" }
-const _hoisted_1237 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "🖳", -1 /* HOISTED */)
-const _hoisted_1238 = { class: "fl" }
-const _hoisted_1239 = ["value"]
-const _hoisted_1240 = ["label"]
+const _hoisted_1237 = { class: "dim tiny" }
+const _hoisted_1238 = { class: "set-group" }
+const _hoisted_1239 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "🖳", -1 /* HOISTED */)
+const _hoisted_1240 = { class: "fl" }
 const _hoisted_1241 = ["value"]
-const _hoisted_1242 = { class: "dim tiny" }
-const _hoisted_1243 = {
+const _hoisted_1242 = ["label"]
+const _hoisted_1243 = ["value"]
+const _hoisted_1244 = { class: "dim tiny" }
+const _hoisted_1245 = {
   key: 0,
   class: "dim tiny"
 }
-const _hoisted_1244 = { class: "fl" }
-const _hoisted_1245 = { class: "fl-label" }
-const _hoisted_1246 = { class: "admin-note" }
-const _hoisted_1247 = { class: "dim tiny" }
-const _hoisted_1248 = { class: "fl" }
-const _hoisted_1249 = { class: "fl-label" }
-const _hoisted_1250 = { class: "admin-note" }
-const _hoisted_1251 = { class: "shell-lang-row" }
-const _hoisted_1252 = { value: "" }
-const _hoisted_1253 = ["value"]
-const _hoisted_1254 = ["title", "aria-label"]
-const _hoisted_1255 = {
+const _hoisted_1246 = { class: "fl" }
+const _hoisted_1247 = { class: "fl-label" }
+const _hoisted_1248 = { class: "admin-note" }
+const _hoisted_1249 = { class: "dim tiny" }
+const _hoisted_1250 = { class: "fl" }
+const _hoisted_1251 = { class: "fl-label" }
+const _hoisted_1252 = { class: "admin-note" }
+const _hoisted_1253 = { class: "shell-lang-row" }
+const _hoisted_1254 = { value: "" }
+const _hoisted_1255 = ["value"]
+const _hoisted_1256 = ["title", "aria-label"]
+const _hoisted_1257 = {
   key: 0,
   class: "dim tiny"
 }
-const _hoisted_1256 = { class: "fl" }
-const _hoisted_1257 = { class: "fl-label" }
-const _hoisted_1258 = { class: "admin-note" }
-const _hoisted_1259 = { class: "dim tiny" }
-const _hoisted_1260 = { class: "dim tiny" }
-const _hoisted_1261 = { class: "fl-row" }
-const _hoisted_1262 = { class: "fl" }
-const _hoisted_1263 = { class: "fl-label" }
-const _hoisted_1264 = { id: "nb-term-types" }
-const _hoisted_1265 = ["value"]
-const _hoisted_1266 = { class: "fl" }
-const _hoisted_1267 = { class: "fl-label" }
-const _hoisted_1268 = ["value"]
-const _hoisted_1269 = { class: "dim tiny" }
-const _hoisted_1270 = { class: "fl" }
-const _hoisted_1271 = { class: "fl-label" }
-const _hoisted_1272 = ["placeholder"]
-const _hoisted_1273 = { class: "dim tiny" }
-const _hoisted_1274 = { class: "fl short" }
-const _hoisted_1275 = { class: "fl-label" }
-const _hoisted_1276 = { class: "dim tiny" }
-const _hoisted_1277 = { class: "fl-row" }
-const _hoisted_1278 = { class: "fl" }
-const _hoisted_1279 = { class: "fl-label" }
-const _hoisted_1280 = /*#__PURE__*/_createElementVNode("option", { value: "cr" }, "CR", -1 /* HOISTED */)
-const _hoisted_1281 = /*#__PURE__*/_createElementVNode("option", { value: "crlf" }, "CR+LF", -1 /* HOISTED */)
-const _hoisted_1282 = [
-  _hoisted_1280,
-  _hoisted_1281
+const _hoisted_1258 = { class: "fl" }
+const _hoisted_1259 = { class: "fl-label" }
+const _hoisted_1260 = { class: "admin-note" }
+const _hoisted_1261 = { class: "dim tiny" }
+const _hoisted_1262 = { class: "dim tiny" }
+const _hoisted_1263 = { class: "fl-row" }
+const _hoisted_1264 = { class: "fl" }
+const _hoisted_1265 = { class: "fl-label" }
+const _hoisted_1266 = { id: "nb-term-types" }
+const _hoisted_1267 = ["value"]
+const _hoisted_1268 = { class: "fl" }
+const _hoisted_1269 = { class: "fl-label" }
+const _hoisted_1270 = ["value"]
+const _hoisted_1271 = { class: "dim tiny" }
+const _hoisted_1272 = { class: "fl" }
+const _hoisted_1273 = { class: "fl-label" }
+const _hoisted_1274 = ["placeholder"]
+const _hoisted_1275 = { class: "dim tiny" }
+const _hoisted_1276 = { class: "fl short" }
+const _hoisted_1277 = { class: "fl-label" }
+const _hoisted_1278 = { class: "dim tiny" }
+const _hoisted_1279 = { class: "fl-row" }
+const _hoisted_1280 = { class: "fl" }
+const _hoisted_1281 = { class: "fl-label" }
+const _hoisted_1282 = /*#__PURE__*/_createElementVNode("option", { value: "cr" }, "CR", -1 /* HOISTED */)
+const _hoisted_1283 = /*#__PURE__*/_createElementVNode("option", { value: "crlf" }, "CR+LF", -1 /* HOISTED */)
+const _hoisted_1284 = [
+  _hoisted_1282,
+  _hoisted_1283
 ]
-const _hoisted_1283 = { class: "fl" }
-const _hoisted_1284 = { class: "fl-label" }
-const _hoisted_1285 = /*#__PURE__*/_createElementVNode("option", { value: "del" }, "DEL (^?)", -1 /* HOISTED */)
-const _hoisted_1286 = /*#__PURE__*/_createElementVNode("option", { value: "bs" }, "BS (^H)", -1 /* HOISTED */)
-const _hoisted_1287 = [
-  _hoisted_1285,
-  _hoisted_1286
+const _hoisted_1285 = { class: "fl" }
+const _hoisted_1286 = { class: "fl-label" }
+const _hoisted_1287 = /*#__PURE__*/_createElementVNode("option", { value: "del" }, "DEL (^?)", -1 /* HOISTED */)
+const _hoisted_1288 = /*#__PURE__*/_createElementVNode("option", { value: "bs" }, "BS (^H)", -1 /* HOISTED */)
+const _hoisted_1289 = [
+  _hoisted_1287,
+  _hoisted_1288
 ]
-const _hoisted_1288 = { class: "fl-row" }
-const _hoisted_1289 = { class: "fl" }
-const _hoisted_1290 = { class: "fl-label" }
+const _hoisted_1290 = { class: "fl-row" }
 const _hoisted_1291 = { class: "fl" }
 const _hoisted_1292 = { class: "fl-label" }
-const _hoisted_1293 = { value: "block" }
-const _hoisted_1294 = { value: "underline" }
-const _hoisted_1295 = { value: "bar" }
-const _hoisted_1296 = { class: "opt" }
-const _hoisted_1297 = { class: "dim tiny" }
+const _hoisted_1293 = { class: "fl" }
+const _hoisted_1294 = { class: "fl-label" }
+const _hoisted_1295 = { value: "block" }
+const _hoisted_1296 = { value: "underline" }
+const _hoisted_1297 = { value: "bar" }
 const _hoisted_1298 = { class: "opt" }
 const _hoisted_1299 = { class: "dim tiny" }
-const _hoisted_1300 = { class: "fl-row" }
-const _hoisted_1301 = { class: "fl short" }
-const _hoisted_1302 = { class: "fl-label" }
+const _hoisted_1300 = { class: "opt" }
+const _hoisted_1301 = { class: "dim tiny" }
+const _hoisted_1302 = { class: "fl-row" }
 const _hoisted_1303 = { class: "fl short" }
 const _hoisted_1304 = { class: "fl-label" }
-const _hoisted_1305 = { class: "dim tiny" }
-const _hoisted_1306 = { class: "dim tiny" }
-const _hoisted_1307 = { class: "fl-row" }
-const _hoisted_1308 = { class: "set-group" }
-const _hoisted_1309 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "🔑", -1 /* HOISTED */)
-const _hoisted_1310 = { class: "dim tiny" }
-const _hoisted_1311 = { class: "fl-row" }
+const _hoisted_1305 = { class: "fl short" }
+const _hoisted_1306 = { class: "fl-label" }
+const _hoisted_1307 = { class: "dim tiny" }
+const _hoisted_1308 = { class: "dim tiny" }
+const _hoisted_1309 = { class: "fl-row" }
+const _hoisted_1310 = { class: "set-group" }
+const _hoisted_1311 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "🔑", -1 /* HOISTED */)
 const _hoisted_1312 = { class: "dim tiny" }
-const _hoisted_1313 = { class: "fl" }
-const _hoisted_1314 = { class: "fl-label" }
-const _hoisted_1315 = { value: 1 }
-const _hoisted_1316 = { value: 3 }
-const _hoisted_1317 = { value: 5 }
-const _hoisted_1318 = { value: 10 }
-const _hoisted_1319 = { value: 30 }
-const _hoisted_1320 = { value: 0 }
-const _hoisted_1321 = { class: "dim tiny" }
-const _hoisted_1322 = { class: "fl-row" }
-const _hoisted_1323 = ["placeholder"]
-const _hoisted_1324 = ["disabled"]
-const _hoisted_1325 = { class: "set-group" }
-const _hoisted_1326 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "🩺", -1 /* HOISTED */)
-const _hoisted_1327 = { class: "opt" }
-const _hoisted_1328 = { class: "dim tiny" }
-const _hoisted_1329 = { class: "set-group" }
-const _hoisted_1330 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "☰", -1 /* HOISTED */)
-const _hoisted_1331 = { class: "dim tiny" }
-const _hoisted_1332 = ["disabled"]
-const _hoisted_1333 = { class: "drawer-foot" }
-const _hoisted_1334 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1335 = {
+const _hoisted_1313 = { class: "fl-row" }
+const _hoisted_1314 = { class: "dim tiny" }
+const _hoisted_1315 = { class: "fl" }
+const _hoisted_1316 = { class: "fl-label" }
+const _hoisted_1317 = { value: 1 }
+const _hoisted_1318 = { value: 3 }
+const _hoisted_1319 = { value: 5 }
+const _hoisted_1320 = { value: 10 }
+const _hoisted_1321 = { value: 30 }
+const _hoisted_1322 = { value: 0 }
+const _hoisted_1323 = { class: "dim tiny" }
+const _hoisted_1324 = { class: "fl-row" }
+const _hoisted_1325 = ["placeholder"]
+const _hoisted_1326 = ["disabled"]
+const _hoisted_1327 = { class: "set-group" }
+const _hoisted_1328 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "🩺", -1 /* HOISTED */)
+const _hoisted_1329 = { class: "opt" }
+const _hoisted_1330 = { class: "dim tiny" }
+const _hoisted_1331 = { class: "set-group" }
+const _hoisted_1332 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "☰", -1 /* HOISTED */)
+const _hoisted_1333 = { class: "dim tiny" }
+const _hoisted_1334 = ["disabled"]
+const _hoisted_1335 = { class: "drawer-foot" }
+const _hoisted_1336 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1337 = {
   key: 12,
   class: "drawer-backdrop centred"
 }
-const _hoisted_1336 = { class: "modal narrow" }
-const _hoisted_1337 = { class: "drawer-head" }
-const _hoisted_1338 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🖳", -1 /* HOISTED */)
-const _hoisted_1339 = { class: "dim" }
-const _hoisted_1340 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1341 = ["title", "aria-label"]
-const _hoisted_1342 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1338 = { class: "modal narrow" }
+const _hoisted_1339 = { class: "drawer-head" }
+const _hoisted_1340 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🖳", -1 /* HOISTED */)
+const _hoisted_1341 = { class: "dim" }
+const _hoisted_1342 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1343 = ["title", "aria-label"]
+const _hoisted_1344 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1343 = [
-  _hoisted_1342
+const _hoisted_1345 = [
+  _hoisted_1344
 ]
-const _hoisted_1344 = { class: "drawer-body" }
-const _hoisted_1345 = { class: "fl-row" }
-const _hoisted_1346 = { class: "fl grow" }
-const _hoisted_1347 = { class: "fl-label" }
-const _hoisted_1348 = { class: "fl short" }
+const _hoisted_1346 = { class: "drawer-body" }
+const _hoisted_1347 = { class: "fl-row" }
+const _hoisted_1348 = { class: "fl grow" }
 const _hoisted_1349 = { class: "fl-label" }
-const _hoisted_1350 = { class: "fl-row" }
-const _hoisted_1351 = { class: "fl grow" }
-const _hoisted_1352 = { class: "fl-label" }
-const _hoisted_1353 = { class: "fl short" }
+const _hoisted_1350 = { class: "fl short" }
+const _hoisted_1351 = { class: "fl-label" }
+const _hoisted_1352 = { class: "fl-row" }
+const _hoisted_1353 = { class: "fl grow" }
 const _hoisted_1354 = { class: "fl-label" }
-const _hoisted_1355 = { value: "password" }
-const _hoisted_1356 = { value: "key" }
-const _hoisted_1357 = { class: "fl-row" }
-const _hoisted_1358 = { class: "fl grow" }
-const _hoisted_1359 = { class: "fl-label" }
-const _hoisted_1360 = ["placeholder"]
-const _hoisted_1361 = { class: "fl" }
-const _hoisted_1362 = { class: "fl-label" }
-const _hoisted_1363 = {
+const _hoisted_1355 = { class: "fl short" }
+const _hoisted_1356 = { class: "fl-label" }
+const _hoisted_1357 = { value: "password" }
+const _hoisted_1358 = { value: "key" }
+const _hoisted_1359 = { class: "fl-row" }
+const _hoisted_1360 = { class: "fl grow" }
+const _hoisted_1361 = { class: "fl-label" }
+const _hoisted_1362 = ["placeholder"]
+const _hoisted_1363 = { class: "fl" }
+const _hoisted_1364 = { class: "fl-label" }
+const _hoisted_1365 = {
   key: 1,
   class: "fl"
 }
-const _hoisted_1364 = { class: "fl-label" }
-const _hoisted_1365 = { class: "drawer-foot" }
-const _hoisted_1366 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1367 = ["disabled"]
-const _hoisted_1368 = ["onMousedown"]
-const _hoisted_1369 = ["onMousedown"]
-const _hoisted_1370 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "🖥", -1 /* HOISTED */)
-const _hoisted_1371 = { class: "nm" }
-const _hoisted_1372 = { class: "dim mono tiny addr" }
-const _hoisted_1373 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1374 = ["title", "aria-label", "disabled", "onClick"]
-const _hoisted_1375 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1366 = { class: "fl-label" }
+const _hoisted_1367 = { class: "drawer-foot" }
+const _hoisted_1368 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1369 = ["disabled"]
+const _hoisted_1370 = ["onMousedown"]
+const _hoisted_1371 = ["onMousedown"]
+const _hoisted_1372 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "🖥", -1 /* HOISTED */)
+const _hoisted_1373 = { class: "nm" }
+const _hoisted_1374 = { class: "dim mono tiny addr" }
+const _hoisted_1375 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1376 = ["title", "aria-label", "disabled", "onClick"]
+const _hoisted_1377 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M20 12H5" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M12 19l-7-7 7-7" })
 ], -1 /* HOISTED */)
-const _hoisted_1376 = [
-  _hoisted_1375
+const _hoisted_1378 = [
+  _hoisted_1377
 ]
-const _hoisted_1377 = ["title", "aria-label", "onClick"]
-const _hoisted_1378 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1379 = ["title", "aria-label", "onClick"]
+const _hoisted_1380 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20z" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M9.5 21.5v-8h5v8" })
 ], -1 /* HOISTED */)
-const _hoisted_1379 = [
-  _hoisted_1378
+const _hoisted_1381 = [
+  _hoisted_1380
 ]
-const _hoisted_1380 = ["title", "aria-label", "onClick"]
-const _hoisted_1381 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1382 = ["title", "aria-label", "onClick"]
+const _hoisted_1383 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M20.5 13.5A8.5 8.5 0 1 1 18 6.4L21.5 9.5" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M21.5 4v5.5H16" })
 ], -1 /* HOISTED */)
-const _hoisted_1382 = [
-  _hoisted_1381
+const _hoisted_1384 = [
+  _hoisted_1383
 ]
-const _hoisted_1383 = ["title", "aria-label", "onClick"]
-const _hoisted_1384 = /*#__PURE__*/_createStaticVNode("<svg viewBox=\"0 0 24 24\"><path d=\"M14.5 3.5H20.5V9.5\"></path><path d=\"M9.5 20.5H3.5V14.5\"></path><path d=\"M20.5 3.5L13.5 10.5\"></path><path d=\"M3.5 20.5L10.5 13.5\"></path></svg>", 1)
-const _hoisted_1385 = [
-  _hoisted_1384
+const _hoisted_1385 = ["title", "aria-label", "onClick"]
+const _hoisted_1386 = /*#__PURE__*/_createStaticVNode("<svg viewBox=\"0 0 24 24\"><path d=\"M14.5 3.5H20.5V9.5\"></path><path d=\"M9.5 20.5H3.5V14.5\"></path><path d=\"M20.5 3.5L13.5 10.5\"></path><path d=\"M3.5 20.5L10.5 13.5\"></path></svg>", 1)
+const _hoisted_1387 = [
+  _hoisted_1386
 ]
-const _hoisted_1386 = ["title", "aria-label", "disabled", "onClick"]
-const _hoisted_1387 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1388 = ["title", "aria-label", "disabled", "onClick"]
+const _hoisted_1389 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M3 12h4l2.5-6 4 12 2.5-6H21" })
 ], -1 /* HOISTED */)
-const _hoisted_1388 = [
-  _hoisted_1387
+const _hoisted_1390 = [
+  _hoisted_1389
 ]
-const _hoisted_1389 = ["title", "aria-label", "onClick"]
-const _hoisted_1390 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1391 = ["title", "aria-label", "onClick"]
+const _hoisted_1392 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("circle", {
     cx: "12",
     cy: "12",
@@ -2863,25 +2869,26 @@ const _hoisted_1390 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
   /*#__PURE__*/_createElementVNode("path", { d: "M9.2 9.3a2.9 2.9 0 0 1 5.7.8c0 1.9-2.9 2.4-2.9 4" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M12 17.4h.01" })
 ], -1 /* HOISTED */)
-const _hoisted_1391 = [
-  _hoisted_1390
+const _hoisted_1393 = [
+  _hoisted_1392
 ]
-const _hoisted_1392 = ["title", "aria-label", "onClick"]
-const _hoisted_1393 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1394 = ["title", "aria-label", "onClick"]
+const _hoisted_1395 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1394 = [
-  _hoisted_1393
+const _hoisted_1396 = [
+  _hoisted_1395
 ]
-const _hoisted_1395 = ["onClick"]
-const _hoisted_1396 = /*#__PURE__*/_createElementVNode("span", { class: "dot" }, null, -1 /* HOISTED */)
-const _hoisted_1397 = { class: "msg" }
-const _hoisted_1398 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1399 = ["disabled", "onClick"]
-const _hoisted_1400 = ["disabled", "onClick"]
-const _hoisted_1401 = ["title", "onClick"]
-const _hoisted_1402 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, [
+const _hoisted_1397 = { key: 0 }
+const _hoisted_1398 = ["onClick"]
+const _hoisted_1399 = /*#__PURE__*/_createElementVNode("span", { class: "dot" }, null, -1 /* HOISTED */)
+const _hoisted_1400 = { class: "msg" }
+const _hoisted_1401 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1402 = ["disabled", "onClick"]
+const _hoisted_1403 = ["disabled", "onClick"]
+const _hoisted_1404 = ["title", "onClick"]
+const _hoisted_1405 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, [
   /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
     /*#__PURE__*/_createElementVNode("rect", {
       x: "9",
@@ -2893,16 +2900,23 @@ const _hoisted_1402 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, 
     /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
   ])
 ], -1 /* HOISTED */)
-const _hoisted_1403 = { class: "lb" }
-const _hoisted_1404 = ["title", "onClick"]
-const _hoisted_1405 = /*#__PURE__*/_createStaticVNode("<span class=\"ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 6.5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 17.5h10\"></path></svg></span>", 1)
 const _hoisted_1406 = { class: "lb" }
 const _hoisted_1407 = ["title", "onClick"]
-const _hoisted_1408 = /*#__PURE__*/_createStaticVNode("<span class=\"ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 4.5H7A1.5 1.5 0 0 0 5.5 6v13A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V6A1.5 1.5 0 0 0 17 4.5h-2\"></path><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"3.5\" rx=\"1\"></rect><path d=\"M8.5 12h7\"></path><path d=\"M8.5 15.5h4.5\"></path></svg></span>", 1)
+const _hoisted_1408 = /*#__PURE__*/_createStaticVNode("<span class=\"ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 6.5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 17.5h10\"></path></svg></span>", 1)
 const _hoisted_1409 = { class: "lb" }
-const _hoisted_1410 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1411 = ["title", "onClick"]
-const _hoisted_1412 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, [
+const _hoisted_1410 = ["title", "onClick"]
+const _hoisted_1411 = /*#__PURE__*/_createStaticVNode("<span class=\"ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 4.5H7A1.5 1.5 0 0 0 5.5 6v13A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V6A1.5 1.5 0 0 0 17 4.5h-2\"></path><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"3.5\" rx=\"1\"></rect><path d=\"M8.5 12h7\"></path><path d=\"M8.5 15.5h4.5\"></path></svg></span>", 1)
+const _hoisted_1412 = { class: "lb" }
+const _hoisted_1413 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1414 = ["title", "onClick"]
+const _hoisted_1415 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, [
+  /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+    /*#__PURE__*/_createElementVNode("path", { d: "M12 3.5 19.5 6.5V12c0 4.3-3 7.3-7.5 8.5C7.5 19.3 4.5 16.3 4.5 12V6.5z" })
+  ])
+], -1 /* HOISTED */)
+const _hoisted_1416 = { class: "lb" }
+const _hoisted_1417 = ["title", "onClick"]
+const _hoisted_1418 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, [
   /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
     /*#__PURE__*/_createElementVNode("path", { d: "M3.5 8.5A1.5 1.5 0 0 1 5 7h2l1.2-2h7.6L17 7h2a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z" }),
     /*#__PURE__*/_createElementVNode("circle", {
@@ -2912,460 +2926,470 @@ const _hoisted_1412 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, 
     })
   ])
 ], -1 /* HOISTED */)
-const _hoisted_1413 = { class: "lb" }
-const _hoisted_1414 = { class: "devwin-zoom" }
-const _hoisted_1415 = ["title", "aria-label", "onClick"]
-const _hoisted_1416 = /*#__PURE__*/_createStaticVNode("<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 8.5V4.5H7.5\"></path><path d=\"M20.5 8.5V4.5H16.5\"></path><path d=\"M3.5 15.5V19.5H7.5\"></path><path d=\"M20.5 15.5V19.5H16.5\"></path></svg>", 1)
-const _hoisted_1417 = [
-  _hoisted_1416
+const _hoisted_1419 = { class: "lb" }
+const _hoisted_1420 = { class: "devwin-zoom" }
+const _hoisted_1421 = ["title", "aria-label", "onClick"]
+const _hoisted_1422 = /*#__PURE__*/_createStaticVNode("<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 8.5V4.5H7.5\"></path><path d=\"M20.5 8.5V4.5H16.5\"></path><path d=\"M3.5 15.5V19.5H7.5\"></path><path d=\"M20.5 15.5V19.5H16.5\"></path></svg>", 1)
+const _hoisted_1423 = [
+  _hoisted_1422
 ]
-const _hoisted_1418 = ["title", "aria-label", "disabled", "onClick"]
-const _hoisted_1419 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1424 = ["title", "aria-label", "disabled", "onClick"]
+const _hoisted_1425 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M5 12h14" })
 ], -1 /* HOISTED */)
-const _hoisted_1420 = [
-  _hoisted_1419
+const _hoisted_1426 = [
+  _hoisted_1425
 ]
-const _hoisted_1421 = ["title", "onClick"]
-const _hoisted_1422 = ["title", "aria-label", "disabled", "onClick"]
-const _hoisted_1423 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1427 = ["title", "onClick"]
+const _hoisted_1428 = ["title", "aria-label", "disabled", "onClick"]
+const _hoisted_1429 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M12 5v14" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M5 12h14" })
 ], -1 /* HOISTED */)
-const _hoisted_1424 = [
-  _hoisted_1423
+const _hoisted_1430 = [
+  _hoisted_1429
 ]
-const _hoisted_1425 = { class: "dim mono tiny" }
-const _hoisted_1426 = {
+const _hoisted_1431 = { class: "dim mono tiny" }
+const _hoisted_1432 = {
   key: 3,
+  class: "devwin-warn"
+}
+const _hoisted_1433 = ["onClick"]
+const _hoisted_1434 = {
+  key: 4,
+  class: "devwin-warn"
+}
+const _hoisted_1435 = { key: 0 }
+const _hoisted_1436 = { key: 1 }
+const _hoisted_1437 = ["onClick"]
+const _hoisted_1438 = { key: 3 }
+const _hoisted_1439 = {
+  key: 5,
   class: "devwin-note dim"
 }
-const _hoisted_1427 = {
-  key: 4,
+const _hoisted_1440 = {
+  key: 6,
   class: "devwin-note error"
 }
-const _hoisted_1428 = { class: "devwin-body" }
-const _hoisted_1429 = ["src", "title", "data-window", "onLoad"]
-const _hoisted_1430 = {
+const _hoisted_1441 = { class: "devwin-body" }
+const _hoisted_1442 = ["sandbox", "src", "title", "data-window", "onLoad"]
+const _hoisted_1443 = {
   key: 0,
   class: "devwin-loading"
 }
-const _hoisted_1431 = /*#__PURE__*/_createElementVNode("span", { class: "devwin-spinner" }, null, -1 /* HOISTED */)
-const _hoisted_1432 = { class: "devwin-loading-text" }
-const _hoisted_1433 = ["onClick"]
-const _hoisted_1434 = ["onMousedown"]
-const _hoisted_1435 = {
-  key: 13,
-  class: "drawer-backdrop centred topmost"
+const _hoisted_1444 = /*#__PURE__*/_createElementVNode("span", { class: "devwin-spinner" }, null, -1 /* HOISTED */)
+const _hoisted_1445 = { class: "devwin-loading-text" }
+const _hoisted_1446 = ["onClick"]
+const _hoisted_1447 = ["onMousedown"]
+const _hoisted_1448 = { class: "modal narrow" }
+const _hoisted_1449 = { class: "drawer-head" }
+const _hoisted_1450 = { class: "ic big" }
+const _hoisted_1451 = { class: "dim" }
+const _hoisted_1452 = { class: "drawer-body" }
+const _hoisted_1453 = {
+  key: 0,
+  class: "dim",
+  style: {"overflow-wrap":"anywhere"}
 }
-const _hoisted_1436 = { class: "modal narrow" }
-const _hoisted_1437 = { class: "drawer-head" }
-const _hoisted_1438 = { class: "ic big" }
-const _hoisted_1439 = { class: "dim" }
-const _hoisted_1440 = { class: "drawer-body" }
-const _hoisted_1441 = {
+const _hoisted_1454 = {
   key: 0,
   class: "dim"
 }
-const _hoisted_1442 = {
-  key: 0,
-  class: "dim"
-}
-const _hoisted_1443 = { class: "drawer-foot" }
-const _hoisted_1444 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1445 = ["disabled"]
-const _hoisted_1446 = {
+const _hoisted_1455 = { class: "drawer-foot" }
+const _hoisted_1456 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1457 = ["disabled"]
+const _hoisted_1458 = {
   key: 0,
   class: "row-menu-head"
 }
-const _hoisted_1447 = {
+const _hoisted_1459 = {
   key: 1,
   class: "row-menu-head"
 }
-const _hoisted_1448 = /*#__PURE__*/_createElementVNode("div", { class: "row-menu-rule" }, null, -1 /* HOISTED */)
-const _hoisted_1449 = /*#__PURE__*/_createElementVNode("div", { class: "row-menu-rule" }, null, -1 /* HOISTED */)
-const _hoisted_1450 = /*#__PURE__*/_createElementVNode("div", { class: "row-menu-rule" }, null, -1 /* HOISTED */)
-const _hoisted_1451 = {
+const _hoisted_1460 = /*#__PURE__*/_createElementVNode("div", { class: "row-menu-rule" }, null, -1 /* HOISTED */)
+const _hoisted_1461 = /*#__PURE__*/_createElementVNode("div", { class: "row-menu-rule" }, null, -1 /* HOISTED */)
+const _hoisted_1462 = /*#__PURE__*/_createElementVNode("div", { class: "row-menu-rule" }, null, -1 /* HOISTED */)
+const _hoisted_1463 = {
   key: 16,
   class: "drawer-backdrop centred"
 }
-const _hoisted_1452 = { class: "modal narrow" }
-const _hoisted_1453 = { class: "drawer-head" }
-const _hoisted_1454 = { class: "ic big" }
-const _hoisted_1455 = { class: "dim mono" }
-const _hoisted_1456 = { class: "drawer-body" }
-const _hoisted_1457 = { class: "dim" }
-const _hoisted_1458 = { class: "fl-row" }
-const _hoisted_1459 = { class: "dim" }
-const _hoisted_1460 = ["value", "disabled"]
-const _hoisted_1461 = {
+const _hoisted_1464 = { class: "modal narrow" }
+const _hoisted_1465 = { class: "drawer-head" }
+const _hoisted_1466 = { class: "ic big" }
+const _hoisted_1467 = { class: "dim mono" }
+const _hoisted_1468 = { class: "drawer-body" }
+const _hoisted_1469 = { class: "dim" }
+const _hoisted_1470 = { class: "fl-row" }
+const _hoisted_1471 = { class: "dim" }
+const _hoisted_1472 = ["value", "disabled"]
+const _hoisted_1473 = {
   key: 0,
   class: "dim tiny"
 }
-const _hoisted_1462 = { class: "dim" }
-const _hoisted_1463 = { class: "fl-row" }
-const _hoisted_1464 = { class: "mono dim" }
-const _hoisted_1465 = { class: "dim" }
-const _hoisted_1466 = { class: "inline-check block" }
-const _hoisted_1467 = { class: "inline-check block" }
-const _hoisted_1468 = {
+const _hoisted_1474 = { class: "dim" }
+const _hoisted_1475 = { class: "fl-row" }
+const _hoisted_1476 = { class: "mono dim" }
+const _hoisted_1477 = { class: "dim" }
+const _hoisted_1478 = { class: "inline-check block" }
+const _hoisted_1479 = { class: "inline-check block" }
+const _hoisted_1480 = {
   key: 1,
   class: "fl-row"
 }
-const _hoisted_1469 = {
+const _hoisted_1481 = {
   key: 2,
   class: "fl-row"
 }
-const _hoisted_1470 = { class: "dim" }
-const _hoisted_1471 = { class: "fl-row" }
-const _hoisted_1472 = { class: "inline-check block" }
-const _hoisted_1473 = { class: "inline-check block" }
-const _hoisted_1474 = {
+const _hoisted_1482 = { class: "dim" }
+const _hoisted_1483 = { class: "fl-row" }
+const _hoisted_1484 = { class: "inline-check block" }
+const _hoisted_1485 = { class: "inline-check block" }
+const _hoisted_1486 = {
   key: 0,
   class: "seg"
 }
-const _hoisted_1475 = {
+const _hoisted_1487 = {
   key: 1,
   class: "dim tiny"
 }
-const _hoisted_1476 = {
+const _hoisted_1488 = {
   key: 2,
   class: "dim tiny"
 }
-const _hoisted_1477 = {
+const _hoisted_1489 = {
   key: 3,
   class: "hint warn-text"
 }
-const _hoisted_1478 = { class: "grid compact perm-grid" }
-const _hoisted_1479 = /*#__PURE__*/_createElementVNode("th", null, null, -1 /* HOISTED */)
-const _hoisted_1480 = ["checked", "onChange"]
-const _hoisted_1481 = { class: "fl-row" }
-const _hoisted_1482 = {
+const _hoisted_1490 = { class: "grid compact perm-grid" }
+const _hoisted_1491 = /*#__PURE__*/_createElementVNode("th", null, null, -1 /* HOISTED */)
+const _hoisted_1492 = ["checked", "onChange"]
+const _hoisted_1493 = { class: "fl-row" }
+const _hoisted_1494 = {
   class: "dim",
   style: {"white-space":"nowrap","flex":"none"}
 }
-const _hoisted_1483 = { class: "inline-check block" }
-const _hoisted_1484 = {
+const _hoisted_1495 = { class: "inline-check block" }
+const _hoisted_1496 = {
   key: 0,
   class: "seg"
 }
-const _hoisted_1485 = {
+const _hoisted_1497 = {
   key: 4,
   class: "dim tiny"
 }
-const _hoisted_1486 = { class: "drawer-foot" }
-const _hoisted_1487 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1488 = ["disabled"]
-const _hoisted_1489 = ["disabled"]
-const _hoisted_1490 = {
+const _hoisted_1498 = { class: "drawer-foot" }
+const _hoisted_1499 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1500 = ["disabled"]
+const _hoisted_1501 = ["disabled"]
+const _hoisted_1502 = {
   key: 17,
   class: "drawer-backdrop centred"
 }
-const _hoisted_1491 = { class: "modal wide compose" }
-const _hoisted_1492 = { class: "drawer-head" }
-const _hoisted_1493 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "✉️", -1 /* HOISTED */)
-const _hoisted_1494 = { class: "dim mono" }
-const _hoisted_1495 = { class: "drawer-body" }
-const _hoisted_1496 = { class: "compose-grid" }
-const _hoisted_1497 = { for: "nb-compose-to" }
-const _hoisted_1498 = { class: "fl-row" }
-const _hoisted_1499 = ["placeholder"]
-const _hoisted_1500 = /*#__PURE__*/_createElementVNode("label", { for: "nb-compose-cc" }, "Cc", -1 /* HOISTED */)
-const _hoisted_1501 = /*#__PURE__*/_createElementVNode("label", { for: "nb-compose-bcc" }, "Bcc", -1 /* HOISTED */)
-const _hoisted_1502 = { for: "nb-compose-subject" }
-const _hoisted_1503 = { class: "compose-atts" }
-const _hoisted_1504 = {
+const _hoisted_1503 = { class: "modal wide compose" }
+const _hoisted_1504 = { class: "drawer-head" }
+const _hoisted_1505 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "✉️", -1 /* HOISTED */)
+const _hoisted_1506 = { class: "dim mono" }
+const _hoisted_1507 = { class: "drawer-body" }
+const _hoisted_1508 = { class: "compose-grid" }
+const _hoisted_1509 = { for: "nb-compose-to" }
+const _hoisted_1510 = { class: "fl-row" }
+const _hoisted_1511 = ["placeholder"]
+const _hoisted_1512 = /*#__PURE__*/_createElementVNode("label", { for: "nb-compose-cc" }, "Cc", -1 /* HOISTED */)
+const _hoisted_1513 = /*#__PURE__*/_createElementVNode("label", { for: "nb-compose-bcc" }, "Bcc", -1 /* HOISTED */)
+const _hoisted_1514 = { for: "nb-compose-subject" }
+const _hoisted_1515 = { class: "compose-atts" }
+const _hoisted_1516 = {
   key: 0,
   class: "dim tiny"
 }
-const _hoisted_1505 = ["title", "aria-label", "onClick"]
-const _hoisted_1506 = {
+const _hoisted_1517 = ["title", "aria-label", "onClick"]
+const _hoisted_1518 = {
   key: 0,
   class: "inline-check"
 }
-const _hoisted_1507 = {
+const _hoisted_1519 = {
   key: 1,
   class: "dim tiny"
 }
-const _hoisted_1508 = { class: "drawer-foot" }
-const _hoisted_1509 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1510 = ["disabled"]
-const _hoisted_1511 = ["disabled"]
-const _hoisted_1512 = {
+const _hoisted_1520 = { class: "drawer-foot" }
+const _hoisted_1521 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1522 = ["disabled"]
+const _hoisted_1523 = ["disabled"]
+const _hoisted_1524 = {
   key: 18,
   class: "drawer-backdrop centred"
 }
-const _hoisted_1513 = { class: "modal" }
-const _hoisted_1514 = { class: "drawer-head" }
-const _hoisted_1515 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🔤", -1 /* HOISTED */)
-const _hoisted_1516 = { class: "dim mono" }
-const _hoisted_1517 = { class: "drawer-body" }
-const _hoisted_1518 = {
+const _hoisted_1525 = { class: "modal" }
+const _hoisted_1526 = { class: "drawer-head" }
+const _hoisted_1527 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🔤", -1 /* HOISTED */)
+const _hoisted_1528 = { class: "dim mono" }
+const _hoisted_1529 = { class: "drawer-body" }
+const _hoisted_1530 = {
   key: 0,
   class: "dim"
 }
-const _hoisted_1519 = {
+const _hoisted_1531 = {
   key: 1,
   class: "grid compact text-conv-files"
 }
-const _hoisted_1520 = /*#__PURE__*/_createElementVNode("th", null, "BOM", -1 /* HOISTED */)
-const _hoisted_1521 = { class: "mono wrap" }
-const _hoisted_1522 = {
+const _hoisted_1532 = /*#__PURE__*/_createElementVNode("th", null, "BOM", -1 /* HOISTED */)
+const _hoisted_1533 = { class: "mono wrap" }
+const _hoisted_1534 = {
   key: 0,
   colspan: "3",
   class: "dim"
 }
-const _hoisted_1523 = {
+const _hoisted_1535 = {
   key: 1,
   colspan: "3",
   class: "dim"
 }
-const _hoisted_1524 = {
+const _hoisted_1536 = {
   key: 0,
   class: "dim tiny"
 }
-const _hoisted_1525 = { class: "raw text-conv-preview" }
-const _hoisted_1526 = { class: "dim tiny" }
-const _hoisted_1527 = { class: "text-conv-grid" }
-const _hoisted_1528 = { class: "dim" }
-const _hoisted_1529 = { value: "auto" }
-const _hoisted_1530 = ["value"]
-const _hoisted_1531 = { class: "dim" }
-const _hoisted_1532 = { value: "keep" }
-const _hoisted_1533 = ["value"]
-const _hoisted_1534 = { class: "dim" }
-const _hoisted_1535 = { value: "keep" }
-const _hoisted_1536 = /*#__PURE__*/_createElementVNode("option", { value: "lf" }, "LF (Linux, macOS)", -1 /* HOISTED */)
-const _hoisted_1537 = /*#__PURE__*/_createElementVNode("option", { value: "crlf" }, "CRLF (Windows)", -1 /* HOISTED */)
-const _hoisted_1538 = /*#__PURE__*/_createElementVNode("option", { value: "cr" }, "CR", -1 /* HOISTED */)
-const _hoisted_1539 = /*#__PURE__*/_createElementVNode("span", { class: "dim" }, "BOM", -1 /* HOISTED */)
-const _hoisted_1540 = { value: "keep" }
-const _hoisted_1541 = { value: "add" }
-const _hoisted_1542 = { value: "remove" }
-const _hoisted_1543 = {
+const _hoisted_1537 = { class: "raw text-conv-preview" }
+const _hoisted_1538 = { class: "dim tiny" }
+const _hoisted_1539 = { class: "text-conv-grid" }
+const _hoisted_1540 = { class: "dim" }
+const _hoisted_1541 = { value: "auto" }
+const _hoisted_1542 = ["value"]
+const _hoisted_1543 = { class: "dim" }
+const _hoisted_1544 = { value: "keep" }
+const _hoisted_1545 = ["value"]
+const _hoisted_1546 = { class: "dim" }
+const _hoisted_1547 = { value: "keep" }
+const _hoisted_1548 = /*#__PURE__*/_createElementVNode("option", { value: "lf" }, "LF (Linux, macOS)", -1 /* HOISTED */)
+const _hoisted_1549 = /*#__PURE__*/_createElementVNode("option", { value: "crlf" }, "CRLF (Windows)", -1 /* HOISTED */)
+const _hoisted_1550 = /*#__PURE__*/_createElementVNode("option", { value: "cr" }, "CR", -1 /* HOISTED */)
+const _hoisted_1551 = /*#__PURE__*/_createElementVNode("span", { class: "dim" }, "BOM", -1 /* HOISTED */)
+const _hoisted_1552 = { value: "keep" }
+const _hoisted_1553 = { value: "add" }
+const _hoisted_1554 = { value: "remove" }
+const _hoisted_1555 = {
   key: 3,
   class: "dim tiny"
 }
-const _hoisted_1544 = { class: "inline-check block" }
-const _hoisted_1545 = { class: "inline-check block" }
-const _hoisted_1546 = {
+const _hoisted_1556 = { class: "inline-check block" }
+const _hoisted_1557 = { class: "inline-check block" }
+const _hoisted_1558 = {
   key: 4,
   class: "text-conv-lost"
 }
-const _hoisted_1547 = { class: "mono" }
-const _hoisted_1548 = { class: "mono" }
-const _hoisted_1549 = ["disabled"]
-const _hoisted_1550 = {
+const _hoisted_1559 = { class: "mono" }
+const _hoisted_1560 = { class: "mono" }
+const _hoisted_1561 = ["disabled"]
+const _hoisted_1562 = {
   key: 5,
   class: "dim tiny"
 }
-const _hoisted_1551 = { class: "drawer-foot" }
-const _hoisted_1552 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1553 = ["disabled"]
-const _hoisted_1554 = ["disabled"]
-const _hoisted_1555 = {
+const _hoisted_1563 = { class: "drawer-foot" }
+const _hoisted_1564 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1565 = ["disabled"]
+const _hoisted_1566 = ["disabled"]
+const _hoisted_1567 = {
   key: 19,
   class: "drawer-backdrop centred topmost"
 }
-const _hoisted_1556 = { class: "modal narrow" }
-const _hoisted_1557 = { class: "drawer-head" }
-const _hoisted_1558 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "⚠️", -1 /* HOISTED */)
-const _hoisted_1559 = { class: "dim" }
-const _hoisted_1560 = { class: "drawer-body" }
-const _hoisted_1561 = { class: "grid compact" }
-const _hoisted_1562 = { class: "mono" }
-const _hoisted_1563 = { class: "dim tiny" }
-const _hoisted_1564 = { class: "dim tiny" }
-const _hoisted_1565 = {
+const _hoisted_1568 = { class: "modal narrow" }
+const _hoisted_1569 = { class: "drawer-head" }
+const _hoisted_1570 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "⚠️", -1 /* HOISTED */)
+const _hoisted_1571 = { class: "dim" }
+const _hoisted_1572 = { class: "drawer-body" }
+const _hoisted_1573 = { class: "grid compact" }
+const _hoisted_1574 = { class: "mono" }
+const _hoisted_1575 = { class: "dim tiny" }
+const _hoisted_1576 = { class: "dim tiny" }
+const _hoisted_1577 = {
   key: 0,
   class: "dim tiny"
 }
-const _hoisted_1566 = ["value"]
-const _hoisted_1567 = {
+const _hoisted_1578 = ["value"]
+const _hoisted_1579 = {
   key: 1,
   class: "dim tiny"
 }
-const _hoisted_1568 = {
+const _hoisted_1580 = {
   key: 2,
   class: "inline-check block"
 }
-const _hoisted_1569 = {
+const _hoisted_1581 = {
   key: 3,
   class: "dim tiny"
 }
-const _hoisted_1570 = { class: "drawer-foot" }
-const _hoisted_1571 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1572 = {
+const _hoisted_1582 = { class: "drawer-foot" }
+const _hoisted_1583 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1584 = {
   key: 0,
   class: "row-menu-head"
 }
-const _hoisted_1573 = {
+const _hoisted_1585 = {
   key: 1,
   class: "row-menu-head"
 }
-const _hoisted_1574 = /*#__PURE__*/_createElementVNode("div", { class: "row-menu-rule" }, null, -1 /* HOISTED */)
-const _hoisted_1575 = /*#__PURE__*/_createElementVNode("div", { class: "row-menu-rule" }, null, -1 /* HOISTED */)
-const _hoisted_1576 = { class: "row-menu-head" }
-const _hoisted_1577 = ["onClick", "title"]
-const _hoisted_1578 = ["title", "aria-label", "onClick"]
-const _hoisted_1579 = {
+const _hoisted_1586 = /*#__PURE__*/_createElementVNode("div", { class: "row-menu-rule" }, null, -1 /* HOISTED */)
+const _hoisted_1587 = /*#__PURE__*/_createElementVNode("div", { class: "row-menu-rule" }, null, -1 /* HOISTED */)
+const _hoisted_1588 = { class: "row-menu-head" }
+const _hoisted_1589 = ["onClick", "title"]
+const _hoisted_1590 = ["title", "aria-label", "onClick"]
+const _hoisted_1591 = {
   key: 0,
   class: "dim tiny",
   style: {"padding":"4px 10px"}
 }
-const _hoisted_1580 = /*#__PURE__*/_createElementVNode("div", { class: "row-menu-rule" }, null, -1 /* HOISTED */)
-const _hoisted_1581 = {
+const _hoisted_1592 = /*#__PURE__*/_createElementVNode("div", { class: "row-menu-rule" }, null, -1 /* HOISTED */)
+const _hoisted_1593 = {
   key: 24,
   class: "drawer-backdrop centred"
 }
-const _hoisted_1582 = { class: "modal" }
-const _hoisted_1583 = { class: "drawer-head" }
-const _hoisted_1584 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🔍", -1 /* HOISTED */)
-const _hoisted_1585 = { class: "dim mono" }
-const _hoisted_1586 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1587 = ["title", "aria-label"]
-const _hoisted_1588 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1594 = { class: "modal" }
+const _hoisted_1595 = { class: "drawer-head" }
+const _hoisted_1596 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🔍", -1 /* HOISTED */)
+const _hoisted_1597 = { class: "dim mono" }
+const _hoisted_1598 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1599 = ["title", "aria-label"]
+const _hoisted_1600 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1589 = [
-  _hoisted_1588
+const _hoisted_1601 = [
+  _hoisted_1600
 ]
-const _hoisted_1590 = { class: "drawer-body" }
-const _hoisted_1591 = { class: "fl-row" }
-const _hoisted_1592 = ["placeholder"]
-const _hoisted_1593 = ["disabled"]
-const _hoisted_1594 = { class: "dim tiny" }
-const _hoisted_1595 = {
+const _hoisted_1602 = { class: "drawer-body" }
+const _hoisted_1603 = { class: "fl-row" }
+const _hoisted_1604 = ["placeholder"]
+const _hoisted_1605 = ["disabled"]
+const _hoisted_1606 = { class: "dim tiny" }
+const _hoisted_1607 = {
   key: 0,
   class: "dim tiny"
 }
-const _hoisted_1596 = {
+const _hoisted_1608 = {
   key: 1,
   class: "grid compact"
 }
-const _hoisted_1597 = ["onClick"]
-const _hoisted_1598 = { class: "nm mono" }
-const _hoisted_1599 = {
+const _hoisted_1609 = ["onClick"]
+const _hoisted_1610 = { class: "nm mono" }
+const _hoisted_1611 = {
   key: 2,
   class: "dim tiny"
 }
-const _hoisted_1600 = {
+const _hoisted_1612 = {
   key: 3,
   class: "dim tiny"
 }
-const _hoisted_1601 = { class: "drawer-foot" }
-const _hoisted_1602 = { class: "dim tiny" }
-const _hoisted_1603 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1604 = { class: "modal narrow" }
-const _hoisted_1605 = { class: "drawer-head" }
-const _hoisted_1606 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "📡", -1 /* HOISTED */)
-const _hoisted_1607 = { class: "dim mono" }
-const _hoisted_1608 = { class: "drawer-body" }
-const _hoisted_1609 = {
+const _hoisted_1613 = { class: "drawer-foot" }
+const _hoisted_1614 = { class: "dim tiny" }
+const _hoisted_1615 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1616 = { class: "modal narrow" }
+const _hoisted_1617 = { class: "drawer-head" }
+const _hoisted_1618 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "📡", -1 /* HOISTED */)
+const _hoisted_1619 = { class: "dim mono" }
+const _hoisted_1620 = { class: "drawer-body" }
+const _hoisted_1621 = {
   key: 0,
   class: "dim"
 }
-const _hoisted_1610 = {
+const _hoisted_1622 = {
   key: 1,
   class: "finding warn"
 }
-const _hoisted_1611 = { class: "area" }
-const _hoisted_1612 = {
+const _hoisted_1623 = { class: "area" }
+const _hoisted_1624 = {
   key: 0,
   class: "kv"
 }
-const _hoisted_1613 = { key: 0 }
-const _hoisted_1614 = {
+const _hoisted_1625 = { key: 0 }
+const _hoisted_1626 = {
   key: 1,
   class: "raw"
 }
-const _hoisted_1615 = { class: "drawer-foot" }
-const _hoisted_1616 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1617 = ["disabled"]
-const _hoisted_1618 = {
+const _hoisted_1627 = { class: "drawer-foot" }
+const _hoisted_1628 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1629 = ["disabled"]
+const _hoisted_1630 = {
   key: 0,
   class: "hd"
 }
-const _hoisted_1619 = {
+const _hoisted_1631 = {
   key: 0,
   class: "sep"
 }
-const _hoisted_1620 = ["disabled", "onClick"]
-const _hoisted_1621 = { class: "ic" }
-const _hoisted_1622 = { class: "lbl" }
-const _hoisted_1623 = ["onMousedown"]
-const _hoisted_1624 = ["onMousedown"]
-const _hoisted_1625 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "📄", -1 /* HOISTED */)
-const _hoisted_1626 = { class: "nm" }
-const _hoisted_1627 = { class: "dim mono tiny addr" }
-const _hoisted_1628 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1629 = { class: "dim tiny" }
-const _hoisted_1630 = ["title", "aria-label", "onClick"]
-const _hoisted_1631 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1632 = ["disabled", "onClick"]
+const _hoisted_1633 = { class: "ic" }
+const _hoisted_1634 = { class: "lbl" }
+const _hoisted_1635 = ["onMousedown"]
+const _hoisted_1636 = ["onMousedown"]
+const _hoisted_1637 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "📄", -1 /* HOISTED */)
+const _hoisted_1638 = { class: "nm" }
+const _hoisted_1639 = { class: "dim mono tiny addr" }
+const _hoisted_1640 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1641 = { class: "dim tiny" }
+const _hoisted_1642 = ["title", "aria-label", "onClick"]
+const _hoisted_1643 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M20.5 13.5A8.5 8.5 0 1 1 18 6.4L21.5 9.5" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M21.5 4v5.5H16" })
 ], -1 /* HOISTED */)
-const _hoisted_1632 = [
-  _hoisted_1631
+const _hoisted_1644 = [
+  _hoisted_1643
 ]
-const _hoisted_1633 = ["title", "aria-label", "onClick"]
-const _hoisted_1634 = /*#__PURE__*/_createStaticVNode("<svg viewBox=\"0 0 24 24\"><path d=\"M14.5 3.5H20.5V9.5\"></path><path d=\"M9.5 20.5H3.5V14.5\"></path><path d=\"M20.5 3.5L13.5 10.5\"></path><path d=\"M3.5 20.5L10.5 13.5\"></path></svg>", 1)
-const _hoisted_1635 = [
-  _hoisted_1634
+const _hoisted_1645 = ["title", "aria-label", "onClick"]
+const _hoisted_1646 = /*#__PURE__*/_createStaticVNode("<svg viewBox=\"0 0 24 24\"><path d=\"M14.5 3.5H20.5V9.5\"></path><path d=\"M9.5 20.5H3.5V14.5\"></path><path d=\"M20.5 3.5L13.5 10.5\"></path><path d=\"M3.5 20.5L10.5 13.5\"></path></svg>", 1)
+const _hoisted_1647 = [
+  _hoisted_1646
 ]
-const _hoisted_1636 = ["title", "aria-label", "onClick"]
-const _hoisted_1637 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1648 = ["title", "aria-label", "onClick"]
+const _hoisted_1649 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1638 = [
-  _hoisted_1637
+const _hoisted_1650 = [
+  _hoisted_1649
 ]
-const _hoisted_1639 = ["onUpdate:modelValue"]
-const _hoisted_1640 = { class: "devwin-foot" }
-const _hoisted_1641 = {
+const _hoisted_1651 = ["onUpdate:modelValue"]
+const _hoisted_1652 = { class: "devwin-foot" }
+const _hoisted_1653 = {
   key: 0,
   class: "dim tiny"
 }
-const _hoisted_1642 = {
+const _hoisted_1654 = {
   key: 1,
   class: "dim tiny"
 }
-const _hoisted_1643 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1644 = ["disabled", "onClick"]
-const _hoisted_1645 = ["onMousedown"]
-const _hoisted_1646 = ["onMousedown"]
-const _hoisted_1647 = ["onMousedown"]
-const _hoisted_1648 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "🖳", -1 /* HOISTED */)
-const _hoisted_1649 = { class: "nm" }
-const _hoisted_1650 = { class: "dim mono tiny addr" }
-const _hoisted_1651 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1652 = ["title", "aria-label", "onClick"]
-const _hoisted_1653 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1655 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1656 = ["disabled", "onClick"]
+const _hoisted_1657 = ["onMousedown"]
+const _hoisted_1658 = ["onMousedown"]
+const _hoisted_1659 = ["onMousedown"]
+const _hoisted_1660 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, "🖳", -1 /* HOISTED */)
+const _hoisted_1661 = { class: "nm" }
+const _hoisted_1662 = { class: "dim mono tiny addr" }
+const _hoisted_1663 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1664 = ["title", "aria-label", "onClick"]
+const _hoisted_1665 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M4 7h16" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M9.5 7V4.5h5V7" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6.5 7l1 13h9l1-13" })
 ], -1 /* HOISTED */)
-const _hoisted_1654 = [
-  _hoisted_1653
+const _hoisted_1666 = [
+  _hoisted_1665
 ]
-const _hoisted_1655 = ["title", "aria-label", "onClick"]
-const _hoisted_1656 = /*#__PURE__*/_createStaticVNode("<svg viewBox=\"0 0 24 24\"><path d=\"M14.5 3.5H20.5V9.5\"></path><path d=\"M9.5 20.5H3.5V14.5\"></path><path d=\"M20.5 3.5L13.5 10.5\"></path><path d=\"M3.5 20.5L10.5 13.5\"></path></svg>", 1)
-const _hoisted_1657 = [
-  _hoisted_1656
+const _hoisted_1667 = ["title", "aria-label", "onClick"]
+const _hoisted_1668 = /*#__PURE__*/_createStaticVNode("<svg viewBox=\"0 0 24 24\"><path d=\"M14.5 3.5H20.5V9.5\"></path><path d=\"M9.5 20.5H3.5V14.5\"></path><path d=\"M20.5 3.5L13.5 10.5\"></path><path d=\"M3.5 20.5L10.5 13.5\"></path></svg>", 1)
+const _hoisted_1669 = [
+  _hoisted_1668
 ]
-const _hoisted_1658 = ["title", "aria-label", "onClick"]
-const _hoisted_1659 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1670 = ["title", "aria-label", "onClick"]
+const _hoisted_1671 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1660 = [
-  _hoisted_1659
+const _hoisted_1672 = [
+  _hoisted_1671
 ]
-const _hoisted_1661 = ["onClick"]
-const _hoisted_1662 = ["title", "onClick"]
-const _hoisted_1663 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, [
+const _hoisted_1673 = ["onClick"]
+const _hoisted_1674 = ["title", "onClick"]
+const _hoisted_1675 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, [
   /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
     /*#__PURE__*/_createElementVNode("rect", {
       x: "9",
@@ -3377,46 +3401,46 @@ const _hoisted_1663 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, 
     /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
   ])
 ], -1 /* HOISTED */)
-const _hoisted_1664 = { class: "lb" }
-const _hoisted_1665 = ["title", "onClick"]
-const _hoisted_1666 = /*#__PURE__*/_createStaticVNode("<span class=\"ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 4.5H7A1.5 1.5 0 0 0 5.5 6v13A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V6A1.5 1.5 0 0 0 17 4.5h-2\"></path><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"3.5\" rx=\"1\"></rect><path d=\"M8.5 12h7\"></path><path d=\"M8.5 15.5h4.5\"></path></svg></span>", 1)
-const _hoisted_1667 = { class: "lb" }
-const _hoisted_1668 = { class: "term-menu-wrap" }
-const _hoisted_1669 = ["title", "onClick"]
-const _hoisted_1670 = /*#__PURE__*/_createStaticVNode("<span class=\"ic\"><svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"11\" rx=\"2\"></rect><path d=\"M7.5 10.5h2\"></path><path d=\"M11.5 10.5h5\"></path><path d=\"M7.5 14h9\"></path></svg></span>", 1)
-const _hoisted_1671 = { class: "lb" }
-const _hoisted_1672 = ["onClick", "onContextmenu"]
-const _hoisted_1673 = { class: "term-menu-head" }
-const _hoisted_1674 = { class: "term-menu-keys" }
-const _hoisted_1675 = ["title", "onClick"]
-const _hoisted_1676 = ["title", "onClick"]
+const _hoisted_1676 = { class: "lb" }
 const _hoisted_1677 = ["title", "onClick"]
-const _hoisted_1678 = ["title", "onClick"]
-const _hoisted_1679 = ["title", "onClick"]
-const _hoisted_1680 = ["title", "onClick"]
+const _hoisted_1678 = /*#__PURE__*/_createStaticVNode("<span class=\"ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 4.5H7A1.5 1.5 0 0 0 5.5 6v13A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V6A1.5 1.5 0 0 0 17 4.5h-2\"></path><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"3.5\" rx=\"1\"></rect><path d=\"M8.5 12h7\"></path><path d=\"M8.5 15.5h4.5\"></path></svg></span>", 1)
+const _hoisted_1679 = { class: "lb" }
+const _hoisted_1680 = { class: "term-menu-wrap" }
 const _hoisted_1681 = ["title", "onClick"]
-const _hoisted_1682 = ["title", "onClick"]
-const _hoisted_1683 = ["title", "onClick"]
-const _hoisted_1684 = { class: "term-sizer" }
-const _hoisted_1685 = ["title", "aria-label", "disabled"]
-const _hoisted_1686 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1682 = /*#__PURE__*/_createStaticVNode("<span class=\"ic\"><svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"11\" rx=\"2\"></rect><path d=\"M7.5 10.5h2\"></path><path d=\"M11.5 10.5h5\"></path><path d=\"M7.5 14h9\"></path></svg></span>", 1)
+const _hoisted_1683 = { class: "lb" }
+const _hoisted_1684 = ["onClick", "onContextmenu"]
+const _hoisted_1685 = { class: "term-menu-head" }
+const _hoisted_1686 = { class: "term-menu-keys" }
+const _hoisted_1687 = ["title", "onClick"]
+const _hoisted_1688 = ["title", "onClick"]
+const _hoisted_1689 = ["title", "onClick"]
+const _hoisted_1690 = ["title", "onClick"]
+const _hoisted_1691 = ["title", "onClick"]
+const _hoisted_1692 = ["title", "onClick"]
+const _hoisted_1693 = ["title", "onClick"]
+const _hoisted_1694 = ["title", "onClick"]
+const _hoisted_1695 = ["title", "onClick"]
+const _hoisted_1696 = { class: "term-sizer" }
+const _hoisted_1697 = ["title", "aria-label", "disabled"]
+const _hoisted_1698 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M5 12h14" })
 ], -1 /* HOISTED */)
-const _hoisted_1687 = [
-  _hoisted_1686
+const _hoisted_1699 = [
+  _hoisted_1698
 ]
-const _hoisted_1688 = { class: "term-size mono" }
-const _hoisted_1689 = ["title", "aria-label", "disabled"]
-const _hoisted_1690 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1700 = { class: "term-size mono" }
+const _hoisted_1701 = ["title", "aria-label", "disabled"]
+const _hoisted_1702 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M12 5v14" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M5 12h14" })
 ], -1 /* HOISTED */)
-const _hoisted_1691 = [
-  _hoisted_1690
+const _hoisted_1703 = [
+  _hoisted_1702
 ]
-const _hoisted_1692 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1693 = ["title", "onClick"]
-const _hoisted_1694 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, [
+const _hoisted_1704 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1705 = ["title", "onClick"]
+const _hoisted_1706 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, [
   /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
     /*#__PURE__*/_createElementVNode("path", { d: "M3.5 8.5A1.5 1.5 0 0 1 5 7h2l1.2-2h7.6L17 7h2a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z" }),
     /*#__PURE__*/_createElementVNode("circle", {
@@ -3426,326 +3450,295 @@ const _hoisted_1694 = /*#__PURE__*/_createElementVNode("span", { class: "ic" }, 
     })
   ])
 ], -1 /* HOISTED */)
-const _hoisted_1695 = { class: "lb" }
-const _hoisted_1696 = ["title", "onClick"]
-const _hoisted_1697 = /*#__PURE__*/_createStaticVNode("<span class=\"ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 6.5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 17.5h10\"></path></svg></span>", 1)
-const _hoisted_1698 = { class: "lb" }
-const _hoisted_1699 = {
+const _hoisted_1707 = { class: "lb" }
+const _hoisted_1708 = ["title", "onClick"]
+const _hoisted_1709 = /*#__PURE__*/_createStaticVNode("<span class=\"ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 6.5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 17.5h10\"></path></svg></span>", 1)
+const _hoisted_1710 = { class: "lb" }
+const _hoisted_1711 = {
   key: 2,
   class: "term-signin"
 }
-const _hoisted_1700 = ["onUpdate:modelValue", "placeholder", "onKeyup"]
-const _hoisted_1701 = ["onUpdate:modelValue", "placeholder", "onKeyup"]
-const _hoisted_1702 = ["disabled", "onClick"]
-const _hoisted_1703 = { class: "dim tiny" }
-const _hoisted_1704 = { class: "dim tiny" }
-const _hoisted_1705 = {
+const _hoisted_1712 = ["onUpdate:modelValue", "placeholder", "onKeyup"]
+const _hoisted_1713 = ["onUpdate:modelValue", "placeholder", "onKeyup"]
+const _hoisted_1714 = ["disabled", "onClick"]
+const _hoisted_1715 = { class: "dim tiny" }
+const _hoisted_1716 = { class: "dim tiny" }
+const _hoisted_1717 = {
   key: 0,
   class: "term-prompt"
 }
-const _hoisted_1706 = {
+const _hoisted_1718 = {
   key: 0,
   class: "term-line dim"
 }
-const _hoisted_1707 = {
+const _hoisted_1719 = {
   key: 5,
   class: "term-input"
 }
-const _hoisted_1708 = { class: "term-prompt mono" }
-const _hoisted_1709 = ["onUpdate:modelValue", "disabled", "onKeydown"]
-const _hoisted_1710 = ["onMousedown"]
-const _hoisted_1711 = { class: "modal" }
-const _hoisted_1712 = { class: "drawer-head" }
-const _hoisted_1713 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "📂", -1 /* HOISTED */)
-const _hoisted_1714 = { class: "dim tiny" }
-const _hoisted_1715 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1716 = ["title", "aria-label"]
-const _hoisted_1717 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1720 = { class: "term-prompt mono" }
+const _hoisted_1721 = ["onUpdate:modelValue", "disabled", "onKeydown"]
+const _hoisted_1722 = ["onMousedown"]
+const _hoisted_1723 = { class: "modal" }
+const _hoisted_1724 = { class: "drawer-head" }
+const _hoisted_1725 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "📂", -1 /* HOISTED */)
+const _hoisted_1726 = { class: "dim tiny" }
+const _hoisted_1727 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1728 = ["title", "aria-label"]
+const _hoisted_1729 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1718 = [
-  _hoisted_1717
+const _hoisted_1730 = [
+  _hoisted_1729
 ]
-const _hoisted_1719 = { class: "drawer-body" }
-const _hoisted_1720 = { class: "path-bar" }
-const _hoisted_1721 = ["disabled"]
-const _hoisted_1722 = { class: "mono dim" }
-const _hoisted_1723 = { class: "grid compact" }
-const _hoisted_1724 = ["onClick"]
-const _hoisted_1725 = ["onClick"]
-const _hoisted_1726 = { class: "mono dim" }
-const _hoisted_1727 = { class: "dim" }
-const _hoisted_1728 = {
+const _hoisted_1731 = { class: "drawer-body" }
+const _hoisted_1732 = { class: "path-bar" }
+const _hoisted_1733 = ["disabled"]
+const _hoisted_1734 = { class: "mono dim" }
+const _hoisted_1735 = { class: "grid compact" }
+const _hoisted_1736 = ["onClick"]
+const _hoisted_1737 = ["onClick"]
+const _hoisted_1738 = { class: "mono dim" }
+const _hoisted_1739 = { class: "dim" }
+const _hoisted_1740 = {
   key: 0,
   class: "empty-hint"
 }
-const _hoisted_1729 = { class: "drawer-foot" }
-const _hoisted_1730 = { class: "dim tiny" }
-const _hoisted_1731 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1732 = { class: "modal wide" }
-const _hoisted_1733 = { class: "drawer-head" }
-const _hoisted_1734 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🖼", -1 /* HOISTED */)
-const _hoisted_1735 = { class: "dim mono tiny" }
-const _hoisted_1736 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1737 = ["href", "title", "aria-label"]
-const _hoisted_1738 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1741 = { class: "drawer-foot" }
+const _hoisted_1742 = { class: "dim tiny" }
+const _hoisted_1743 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1744 = { class: "modal wide" }
+const _hoisted_1745 = { class: "drawer-head" }
+const _hoisted_1746 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🖼", -1 /* HOISTED */)
+const _hoisted_1747 = { class: "dim mono tiny" }
+const _hoisted_1748 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1749 = ["href", "title", "aria-label"]
+const _hoisted_1750 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M14 4h6v6" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M20 4l-8.5 8.5" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M18 14.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5" })
 ], -1 /* HOISTED */)
-const _hoisted_1739 = [
-  _hoisted_1738
+const _hoisted_1751 = [
+  _hoisted_1750
 ]
-const _hoisted_1740 = ["disabled"]
-const _hoisted_1741 = ["title", "aria-label"]
-const _hoisted_1742 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1752 = ["disabled"]
+const _hoisted_1753 = ["title", "aria-label"]
+const _hoisted_1754 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1743 = [
-  _hoisted_1742
+const _hoisted_1755 = [
+  _hoisted_1754
 ]
-const _hoisted_1744 = { class: "drawer-body preview-body" }
-const _hoisted_1745 = {
+const _hoisted_1756 = { class: "drawer-body preview-body" }
+const _hoisted_1757 = {
   key: 0,
   class: "dim centred-text"
 }
-const _hoisted_1746 = {
+const _hoisted_1758 = {
   key: 1,
   class: "empty-hint"
 }
-const _hoisted_1747 = ["src", "alt"]
-const _hoisted_1748 = { class: "drawer-foot" }
-const _hoisted_1749 = { class: "opt" }
-const _hoisted_1750 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1751 = {
+const _hoisted_1759 = ["src", "alt"]
+const _hoisted_1760 = { class: "drawer-foot" }
+const _hoisted_1761 = { class: "opt" }
+const _hoisted_1762 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1763 = {
   key: 30,
   class: "drawer-backdrop centred topmost"
 }
-const _hoisted_1752 = { class: "modal narrow" }
-const _hoisted_1753 = { class: "drawer-head" }
-const _hoisted_1754 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🔑", -1 /* HOISTED */)
-const _hoisted_1755 = { class: "dim" }
-const _hoisted_1756 = { class: "drawer-body" }
-const _hoisted_1757 = { class: "dim" }
-const _hoisted_1758 = ["placeholder"]
-const _hoisted_1759 = { class: "drawer-foot" }
-const _hoisted_1760 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1761 = ["disabled"]
-const _hoisted_1762 = { class: "modal" }
-const _hoisted_1763 = { class: "drawer-head" }
-const _hoisted_1764 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🗄️", -1 /* HOISTED */)
-const _hoisted_1765 = { class: "dim" }
-const _hoisted_1766 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1767 = ["title", "aria-label"]
-const _hoisted_1768 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1764 = { class: "modal narrow" }
+const _hoisted_1765 = { class: "drawer-head" }
+const _hoisted_1766 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🔑", -1 /* HOISTED */)
+const _hoisted_1767 = { class: "dim" }
+const _hoisted_1768 = { class: "drawer-body" }
+const _hoisted_1769 = { class: "dim" }
+const _hoisted_1770 = ["placeholder"]
+const _hoisted_1771 = { class: "drawer-foot" }
+const _hoisted_1772 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1773 = ["disabled"]
+const _hoisted_1774 = { class: "modal" }
+const _hoisted_1775 = { class: "drawer-head" }
+const _hoisted_1776 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🗄️", -1 /* HOISTED */)
+const _hoisted_1777 = { class: "dim" }
+const _hoisted_1778 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1779 = ["title", "aria-label"]
+const _hoisted_1780 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1769 = [
-  _hoisted_1768
+const _hoisted_1781 = [
+  _hoisted_1780
 ]
-const _hoisted_1770 = { class: "drawer-body" }
-const _hoisted_1771 = {
+const _hoisted_1782 = { class: "drawer-body" }
+const _hoisted_1783 = {
   key: 0,
   class: "note-line"
 }
-const _hoisted_1772 = {
+const _hoisted_1784 = {
   key: 1,
   class: "dim"
 }
-const _hoisted_1773 = {
+const _hoisted_1785 = {
   key: 2,
   class: "note-line"
 }
-const _hoisted_1774 = {
+const _hoisted_1786 = {
   key: 3,
   class: "note-line"
 }
-const _hoisted_1775 = { class: "dim" }
-const _hoisted_1776 = { class: "dim tiny" }
-const _hoisted_1777 = { class: "fl-row" }
-const _hoisted_1778 = ["placeholder"]
-const _hoisted_1779 = ["disabled"]
-const _hoisted_1780 = { class: "dim tiny" }
-const _hoisted_1781 = {
+const _hoisted_1787 = { class: "dim" }
+const _hoisted_1788 = { class: "dim tiny" }
+const _hoisted_1789 = { class: "fl-row" }
+const _hoisted_1790 = ["placeholder"]
+const _hoisted_1791 = ["disabled"]
+const _hoisted_1792 = { class: "dim tiny" }
+const _hoisted_1793 = {
   key: 2,
   class: "note-line"
 }
-const _hoisted_1782 = {
+const _hoisted_1794 = {
   class: "set-tabs",
   role: "tablist"
 }
-const _hoisted_1783 = ["aria-selected", "title", "onClick"]
-const _hoisted_1784 = ["title"]
-const _hoisted_1785 = {
+const _hoisted_1795 = ["aria-selected", "title", "onClick"]
+const _hoisted_1796 = ["title"]
+const _hoisted_1797 = {
   key: 0,
   class: "dim tiny"
 }
-const _hoisted_1786 = {
+const _hoisted_1798 = {
   key: 0,
   class: "note-line"
 }
-const _hoisted_1787 = { class: "fl" }
-const _hoisted_1788 = { class: "fl-label" }
-const _hoisted_1789 = ["value", "onChange"]
-const _hoisted_1790 = { value: 0 }
-const _hoisted_1791 = ["value"]
-const _hoisted_1792 = { class: "fl-row" }
-const _hoisted_1793 = ["onUpdate:modelValue", "placeholder"]
-const _hoisted_1794 = ["onClick"]
-const _hoisted_1795 = { class: "dim tiny" }
-const _hoisted_1796 = { class: "map-grid" }
-const _hoisted_1797 = { class: "fl-label" }
-const _hoisted_1798 = { key: 0 }
-const _hoisted_1799 = ["value", "onChange"]
-const _hoisted_1800 = { value: "" }
-const _hoisted_1801 = ["value"]
-const _hoisted_1802 = { class: "fl-row" }
-const _hoisted_1803 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1804 = ["disabled", "onClick"]
-const _hoisted_1805 = { class: "dim tiny" }
-const _hoisted_1806 = { class: "drawer-foot" }
-const _hoisted_1807 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1808 = {
+const _hoisted_1799 = { class: "fl" }
+const _hoisted_1800 = { class: "fl-label" }
+const _hoisted_1801 = ["value", "onChange"]
+const _hoisted_1802 = { value: 0 }
+const _hoisted_1803 = ["value"]
+const _hoisted_1804 = { class: "fl-row" }
+const _hoisted_1805 = ["onUpdate:modelValue", "placeholder"]
+const _hoisted_1806 = ["onClick"]
+const _hoisted_1807 = { class: "dim tiny" }
+const _hoisted_1808 = { class: "map-grid" }
+const _hoisted_1809 = { class: "fl-label" }
+const _hoisted_1810 = { key: 0 }
+const _hoisted_1811 = ["value", "onChange"]
+const _hoisted_1812 = { value: "" }
+const _hoisted_1813 = ["value"]
+const _hoisted_1814 = { class: "fl-row" }
+const _hoisted_1815 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1816 = ["disabled", "onClick"]
+const _hoisted_1817 = { class: "dim tiny" }
+const _hoisted_1818 = { class: "drawer-foot" }
+const _hoisted_1819 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1820 = {
   key: 32,
   class: "drawer-backdrop centred"
 }
-const _hoisted_1809 = { class: "modal narrow" }
-const _hoisted_1810 = { class: "drawer-head" }
-const _hoisted_1811 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🔗", -1 /* HOISTED */)
-const _hoisted_1812 = { class: "dim" }
-const _hoisted_1813 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1814 = ["title", "aria-label"]
-const _hoisted_1815 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1821 = { class: "modal narrow" }
+const _hoisted_1822 = { class: "drawer-head" }
+const _hoisted_1823 = /*#__PURE__*/_createElementVNode("span", { class: "ic big" }, "🔗", -1 /* HOISTED */)
+const _hoisted_1824 = { class: "dim" }
+const _hoisted_1825 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1826 = ["title", "aria-label"]
+const _hoisted_1827 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
-const _hoisted_1816 = [
-  _hoisted_1815
+const _hoisted_1828 = [
+  _hoisted_1827
 ]
-const _hoisted_1817 = { class: "drawer-body" }
-const _hoisted_1818 = {
+const _hoisted_1829 = { class: "drawer-body" }
+const _hoisted_1830 = {
   key: 0,
   class: "note-line"
 }
-const _hoisted_1819 = {
+const _hoisted_1831 = {
   key: 1,
   class: "note-line"
 }
-const _hoisted_1820 = { class: "fl" }
-const _hoisted_1821 = { class: "fl-label" }
-const _hoisted_1822 = ["value"]
-const _hoisted_1823 = { class: "fl" }
-const _hoisted_1824 = { class: "fl-label" }
-const _hoisted_1825 = ["placeholder"]
-const _hoisted_1826 = { class: "fl-row" }
-const _hoisted_1827 = { class: "fl grow" }
-const _hoisted_1828 = { class: "fl-label" }
-const _hoisted_1829 = { class: "fl short" }
-const _hoisted_1830 = { class: "fl-label" }
-const _hoisted_1831 = {
-  key: 2,
-  class: "fl"
-}
-const _hoisted_1832 = { class: "fl-label" }
-const _hoisted_1833 = ["value"]
-const _hoisted_1834 = {
-  key: 3,
-  class: "fl"
-}
-const _hoisted_1835 = { class: "fl-label" }
-const _hoisted_1836 = { value: "password" }
-const _hoisted_1837 = { value: "key" }
+const _hoisted_1832 = { class: "fl" }
+const _hoisted_1833 = { class: "fl-label" }
+const _hoisted_1834 = ["value"]
+const _hoisted_1835 = { class: "fl" }
+const _hoisted_1836 = { class: "fl-label" }
+const _hoisted_1837 = ["placeholder"]
 const _hoisted_1838 = { class: "fl-row" }
 const _hoisted_1839 = { class: "fl grow" }
 const _hoisted_1840 = { class: "fl-label" }
-const _hoisted_1841 = {
+const _hoisted_1841 = { class: "fl short" }
+const _hoisted_1842 = { class: "fl-label" }
+const _hoisted_1843 = {
+  key: 2,
+  class: "fl"
+}
+const _hoisted_1844 = { class: "fl-label" }
+const _hoisted_1845 = ["value"]
+const _hoisted_1846 = {
+  key: 3,
+  class: "fl"
+}
+const _hoisted_1847 = { class: "fl-label" }
+const _hoisted_1848 = { value: "password" }
+const _hoisted_1849 = { value: "key" }
+const _hoisted_1850 = { class: "fl-row" }
+const _hoisted_1851 = { class: "fl grow" }
+const _hoisted_1852 = { class: "fl-label" }
+const _hoisted_1853 = {
   key: 0,
   class: "fl grow"
 }
-const _hoisted_1842 = { class: "fl-label" }
-const _hoisted_1843 = {
+const _hoisted_1854 = { class: "fl-label" }
+const _hoisted_1855 = {
   key: 1,
   class: "fl grow"
 }
-const _hoisted_1844 = { class: "fl-label" }
-const _hoisted_1845 = { class: "fl" }
-const _hoisted_1846 = { class: "fl-label" }
-const _hoisted_1847 = { class: "with-button" }
-const _hoisted_1848 = { class: "dim" }
-const _hoisted_1849 = { class: "fl" }
-const _hoisted_1850 = { class: "fl-label" }
-const _hoisted_1851 = { class: "dim" }
-const _hoisted_1852 = { class: "fl-row" }
-const _hoisted_1853 = { class: "fl grow" }
-const _hoisted_1854 = { class: "fl-label" }
-const _hoisted_1855 = { class: "fl short" }
 const _hoisted_1856 = { class: "fl-label" }
 const _hoisted_1857 = { class: "fl" }
 const _hoisted_1858 = { class: "fl-label" }
-const _hoisted_1859 = /*#__PURE__*/_createElementVNode("option", { value: "starttls" }, "STARTTLS", -1 /* HOISTED */)
-const _hoisted_1860 = /*#__PURE__*/_createElementVNode("option", { value: "tls" }, "SSL/TLS", -1 /* HOISTED */)
-const _hoisted_1861 = { value: "none" }
-const _hoisted_1862 = {
+const _hoisted_1859 = { class: "with-button" }
+const _hoisted_1860 = { class: "dim" }
+const _hoisted_1861 = { class: "fl" }
+const _hoisted_1862 = { class: "fl-label" }
+const _hoisted_1863 = { class: "dim" }
+const _hoisted_1864 = { class: "fl-row" }
+const _hoisted_1865 = { class: "fl grow" }
+const _hoisted_1866 = { class: "fl-label" }
+const _hoisted_1867 = { class: "fl short" }
+const _hoisted_1868 = { class: "fl-label" }
+const _hoisted_1869 = { class: "fl" }
+const _hoisted_1870 = { class: "fl-label" }
+const _hoisted_1871 = /*#__PURE__*/_createElementVNode("option", { value: "starttls" }, "STARTTLS", -1 /* HOISTED */)
+const _hoisted_1872 = /*#__PURE__*/_createElementVNode("option", { value: "tls" }, "SSL/TLS", -1 /* HOISTED */)
+const _hoisted_1873 = { value: "none" }
+const _hoisted_1874 = {
   key: 6,
   class: "fl"
 }
-const _hoisted_1863 = { class: "fl-label" }
-const _hoisted_1864 = {
+const _hoisted_1875 = { class: "fl-label" }
+const _hoisted_1876 = {
   key: 7,
   class: "fl"
 }
-const _hoisted_1865 = { class: "fl-label" }
-const _hoisted_1866 = {
+const _hoisted_1877 = { class: "fl-label" }
+const _hoisted_1878 = {
   key: 8,
   class: "opt"
 }
-const _hoisted_1867 = { class: "fl" }
-const _hoisted_1868 = { class: "fl-label" }
-const _hoisted_1869 = {
+const _hoisted_1879 = { class: "fl" }
+const _hoisted_1880 = { class: "fl-label" }
+const _hoisted_1881 = {
   key: 9,
   class: "note-line"
 }
-const _hoisted_1870 = { class: "drawer-foot" }
-const _hoisted_1871 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1872 = ["disabled"]
-const _hoisted_1873 = { class: "drawer" }
-const _hoisted_1874 = { class: "drawer-head" }
-const _hoisted_1875 = ["innerHTML"]
-const _hoisted_1876 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
-const _hoisted_1877 = ["title", "aria-label"]
-const _hoisted_1878 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
-  /*#__PURE__*/_createElementVNode("rect", {
-    x: "9",
-    y: "9",
-    width: "12",
-    height: "12",
-    rx: "2.2"
-  }),
-  /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
-], -1 /* HOISTED */)
-const _hoisted_1879 = [
-  _hoisted_1878
-]
-const _hoisted_1880 = ["title", "aria-label"]
-const _hoisted_1881 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
-  /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
-  /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
-], -1 /* HOISTED */)
-const _hoisted_1882 = [
-  _hoisted_1881
-]
-const _hoisted_1883 = { class: "drawer-body" }
-const _hoisted_1884 = { class: "kv" }
-const _hoisted_1885 = { class: "kv-edit" }
-const _hoisted_1886 = ["placeholder", "title"]
-const _hoisted_1887 = { key: 1 }
-const _hoisted_1888 = {
-  key: 0,
-  class: "dim"
-}
+const _hoisted_1882 = { class: "drawer-foot" }
+const _hoisted_1883 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_1884 = ["disabled"]
+const _hoisted_1885 = { class: "drawer" }
+const _hoisted_1886 = { class: "drawer-head" }
+const _hoisted_1887 = ["innerHTML"]
+const _hoisted_1888 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
 const _hoisted_1889 = ["title", "aria-label"]
 const _hoisted_1890 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
@@ -3762,21 +3755,23 @@ const _hoisted_1891 = [
 ]
 const _hoisted_1892 = ["title", "aria-label"]
 const _hoisted_1893 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
-  /*#__PURE__*/_createElementVNode("rect", {
-    x: "9",
-    y: "9",
-    width: "12",
-    height: "12",
-    rx: "2.2"
-  }),
-  /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
+  /*#__PURE__*/_createElementVNode("path", { d: "M18 6L6 18" }),
+  /*#__PURE__*/_createElementVNode("path", { d: "M6 6l12 12" })
 ], -1 /* HOISTED */)
 const _hoisted_1894 = [
   _hoisted_1893
 ]
-const _hoisted_1895 = { key: 0 }
-const _hoisted_1896 = ["title", "aria-label"]
-const _hoisted_1897 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1895 = { class: "drawer-body" }
+const _hoisted_1896 = { class: "kv" }
+const _hoisted_1897 = { class: "kv-edit" }
+const _hoisted_1898 = ["placeholder", "title"]
+const _hoisted_1899 = { key: 1 }
+const _hoisted_1900 = {
+  key: 0,
+  class: "dim"
+}
+const _hoisted_1901 = ["title", "aria-label"]
+const _hoisted_1902 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
     x: "9",
     y: "9",
@@ -3786,11 +3781,11 @@ const _hoisted_1897 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
   }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
 ], -1 /* HOISTED */)
-const _hoisted_1898 = [
-  _hoisted_1897
+const _hoisted_1903 = [
+  _hoisted_1902
 ]
-const _hoisted_1899 = ["title", "aria-label"]
-const _hoisted_1900 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1904 = ["title", "aria-label"]
+const _hoisted_1905 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
     x: "9",
     y: "9",
@@ -3800,47 +3795,42 @@ const _hoisted_1900 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
   }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
 ], -1 /* HOISTED */)
-const _hoisted_1901 = [
-  _hoisted_1900
+const _hoisted_1906 = [
+  _hoisted_1905
 ]
-const _hoisted_1902 = {
+const _hoisted_1907 = { key: 0 }
+const _hoisted_1908 = ["title", "aria-label"]
+const _hoisted_1909 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+  /*#__PURE__*/_createElementVNode("rect", {
+    x: "9",
+    y: "9",
+    width: "12",
+    height: "12",
+    rx: "2.2"
+  }),
+  /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
+], -1 /* HOISTED */)
+const _hoisted_1910 = [
+  _hoisted_1909
+]
+const _hoisted_1911 = ["title", "aria-label"]
+const _hoisted_1912 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+  /*#__PURE__*/_createElementVNode("rect", {
+    x: "9",
+    y: "9",
+    width: "12",
+    height: "12",
+    rx: "2.2"
+  }),
+  /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
+], -1 /* HOISTED */)
+const _hoisted_1913 = [
+  _hoisted_1912
+]
+const _hoisted_1914 = {
   key: 0,
   class: "dim src-tag"
 }
-const _hoisted_1903 = ["title", "aria-label"]
-const _hoisted_1904 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
-  /*#__PURE__*/_createElementVNode("rect", {
-    x: "9",
-    y: "9",
-    width: "12",
-    height: "12",
-    rx: "2.2"
-  }),
-  /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
-], -1 /* HOISTED */)
-const _hoisted_1905 = [
-  _hoisted_1904
-]
-const _hoisted_1906 = { key: 1 }
-const _hoisted_1907 = ["title", "aria-label"]
-const _hoisted_1908 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
-  /*#__PURE__*/_createElementVNode("rect", {
-    x: "9",
-    y: "9",
-    width: "12",
-    height: "12",
-    rx: "2.2"
-  }),
-  /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
-], -1 /* HOISTED */)
-const _hoisted_1909 = [
-  _hoisted_1908
-]
-const _hoisted_1910 = ["title", "onClick"]
-const _hoisted_1911 = ["title", "onClick"]
-const _hoisted_1912 = { key: 2 }
-const _hoisted_1913 = { key: 3 }
-const _hoisted_1914 = { key: 0 }
 const _hoisted_1915 = ["title", "aria-label"]
 const _hoisted_1916 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
@@ -3855,8 +3845,9 @@ const _hoisted_1916 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
 const _hoisted_1917 = [
   _hoisted_1916
 ]
-const _hoisted_1918 = ["title", "aria-label"]
-const _hoisted_1919 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1918 = { key: 1 }
+const _hoisted_1919 = ["title", "aria-label"]
+const _hoisted_1920 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
     x: "9",
     y: "9",
@@ -3866,11 +3857,16 @@ const _hoisted_1919 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
   }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
 ], -1 /* HOISTED */)
-const _hoisted_1920 = [
-  _hoisted_1919
+const _hoisted_1921 = [
+  _hoisted_1920
 ]
-const _hoisted_1921 = ["title", "aria-label"]
-const _hoisted_1922 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1922 = ["title", "onClick"]
+const _hoisted_1923 = ["title", "onClick"]
+const _hoisted_1924 = { key: 2 }
+const _hoisted_1925 = { key: 3 }
+const _hoisted_1926 = { key: 0 }
+const _hoisted_1927 = ["title", "aria-label"]
+const _hoisted_1928 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
     x: "9",
     y: "9",
@@ -3880,11 +3876,11 @@ const _hoisted_1922 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
   }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
 ], -1 /* HOISTED */)
-const _hoisted_1923 = [
-  _hoisted_1922
+const _hoisted_1929 = [
+  _hoisted_1928
 ]
-const _hoisted_1924 = ["title", "aria-label"]
-const _hoisted_1925 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1930 = ["title", "aria-label"]
+const _hoisted_1931 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
     x: "9",
     y: "9",
@@ -3894,26 +3890,9 @@ const _hoisted_1925 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
   }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
 ], -1 /* HOISTED */)
-const _hoisted_1926 = [
-  _hoisted_1925
+const _hoisted_1932 = [
+  _hoisted_1931
 ]
-const _hoisted_1927 = { key: 2 }
-const _hoisted_1928 = /*#__PURE__*/_createElementVNode("span", null, "mDNS", -1 /* HOISTED */)
-const _hoisted_1929 = ["title", "aria-label"]
-const _hoisted_1930 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
-  /*#__PURE__*/_createElementVNode("rect", {
-    x: "9",
-    y: "9",
-    width: "12",
-    height: "12",
-    rx: "2.2"
-  }),
-  /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
-], -1 /* HOISTED */)
-const _hoisted_1931 = [
-  _hoisted_1930
-]
-const _hoisted_1932 = { key: 3 }
 const _hoisted_1933 = ["title", "aria-label"]
 const _hoisted_1934 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
@@ -3928,11 +3907,8 @@ const _hoisted_1934 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
 const _hoisted_1935 = [
   _hoisted_1934
 ]
-const _hoisted_1936 = { key: 4 }
-const _hoisted_1937 = /*#__PURE__*/_createElementVNode("span", null, "SSDP", -1 /* HOISTED */)
-const _hoisted_1938 = { class: "wrap" }
-const _hoisted_1939 = ["title", "aria-label"]
-const _hoisted_1940 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1936 = ["title", "aria-label"]
+const _hoisted_1937 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
     x: "9",
     y: "9",
@@ -3942,32 +3918,61 @@ const _hoisted_1940 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
   }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
 ], -1 /* HOISTED */)
-const _hoisted_1941 = [
-  _hoisted_1940
+const _hoisted_1938 = [
+  _hoisted_1937
 ]
-const _hoisted_1942 = { class: "fl" }
-const _hoisted_1943 = { class: "fl-label" }
-const _hoisted_1944 = { class: "type-pick" }
-const _hoisted_1945 = ["aria-label"]
-const _hoisted_1946 = ["label"]
-const _hoisted_1947 = ["value"]
-const _hoisted_1948 = ["value"]
-const _hoisted_1949 = {
-  key: 1,
-  class: "type-own"
-}
-const _hoisted_1950 = ["placeholder", "aria-label"]
+const _hoisted_1939 = { key: 2 }
+const _hoisted_1940 = /*#__PURE__*/_createElementVNode("span", null, "mDNS", -1 /* HOISTED */)
+const _hoisted_1941 = ["title", "aria-label"]
+const _hoisted_1942 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+  /*#__PURE__*/_createElementVNode("rect", {
+    x: "9",
+    y: "9",
+    width: "12",
+    height: "12",
+    rx: "2.2"
+  }),
+  /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
+], -1 /* HOISTED */)
+const _hoisted_1943 = [
+  _hoisted_1942
+]
+const _hoisted_1944 = { key: 3 }
+const _hoisted_1945 = ["title", "aria-label"]
+const _hoisted_1946 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+  /*#__PURE__*/_createElementVNode("rect", {
+    x: "9",
+    y: "9",
+    width: "12",
+    height: "12",
+    rx: "2.2"
+  }),
+  /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
+], -1 /* HOISTED */)
+const _hoisted_1947 = [
+  _hoisted_1946
+]
+const _hoisted_1948 = { key: 4 }
+const _hoisted_1949 = /*#__PURE__*/_createElementVNode("span", null, "SSDP", -1 /* HOISTED */)
+const _hoisted_1950 = { class: "wrap" }
 const _hoisted_1951 = ["title", "aria-label"]
 const _hoisted_1952 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
-  /*#__PURE__*/_createElementVNode("path", { d: "M6 9l6 6 6-6" })
+  /*#__PURE__*/_createElementVNode("rect", {
+    x: "9",
+    y: "9",
+    width: "12",
+    height: "12",
+    rx: "2.2"
+  }),
+  /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
 ], -1 /* HOISTED */)
 const _hoisted_1953 = [
   _hoisted_1952
 ]
-const _hoisted_1954 = { class: "fl-label" }
-const _hoisted_1955 = { class: "type-pick" }
-const _hoisted_1956 = ["value", "aria-label", "onChange"]
-const _hoisted_1957 = { value: "" }
+const _hoisted_1954 = { class: "fl" }
+const _hoisted_1955 = { class: "fl-label" }
+const _hoisted_1956 = { class: "type-pick" }
+const _hoisted_1957 = ["aria-label"]
 const _hoisted_1958 = ["label"]
 const _hoisted_1959 = ["value"]
 const _hoisted_1960 = ["value"]
@@ -3975,51 +3980,70 @@ const _hoisted_1961 = {
   key: 1,
   class: "type-own"
 }
-const _hoisted_1962 = ["onUpdate:modelValue", "placeholder", "aria-label", "onKeydown"]
-const _hoisted_1963 = ["title", "aria-label", "onClick"]
+const _hoisted_1962 = ["placeholder", "aria-label"]
+const _hoisted_1963 = ["title", "aria-label"]
 const _hoisted_1964 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M6 9l6 6 6-6" })
 ], -1 /* HOISTED */)
 const _hoisted_1965 = [
   _hoisted_1964
 ]
-const _hoisted_1966 = { class: "fl" }
-const _hoisted_1967 = { class: "fl-label" }
-const _hoisted_1968 = { class: "fl" }
-const _hoisted_1969 = { class: "fl-label" }
-const _hoisted_1970 = ["placeholder"]
-const _hoisted_1971 = {
+const _hoisted_1966 = { class: "fl-label" }
+const _hoisted_1967 = { class: "type-pick" }
+const _hoisted_1968 = ["value", "aria-label", "onChange"]
+const _hoisted_1969 = { value: "" }
+const _hoisted_1970 = ["label"]
+const _hoisted_1971 = ["value"]
+const _hoisted_1972 = ["value"]
+const _hoisted_1973 = {
+  key: 1,
+  class: "type-own"
+}
+const _hoisted_1974 = ["onUpdate:modelValue", "placeholder", "aria-label", "onKeydown"]
+const _hoisted_1975 = ["title", "aria-label", "onClick"]
+const _hoisted_1976 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+  /*#__PURE__*/_createElementVNode("path", { d: "M6 9l6 6 6-6" })
+], -1 /* HOISTED */)
+const _hoisted_1977 = [
+  _hoisted_1976
+]
+const _hoisted_1978 = { class: "fl" }
+const _hoisted_1979 = { class: "fl-label" }
+const _hoisted_1980 = { class: "fl" }
+const _hoisted_1981 = { class: "fl-label" }
+const _hoisted_1982 = ["placeholder"]
+const _hoisted_1983 = {
   key: 0,
   class: "dim tiny"
 }
-const _hoisted_1972 = {
+const _hoisted_1984 = {
   key: 1,
   class: "kv"
 }
-const _hoisted_1973 = { key: 0 }
-const _hoisted_1974 = { class: "wrap" }
-const _hoisted_1975 = { key: 0 }
-const _hoisted_1976 = { class: "wrap" }
-const _hoisted_1977 = { class: "drawer-tools" }
-const _hoisted_1978 = ["onClick"]
-const _hoisted_1979 = ["title", "aria-label", "onClick"]
-const _hoisted_1980 = ["href", "title", "aria-label"]
-const _hoisted_1981 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1985 = { key: 0 }
+const _hoisted_1986 = { class: "wrap" }
+const _hoisted_1987 = { key: 0 }
+const _hoisted_1988 = { class: "wrap" }
+const _hoisted_1989 = { class: "drawer-tools" }
+const _hoisted_1990 = ["onClick"]
+const _hoisted_1991 = ["title", "aria-label", "onClick"]
+const _hoisted_1992 = ["href", "title", "aria-label"]
+const _hoisted_1993 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("path", { d: "M14 4h6v6" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M20 4l-8.5 8.5" }),
   /*#__PURE__*/_createElementVNode("path", { d: "M18 14.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5" })
 ], -1 /* HOISTED */)
-const _hoisted_1982 = [
-  _hoisted_1981
+const _hoisted_1994 = [
+  _hoisted_1993
 ]
-const _hoisted_1983 = {
+const _hoisted_1995 = {
   key: 2,
   class: "away-note"
 }
-const _hoisted_1984 = { class: "away-cmd" }
-const _hoisted_1985 = { class: "mono" }
-const _hoisted_1986 = ["title", "aria-label"]
-const _hoisted_1987 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
+const _hoisted_1996 = { class: "away-cmd" }
+const _hoisted_1997 = { class: "mono" }
+const _hoisted_1998 = ["title", "aria-label"]
+const _hoisted_1999 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24 24" }, [
   /*#__PURE__*/_createElementVNode("rect", {
     x: "9",
     y: "9",
@@ -4029,54 +4053,54 @@ const _hoisted_1987 = /*#__PURE__*/_createElementVNode("svg", { viewBox: "0 0 24
   }),
   /*#__PURE__*/_createElementVNode("path", { d: "M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3H13a2.5 2.5 0 0 1 2.5 2.5V6" })
 ], -1 /* HOISTED */)
-const _hoisted_1988 = [
-  _hoisted_1987
+const _hoisted_2000 = [
+  _hoisted_1999
 ]
-const _hoisted_1989 = {
+const _hoisted_2001 = {
   key: 0,
   class: "away-act"
 }
-const _hoisted_1990 = { class: "hint" }
-const _hoisted_1991 = { class: "drawer-tools device" }
-const _hoisted_1992 = ["disabled"]
-const _hoisted_1993 = ["disabled"]
-const _hoisted_1994 = ["title"]
-const _hoisted_1995 = ["placeholder", "aria-label"]
-const _hoisted_1996 = ["aria-label"]
-const _hoisted_1997 = /*#__PURE__*/_createElementVNode("option", { value: "http" }, "HTTP", -1 /* HOISTED */)
-const _hoisted_1998 = /*#__PURE__*/_createElementVNode("option", { value: "https" }, "HTTPS", -1 /* HOISTED */)
-const _hoisted_1999 = [
-  _hoisted_1997,
-  _hoisted_1998
+const _hoisted_2002 = { class: "hint" }
+const _hoisted_2003 = { class: "drawer-tools device" }
+const _hoisted_2004 = ["disabled"]
+const _hoisted_2005 = ["disabled"]
+const _hoisted_2006 = ["title"]
+const _hoisted_2007 = ["placeholder", "aria-label"]
+const _hoisted_2008 = ["aria-label"]
+const _hoisted_2009 = /*#__PURE__*/_createElementVNode("option", { value: "http" }, "HTTP", -1 /* HOISTED */)
+const _hoisted_2010 = /*#__PURE__*/_createElementVNode("option", { value: "https" }, "HTTPS", -1 /* HOISTED */)
+const _hoisted_2011 = [
+  _hoisted_2009,
+  _hoisted_2010
 ]
-const _hoisted_2000 = ["disabled"]
-const _hoisted_2001 = {
+const _hoisted_2012 = ["disabled"]
+const _hoisted_2013 = {
   key: 3,
   class: "port-open"
 }
-const _hoisted_2002 = ["placeholder", "aria-label"]
-const _hoisted_2003 = ["disabled"]
-const _hoisted_2004 = ["aria-label", "title"]
-const _hoisted_2005 = { value: "" }
-const _hoisted_2006 = ["value"]
-const _hoisted_2007 = ["disabled"]
-const _hoisted_2008 = {
+const _hoisted_2014 = ["placeholder", "aria-label"]
+const _hoisted_2015 = ["disabled"]
+const _hoisted_2016 = ["aria-label", "title"]
+const _hoisted_2017 = { value: "" }
+const _hoisted_2018 = ["value"]
+const _hoisted_2019 = ["disabled"]
+const _hoisted_2020 = {
   key: 3,
   class: "deep-result",
   ref: "deepResult"
 }
-const _hoisted_2009 = {
+const _hoisted_2021 = {
   key: 0,
   class: "hint"
 }
-const _hoisted_2010 = {
+const _hoisted_2022 = {
   key: 1,
   class: "kv"
 }
-const _hoisted_2011 = { class: "mono" }
-const _hoisted_2012 = ["onClick"]
-const _hoisted_2013 = { class: "drawer-foot" }
-const _hoisted_2014 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
+const _hoisted_2023 = { class: "mono" }
+const _hoisted_2024 = ["onClick"]
+const _hoisted_2025 = { class: "drawer-foot" }
+const _hoisted_2026 = /*#__PURE__*/_createElementVNode("span", { class: "spacer" }, null, -1 /* HOISTED */)
 
 return function render(_ctx, _cache) {
   return (_openBlock(), _createElementBlock("div", {
@@ -6940,7 +6964,8 @@ return function render(_ctx, _cache) {
                           ? (_openBlock(), _createElementBlock("div", _hoisted_625, [
                               _withDirectives(_createElementVNode("select", {
                                 "onUpdate:modelValue": _cache[154] || (_cache[154] = $event => ((_ctx.mailAccountId) = $event)),
-                                class: "grow"
+                                class: "grow",
+                                onChange: _cache[155] || (_cache[155] = $event => (_ctx.leaveMailbox()))
                               }, [
                                 _createElementVNode("option", _hoisted_626, _toDisplayString(_ctx.t('Not chosen yet')), 1 /* TEXT */),
                                 (_ctx.mailAccounts.length)
@@ -6956,7 +6981,7 @@ return function render(_ctx, _cache) {
                                       }), 128 /* KEYED_FRAGMENT */))
                                     ], 8 /* PROPS */, _hoisted_627))
                                   : _createCommentVNode("v-if", true)
-                              ], 512 /* NEED_PATCH */), [
+                              ], 544 /* NEED_HYDRATION, NEED_PATCH */), [
                                 [
                                   _vModelSelect,
                                   _ctx.mailAccountId,
@@ -6975,9 +7000,9 @@ return function render(_ctx, _cache) {
                             _createElementVNode("div", _hoisted_631, [
                               _createElementVNode("span", _hoisted_632, [
                                 _withDirectives(_createElementVNode("select", {
-                                  "onUpdate:modelValue": _cache[155] || (_cache[155] = $event => ((_ctx.mailAdhoc.kind) = $event)),
+                                  "onUpdate:modelValue": _cache[156] || (_cache[156] = $event => ((_ctx.mailAdhoc.kind) = $event)),
                                   class: "tiny wide",
-                                  onChange: _cache[156] || (_cache[156] = (...args) => (_ctx.mailKindChanged && _ctx.mailKindChanged(...args)))
+                                  onChange: _cache[157] || (_cache[157] = (...args) => (_ctx.mailKindChanged && _ctx.mailKindChanged(...args)))
                                 }, [
                                   _hoisted_633,
                                   _hoisted_634,
@@ -6986,14 +7011,14 @@ return function render(_ctx, _cache) {
                                   [_vModelSelect, _ctx.mailAdhoc.kind]
                                 ]),
                                 _withDirectives(_createElementVNode("input", {
-                                  "onUpdate:modelValue": _cache[157] || (_cache[157] = $event => ((_ctx.mailAdhoc.host) = $event)),
+                                  "onUpdate:modelValue": _cache[158] || (_cache[158] = $event => ((_ctx.mailAdhoc.host) = $event)),
                                   class: "host",
                                   placeholder: "imap.example.com"
                                 }, null, 512 /* NEED_PATCH */), [
                                   [_vModelText, _ctx.mailAdhoc.host]
                                 ]),
                                 _withDirectives(_createElementVNode("input", {
-                                  "onUpdate:modelValue": _cache[158] || (_cache[158] = $event => ((_ctx.mailAdhoc.port) = $event)),
+                                  "onUpdate:modelValue": _cache[159] || (_cache[159] = $event => ((_ctx.mailAdhoc.port) = $event)),
                                   type: "number",
                                   class: "tiny",
                                   min: "1",
@@ -7007,7 +7032,7 @@ return function render(_ctx, _cache) {
                                   ]
                                 ]),
                                 _withDirectives(_createElementVNode("select", {
-                                  "onUpdate:modelValue": _cache[159] || (_cache[159] = $event => ((_ctx.mailAdhoc.mode) = $event)),
+                                  "onUpdate:modelValue": _cache[160] || (_cache[160] = $event => ((_ctx.mailAdhoc.mode) = $event)),
                                   class: "tiny wide"
                                 }, [
                                   _hoisted_636,
@@ -7019,7 +7044,7 @@ return function render(_ctx, _cache) {
                               ]),
                               _createElementVNode("span", _hoisted_639, [
                                 _withDirectives(_createElementVNode("input", {
-                                  "onUpdate:modelValue": _cache[160] || (_cache[160] = $event => ((_ctx.mailAdhoc.username) = $event)),
+                                  "onUpdate:modelValue": _cache[161] || (_cache[161] = $event => ((_ctx.mailAdhoc.username) = $event)),
                                   class: "short",
                                   placeholder: _ctx.t('User name'),
                                   autocomplete: "off"
@@ -7027,7 +7052,7 @@ return function render(_ctx, _cache) {
                                   [_vModelText, _ctx.mailAdhoc.username]
                                 ]),
                                 _withDirectives(_createElementVNode("input", {
-                                  "onUpdate:modelValue": _cache[161] || (_cache[161] = $event => ((_ctx.mailAdhoc.secret) = $event)),
+                                  "onUpdate:modelValue": _cache[162] || (_cache[162] = $event => ((_ctx.mailAdhoc.secret) = $event)),
                                   type: "password",
                                   class: "short",
                                   placeholder: _ctx.t('Password'),
@@ -7044,14 +7069,14 @@ return function render(_ctx, _cache) {
                               ? (_openBlock(), _createElementBlock("div", _hoisted_643, [
                                   _createElementVNode("span", _hoisted_644, [
                                     _withDirectives(_createElementVNode("input", {
-                                      "onUpdate:modelValue": _cache[162] || (_cache[162] = $event => ((_ctx.mailAdhoc.sendHost) = $event)),
+                                      "onUpdate:modelValue": _cache[163] || (_cache[163] = $event => ((_ctx.mailAdhoc.sendHost) = $event)),
                                       class: "host",
                                       placeholder: "smtp.example.com"
                                     }, null, 512 /* NEED_PATCH */), [
                                       [_vModelText, _ctx.mailAdhoc.sendHost]
                                     ]),
                                     _withDirectives(_createElementVNode("input", {
-                                      "onUpdate:modelValue": _cache[163] || (_cache[163] = $event => ((_ctx.mailAdhoc.sendPort) = $event)),
+                                      "onUpdate:modelValue": _cache[164] || (_cache[164] = $event => ((_ctx.mailAdhoc.sendPort) = $event)),
                                       type: "number",
                                       class: "tiny",
                                       min: "1",
@@ -7065,7 +7090,7 @@ return function render(_ctx, _cache) {
                                       ]
                                     ]),
                                     _withDirectives(_createElementVNode("select", {
-                                      "onUpdate:modelValue": _cache[164] || (_cache[164] = $event => ((_ctx.mailAdhoc.sendMode) = $event)),
+                                      "onUpdate:modelValue": _cache[165] || (_cache[165] = $event => ((_ctx.mailAdhoc.sendMode) = $event)),
                                       class: "tiny wide"
                                     }, [
                                       _hoisted_645,
@@ -7077,7 +7102,7 @@ return function render(_ctx, _cache) {
                                   ]),
                                   _createElementVNode("span", _hoisted_648, [
                                     _withDirectives(_createElementVNode("input", {
-                                      "onUpdate:modelValue": _cache[165] || (_cache[165] = $event => ((_ctx.mailAdhoc.from) = $event)),
+                                      "onUpdate:modelValue": _cache[166] || (_cache[166] = $event => ((_ctx.mailAdhoc.from) = $event)),
                                       class: "short",
                                       placeholder: _ctx.t('Sender address')
                                     }, null, 8 /* PROPS */, _hoisted_649), [
@@ -7086,12 +7111,12 @@ return function render(_ctx, _cache) {
                                   ]),
                                   _createElementVNode("button", {
                                     class: "btn sm",
-                                    onClick: _cache[166] || (_cache[166] = $event => (_ctx.saveMailAdhoc()))
+                                    onClick: _cache[167] || (_cache[167] = $event => (_ctx.saveMailAdhoc()))
                                   }, _toDisplayString(_ctx.t('Save to the list')), 1 /* TEXT */)
                                 ]))
                               : (_openBlock(), _createElementBlock("div", _hoisted_650, [
                                   _withDirectives(_createElementVNode("input", {
-                                    "onUpdate:modelValue": _cache[167] || (_cache[167] = $event => ((_ctx.mailAdhoc.from) = $event)),
+                                    "onUpdate:modelValue": _cache[168] || (_cache[168] = $event => ((_ctx.mailAdhoc.from) = $event)),
                                     class: "short",
                                     placeholder: _ctx.t('Sender address')
                                   }, null, 8 /* PROPS */, _hoisted_651), [
@@ -7099,7 +7124,7 @@ return function render(_ctx, _cache) {
                                   ]),
                                   _createElementVNode("button", {
                                     class: "btn sm",
-                                    onClick: _cache[168] || (_cache[168] = $event => (_ctx.saveMailAdhoc()))
+                                    onClick: _cache[169] || (_cache[169] = $event => (_ctx.saveMailAdhoc()))
                                   }, _toDisplayString(_ctx.t('Save to the list')), 1 /* TEXT */)
                                 ]))
                           ], 64 /* STABLE_FRAGMENT */))
@@ -7109,12 +7134,12 @@ return function render(_ctx, _cache) {
                         _createElementVNode("button", {
                           class: _normalizeClass(["btn", {working: _ctx.busy.mailbox}]),
                           disabled: _ctx.busy.mailbox || !_ctx.mailCanReceive || (_ctx.acctMode === 'saved' ? !_ctx.mailAccountId : !_ctx.mailAdhoc.host),
-                          onClick: _cache[169] || (_cache[169] = (...args) => (_ctx.runMailbox && _ctx.runMailbox(...args)))
+                          onClick: _cache[170] || (_cache[170] = (...args) => (_ctx.runMailbox && _ctx.runMailbox(...args)))
                         }, _toDisplayString(_ctx.t('Sign in to the mailbox')), 11 /* TEXT, CLASS, PROPS */, _hoisted_653),
                         _createElementVNode("button", {
                           class: _normalizeClass(["btn primary", {working: _ctx.busy.mailread}]),
                           disabled: _ctx.busy.mailread || !_ctx.mailCanReceive || (_ctx.acctMode === 'saved' ? !_ctx.mailAccountId : !_ctx.mailAdhoc.host),
-                          onClick: _cache[170] || (_cache[170] = $event => (_ctx.loadMail(0)))
+                          onClick: _cache[171] || (_cache[171] = $event => (_ctx.enterMailbox()))
                         }, "📬 " + _toDisplayString(_ctx.t('Read the mail')), 11 /* TEXT, CLASS, PROPS */, _hoisted_654),
                         (!_ctx.mailCanReceive)
                           ? (_openBlock(), _createElementBlock("span", _hoisted_655, _toDisplayString(_ctx.t('An SMTP-only connection has no mailbox to read.')), 1 /* TEXT */))
@@ -7155,9 +7180,9 @@ return function render(_ctx, _cache) {
                               (_ctx.mailList.kind === 'imap' && _ctx.mailList.folders.length)
                                 ? _withDirectives((_openBlock(), _createElementBlock("select", {
                                     key: 0,
-                                    "onUpdate:modelValue": _cache[171] || (_cache[171] = $event => ((_ctx.mailFolder) = $event)),
+                                    "onUpdate:modelValue": _cache[172] || (_cache[172] = $event => ((_ctx.mailFolder) = $event)),
                                     class: "short",
-                                    onChange: _cache[172] || (_cache[172] = $event => {_ctx.mailSearch = ''; _ctx.loadMail(0)})
+                                    onChange: _cache[173] || (_cache[173] = $event => {_ctx.mailSearch = ''; _ctx.loadMail(0)})
                                   }, [
                                     (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.mailList.folders, (f) => {
                                       return (_openBlock(), _createElementBlock("option", {
@@ -7173,12 +7198,12 @@ return function render(_ctx, _cache) {
                               (_ctx.mailList.kind === 'imap')
                                 ? _withDirectives((_openBlock(), _createElementBlock("input", {
                                     key: 1,
-                                    "onUpdate:modelValue": _cache[173] || (_cache[173] = $event => ((_ctx.mailSearch) = $event)),
+                                    "onUpdate:modelValue": _cache[174] || (_cache[174] = $event => ((_ctx.mailSearch) = $event)),
                                     class: "mail-search",
                                     type: "search",
                                     placeholder: _ctx.t('Search subject, sender or recipient'),
-                                    onKeyup: _cache[174] || (_cache[174] = _withKeys($event => (_ctx.loadMail(0)), ["enter"])),
-                                    onSearch: _cache[175] || (_cache[175] = $event => (_ctx.loadMail(0)))
+                                    onKeyup: _cache[175] || (_cache[175] = _withKeys($event => (_ctx.loadMail(0)), ["enter"])),
+                                    onSearch: _cache[176] || (_cache[176] = $event => (_ctx.loadMail(0)))
                                   }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_665)), [
                                     [_vModelText, _ctx.mailSearch]
                                   ])
@@ -7186,16 +7211,16 @@ return function render(_ctx, _cache) {
                               _hoisted_666,
                               _createElementVNode("button", {
                                 class: "btn sm primary",
-                                onClick: _cache[176] || (_cache[176] = $event => (_ctx.openCompose('new')))
+                                onClick: _cache[177] || (_cache[177] = $event => (_ctx.openCompose('new')))
                               }, "✉️ " + _toDisplayString(_ctx.t('New message')), 1 /* TEXT */),
                               _createElementVNode("button", {
                                 class: "btn sm",
                                 disabled: _ctx.busy.mailread,
-                                onClick: _cache[177] || (_cache[177] = $event => (_ctx.loadMail(0)))
+                                onClick: _cache[178] || (_cache[178] = $event => (_ctx.loadMail(0)))
                               }, "⟳ " + _toDisplayString(_ctx.t('Refresh')), 9 /* TEXT, PROPS */, _hoisted_667),
                               _createElementVNode("button", {
                                 class: "btn sm",
-                                onClick: _cache[178] || (_cache[178] = $event => {_ctx.mailList = null; _ctx.mailOpen = null})
+                                onClick: _cache[179] || (_cache[179] = $event => (_ctx.leaveMailbox()))
                               }, _toDisplayString(_ctx.t('Close')), 1 /* TEXT */)
                             ]),
                             _createElementVNode("div", _hoisted_668, [
@@ -7203,8 +7228,8 @@ return function render(_ctx, _cache) {
                                 ? (_openBlock(), _createElementBlock("label", _hoisted_669, [
                                     _withDirectives(_createElementVNode("input", {
                                       type: "checkbox",
-                                      "onUpdate:modelValue": _cache[179] || (_cache[179] = $event => ((_ctx.mailMarkSeen) = $event)),
-                                      onChange: _cache[180] || (_cache[180] = (...args) => (_ctx.saveMailMarkSeen && _ctx.saveMailMarkSeen(...args)))
+                                      "onUpdate:modelValue": _cache[180] || (_cache[180] = $event => ((_ctx.mailMarkSeen) = $event)),
+                                      onChange: _cache[181] || (_cache[181] = (...args) => (_ctx.saveMailMarkSeen && _ctx.saveMailMarkSeen(...args)))
                                     }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                                       [_vModelCheckbox, _ctx.mailMarkSeen]
                                     ]),
@@ -7264,7 +7289,7 @@ return function render(_ctx, _cache) {
                                       key: 1,
                                       class: "btn sm",
                                       disabled: _ctx.busy.mailread,
-                                      onClick: _cache[181] || (_cache[181] = $event => (_ctx.loadMail(_ctx.mailList.offset + _ctx.mailList.messages.length, true)))
+                                      onClick: _cache[182] || (_cache[182] = $event => (_ctx.loadMail(_ctx.mailList.offset + _ctx.mailList.messages.length, true)))
                                     }, _toDisplayString(_ctx.t('Older messages')), 9 /* TEXT, PROPS */, _hoisted_683))
                                   : _createCommentVNode("v-if", true)
                               ]),
@@ -7276,35 +7301,35 @@ return function render(_ctx, _cache) {
                                         _createElementVNode("div", _hoisted_686, [
                                           _createElementVNode("button", {
                                             class: "btn sm",
-                                            onClick: _cache[182] || (_cache[182] = $event => (_ctx.openCompose('reply')))
+                                            onClick: _cache[183] || (_cache[183] = $event => (_ctx.openCompose('reply')))
                                           }, "↩ " + _toDisplayString(_ctx.t('Reply to sender')), 1 /* TEXT */),
                                           _createElementVNode("button", {
                                             class: "btn sm",
-                                            onClick: _cache[183] || (_cache[183] = $event => (_ctx.openCompose('all')))
+                                            onClick: _cache[184] || (_cache[184] = $event => (_ctx.openCompose('all')))
                                           }, "↩↩ " + _toDisplayString(_ctx.t('Reply to all')), 1 /* TEXT */),
                                           _createElementVNode("button", {
                                             class: "btn sm",
-                                            onClick: _cache[184] || (_cache[184] = $event => (_ctx.openCompose('forward')))
+                                            onClick: _cache[185] || (_cache[185] = $event => (_ctx.openCompose('forward')))
                                           }, "➡ " + _toDisplayString(_ctx.t('Forward')), 1 /* TEXT */),
                                           _createElementVNode("button", {
                                             class: "btn sm danger",
                                             disabled: _ctx.busy.mailact,
-                                            onClick: _cache[185] || (_cache[185] = $event => (_ctx.mailAct('delete')))
+                                            onClick: _cache[186] || (_cache[186] = $event => (_ctx.mailAct('delete')))
                                           }, "🗑 " + _toDisplayString(_ctx.t('Delete')), 9 /* TEXT, PROPS */, _hoisted_687),
                                           (_ctx.mailList.kind === 'imap')
                                             ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
                                                 _createElementVNode("button", {
                                                   class: "btn sm",
                                                   disabled: _ctx.busy.mailact,
-                                                  onClick: _cache[186] || (_cache[186] = $event => (_ctx.mailAct(_ctx.mailRow && _ctx.mailRow.seen ? 'unseen' : 'seen')))
+                                                  onClick: _cache[187] || (_cache[187] = $event => (_ctx.mailAct(_ctx.mailRow && _ctx.mailRow.seen ? 'unseen' : 'seen')))
                                                 }, _toDisplayString(_ctx.mailRow && _ctx.mailRow.seen ? _ctx.t('Mark as unread') : _ctx.t('Mark as read')), 9 /* TEXT, PROPS */, _hoisted_688),
                                                 _createElementVNode("button", {
                                                   class: "btn sm",
                                                   disabled: _ctx.busy.mailact,
-                                                  onClick: _cache[187] || (_cache[187] = $event => (_ctx.mailAct(_ctx.mailRow && _ctx.mailRow.flagged ? 'unflag' : 'flag')))
+                                                  onClick: _cache[188] || (_cache[188] = $event => (_ctx.mailAct(_ctx.mailRow && _ctx.mailRow.flagged ? 'unflag' : 'flag')))
                                                 }, _toDisplayString(_ctx.mailRow && _ctx.mailRow.flagged ? '☆ ' + _ctx.t('Remove the flag') : '★ ' + _ctx.t('Flag')), 9 /* TEXT, PROPS */, _hoisted_689),
                                                 _withDirectives(_createElementVNode("select", {
-                                                  "onUpdate:modelValue": _cache[188] || (_cache[188] = $event => ((_ctx.mailMoveTo) = $event)),
+                                                  "onUpdate:modelValue": _cache[189] || (_cache[189] = $event => ((_ctx.mailMoveTo) = $event)),
                                                   class: "short",
                                                   "aria-label": _ctx.t('Move to…')
                                                 }, [
@@ -7313,7 +7338,7 @@ return function render(_ctx, _cache) {
                                                     return (_openBlock(), _createElementBlock("option", {
                                                       key: f.name,
                                                       value: f.name,
-                                                      disabled: f.name === _ctx.mailFolder
+                                                      disabled: f.name === _ctx.mailList.folder
                                                     }, _toDisplayString(f.label), 9 /* TEXT, PROPS */, _hoisted_692))
                                                   }), 128 /* KEYED_FRAGMENT */))
                                                 ], 8 /* PROPS */, _hoisted_690), [
@@ -7322,7 +7347,7 @@ return function render(_ctx, _cache) {
                                                 _createElementVNode("button", {
                                                   class: "btn sm",
                                                   disabled: _ctx.busy.mailact || !_ctx.mailMoveTo,
-                                                  onClick: _cache[189] || (_cache[189] = $event => (_ctx.mailAct('move', _ctx.mailMoveTo)))
+                                                  onClick: _cache[190] || (_cache[190] = $event => (_ctx.mailAct('move', _ctx.mailMoveTo)))
                                                 }, _toDisplayString(_ctx.t('Move')), 9 /* TEXT, PROPS */, _hoisted_693)
                                               ], 64 /* STABLE_FRAGMENT */))
                                             : _createCommentVNode("v-if", true)
@@ -7377,16 +7402,16 @@ return function render(_ctx, _cache) {
                                             ? (_openBlock(), _createElementBlock("button", {
                                                 key: 0,
                                                 class: _normalizeClass(["seg-btn", {active: _ctx.mailShow === 'html'}]),
-                                                onClick: _cache[190] || (_cache[190] = $event => (_ctx.mailShow = 'html'))
+                                                onClick: _cache[191] || (_cache[191] = $event => (_ctx.mailShow = 'html'))
                                               }, "HTML", 2 /* CLASS */))
                                             : _createCommentVNode("v-if", true),
                                           _createElementVNode("button", {
                                             class: _normalizeClass(["seg-btn", {active: _ctx.mailShow === 'text'}]),
-                                            onClick: _cache[191] || (_cache[191] = $event => (_ctx.mailShow = 'text'))
+                                            onClick: _cache[192] || (_cache[192] = $event => (_ctx.mailShow = 'text'))
                                           }, _toDisplayString(_ctx.t('Text')), 3 /* TEXT, CLASS */),
                                           _createElementVNode("button", {
                                             class: _normalizeClass(["seg-btn", {active: _ctx.mailShow === 'headers'}]),
-                                            onClick: _cache[192] || (_cache[192] = $event => (_ctx.mailShow = 'headers'))
+                                            onClick: _cache[193] || (_cache[193] = $event => (_ctx.mailShow = 'headers'))
                                           }, _toDisplayString(_ctx.t('All headers')), 3 /* TEXT, CLASS */)
                                         ]),
                                         (_ctx.mailShow === 'html' && _ctx.mailOpen.remoteImages)
@@ -7422,20 +7447,20 @@ return function render(_ctx, _cache) {
                       _createElementVNode("h3", null, _toDisplayString(_ctx.t('Send')), 1 /* TEXT */),
                       _createElementVNode("div", _hoisted_714, [
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[193] || (_cache[193] = $event => ((_ctx.sendTo) = $event)),
+                          "onUpdate:modelValue": _cache[194] || (_cache[194] = $event => ((_ctx.sendTo) = $event)),
                           placeholder: _ctx.t('Recipient address')
                         }, null, 8 /* PROPS */, _hoisted_715), [
                           [_vModelText, _ctx.sendTo]
                         ]),
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[194] || (_cache[194] = $event => ((_ctx.sendSubject) = $event)),
+                          "onUpdate:modelValue": _cache[195] || (_cache[195] = $event => ((_ctx.sendSubject) = $event)),
                           placeholder: _ctx.t('Subject (optional)')
                         }, null, 8 /* PROPS */, _hoisted_716), [
                           [_vModelText, _ctx.sendSubject]
                         ])
                       ]),
                       _withDirectives(_createElementVNode("textarea", {
-                        "onUpdate:modelValue": _cache[195] || (_cache[195] = $event => ((_ctx.sendBody) = $event)),
+                        "onUpdate:modelValue": _cache[196] || (_cache[196] = $event => ((_ctx.sendBody) = $event)),
                         rows: "3",
                         placeholder: _ctx.t('Message (optional)')
                       }, null, 8 /* PROPS */, _hoisted_717), [
@@ -7445,7 +7470,7 @@ return function render(_ctx, _cache) {
                         _createElementVNode("button", {
                           class: _normalizeClass(["btn primary", {working: _ctx.busy.send}]),
                           disabled: _ctx.busy.send || !_ctx.sendTo || (_ctx.acctMode === 'saved' ? !_ctx.mailAccountId : !_ctx.mailAdhoc.host),
-                          onClick: _cache[196] || (_cache[196] = (...args) => (_ctx.runSend && _ctx.runSend(...args)))
+                          onClick: _cache[197] || (_cache[197] = (...args) => (_ctx.runSend && _ctx.runSend(...args)))
                         }, _toDisplayString(_ctx.busy.send ? _ctx.t('Sending…') : _ctx.t('Send the test message')), 11 /* TEXT, CLASS, PROPS */, _hoisted_719)
                       ]),
                       (_ctx.sendResult)
@@ -7483,7 +7508,7 @@ return function render(_ctx, _cache) {
                 _createElementVNode("p", _hoisted_727, _toDisplayString(_ctx.t('A clock that has drifted is behind more certificate and sign-in failures than anything else.')), 1 /* TEXT */),
                 _createElementVNode("div", _hoisted_728, [
                   _withDirectives(_createElementVNode("select", {
-                    "onUpdate:modelValue": _cache[197] || (_cache[197] = $event => ((_ctx.ntpHost) = $event)),
+                    "onUpdate:modelValue": _cache[198] || (_cache[198] = $event => ((_ctx.ntpHost) = $event)),
                     class: "short"
                   }, [
                     (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.ntpServers, (s) => {
@@ -7496,16 +7521,16 @@ return function render(_ctx, _cache) {
                     [_vModelSelect, _ctx.ntpHost]
                   ]),
                   _withDirectives(_createElementVNode("input", {
-                    "onUpdate:modelValue": _cache[198] || (_cache[198] = $event => ((_ctx.ntpHost) = $event)),
+                    "onUpdate:modelValue": _cache[199] || (_cache[199] = $event => ((_ctx.ntpHost) = $event)),
                     placeholder: _ctx.t('pool.ntp.org'),
-                    onKeyup: _cache[199] || (_cache[199] = _withKeys((...args) => (_ctx.runNtp && _ctx.runNtp(...args)), ["enter"]))
+                    onKeyup: _cache[200] || (_cache[200] = _withKeys((...args) => (_ctx.runNtp && _ctx.runNtp(...args)), ["enter"]))
                   }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_730), [
                     [_vModelText, _ctx.ntpHost]
                   ]),
                   _createElementVNode("button", {
                     class: _normalizeClass(["btn", {working: _ctx.busy.ntp}]),
                     disabled: _ctx.busy.ntp,
-                    onClick: _cache[200] || (_cache[200] = (...args) => (_ctx.runNtp && _ctx.runNtp(...args)))
+                    onClick: _cache[201] || (_cache[201] = (...args) => (_ctx.runNtp && _ctx.runNtp(...args)))
                   }, _toDisplayString(_ctx.t('Compare clocks')), 11 /* TEXT, CLASS, PROPS */, _hoisted_731)
                 ]),
                 _createElementVNode("p", _hoisted_732, _toDisplayString(_ctx.t('Pick a well-known time server, or type any other.')), 1 /* TEXT */),
@@ -7555,23 +7580,23 @@ return function render(_ctx, _cache) {
                   _createElementVNode("div", _hoisted_739, [
                     _createElementVNode("button", {
                       class: _normalizeClass(["seg-btn", {active: _ctx.filesMode === 'type'}]),
-                      onClick: _cache[201] || (_cache[201] = $event => (_ctx.setFilesMode('type')))
+                      onClick: _cache[202] || (_cache[202] = $event => (_ctx.setFilesMode('type')))
                     }, _toDisplayString(_ctx.t('Enter it by hand')), 3 /* TEXT, CLASS */),
                     _createElementVNode("button", {
                       class: _normalizeClass(["seg-btn", {active: _ctx.filesMode === 'saved'}]),
-                      onClick: _cache[202] || (_cache[202] = $event => (_ctx.setFilesMode('saved')))
+                      onClick: _cache[203] || (_cache[203] = $event => (_ctx.setFilesMode('saved')))
                     }, _toDisplayString(_ctx.t('Pick from the list')), 3 /* TEXT, CLASS */)
                   ]),
                   _hoisted_740,
                   _createElementVNode("button", {
                     class: "btn sm",
-                    onClick: _cache[203] || (_cache[203] = $event => (_ctx.openConn(null, _ctx.filesKind)))
+                    onClick: _cache[204] || (_cache[204] = $event => (_ctx.openConn(null, _ctx.filesKind)))
                   }, _toDisplayString(_ctx.t('+ Add connection')), 1 /* TEXT */),
                   (_ctx.filesSaved)
                     ? (_openBlock(), _createElementBlock("button", {
                         key: 0,
                         class: "btn sm",
-                        onClick: _cache[204] || (_cache[204] = $event => (_ctx.openConn(_ctx.filesSaved)))
+                        onClick: _cache[205] || (_cache[205] = $event => (_ctx.openConn(_ctx.filesSaved)))
                       }, _toDisplayString(_ctx.t('Edit')), 1 /* TEXT */))
                     : _createCommentVNode("v-if", true),
                   (_ctx.filesSaved)
@@ -7579,7 +7604,7 @@ return function render(_ctx, _cache) {
                         key: 1,
                         class: _normalizeClass(["btn sm", {working: _ctx.busy.conntest}]),
                         disabled: _ctx.busy.conntest,
-                        onClick: _cache[205] || (_cache[205] = $event => (_ctx.testConn(_ctx.filesSaved)))
+                        onClick: _cache[206] || (_cache[206] = $event => (_ctx.testConn(_ctx.filesSaved)))
                       }, _toDisplayString(_ctx.t('Test')), 11 /* TEXT, CLASS, PROPS */, _hoisted_741))
                     : _createCommentVNode("v-if", true)
                 ]),
@@ -7588,19 +7613,19 @@ return function render(_ctx, _cache) {
                       _createElementVNode("p", _hoisted_742, _toDisplayString(_ctx.t('Please enter the RegiBase master key.')), 1 /* TEXT */),
                       _createElementVNode("div", _hoisted_743, [
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[206] || (_cache[206] = $event => ((_ctx.connMaster) = $event)),
+                          "onUpdate:modelValue": _cache[207] || (_cache[207] = $event => ((_ctx.connMaster) = $event)),
                           type: "password",
                           class: "grow mono",
                           autocomplete: "new-password",
                           placeholder: _ctx.t('RegiBase master key'),
-                          onKeyup: _cache[207] || (_cache[207] = _withKeys($event => (_ctx.unlockConns()), ["enter"]))
+                          onKeyup: _cache[208] || (_cache[208] = _withKeys($event => (_ctx.unlockConns()), ["enter"]))
                         }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_744), [
                           [_vModelText, _ctx.connMaster]
                         ]),
                         _createElementVNode("button", {
                           class: "btn sm",
                           disabled: !_ctx.connMaster || _ctx.busy.connsetup,
-                          onClick: _cache[208] || (_cache[208] = $event => (_ctx.unlockConns()))
+                          onClick: _cache[209] || (_cache[209] = $event => (_ctx.unlockConns()))
                         }, _toDisplayString(_ctx.t('Unlock')), 9 /* TEXT, PROPS */, _hoisted_745)
                       ]),
                       _createElementVNode("p", _hoisted_746, _toDisplayString(_ctx.t('This key lasts until you close the browser — this session only.')), 1 /* TEXT */)
@@ -7608,9 +7633,9 @@ return function render(_ctx, _cache) {
                   : (_ctx.filesMode === 'saved')
                     ? (_openBlock(), _createElementBlock("div", _hoisted_747, [
                         _withDirectives(_createElementVNode("select", {
-                          "onUpdate:modelValue": _cache[209] || (_cache[209] = $event => ((_ctx.filesKind) = $event)),
+                          "onUpdate:modelValue": _cache[210] || (_cache[210] = $event => ((_ctx.filesKind) = $event)),
                           class: "tiny",
-                          onChange: _cache[210] || (_cache[210] = (...args) => (_ctx.filesKindPicked && _ctx.filesKindPicked(...args)))
+                          onChange: _cache[211] || (_cache[211] = (...args) => (_ctx.filesKindPicked && _ctx.filesKindPicked(...args)))
                         }, [
                           _hoisted_748,
                           (_ctx.connCaps.scp)
@@ -7621,9 +7646,9 @@ return function render(_ctx, _cache) {
                           [_vModelSelect, _ctx.filesKind]
                         ]),
                         _withDirectives(_createElementVNode("select", {
-                          "onUpdate:modelValue": _cache[211] || (_cache[211] = $event => ((_ctx.filesPick) = $event)),
+                          "onUpdate:modelValue": _cache[212] || (_cache[212] = $event => ((_ctx.filesPick) = $event)),
                           class: "grow",
-                          onChange: _cache[212] || (_cache[212] = (...args) => (_ctx.filesPicked && _ctx.filesPicked(...args)))
+                          onChange: _cache[213] || (_cache[213] = (...args) => (_ctx.filesPicked && _ctx.filesPicked(...args)))
                         }, [
                           _createElementVNode("option", _hoisted_751, _toDisplayString(_ctx.t('Not chosen yet')), 1 /* TEXT */),
                           (_ctx.fileConnections.length)
@@ -7658,7 +7683,7 @@ return function render(_ctx, _cache) {
                         _createElementVNode("button", {
                           class: _normalizeClass(["btn primary", {working: _ctx.busy.browse}]),
                           disabled: _ctx.busy.browse || !_ctx.filesHostNow,
-                          onClick: _cache[213] || (_cache[213] = (...args) => (_ctx.filesConnect && _ctx.filesConnect(...args)))
+                          onClick: _cache[214] || (_cache[214] = (...args) => (_ctx.filesConnect && _ctx.filesConnect(...args)))
                         }, _toDisplayString(_ctx.t('Connect')), 11 /* TEXT, CLASS, PROPS */, _hoisted_756)
                       ]))
                     : _createCommentVNode("v-if", true),
@@ -7670,9 +7695,9 @@ return function render(_ctx, _cache) {
                   ? (_openBlock(), _createElementBlock("div", _hoisted_758, [
                       _createElementVNode("span", _hoisted_759, [
                         _withDirectives(_createElementVNode("select", {
-                          "onUpdate:modelValue": _cache[214] || (_cache[214] = $event => ((_ctx.filesKind) = $event)),
+                          "onUpdate:modelValue": _cache[215] || (_cache[215] = $event => ((_ctx.filesKind) = $event)),
                           class: "tiny",
-                          onChange: _cache[215] || (_cache[215] = (...args) => (_ctx.filesKindPicked && _ctx.filesKindPicked(...args)))
+                          onChange: _cache[216] || (_cache[216] = (...args) => (_ctx.filesKindPicked && _ctx.filesKindPicked(...args)))
                         }, [
                           _hoisted_760,
                           (_ctx.connCaps.scp)
@@ -7683,15 +7708,15 @@ return function render(_ctx, _cache) {
                           [_vModelSelect, _ctx.filesKind]
                         ]),
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[216] || (_cache[216] = $event => ((_ctx.adhoc.host) = $event)),
+                          "onUpdate:modelValue": _cache[217] || (_cache[217] = $event => ((_ctx.adhoc.host) = $event)),
                           class: "host",
                           placeholder: "server.example.com",
-                          onKeyup: _cache[217] || (_cache[217] = _withKeys((...args) => (_ctx.quickConnect && _ctx.quickConnect(...args)), ["enter"]))
+                          onKeyup: _cache[218] || (_cache[218] = _withKeys((...args) => (_ctx.quickConnect && _ctx.quickConnect(...args)), ["enter"]))
                         }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                           [_vModelText, _ctx.adhoc.host]
                         ]),
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[218] || (_cache[218] = $event => ((_ctx.adhoc.port) = $event)),
+                          "onUpdate:modelValue": _cache[219] || (_cache[219] = $event => ((_ctx.adhoc.port) = $event)),
                           type: "number",
                           class: "tiny",
                           min: "1",
@@ -7707,7 +7732,7 @@ return function render(_ctx, _cache) {
                       ]),
                       _createElementVNode("span", _hoisted_763, [
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[219] || (_cache[219] = $event => ((_ctx.adhoc.username) = $event)),
+                          "onUpdate:modelValue": _cache[220] || (_cache[220] = $event => ((_ctx.adhoc.username) = $event)),
                           class: "short",
                           placeholder: _ctx.t('User name'),
                           autocomplete: "off"
@@ -7717,7 +7742,7 @@ return function render(_ctx, _cache) {
                         (_ctx.adhoc.kind!=='ftp')
                           ? _withDirectives((_openBlock(), _createElementBlock("select", {
                               key: 0,
-                              "onUpdate:modelValue": _cache[220] || (_cache[220] = $event => ((_ctx.adhoc.authType) = $event)),
+                              "onUpdate:modelValue": _cache[221] || (_cache[221] = $event => ((_ctx.adhoc.authType) = $event)),
                               class: "tiny"
                             }, [
                               _createElementVNode("option", _hoisted_765, _toDisplayString(_ctx.t('Password')), 1 /* TEXT */),
@@ -7729,7 +7754,7 @@ return function render(_ctx, _cache) {
                         (_ctx.adhoc.kind==='ftp')
                           ? _withDirectives((_openBlock(), _createElementBlock("select", {
                               key: 1,
-                              "onUpdate:modelValue": _cache[221] || (_cache[221] = $event => ((_ctx.adhoc.mode) = $event)),
+                              "onUpdate:modelValue": _cache[222] || (_cache[222] = $event => ((_ctx.adhoc.mode) = $event)),
                               class: "tiny"
                             }, [
                               _createElementVNode("option", _hoisted_767, _toDisplayString(_ctx.t('No encryption')), 1 /* TEXT */),
@@ -7741,7 +7766,7 @@ return function render(_ctx, _cache) {
                         (_ctx.adhoc.authType==='key' && _ctx.adhoc.kind!=='ftp')
                           ? (_openBlock(), _createElementBlock(_Fragment, { key: 2 }, [
                               _withDirectives(_createElementVNode("input", {
-                                "onUpdate:modelValue": _cache[222] || (_cache[222] = $event => ((_ctx.adhoc.privateKeyPath) = $event)),
+                                "onUpdate:modelValue": _cache[223] || (_cache[223] = $event => ((_ctx.adhoc.privateKeyPath) = $event)),
                                 class: "short mono",
                                 placeholder: _ctx.t('Key file in your Nextcloud files')
                               }, null, 8 /* PROPS */, _hoisted_769), [
@@ -7749,17 +7774,17 @@ return function render(_ctx, _cache) {
                               ]),
                               _createElementVNode("button", {
                                 class: "btn sm",
-                                onClick: _cache[223] || (_cache[223] = $event => {_ctx.pickFile(_ctx.t('Choose a key file'), (p) => { _ctx.adhoc.privateKeyPath = p; }, false, _ctx.settings.keyFolder)})
+                                onClick: _cache[224] || (_cache[224] = $event => {_ctx.pickFile(_ctx.t('Choose a key file'), (p) => { _ctx.adhoc.privateKeyPath = p; }, false, _ctx.settings.keyFolder)})
                               }, "📂 " + _toDisplayString(_ctx.t('Browse…')), 1 /* TEXT */)
                             ], 64 /* STABLE_FRAGMENT */))
                           : _withDirectives((_openBlock(), _createElementBlock("input", {
                               key: 3,
-                              "onUpdate:modelValue": _cache[224] || (_cache[224] = $event => ((_ctx.adhoc.secret) = $event)),
+                              "onUpdate:modelValue": _cache[225] || (_cache[225] = $event => ((_ctx.adhoc.secret) = $event)),
                               type: "password",
                               class: "short",
                               placeholder: _ctx.t('Password'),
                               autocomplete: "new-password",
-                              onKeyup: _cache[225] || (_cache[225] = _withKeys((...args) => (_ctx.quickConnect && _ctx.quickConnect(...args)), ["enter"]))
+                              onKeyup: _cache[226] || (_cache[226] = _withKeys((...args) => (_ctx.quickConnect && _ctx.quickConnect(...args)), ["enter"]))
                             }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_770)), [
                               [_vModelText, _ctx.adhoc.secret]
                             ])
@@ -7767,7 +7792,7 @@ return function render(_ctx, _cache) {
                       _createElementVNode("button", {
                         class: _normalizeClass(["btn primary", {working: _ctx.busy.browse}]),
                         disabled: _ctx.busy.browse || !_ctx.filesHostNow,
-                        onClick: _cache[226] || (_cache[226] = (...args) => (_ctx.filesConnect && _ctx.filesConnect(...args)))
+                        onClick: _cache[227] || (_cache[227] = (...args) => (_ctx.filesConnect && _ctx.filesConnect(...args)))
                       }, _toDisplayString(_ctx.t('Connect')), 11 /* TEXT, CLASS, PROPS */, _hoisted_771)
                     ]))
                   : (_ctx.filesSaved)
@@ -7779,7 +7804,7 @@ return function render(_ctx, _cache) {
                 (_ctx.filesMode === 'type')
                   ? (_openBlock(), _createElementBlock("div", _hoisted_775, [
                       _withDirectives(_createElementVNode("input", {
-                        "onUpdate:modelValue": _cache[227] || (_cache[227] = $event => ((_ctx.adhoc.path) = $event)),
+                        "onUpdate:modelValue": _cache[228] || (_cache[228] = $event => ((_ctx.adhoc.path) = $event)),
                         class: "short mono",
                         placeholder: _ctx.t('Start folder (optional)')
                       }, null, 8 /* PROPS */, _hoisted_776), [
@@ -7788,7 +7813,7 @@ return function render(_ctx, _cache) {
                       _createElementVNode("button", {
                         class: "btn sm",
                         disabled: !_ctx.adhoc.host,
-                        onClick: _cache[228] || (_cache[228] = (...args) => (_ctx.saveAdhoc && _ctx.saveAdhoc(...args)))
+                        onClick: _cache[229] || (_cache[229] = (...args) => (_ctx.saveAdhoc && _ctx.saveAdhoc(...args)))
                       }, _toDisplayString(_ctx.t('Save to the list')), 9 /* TEXT, PROPS */, _hoisted_777)
                     ]))
                   : _createCommentVNode("v-if", true),
@@ -7810,32 +7835,32 @@ return function render(_ctx, _cache) {
                         _createElementVNode("button", {
                           class: "btn xs",
                           disabled: !_ctx.localData || _ctx.localData.parent === null,
-                          onClick: _cache[229] || (_cache[229] = $event => (_ctx.browseLocal(_ctx.localData ? _ctx.localData.parent : '')))
+                          onClick: _cache[230] || (_cache[230] = $event => (_ctx.browseLocal(_ctx.localData ? _ctx.localData.parent : '')))
                         }, "↑ " + _toDisplayString(_ctx.t('Up')), 9 /* TEXT, PROPS */, _hoisted_784),
                         _createElementVNode("button", {
                           class: "btn xs",
-                          onClick: _cache[230] || (_cache[230] = $event => (_ctx.browseLocal(_ctx.localPath)))
+                          onClick: _cache[231] || (_cache[231] = $event => (_ctx.browseLocal(_ctx.localPath)))
                         }, "⟳ " + _toDisplayString(_ctx.t('Refresh')), 1 /* TEXT */),
                         _createElementVNode("button", {
                           class: "btn xs",
-                          onClick: _cache[231] || (_cache[231] = $event => (_ctx.localNewFolder()))
+                          onClick: _cache[232] || (_cache[232] = $event => (_ctx.localNewFolder()))
                         }, _toDisplayString(_ctx.t('New folder')), 1 /* TEXT */)
                       ]),
                       _createElementVNode("div", _hoisted_785, [
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[232] || (_cache[232] = $event => ((_ctx.localPath) = $event)),
+                          "onUpdate:modelValue": _cache[233] || (_cache[233] = $event => ((_ctx.localPath) = $event)),
                           class: "mono",
                           placeholder: _ctx.t('Your Nextcloud files'),
-                          onKeyup: _cache[233] || (_cache[233] = _withKeys($event => (_ctx.browseLocal(_ctx.localPath)), ["enter"]))
+                          onKeyup: _cache[234] || (_cache[234] = _withKeys($event => (_ctx.browseLocal(_ctx.localPath)), ["enter"]))
                         }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_786), [
                           [_vModelText, _ctx.localPath]
                         ]),
                         _createElementVNode("button", {
                           class: "btn xs",
-                          onClick: _cache[234] || (_cache[234] = $event => (_ctx.browseLocal(_ctx.localPath)))
+                          onClick: _cache[235] || (_cache[235] = $event => (_ctx.browseLocal(_ctx.localPath)))
                         }, _toDisplayString(_ctx.t('Go')), 1 /* TEXT */),
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[235] || (_cache[235] = $event => ((_ctx.localFilter) = $event)),
+                          "onUpdate:modelValue": _cache[236] || (_cache[236] = $event => ((_ctx.localFilter) = $event)),
                           class: "pane-filter",
                           placeholder: _ctx.t('Filter'),
                           title: _ctx.t('Shows only names that contain this; * and ? work as wildcards.')
@@ -7846,9 +7871,9 @@ return function render(_ctx, _cache) {
                       _createElementVNode("div", {
                         class: "pane-body",
                         tabindex: "0",
-                        onKeydown: _cache[240] || (_cache[240] = $event => (_ctx.paneKey('local', $event))),
-                        onDragover: _cache[241] || (_cache[241] = _withModifiers($event => ($event.dataTransfer.dropEffect = 'copy'), ["prevent"])),
-                        onDrop: _cache[242] || (_cache[242] = _withModifiers((...args) => (_ctx.dropOnLocal && _ctx.dropOnLocal(...args)), ["prevent"]))
+                        onKeydown: _cache[241] || (_cache[241] = $event => (_ctx.paneKey('local', $event))),
+                        onDragover: _cache[242] || (_cache[242] = _withModifiers($event => ($event.dataTransfer.dropEffect = 'copy'), ["prevent"])),
+                        onDrop: _cache[243] || (_cache[243] = _withModifiers((...args) => (_ctx.dropOnLocal && _ctx.dropOnLocal(...args)), ["prevent"]))
                       }, [
                         _createElementVNode("table", _hoisted_788, [
                           _createElementVNode("thead", null, [
@@ -7856,19 +7881,19 @@ return function render(_ctx, _cache) {
                               _createElementVNode("th", null, [
                                 _createElementVNode("span", {
                                   class: _normalizeClass(["th-line head", _ctx.localSortClass('name')]),
-                                  onClick: _cache[236] || (_cache[236] = $event => (_ctx.sortLocal('name')))
+                                  onClick: _cache[237] || (_cache[237] = $event => (_ctx.sortLocal('name')))
                                 }, _toDisplayString(_ctx.t('Name')), 3 /* TEXT, CLASS */)
                               ]),
                               _createElementVNode("th", null, [
                                 _createElementVNode("span", {
                                   class: _normalizeClass(["th-line head", _ctx.localSortClass('size')]),
-                                  onClick: _cache[237] || (_cache[237] = $event => (_ctx.sortLocal('size')))
+                                  onClick: _cache[238] || (_cache[238] = $event => (_ctx.sortLocal('size')))
                                 }, _toDisplayString(_ctx.t('Size')), 3 /* TEXT, CLASS */)
                               ]),
                               _createElementVNode("th", null, [
                                 _createElementVNode("span", {
                                   class: _normalizeClass(["th-line head", _ctx.localSortClass('modified')]),
-                                  onClick: _cache[238] || (_cache[238] = $event => (_ctx.sortLocal('modified')))
+                                  onClick: _cache[239] || (_cache[239] = $event => (_ctx.sortLocal('modified')))
                                 }, _toDisplayString(_ctx.t('Changed')), 3 /* TEXT, CLASS */)
                               ])
                             ])
@@ -7878,7 +7903,7 @@ return function render(_ctx, _cache) {
                               ? (_openBlock(), _createElementBlock("tr", {
                                   key: 0,
                                   class: "dir up-row",
-                                  onClick: _cache[239] || (_cache[239] = $event => (_ctx.browseLocal(_ctx.localData.parent)))
+                                  onClick: _cache[240] || (_cache[240] = $event => (_ctx.browseLocal(_ctx.localData.parent)))
                                 }, _hoisted_790))
                               : _createCommentVNode("v-if", true),
                             (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.sortedLocal, (e) => {
@@ -7910,7 +7935,7 @@ return function render(_ctx, _cache) {
                       _createElementVNode("div", _hoisted_797, [
                         _createElementVNode("button", {
                           class: "btn xs",
-                          onClick: _cache[243] || (_cache[243] = $event => (_ctx.pickAll('local')))
+                          onClick: _cache[244] || (_cache[244] = $event => (_ctx.pickAll('local')))
                         }, _toDisplayString(_ctx.t('Select all')), 1 /* TEXT */),
                         (_ctx.localCount)
                           ? (_openBlock(), _createElementBlock("span", _hoisted_798, _toDisplayString(_ctx.t('{n} chosen', {n: _ctx.localCount})), 1 /* TEXT */))
@@ -7919,7 +7944,7 @@ return function render(_ctx, _cache) {
                         _createElementVNode("button", {
                           class: "btn sm primary",
                           disabled: !_ctx.localCount,
-                          onClick: _cache[244] || (_cache[244] = $event => (_ctx.enqueue('local')))
+                          onClick: _cache[245] || (_cache[245] = $event => (_ctx.enqueue('local')))
                         }, "⤒ " + _toDisplayString(_ctx.t('Send')), 9 /* TEXT, PROPS */, _hoisted_800)
                       ])
                     ]),
@@ -7936,8 +7961,8 @@ return function render(_ctx, _cache) {
                             }, [
                               _withDirectives(_createElementVNode("input", {
                                 type: "checkbox",
-                                "onUpdate:modelValue": _cache[245] || (_cache[245] = $event => ((_ctx.asRoot) = $event)),
-                                onChange: _cache[246] || (_cache[246] = $event => (_ctx.rootToggled()))
+                                "onUpdate:modelValue": _cache[246] || (_cache[246] = $event => ((_ctx.asRoot) = $event)),
+                                onChange: _cache[247] || (_cache[247] = $event => (_ctx.rootToggled()))
                               }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                                 [_vModelCheckbox, _ctx.asRoot]
                               ]),
@@ -7947,47 +7972,47 @@ return function render(_ctx, _cache) {
                         _createElementVNode("button", {
                           class: "btn xs",
                           disabled: !_ctx.filesData || !_ctx.filesData.parent,
-                          onClick: _cache[247] || (_cache[247] = $event => (_ctx.browse(_ctx.filesData ? _ctx.filesData.parent : '')))
+                          onClick: _cache[248] || (_cache[248] = $event => (_ctx.browse(_ctx.filesData ? _ctx.filesData.parent : '')))
                         }, "↑ " + _toDisplayString(_ctx.t('Up')), 9 /* TEXT, PROPS */, _hoisted_807),
                         _createElementVNode("button", {
                           class: "btn xs",
-                          onClick: _cache[248] || (_cache[248] = $event => (_ctx.browse(_ctx.filesData ? _ctx.filesData.path : _ctx.filesPath)))
+                          onClick: _cache[249] || (_cache[249] = $event => (_ctx.browse(_ctx.filesData ? _ctx.filesData.path : _ctx.filesPath)))
                         }, "⟳ " + _toDisplayString(_ctx.t('Refresh')), 1 /* TEXT */),
                         _createElementVNode("button", {
                           class: "btn xs",
-                          onClick: _cache[249] || (_cache[249] = $event => (_ctx.fileAction('mkdir')))
+                          onClick: _cache[250] || (_cache[250] = $event => (_ctx.fileAction('mkdir')))
                         }, _toDisplayString(_ctx.t('New folder')), 1 /* TEXT */),
                         _createElementVNode("button", {
                           class: "btn xs",
-                          onClick: _cache[250] || (_cache[250] = $event => (_ctx.newRemoteFile()))
+                          onClick: _cache[251] || (_cache[251] = $event => (_ctx.newRemoteFile()))
                         }, _toDisplayString(_ctx.t('New file')), 1 /* TEXT */),
                         _createElementVNode("button", {
                           class: "btn xs",
-                          onClick: _cache[251] || (_cache[251] = $event => (_ctx.openSearch()))
+                          onClick: _cache[252] || (_cache[252] = $event => (_ctx.openSearch()))
                         }, "🔍 " + _toDisplayString(_ctx.t('Search')), 1 /* TEXT */),
                         _createElementVNode("button", {
                           class: "btn xs",
-                          onClick: _cache[252] || (_cache[252] = $event => (_ctx.openBookmarks($event)))
+                          onClick: _cache[253] || (_cache[253] = $event => (_ctx.openBookmarks($event)))
                         }, "★ " + _toDisplayString(_ctx.t('Bookmarks')), 1 /* TEXT */),
                         _createElementVNode("button", {
                           class: "btn xs",
-                          onClick: _cache[253] || (_cache[253] = (...args) => (_ctx.disconnect && _ctx.disconnect(...args)))
+                          onClick: _cache[254] || (_cache[254] = (...args) => (_ctx.disconnect && _ctx.disconnect(...args)))
                         }, _toDisplayString(_ctx.t('Disconnect')), 1 /* TEXT */)
                       ]),
                       _createElementVNode("div", _hoisted_808, [
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[254] || (_cache[254] = $event => ((_ctx.filesPath) = $event)),
+                          "onUpdate:modelValue": _cache[255] || (_cache[255] = $event => ((_ctx.filesPath) = $event)),
                           class: "mono",
-                          onKeyup: _cache[255] || (_cache[255] = _withKeys($event => (_ctx.browse(_ctx.filesPath)), ["enter"]))
+                          onKeyup: _cache[256] || (_cache[256] = _withKeys($event => (_ctx.browse(_ctx.filesPath)), ["enter"]))
                         }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                           [_vModelText, _ctx.filesPath]
                         ]),
                         _createElementVNode("button", {
                           class: "btn xs",
-                          onClick: _cache[256] || (_cache[256] = $event => (_ctx.browse(_ctx.filesPath)))
+                          onClick: _cache[257] || (_cache[257] = $event => (_ctx.browse(_ctx.filesPath)))
                         }, _toDisplayString(_ctx.t('Go')), 1 /* TEXT */),
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[257] || (_cache[257] = $event => ((_ctx.remoteFilter) = $event)),
+                          "onUpdate:modelValue": _cache[258] || (_cache[258] = $event => ((_ctx.remoteFilter) = $event)),
                           class: "pane-filter",
                           placeholder: _ctx.t('Filter'),
                           title: _ctx.t('Shows only names that contain this; * and ? work as wildcards.')
@@ -8002,7 +8027,7 @@ return function render(_ctx, _cache) {
                       (_ctx.asRoot && !_ctx.sudoOn)
                         ? (_openBlock(), _createElementBlock("div", _hoisted_811, [
                             _withDirectives(_createElementVNode("input", {
-                              "onUpdate:modelValue": _cache[258] || (_cache[258] = $event => ((_ctx.sudoUser) = $event)),
+                              "onUpdate:modelValue": _cache[259] || (_cache[259] = $event => ((_ctx.sudoUser) = $event)),
                               class: "short mono",
                               list: "nb-sudo-users",
                               autocomplete: "off",
@@ -8020,23 +8045,23 @@ return function render(_ctx, _cache) {
                               }), 128 /* KEYED_FRAGMENT */))
                             ]),
                             _withDirectives(_createElementVNode("input", {
-                              "onUpdate:modelValue": _cache[259] || (_cache[259] = $event => ((_ctx.sudoDraft) = $event)),
+                              "onUpdate:modelValue": _cache[260] || (_cache[260] = $event => ((_ctx.sudoDraft) = $event)),
                               type: "password",
                               class: "grow mono",
                               autocomplete: "new-password",
                               placeholder: _ctx.t('sudo password'),
-                              onKeyup: _cache[260] || (_cache[260] = _withKeys($event => (_ctx.useSudo()), ["enter"]))
+                              onKeyup: _cache[261] || (_cache[261] = _withKeys($event => (_ctx.useSudo()), ["enter"]))
                             }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_815), [
                               [_vModelText, _ctx.sudoDraft]
                             ]),
                             _createElementVNode("button", {
                               class: "btn sm",
                               disabled: !_ctx.validSudoUser,
-                              onClick: _cache[261] || (_cache[261] = $event => (_ctx.useSudo()))
+                              onClick: _cache[262] || (_cache[262] = $event => (_ctx.useSudo()))
                             }, _toDisplayString(_ctx.t('Switch to this user')), 9 /* TEXT, PROPS */, _hoisted_816),
                             _createElementVNode("button", {
                               class: "btn sm",
-                              onClick: _cache[262] || (_cache[262] = $event => {_ctx.asRoot = false; _ctx.sudoDraft = ''})
+                              onClick: _cache[263] || (_cache[263] = $event => {_ctx.asRoot = false; _ctx.sudoDraft = ''})
                             }, _toDisplayString(_ctx.t('Cancel')), 1 /* TEXT */)
                           ]))
                         : _createCommentVNode("v-if", true),
@@ -8048,16 +8073,16 @@ return function render(_ctx, _cache) {
                               : _createCommentVNode("v-if", true),
                             _createElementVNode("button", {
                               class: "btn sm danger",
-                              onClick: _cache[263] || (_cache[263] = $event => (_ctx.forgetSudo()))
+                              onClick: _cache[264] || (_cache[264] = $event => (_ctx.forgetSudo()))
                             }, _toDisplayString(_ctx.t('Stop acting as {user}', {user: _ctx.sudoUser})), 1 /* TEXT */)
                           ]))
                         : _createCommentVNode("v-if", true),
                       _createElementVNode("div", {
                         class: "pane-body",
                         tabindex: "0",
-                        onKeydown: _cache[268] || (_cache[268] = $event => (_ctx.paneKey('remote', $event))),
-                        onDragover: _cache[269] || (_cache[269] = _withModifiers($event => ($event.dataTransfer.dropEffect = 'copy'), ["prevent"])),
-                        onDrop: _cache[270] || (_cache[270] = _withModifiers((...args) => (_ctx.dropOnRemote && _ctx.dropOnRemote(...args)), ["prevent"]))
+                        onKeydown: _cache[269] || (_cache[269] = $event => (_ctx.paneKey('remote', $event))),
+                        onDragover: _cache[270] || (_cache[270] = _withModifiers($event => ($event.dataTransfer.dropEffect = 'copy'), ["prevent"])),
+                        onDrop: _cache[271] || (_cache[271] = _withModifiers((...args) => (_ctx.dropOnRemote && _ctx.dropOnRemote(...args)), ["prevent"]))
                       }, [
                         _createElementVNode("table", _hoisted_819, [
                           _createElementVNode("thead", null, [
@@ -8065,19 +8090,19 @@ return function render(_ctx, _cache) {
                               _createElementVNode("th", null, [
                                 _createElementVNode("span", {
                                   class: _normalizeClass(["th-line head", _ctx.fileSortClass('name')]),
-                                  onClick: _cache[264] || (_cache[264] = $event => (_ctx.sortFiles('name')))
+                                  onClick: _cache[265] || (_cache[265] = $event => (_ctx.sortFiles('name')))
                                 }, _toDisplayString(_ctx.t('Name')), 3 /* TEXT, CLASS */)
                               ]),
                               _createElementVNode("th", null, [
                                 _createElementVNode("span", {
                                   class: _normalizeClass(["th-line head", _ctx.fileSortClass('size')]),
-                                  onClick: _cache[265] || (_cache[265] = $event => (_ctx.sortFiles('size')))
+                                  onClick: _cache[266] || (_cache[266] = $event => (_ctx.sortFiles('size')))
                                 }, _toDisplayString(_ctx.t('Size')), 3 /* TEXT, CLASS */)
                               ]),
                               _createElementVNode("th", null, [
                                 _createElementVNode("span", {
                                   class: _normalizeClass(["th-line head", _ctx.fileSortClass('modified')]),
-                                  onClick: _cache[266] || (_cache[266] = $event => (_ctx.sortFiles('modified')))
+                                  onClick: _cache[267] || (_cache[267] = $event => (_ctx.sortFiles('modified')))
                                 }, _toDisplayString(_ctx.t('Changed')), 3 /* TEXT, CLASS */)
                               ]),
                               _createElementVNode("th", null, _toDisplayString(_ctx.t('Rights')), 1 /* TEXT */),
@@ -8089,7 +8114,7 @@ return function render(_ctx, _cache) {
                               ? (_openBlock(), _createElementBlock("tr", {
                                   key: 0,
                                   class: "dir up-row",
-                                  onClick: _cache[267] || (_cache[267] = $event => (_ctx.browse(_ctx.filesData.parent)))
+                                  onClick: _cache[268] || (_cache[268] = $event => (_ctx.browse(_ctx.filesData.parent)))
                                 }, _hoisted_822))
                               : _createCommentVNode("v-if", true),
                             (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.sortedFiles, (e) => {
@@ -8126,7 +8151,7 @@ return function render(_ctx, _cache) {
                       _createElementVNode("div", _hoisted_831, [
                         _createElementVNode("button", {
                           class: "btn xs",
-                          onClick: _cache[271] || (_cache[271] = $event => (_ctx.pickAll('remote')))
+                          onClick: _cache[272] || (_cache[272] = $event => (_ctx.pickAll('remote')))
                         }, _toDisplayString(_ctx.t('Select all')), 1 /* TEXT */),
                         (_ctx.remoteCount)
                           ? (_openBlock(), _createElementBlock("span", _hoisted_832, _toDisplayString(_ctx.t('{n} chosen', {n: _ctx.remoteCount})), 1 /* TEXT */))
@@ -8135,7 +8160,7 @@ return function render(_ctx, _cache) {
                         _createElementVNode("button", {
                           class: "btn sm primary",
                           disabled: !_ctx.remoteCount,
-                          onClick: _cache[272] || (_cache[272] = $event => (_ctx.enqueue('remote')))
+                          onClick: _cache[273] || (_cache[273] = $event => (_ctx.enqueue('remote')))
                         }, "⤓ " + _toDisplayString(_ctx.t('Receive')), 9 /* TEXT, PROPS */, _hoisted_834)
                       ])
                     ])
@@ -8145,7 +8170,7 @@ return function render(_ctx, _cache) {
                 ? (_openBlock(), _createElementBlock("div", _hoisted_835, [
                     _createElementVNode("div", _hoisted_836, [
                       _withDirectives(_createElementVNode("input", {
-                        "onUpdate:modelValue": _cache[273] || (_cache[273] = $event => ((_ctx.filesTarget) = $event)),
+                        "onUpdate:modelValue": _cache[274] || (_cache[274] = $event => ((_ctx.filesTarget) = $event)),
                         class: "short mono",
                         placeholder: _ctx.t('Nextcloud folder for downloads')
                       }, null, 8 /* PROPS */, _hoisted_837), [
@@ -8153,12 +8178,12 @@ return function render(_ctx, _cache) {
                       ]),
                       _createElementVNode("button", {
                         class: "btn sm",
-                        onClick: _cache[274] || (_cache[274] = $event => {_ctx.pickFile('Choose a folder for downloads', (p) => { _ctx.filesTarget = p; _ctx.browseLocal(p); }, true)})
+                        onClick: _cache[275] || (_cache[275] = $event => {_ctx.pickFile('Choose a folder for downloads', (p) => { _ctx.filesTarget = p; _ctx.browseLocal(p); }, true)})
                       }, "📂 " + _toDisplayString(_ctx.t('Browse…')), 1 /* TEXT */),
                       _createElementVNode("label", _hoisted_838, [
                         _withDirectives(_createElementVNode("input", {
                           type: "checkbox",
-                          "onUpdate:modelValue": _cache[275] || (_cache[275] = $event => ((_ctx.showHidden) = $event))
+                          "onUpdate:modelValue": _cache[276] || (_cache[276] = $event => ((_ctx.showHidden) = $event))
                         }, null, 512 /* NEED_PATCH */), [
                           [_vModelCheckbox, _ctx.showHidden]
                         ]),
@@ -8170,7 +8195,7 @@ return function render(_ctx, _cache) {
                       }, [
                         _withDirectives(_createElementVNode("input", {
                           type: "checkbox",
-                          "onUpdate:modelValue": _cache[276] || (_cache[276] = $event => ((_ctx.compare) = $event))
+                          "onUpdate:modelValue": _cache[277] || (_cache[277] = $event => ((_ctx.compare) = $event))
                         }, null, 512 /* NEED_PATCH */), [
                           [_vModelCheckbox, _ctx.compare]
                         ]),
@@ -8182,8 +8207,8 @@ return function render(_ctx, _cache) {
                       }, [
                         _withDirectives(_createElementVNode("input", {
                           type: "checkbox",
-                          "onUpdate:modelValue": _cache[277] || (_cache[277] = $event => ((_ctx.syncBrowse) = $event)),
-                          onChange: _cache[278] || (_cache[278] = (...args) => (_ctx.syncToggled && _ctx.syncToggled(...args)))
+                          "onUpdate:modelValue": _cache[278] || (_cache[278] = $event => ((_ctx.syncBrowse) = $event)),
+                          onChange: _cache[279] || (_cache[279] = (...args) => (_ctx.syncToggled && _ctx.syncToggled(...args)))
                         }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                           [_vModelCheckbox, _ctx.syncBrowse]
                         ]),
@@ -8195,8 +8220,8 @@ return function render(_ctx, _cache) {
                       }, [
                         _withDirectives(_createElementVNode("input", {
                           type: "checkbox",
-                          "onUpdate:modelValue": _cache[279] || (_cache[279] = $event => ((_ctx.settings.filesKeepTime) = $event)),
-                          onChange: _cache[280] || (_cache[280] = (...args) => (_ctx.saveFilesOptions && _ctx.saveFilesOptions(...args)))
+                          "onUpdate:modelValue": _cache[280] || (_cache[280] = $event => ((_ctx.settings.filesKeepTime) = $event)),
+                          onChange: _cache[281] || (_cache[281] = (...args) => (_ctx.saveFilesOptions && _ctx.saveFilesOptions(...args)))
                         }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                           [_vModelCheckbox, _ctx.settings.filesKeepTime]
                         ]),
@@ -8215,8 +8240,8 @@ return function render(_ctx, _cache) {
                           type: "number",
                           min: "0",
                           class: "tiny",
-                          "onUpdate:modelValue": _cache[281] || (_cache[281] = $event => ((_ctx.settings.filesLimitDown) = $event)),
-                          onChange: _cache[282] || (_cache[282] = (...args) => (_ctx.saveFilesOptions && _ctx.saveFilesOptions(...args)))
+                          "onUpdate:modelValue": _cache[282] || (_cache[282] = $event => ((_ctx.settings.filesLimitDown) = $event)),
+                          onChange: _cache[283] || (_cache[283] = (...args) => (_ctx.saveFilesOptions && _ctx.saveFilesOptions(...args)))
                         }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                           [
                             _vModelText,
@@ -8233,8 +8258,8 @@ return function render(_ctx, _cache) {
                           type: "number",
                           min: "0",
                           class: "tiny",
-                          "onUpdate:modelValue": _cache[283] || (_cache[283] = $event => ((_ctx.settings.filesLimitUp) = $event)),
-                          onChange: _cache[284] || (_cache[284] = (...args) => (_ctx.saveFilesOptions && _ctx.saveFilesOptions(...args)))
+                          "onUpdate:modelValue": _cache[284] || (_cache[284] = $event => ((_ctx.settings.filesLimitUp) = $event)),
+                          onChange: _cache[285] || (_cache[285] = (...args) => (_ctx.saveFilesOptions && _ctx.saveFilesOptions(...args)))
                         }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                           [
                             _vModelText,
@@ -8262,21 +8287,21 @@ return function render(_ctx, _cache) {
                         ? (_openBlock(), _createElementBlock("button", {
                             key: 1,
                             class: "btn sm danger",
-                            onClick: _cache[285] || (_cache[285] = (...args) => (_ctx.stopQueue && _ctx.stopQueue(...args)))
+                            onClick: _cache[286] || (_cache[286] = (...args) => (_ctx.stopQueue && _ctx.stopQueue(...args)))
                           }, _toDisplayString(_ctx.t('Stop')), 1 /* TEXT */))
                         : _createCommentVNode("v-if", true),
                       (_ctx.queueDone.some((j) => j.state === 'failed' || j.state === 'stopped'))
                         ? (_openBlock(), _createElementBlock("button", {
                             key: 2,
                             class: "btn sm",
-                            onClick: _cache[286] || (_cache[286] = $event => (_ctx.retryJobs(_ctx.queueDone.filter((j) => j.state === 'failed' || j.state === 'stopped'))))
+                            onClick: _cache[287] || (_cache[287] = $event => (_ctx.retryJobs(_ctx.queueDone.filter((j) => j.state === 'failed' || j.state === 'stopped'))))
                           }, "↻ " + _toDisplayString(_ctx.t('Retry the failed ones')), 1 /* TEXT */))
                         : _createCommentVNode("v-if", true),
                       (_ctx.queueDone.length)
                         ? (_openBlock(), _createElementBlock("button", {
                             key: 3,
                             class: "btn sm",
-                            onClick: _cache[287] || (_cache[287] = (...args) => (_ctx.clearQueueDone && _ctx.clearQueueDone(...args)))
+                            onClick: _cache[288] || (_cache[288] = (...args) => (_ctx.clearQueueDone && _ctx.clearQueueDone(...args)))
                           }, _toDisplayString(_ctx.t('Clear finished')), 1 /* TEXT */))
                         : _createCommentVNode("v-if", true)
                     ]),
@@ -8310,7 +8335,7 @@ return function render(_ctx, _cache) {
                             ? (_openBlock(), _createElementBlock("span", _hoisted_861, _toDisplayString(_ctx.t('Stopped')), 1 /* TEXT */))
                             : (j.skipped)
                               ? (_openBlock(), _createElementBlock("span", _hoisted_862, _toDisplayString(_ctx.t('Skipped')), 1 /* TEXT */))
-                              : (_openBlock(), _createElementBlock("span", _hoisted_863, _toDisplayString(_ctx.fmtBytes(j.done)) + _toDisplayString(j.resumedAt ? ' · ' + _ctx.t('resumed from {size}', {size: _ctx.fmtBytes(j.resumedAt)}) : ''), 1 /* TEXT */)),
+                              : (_openBlock(), _createElementBlock("span", _hoisted_863, _toDisplayString(_ctx.fmtBytes(j.done)) + _toDisplayString(j.resumedAt ? ' · ' + _ctx.t('resumed from {size}', {size: _ctx.fmtBytes(j.resumedAt)}) : '') + _toDisplayString(j.note ? ' · ' + j.note : ''), 1 /* TEXT */)),
                         (j.state === 'failed' || j.state === 'stopped')
                           ? (_openBlock(), _createElementBlock("button", {
                               key: 4,
@@ -8335,11 +8360,11 @@ return function render(_ctx, _cache) {
                   _createElementVNode("div", _hoisted_868, [
                     _createElementVNode("button", {
                       class: _normalizeClass(["seg-btn", {active: _ctx.sshMode === 'type'}]),
-                      onClick: _cache[288] || (_cache[288] = $event => (_ctx.setSshMode('type')))
+                      onClick: _cache[289] || (_cache[289] = $event => (_ctx.setSshMode('type')))
                     }, _toDisplayString(_ctx.t('Enter it by hand')), 3 /* TEXT, CLASS */),
                     _createElementVNode("button", {
                       class: _normalizeClass(["seg-btn", {active: _ctx.sshMode === 'saved'}]),
-                      onClick: _cache[289] || (_cache[289] = $event => (_ctx.setSshMode('saved')))
+                      onClick: _cache[290] || (_cache[290] = $event => (_ctx.setSshMode('saved')))
                     }, _toDisplayString(_ctx.t('Pick from the list')), 3 /* TEXT, CLASS */)
                   ]),
                   _hoisted_869,
@@ -8347,14 +8372,14 @@ return function render(_ctx, _cache) {
                     ? (_openBlock(), _createElementBlock("button", {
                         key: 0,
                         class: "btn sm",
-                        onClick: _cache[290] || (_cache[290] = $event => (_ctx.openConn(null,'ssh')))
+                        onClick: _cache[291] || (_cache[291] = $event => (_ctx.openConn(null,'ssh')))
                       }, _toDisplayString(_ctx.t('+ Add connection')), 1 /* TEXT */))
                     : _createCommentVNode("v-if", true),
                   (_ctx.allowed('sshexec') && _ctx.sshSaved)
                     ? (_openBlock(), _createElementBlock("button", {
                         key: 1,
                         class: "btn sm",
-                        onClick: _cache[291] || (_cache[291] = $event => (_ctx.openConn(_ctx.sshSaved)))
+                        onClick: _cache[292] || (_cache[292] = $event => (_ctx.openConn(_ctx.sshSaved)))
                       }, _toDisplayString(_ctx.t('Edit')), 1 /* TEXT */))
                     : _createCommentVNode("v-if", true)
                 ]),
@@ -8365,19 +8390,19 @@ return function render(_ctx, _cache) {
                       _createElementVNode("p", _hoisted_870, _toDisplayString(_ctx.t('Please enter the RegiBase master key.')), 1 /* TEXT */),
                       _createElementVNode("div", _hoisted_871, [
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[292] || (_cache[292] = $event => ((_ctx.connMaster) = $event)),
+                          "onUpdate:modelValue": _cache[293] || (_cache[293] = $event => ((_ctx.connMaster) = $event)),
                           type: "password",
                           class: "grow mono",
                           autocomplete: "new-password",
                           placeholder: _ctx.t('RegiBase master key'),
-                          onKeyup: _cache[293] || (_cache[293] = _withKeys($event => (_ctx.unlockConns()), ["enter"]))
+                          onKeyup: _cache[294] || (_cache[294] = _withKeys($event => (_ctx.unlockConns()), ["enter"]))
                         }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_872), [
                           [_vModelText, _ctx.connMaster]
                         ]),
                         _createElementVNode("button", {
                           class: "btn sm",
                           disabled: !_ctx.connMaster || _ctx.busy.connsetup,
-                          onClick: _cache[294] || (_cache[294] = $event => (_ctx.unlockConns()))
+                          onClick: _cache[295] || (_cache[295] = $event => (_ctx.unlockConns()))
                         }, _toDisplayString(_ctx.t('Unlock')), 9 /* TEXT, PROPS */, _hoisted_873)
                       ]),
                       _createElementVNode("p", _hoisted_874, _toDisplayString(_ctx.t('This key lasts until you close the browser — this session only.')), 1 /* TEXT */)
@@ -8385,9 +8410,9 @@ return function render(_ctx, _cache) {
                   : (_ctx.sshMode === 'saved')
                     ? (_openBlock(), _createElementBlock("div", _hoisted_875, [
                         _withDirectives(_createElementVNode("select", {
-                          "onUpdate:modelValue": _cache[295] || (_cache[295] = $event => ((_ctx.sshPick) = $event)),
+                          "onUpdate:modelValue": _cache[296] || (_cache[296] = $event => ((_ctx.sshPick) = $event)),
                           class: "grow",
-                          onChange: _cache[296] || (_cache[296] = (...args) => (_ctx.sshPicked && _ctx.sshPicked(...args)))
+                          onChange: _cache[297] || (_cache[297] = (...args) => (_ctx.sshPicked && _ctx.sshPicked(...args)))
                         }, [
                           _createElementVNode("option", _hoisted_876, _toDisplayString(_ctx.t('Not chosen yet')), 1 /* TEXT */),
                           (_ctx.sshConnections.length)
@@ -8424,7 +8449,7 @@ return function render(_ctx, _cache) {
                               key: 0,
                               class: _normalizeClass(["btn primary", {working: _ctx.busy.term}]),
                               disabled: _ctx.busy.term || !_ctx.sshHostNow || !_ctx.sshReadyToOpen,
-                              onClick: _cache[297] || (_cache[297] = (...args) => (_ctx.openConsoleHere && _ctx.openConsoleHere(...args)))
+                              onClick: _cache[298] || (_cache[298] = (...args) => (_ctx.openConsoleHere && _ctx.openConsoleHere(...args)))
                             }, "🖳 " + _toDisplayString(_ctx.t('Open a console')), 11 /* TEXT, CLASS, PROPS */, _hoisted_881))
                           : _createCommentVNode("v-if", true)
                       ]))
@@ -8437,22 +8462,22 @@ return function render(_ctx, _cache) {
                   ? (_openBlock(), _createElementBlock("div", _hoisted_883, [
                       _createElementVNode("span", _hoisted_884, [
                         _withDirectives(_createElementVNode("select", {
-                          "onUpdate:modelValue": _cache[298] || (_cache[298] = $event => ((_ctx.sshAdhoc.kind) = $event)),
+                          "onUpdate:modelValue": _cache[299] || (_cache[299] = $event => ((_ctx.sshAdhoc.kind) = $event)),
                           class: "tiny",
-                          onChange: _cache[299] || (_cache[299] = $event => (_ctx.sshKindChanged()))
+                          onChange: _cache[300] || (_cache[300] = $event => (_ctx.sshKindChanged()))
                         }, _hoisted_887, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                           [_vModelSelect, _ctx.sshAdhoc.kind]
                         ]),
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[300] || (_cache[300] = $event => ((_ctx.sshAdhoc.host) = $event)),
+                          "onUpdate:modelValue": _cache[301] || (_cache[301] = $event => ((_ctx.sshAdhoc.host) = $event)),
                           class: "host",
                           placeholder: _ctx.t('Host name or IP address'),
-                          onKeyup: _cache[301] || (_cache[301] = _withKeys((...args) => (_ctx.runSsh && _ctx.runSsh(...args)), ["enter"]))
+                          onKeyup: _cache[302] || (_cache[302] = _withKeys((...args) => (_ctx.runSsh && _ctx.runSsh(...args)), ["enter"]))
                         }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_888), [
                           [_vModelText, _ctx.sshAdhoc.host]
                         ]),
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[302] || (_cache[302] = $event => ((_ctx.sshAdhoc.port) = $event)),
+                          "onUpdate:modelValue": _cache[303] || (_cache[303] = $event => ((_ctx.sshAdhoc.port) = $event)),
                           type: "number",
                           class: "tiny",
                           min: "1",
@@ -8469,7 +8494,7 @@ return function render(_ctx, _cache) {
                       (_ctx.allowed('sshexec') && _ctx.sshAdhoc.kind !== 'telnet')
                         ? (_openBlock(), _createElementBlock("span", _hoisted_889, [
                             _withDirectives(_createElementVNode("input", {
-                              "onUpdate:modelValue": _cache[303] || (_cache[303] = $event => ((_ctx.sshAdhoc.username) = $event)),
+                              "onUpdate:modelValue": _cache[304] || (_cache[304] = $event => ((_ctx.sshAdhoc.username) = $event)),
                               class: "short",
                               placeholder: _ctx.t('User name'),
                               autocomplete: "off"
@@ -8477,7 +8502,7 @@ return function render(_ctx, _cache) {
                               [_vModelText, _ctx.sshAdhoc.username]
                             ]),
                             _withDirectives(_createElementVNode("select", {
-                              "onUpdate:modelValue": _cache[304] || (_cache[304] = $event => ((_ctx.sshAdhoc.authType) = $event)),
+                              "onUpdate:modelValue": _cache[305] || (_cache[305] = $event => ((_ctx.sshAdhoc.authType) = $event)),
                               class: "tiny"
                             }, [
                               _createElementVNode("option", _hoisted_891, _toDisplayString(_ctx.t('Password')), 1 /* TEXT */),
@@ -8488,7 +8513,7 @@ return function render(_ctx, _cache) {
                             (_ctx.sshAdhoc.authType === 'key')
                               ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
                                   _withDirectives(_createElementVNode("input", {
-                                    "onUpdate:modelValue": _cache[305] || (_cache[305] = $event => ((_ctx.sshAdhoc.privateKeyPath) = $event)),
+                                    "onUpdate:modelValue": _cache[306] || (_cache[306] = $event => ((_ctx.sshAdhoc.privateKeyPath) = $event)),
                                     class: "short mono",
                                     placeholder: _ctx.t('Key file in your Nextcloud files')
                                   }, null, 8 /* PROPS */, _hoisted_893), [
@@ -8496,10 +8521,10 @@ return function render(_ctx, _cache) {
                                   ]),
                                   _createElementVNode("button", {
                                     class: "btn sm",
-                                    onClick: _cache[306] || (_cache[306] = $event => {_ctx.pickFile(_ctx.t('Choose a key file'), (path) => { _ctx.sshAdhoc.privateKeyPath = path; }, false, _ctx.settings.keyFolder)})
+                                    onClick: _cache[307] || (_cache[307] = $event => {_ctx.pickFile(_ctx.t('Choose a key file'), (path) => { _ctx.sshAdhoc.privateKeyPath = path; }, false, _ctx.settings.keyFolder)})
                                   }, "📂 " + _toDisplayString(_ctx.t('Browse…')), 1 /* TEXT */),
                                   _withDirectives(_createElementVNode("input", {
-                                    "onUpdate:modelValue": _cache[307] || (_cache[307] = $event => ((_ctx.sshAdhoc.passphrase) = $event)),
+                                    "onUpdate:modelValue": _cache[308] || (_cache[308] = $event => ((_ctx.sshAdhoc.passphrase) = $event)),
                                     type: "password",
                                     class: "short",
                                     placeholder: _ctx.t('Key passphrase (if any)'),
@@ -8510,7 +8535,7 @@ return function render(_ctx, _cache) {
                                 ], 64 /* STABLE_FRAGMENT */))
                               : _withDirectives((_openBlock(), _createElementBlock("input", {
                                   key: 1,
-                                  "onUpdate:modelValue": _cache[308] || (_cache[308] = $event => ((_ctx.sshAdhoc.secret) = $event)),
+                                  "onUpdate:modelValue": _cache[309] || (_cache[309] = $event => ((_ctx.sshAdhoc.secret) = $event)),
                                   type: "password",
                                   class: "short",
                                   placeholder: _ctx.t('Password'),
@@ -8525,7 +8550,7 @@ return function render(_ctx, _cache) {
                             key: 1,
                             class: _normalizeClass(["btn primary", {working: _ctx.busy.term}]),
                             disabled: _ctx.busy.term || !_ctx.sshHostNow || !_ctx.sshReadyToOpen,
-                            onClick: _cache[309] || (_cache[309] = (...args) => (_ctx.openConsoleHere && _ctx.openConsoleHere(...args)))
+                            onClick: _cache[310] || (_cache[310] = (...args) => (_ctx.openConsoleHere && _ctx.openConsoleHere(...args)))
                           }, "🖳 " + _toDisplayString(_ctx.t('Open a console')), 11 /* TEXT, CLASS, PROPS */, _hoisted_896))
                         : _createCommentVNode("v-if", true)
                     ]))
@@ -8543,26 +8568,26 @@ return function render(_ctx, _cache) {
                   _createElementVNode("button", {
                     class: _normalizeClass(["btn", {primary: !_ctx.allowed('sshexec'), working: _ctx.busy.ssh}]),
                     disabled: _ctx.busy.ssh || !_ctx.sshHostNow,
-                    onClick: _cache[310] || (_cache[310] = (...args) => (_ctx.runSsh && _ctx.runSsh(...args)))
+                    onClick: _cache[311] || (_cache[311] = (...args) => (_ctx.runSsh && _ctx.runSsh(...args)))
                   }, _toDisplayString(_ctx.t('Inspect SSH')), 11 /* TEXT, CLASS, PROPS */, _hoisted_902),
                   _createElementVNode("button", {
                     class: _normalizeClass(["btn", {working: _ctx.busy.telnet}]),
                     disabled: _ctx.busy.telnet || !_ctx.sshHostNow,
-                    onClick: _cache[311] || (_cache[311] = (...args) => (_ctx.runTelnet && _ctx.runTelnet(...args)))
+                    onClick: _cache[312] || (_cache[312] = (...args) => (_ctx.runTelnet && _ctx.runTelnet(...args)))
                   }, _toDisplayString(_ctx.t('Try Telnet')), 11 /* TEXT, CLASS, PROPS */, _hoisted_903),
                   (_ctx.sshMode === 'type' && _ctx.allowed('sshexec'))
                     ? (_openBlock(), _createElementBlock("button", {
                         key: 0,
                         class: "btn sm",
                         disabled: !_ctx.sshAdhoc.host,
-                        onClick: _cache[312] || (_cache[312] = (...args) => (_ctx.saveSshAdhoc && _ctx.saveSshAdhoc(...args)))
+                        onClick: _cache[313] || (_cache[313] = (...args) => (_ctx.saveSshAdhoc && _ctx.saveSshAdhoc(...args)))
                       }, _toDisplayString(_ctx.t('Save to the list')), 9 /* TEXT, PROPS */, _hoisted_904))
                     : _createCommentVNode("v-if", true)
                 ]),
                 _createElementVNode("label", _hoisted_905, [
                   _withDirectives(_createElementVNode("input", {
                     type: "checkbox",
-                    "onUpdate:modelValue": _cache[313] || (_cache[313] = $event => ((_ctx.sshAuthMethods) = $event))
+                    "onUpdate:modelValue": _cache[314] || (_cache[314] = $event => ((_ctx.sshAuthMethods) = $event))
                   }, null, 512 /* NEED_PATCH */), [
                     [_vModelCheckbox, _ctx.sshAuthMethods]
                   ]),
@@ -8572,7 +8597,7 @@ return function render(_ctx, _cache) {
                   ? (_openBlock(), _createElementBlock(_Fragment, { key: 6 }, [
                       _createElementVNode("div", _hoisted_906, [
                         _withDirectives(_createElementVNode("select", {
-                          "onUpdate:modelValue": _cache[314] || (_cache[314] = $event => ((_ctx.sshPreset) = $event)),
+                          "onUpdate:modelValue": _cache[315] || (_cache[315] = $event => ((_ctx.sshPreset) = $event)),
                           class: "grow"
                         }, [
                           _createElementVNode("option", _hoisted_907, _toDisplayString(_ctx.t('Or type a command below…')), 1 /* TEXT */),
@@ -8588,22 +8613,22 @@ return function render(_ctx, _cache) {
                         _createElementVNode("button", {
                           class: _normalizeClass(["btn", {working: _ctx.busy.sshrun}]),
                           disabled: _ctx.busy.sshrun || !_ctx.sshPreset,
-                          onClick: _cache[315] || (_cache[315] = (...args) => (_ctx.runSshPreset && _ctx.runSshPreset(...args)))
+                          onClick: _cache[316] || (_cache[316] = (...args) => (_ctx.runSshPreset && _ctx.runSshPreset(...args)))
                         }, _toDisplayString(_ctx.t('Run')), 11 /* TEXT, CLASS, PROPS */, _hoisted_909)
                       ]),
                       _createElementVNode("div", _hoisted_910, [
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[316] || (_cache[316] = $event => ((_ctx.sshCommand) = $event)),
+                          "onUpdate:modelValue": _cache[317] || (_cache[317] = $event => ((_ctx.sshCommand) = $event)),
                           class: "mono",
                           placeholder: _ctx.t('uptime'),
-                          onKeyup: _cache[317] || (_cache[317] = _withKeys((...args) => (_ctx.runSshCommand && _ctx.runSshCommand(...args)), ["enter"]))
+                          onKeyup: _cache[318] || (_cache[318] = _withKeys((...args) => (_ctx.runSshCommand && _ctx.runSshCommand(...args)), ["enter"]))
                         }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_911), [
                           [_vModelText, _ctx.sshCommand]
                         ]),
                         _createElementVNode("button", {
                           class: _normalizeClass(["btn", {working: _ctx.busy.sshrun}]),
                           disabled: _ctx.busy.sshrun || !_ctx.sshCommand,
-                          onClick: _cache[318] || (_cache[318] = (...args) => (_ctx.runSshCommand && _ctx.runSshCommand(...args)))
+                          onClick: _cache[319] || (_cache[319] = (...args) => (_ctx.runSshCommand && _ctx.runSshCommand(...args)))
                         }, _toDisplayString(_ctx.t('Run command')), 11 /* TEXT, CLASS, PROPS */, _hoisted_912)
                       ])
                     ], 64 /* STABLE_FRAGMENT */))
@@ -8731,9 +8756,9 @@ return function render(_ctx, _cache) {
           key: 1,
           class: _normalizeClass(["ai-col", { 'is-drop': _ctx.ai.drop }]),
           style: _normalizeStyle({ flex: '0 0 ' + _ctx.aiWidth(), width: _ctx.aiWidth() }),
-          onDragover: _cache[336] || (_cache[336] = (...args) => (_ctx.aiDragOver && _ctx.aiDragOver(...args))),
-          onDragleave: _cache[337] || (_cache[337] = (...args) => (_ctx.aiDragLeave && _ctx.aiDragLeave(...args))),
-          onDrop: _cache[338] || (_cache[338] = (...args) => (_ctx.aiDrop && _ctx.aiDrop(...args)))
+          onDragover: _cache[337] || (_cache[337] = (...args) => (_ctx.aiDragOver && _ctx.aiDragOver(...args))),
+          onDragleave: _cache[338] || (_cache[338] = (...args) => (_ctx.aiDragLeave && _ctx.aiDragLeave(...args))),
+          onDrop: _cache[339] || (_cache[339] = (...args) => (_ctx.aiDrop && _ctx.aiDrop(...args)))
         }, [
           _createCommentVNode(" The edge between the work and the assistant (the owner, 2026-10-06): dragged, the\n           column takes the width there and then and the work gives up the same; let go, the\n           width is kept as Settings keeps it. A double click puts back the 500px it starts at;\n           with the keyboard, ← and → move it 10px. "),
           _createElementVNode("div", {
@@ -8747,13 +8772,13 @@ return function render(_ctx, _cache) {
             "aria-valuetext": _ctx.aiWidth(),
             title: _ctx.t('Drag to change the width; double-click to reset'),
             "aria-label": _ctx.t('Drag to change the width; double-click to reset'),
-            onPointerdown: _cache[319] || (_cache[319] = (...args) => (_ctx.aiGripDown && _ctx.aiGripDown(...args))),
-            onPointermove: _cache[320] || (_cache[320] = (...args) => (_ctx.aiGripMove && _ctx.aiGripMove(...args))),
-            onPointerup: _cache[321] || (_cache[321] = (...args) => (_ctx.aiGripUp && _ctx.aiGripUp(...args))),
-            onPointercancel: _cache[322] || (_cache[322] = (...args) => (_ctx.aiGripUp && _ctx.aiGripUp(...args))),
-            onLostpointercapture: _cache[323] || (_cache[323] = (...args) => (_ctx.aiGripUp && _ctx.aiGripUp(...args))),
-            onDblclick: _cache[324] || (_cache[324] = (...args) => (_ctx.aiGripReset && _ctx.aiGripReset(...args))),
-            onKeydown: _cache[325] || (_cache[325] = (...args) => (_ctx.aiGripKey && _ctx.aiGripKey(...args)))
+            onPointerdown: _cache[320] || (_cache[320] = (...args) => (_ctx.aiGripDown && _ctx.aiGripDown(...args))),
+            onPointermove: _cache[321] || (_cache[321] = (...args) => (_ctx.aiGripMove && _ctx.aiGripMove(...args))),
+            onPointerup: _cache[322] || (_cache[322] = (...args) => (_ctx.aiGripUp && _ctx.aiGripUp(...args))),
+            onPointercancel: _cache[323] || (_cache[323] = (...args) => (_ctx.aiGripUp && _ctx.aiGripUp(...args))),
+            onLostpointercapture: _cache[324] || (_cache[324] = (...args) => (_ctx.aiGripUp && _ctx.aiGripUp(...args))),
+            onDblclick: _cache[325] || (_cache[325] = (...args) => (_ctx.aiGripReset && _ctx.aiGripReset(...args))),
+            onKeydown: _cache[326] || (_cache[326] = (...args) => (_ctx.aiGripKey && _ctx.aiGripKey(...args)))
           }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_932),
           _createElementVNode("div", _hoisted_933, [
             _createElementVNode("span", _hoisted_934, _toDisplayString(_ctx.t('AI assistant')), 1 /* TEXT */),
@@ -8772,7 +8797,7 @@ return function render(_ctx, _cache) {
             _createElementVNode("button", {
               type: "button",
               class: "ai-ic",
-              onClick: _cache[326] || (_cache[326] = $event => (_ctx.aiSave(false))),
+              onClick: _cache[327] || (_cache[327] = $event => (_ctx.aiSave(false))),
               disabled: !_ctx.ai.msgs.length || _ctx.ai.busy || !!_ctx.ai.saving,
               title: _ctx.t('Save the conversation'),
               "aria-label": _ctx.t('Save the conversation')
@@ -8780,7 +8805,7 @@ return function render(_ctx, _cache) {
             _createElementVNode("button", {
               type: "button",
               class: "ai-ic",
-              onClick: _cache[327] || (_cache[327] = $event => (_ctx.aiSave(true))),
+              onClick: _cache[328] || (_cache[328] = $event => (_ctx.aiSave(true))),
               disabled: !_ctx.ai.msgs.length || _ctx.ai.busy || !!_ctx.ai.saving || !_ctx.ai.ready,
               title: _ctx.t('Sum up the conversation and save it'),
               "aria-label": _ctx.t('Sum up the conversation and save it')
@@ -8791,7 +8816,7 @@ return function render(_ctx, _cache) {
               disabled: _ctx.ai.busy,
               title: _ctx.t('New conversation'),
               "aria-label": _ctx.t('New conversation'),
-              onClick: _cache[328] || (_cache[328] = (...args) => (_ctx.aiClear && _ctx.aiClear(...args)))
+              onClick: _cache[329] || (_cache[329] = (...args) => (_ctx.aiClear && _ctx.aiClear(...args)))
             }, [
               _createTextVNode("＋"),
               _createElementVNode("span", _hoisted_945, _toDisplayString(_ctx.t('New conversation')), 1 /* TEXT */)
@@ -8801,7 +8826,7 @@ return function render(_ctx, _cache) {
               class: "hnd",
               title: _ctx.t('Hide') + ' — ' + _ctx.t('AI assistant'),
               "aria-label": _ctx.t('Hide') + ' — ' + _ctx.t('AI assistant'),
-              onClick: _cache[329] || (_cache[329] = (...args) => (_ctx.aiToggle && _ctx.aiToggle(...args)))
+              onClick: _cache[330] || (_cache[330] = (...args) => (_ctx.aiToggle && _ctx.aiToggle(...args)))
             }, _toDisplayString(_ctx.aiTriangle()), 9 /* TEXT, PROPS */, _hoisted_946)
           ]),
           _createElementVNode("div", _hoisted_947, [
@@ -8934,20 +8959,20 @@ return function render(_ctx, _cache) {
                 ]))
               : _createCommentVNode("v-if", true),
             _withDirectives(_createElementVNode("textarea", {
-              "onUpdate:modelValue": _cache[330] || (_cache[330] = $event => ((_ctx.ai.input) = $event)),
+              "onUpdate:modelValue": _cache[331] || (_cache[331] = $event => ((_ctx.ai.input) = $event)),
               rows: "2",
               placeholder: _ctx.ai.ready ? _ctx.t('Message to the assistant…') : _ctx.aiNotReady(),
               disabled: !_ctx.ai.ready,
-              onKeydown: _cache[331] || (_cache[331] = $event => (_ctx.aiKey($event))),
-              onPaste: _cache[332] || (_cache[332] = (...args) => (_ctx.aiPaste && _ctx.aiPaste(...args))),
-              onCompositionstart: _cache[333] || (_cache[333] = $event => (_ctx.ai.composing = true)),
-              onCompositionend: _cache[334] || (_cache[334] = $event => (_ctx.ai.composing = false))
+              onKeydown: _cache[332] || (_cache[332] = $event => (_ctx.aiKey($event))),
+              onPaste: _cache[333] || (_cache[333] = (...args) => (_ctx.aiPaste && _ctx.aiPaste(...args))),
+              onCompositionstart: _cache[334] || (_cache[334] = $event => (_ctx.ai.composing = true)),
+              onCompositionend: _cache[335] || (_cache[335] = $event => (_ctx.ai.composing = false))
             }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_973), [
               [_vModelText, _ctx.ai.input]
             ]),
             _createElementVNode("button", {
               class: "btn primary",
-              onClick: _cache[335] || (_cache[335] = (...args) => (_ctx.aiSend && _ctx.aiSend(...args))),
+              onClick: _cache[336] || (_cache[336] = (...args) => (_ctx.aiSend && _ctx.aiSend(...args))),
               disabled: _ctx.ai.busy || !_ctx.ai.ready || (!_ctx.ai.input.trim() && !_ctx.ai.images.length)
             }, _toDisplayString(_ctx.t('Send')), 9 /* TEXT, PROPS */, _hoisted_974)
           ])
@@ -8960,7 +8985,7 @@ return function render(_ctx, _cache) {
             class: "hnd",
             title: _ctx.t('Show') + ' — ' + _ctx.t('AI assistant'),
             "aria-label": _ctx.t('Show') + ' — ' + _ctx.t('AI assistant'),
-            onClick: _cache[339] || (_cache[339] = (...args) => (_ctx.aiToggle && _ctx.aiToggle(...args)))
+            onClick: _cache[340] || (_cache[340] = (...args) => (_ctx.aiToggle && _ctx.aiToggle(...args)))
           }, _toDisplayString(_ctx.aiTriangle()), 9 /* TEXT, PROPS */, _hoisted_976),
           _createElementVNode("span", _hoisted_977, _toDisplayString(_ctx.t('AI assistant')), 1 /* TEXT */)
         ]))
@@ -8971,11 +8996,11 @@ return function render(_ctx, _cache) {
       ? (_openBlock(), _createElementBlock("div", {
           key: 3,
           class: "drawer-backdrop centred",
-          onClick: _cache[348] || (_cache[348] = _withModifiers((...args) => (_ctx.closeShellModal && _ctx.closeShellModal(...args)), ["self"]))
+          onClick: _cache[349] || (_cache[349] = _withModifiers((...args) => (_ctx.closeShellModal && _ctx.closeShellModal(...args)), ["self"]))
         }, [
           _createElementVNode("div", {
             class: "drawer narrow-drawer shell-modal",
-            onMousedown: _cache[347] || (_cache[347] = _withModifiers(() => {}, ["stop"]))
+            onMousedown: _cache[348] || (_cache[348] = _withModifiers(() => {}, ["stop"]))
           }, [
             _createElementVNode("div", _hoisted_978, [
               _createElementVNode("div", null, [
@@ -8987,7 +9012,7 @@ return function render(_ctx, _cache) {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[340] || (_cache[340] = (...args) => (_ctx.closeShellModal && _ctx.closeShellModal(...args)))
+                onClick: _cache[341] || (_cache[341] = (...args) => (_ctx.closeShellModal && _ctx.closeShellModal(...args)))
               }, _hoisted_983, 8 /* PROPS */, _hoisted_981)
             ]),
             _createElementVNode("div", _hoisted_984, [
@@ -9005,22 +9030,22 @@ return function render(_ctx, _cache) {
                         _createElementVNode("p", null, _toDisplayString(_ctx.t('A six-digit code was sent to {email}. Enter it to open the shell.', { email: _ctx.shellEmail })), 1 /* TEXT */),
                         _createElementVNode("div", _hoisted_991, [
                           _withDirectives(_createElementVNode("input", {
-                            "onUpdate:modelValue": _cache[341] || (_cache[341] = $event => ((_ctx.shellCode) = $event)),
+                            "onUpdate:modelValue": _cache[342] || (_cache[342] = $event => ((_ctx.shellCode) = $event)),
                             inputmode: "numeric",
                             maxlength: "6",
                             autocomplete: "one-time-code",
                             class: "shell-code mono",
                             placeholder: "––––––",
                             ref: "shellCode",
-                            onInput: _cache[342] || (_cache[342] = $event => (_ctx.shellCode = _ctx.onlyDigits(_ctx.shellCode))),
-                            onKeyup: _cache[343] || (_cache[343] = _withKeys((...args) => (_ctx.verifyShell && _ctx.verifyShell(...args)), ["enter"]))
+                            onInput: _cache[343] || (_cache[343] = $event => (_ctx.shellCode = _ctx.onlyDigits(_ctx.shellCode))),
+                            onKeyup: _cache[344] || (_cache[344] = _withKeys((...args) => (_ctx.verifyShell && _ctx.verifyShell(...args)), ["enter"]))
                           }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                             [_vModelText, _ctx.shellCode]
                           ]),
                           _createElementVNode("button", {
                             class: _normalizeClass(["btn primary", {working: _ctx.shellBusy}]),
                             disabled: _ctx.shellBusy || _ctx.shellCode.length !== 6,
-                            onClick: _cache[344] || (_cache[344] = (...args) => (_ctx.verifyShell && _ctx.verifyShell(...args)))
+                            onClick: _cache[345] || (_cache[345] = (...args) => (_ctx.verifyShell && _ctx.verifyShell(...args)))
                           }, _toDisplayString(_ctx.t('Open the shell')), 11 /* TEXT, CLASS, PROPS */, _hoisted_992)
                         ]),
                         (_ctx.shellError)
@@ -9030,7 +9055,7 @@ return function render(_ctx, _cache) {
                           _createTextVNode(_toDisplayString(_ctx.t('The code is valid for ten minutes.')) + " · ", 1 /* TEXT */),
                           _createElementVNode("a", {
                             href: "#",
-                            onClick: _cache[345] || (_cache[345] = _withModifiers((...args) => (_ctx.beginShell && _ctx.beginShell(...args)), ["prevent"]))
+                            onClick: _cache[346] || (_cache[346] = _withModifiers((...args) => (_ctx.beginShell && _ctx.beginShell(...args)), ["prevent"]))
                           }, _toDisplayString(_ctx.t('Send a new code')), 1 /* TEXT */)
                         ])
                       ]))
@@ -9040,7 +9065,7 @@ return function render(_ctx, _cache) {
               _hoisted_996,
               _createElementVNode("button", {
                 class: "btn",
-                onClick: _cache[346] || (_cache[346] = (...args) => (_ctx.closeShellModal && _ctx.closeShellModal(...args)))
+                onClick: _cache[347] || (_cache[347] = (...args) => (_ctx.closeShellModal && _ctx.closeShellModal(...args)))
               }, _toDisplayString(_ctx.shellStage==='verify' ? _ctx.t('Cancel') : _ctx.t('Close')), 1 /* TEXT */)
             ])
           ], 32 /* NEED_HYDRATION */)
@@ -9050,7 +9075,7 @@ return function render(_ctx, _cache) {
       ? (_openBlock(), _createElementBlock("div", {
           key: 4,
           class: "drawer-backdrop centred",
-          onClick: _cache[352] || (_cache[352] = _withModifiers($event => (_ctx.sysInfo=false), ["self"]))
+          onClick: _cache[353] || (_cache[353] = _withModifiers($event => (_ctx.sysInfo=false), ["self"]))
         }, [
           _createElementVNode("div", _hoisted_997, [
             _createElementVNode("div", _hoisted_998, [
@@ -9064,7 +9089,7 @@ return function render(_ctx, _cache) {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[349] || (_cache[349] = $event => (_ctx.sysInfo=false))
+                onClick: _cache[350] || (_cache[350] = $event => (_ctx.sysInfo=false))
               }, _hoisted_1004, 8 /* PROPS */, _hoisted_1002)
             ]),
             _createElementVNode("div", _hoisted_1005, [
@@ -9227,7 +9252,7 @@ return function render(_ctx, _cache) {
                           _createElementVNode("pre", _hoisted_1035, _toDisplayString(_ctx.requirements.docker.script), 1 /* TEXT */),
                           _createElementVNode("button", {
                             class: "btn sm",
-                            onClick: _cache[350] || (_cache[350] = $event => (_ctx.copyField(_ctx.t('Docker recipe'), _ctx.requirements.docker.script)))
+                            onClick: _cache[351] || (_cache[351] = $event => (_ctx.copyField(_ctx.t('Docker recipe'), _ctx.requirements.docker.script)))
                           }, _toDisplayString(_ctx.t('Copy')), 1 /* TEXT */)
                         ], 64 /* STABLE_FRAGMENT */))
                       : (_openBlock(), _createElementBlock("div", _hoisted_1036, _toDisplayString(_ctx.t('Ask an administrator to set this up.')), 1 /* TEXT */))
@@ -9245,7 +9270,7 @@ return function render(_ctx, _cache) {
               _hoisted_1039,
               _createElementVNode("button", {
                 class: "btn primary",
-                onClick: _cache[351] || (_cache[351] = $event => (_ctx.sysInfo=false))
+                onClick: _cache[352] || (_cache[352] = $event => (_ctx.sysInfo=false))
               }, _toDisplayString(_ctx.t('Close')), 1 /* TEXT */)
             ])
           ])
@@ -9256,7 +9281,7 @@ return function render(_ctx, _cache) {
       ? (_openBlock(), _createElementBlock("div", {
           key: 5,
           class: "drawer-backdrop centred",
-          onClick: _cache[357] || (_cache[357] = _withModifiers($event => (_ctx.editReg=false), ["self"]))
+          onClick: _cache[358] || (_cache[358] = _withModifiers($event => (_ctx.editReg=false), ["self"]))
         }, [
           _createElementVNode("div", _hoisted_1040, [
             _createElementVNode("div", _hoisted_1041, [
@@ -9270,7 +9295,7 @@ return function render(_ctx, _cache) {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[353] || (_cache[353] = $event => (_ctx.editReg=false))
+                onClick: _cache[354] || (_cache[354] = $event => (_ctx.editReg=false))
               }, _hoisted_1047, 8 /* PROPS */, _hoisted_1045)
             ]),
             _createElementVNode("div", _hoisted_1048, [
@@ -9295,26 +9320,27 @@ return function render(_ctx, _cache) {
                       (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.editRegRows, (r) => {
                         return (_openBlock(), _createElementBlock("tr", {
                           key: r.id,
-                          class: _normalizeClass({'reg-del': r.remove})
+                          class: _normalizeClass({'reg-del': r.remove}),
+                          title: r.error
                         }, [
                           _createElementVNode("td", null, [
                             _withDirectives(_createElementVNode("input", {
                               "onUpdate:modelValue": $event => ((r.label) = $event),
                               placeholder: r.hostname || r.ip,
                               disabled: r.remove
-                            }, null, 8 /* PROPS */, _hoisted_1053), [
+                            }, null, 8 /* PROPS */, _hoisted_1054), [
                               [_vModelText, r.label]
                             ])
                           ]),
                           _createElementVNode("td", null, [
-                            _createElementVNode("div", _hoisted_1054, [
+                            _createElementVNode("div", _hoisted_1055, [
                               (r.type !== _ctx.customType)
                                 ? _withDirectives((_openBlock(), _createElementBlock("select", {
                                     key: 0,
                                     "onUpdate:modelValue": $event => ((r.type) = $event),
                                     disabled: r.remove,
                                     "aria-label": _ctx.t('Type'),
-                                    onChange: _cache[354] || (_cache[354] = $event => (_ctx.focusOwnType($event)))
+                                    onChange: _cache[355] || (_cache[355] = $event => (_ctx.focusOwnType($event)))
                                   }, [
                                     (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.typeOptions, (cg) => {
                                       return (_openBlock(), _createElementBlock("optgroup", {
@@ -9325,15 +9351,15 @@ return function render(_ctx, _cache) {
                                           return (_openBlock(), _createElementBlock("option", {
                                             key: o.v,
                                             value: o.v
-                                          }, _toDisplayString(o.label), 9 /* TEXT, PROPS */, _hoisted_1057))
+                                          }, _toDisplayString(o.label), 9 /* TEXT, PROPS */, _hoisted_1058))
                                         }), 128 /* KEYED_FRAGMENT */))
-                                      ], 8 /* PROPS */, _hoisted_1056))
+                                      ], 8 /* PROPS */, _hoisted_1057))
                                     }), 128 /* KEYED_FRAGMENT */)),
-                                    _createElementVNode("option", { value: _ctx.customType }, _toDisplayString(_ctx.t('Other (enter your own)')), 9 /* TEXT, PROPS */, _hoisted_1058)
-                                  ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1055)), [
+                                    _createElementVNode("option", { value: _ctx.customType }, _toDisplayString(_ctx.t('Other (enter your own)')), 9 /* TEXT, PROPS */, _hoisted_1059)
+                                  ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1056)), [
                                     [_vModelSelect, r.type]
                                   ])
-                                : (_openBlock(), _createElementBlock("span", _hoisted_1059, [
+                                : (_openBlock(), _createElementBlock("span", _hoisted_1060, [
                                     _withDirectives(_createElementVNode("input", {
                                       "onUpdate:modelValue": $event => ((r.typeText) = $event),
                                       disabled: r.remove,
@@ -9341,7 +9367,7 @@ return function render(_ctx, _cache) {
                                       placeholder: _ctx.t('Enter a type'),
                                       "aria-label": _ctx.t('Enter a type'),
                                       onKeydown: _withKeys(_withModifiers($event => (r.type = _ctx.typeBack(r.oldType)), ["stop"]), ["esc"])
-                                    }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1060), [
+                                    }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1061), [
                                       [_vModelText, r.typeText]
                                     ]),
                                     _createElementVNode("button", {
@@ -9351,7 +9377,7 @@ return function render(_ctx, _cache) {
                                       title: _ctx.t('Choose from the list'),
                                       "aria-label": _ctx.t('Choose from the list'),
                                       onClick: $event => (r.type = _ctx.typeBack(r.oldType))
-                                    }, _hoisted_1063, 8 /* PROPS */, _hoisted_1061)
+                                    }, _hoisted_1064, 8 /* PROPS */, _hoisted_1062)
                                   ]))
                             ])
                           ]),
@@ -9359,7 +9385,7 @@ return function render(_ctx, _cache) {
                             return (_openBlock(), _createElementBlock("td", {
                               key: f.key
                             }, [
-                              _createElementVNode("div", _hoisted_1064, [
+                              _createElementVNode("div", _hoisted_1065, [
                                 (!r.own[f.key])
                                   ? (_openBlock(), _createElementBlock("select", {
                                       key: 0,
@@ -9369,7 +9395,7 @@ return function render(_ctx, _cache) {
                                       "aria-label": _ctx.t(f.label),
                                       onChange: $event => (_ctx.pickWhereRow(r, f.key, $event))
                                     }, [
-                                      _createElementVNode("option", _hoisted_1066, _toDisplayString(_ctx.t('Not set')), 1 /* TEXT */),
+                                      _createElementVNode("option", _hoisted_1067, _toDisplayString(_ctx.t('Not set')), 1 /* TEXT */),
                                       (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.whereChoices(f, r[f.key]), (g) => {
                                         return (_openBlock(), _createElementBlock("optgroup", {
                                           key: g.label,
@@ -9379,13 +9405,13 @@ return function render(_ctx, _cache) {
                                             return (_openBlock(), _createElementBlock("option", {
                                               key: o.v,
                                               value: o.v
-                                            }, _toDisplayString(o.label), 9 /* TEXT, PROPS */, _hoisted_1068))
+                                            }, _toDisplayString(o.label), 9 /* TEXT, PROPS */, _hoisted_1069))
                                           }), 128 /* KEYED_FRAGMENT */))
-                                        ], 8 /* PROPS */, _hoisted_1067))
+                                        ], 8 /* PROPS */, _hoisted_1068))
                                       }), 128 /* KEYED_FRAGMENT */)),
-                                      _createElementVNode("option", { value: _ctx.customType }, _toDisplayString(_ctx.t('Other (enter your own)')), 9 /* TEXT, PROPS */, _hoisted_1069)
-                                    ], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1065))
-                                  : (_openBlock(), _createElementBlock("span", _hoisted_1070, [
+                                      _createElementVNode("option", { value: _ctx.customType }, _toDisplayString(_ctx.t('Other (enter your own)')), 9 /* TEXT, PROPS */, _hoisted_1070)
+                                    ], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1066))
+                                  : (_openBlock(), _createElementBlock("span", _hoisted_1071, [
                                       _withDirectives(_createElementVNode("input", {
                                         "onUpdate:modelValue": $event => ((r[f.key]) = $event),
                                         disabled: r.remove,
@@ -9393,7 +9419,7 @@ return function render(_ctx, _cache) {
                                         placeholder: _ctx.t(f.hint),
                                         "aria-label": _ctx.t(f.label),
                                         onKeydown: _withKeys(_withModifiers($event => (r.own[f.key] = false), ["stop"]), ["esc"])
-                                      }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1071), [
+                                      }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1072), [
                                         [_vModelText, r[f.key]]
                                       ]),
                                       _createElementVNode("button", {
@@ -9403,7 +9429,7 @@ return function render(_ctx, _cache) {
                                         title: _ctx.t('Choose from the list'),
                                         "aria-label": _ctx.t('Choose from the list'),
                                         onClick: $event => (r.own[f.key] = false)
-                                      }, _hoisted_1074, 8 /* PROPS */, _hoisted_1072)
+                                      }, _hoisted_1075, 8 /* PROPS */, _hoisted_1073)
                                     ]))
                               ])
                             ]))
@@ -9412,13 +9438,13 @@ return function render(_ctx, _cache) {
                             _withDirectives(_createElementVNode("input", {
                               "onUpdate:modelValue": $event => ((r.notes) = $event),
                               disabled: r.remove
-                            }, null, 8 /* PROPS */, _hoisted_1075), [
+                            }, null, 8 /* PROPS */, _hoisted_1076), [
                               [_vModelText, r.notes]
                             ])
                           ]),
-                          _createElementVNode("td", _hoisted_1076, [
+                          _createElementVNode("td", _hoisted_1077, [
                             _createTextVNode(_toDisplayString(r.ip), 1 /* TEXT */),
-                            _hoisted_1077,
+                            _hoisted_1078,
                             _createTextVNode(_toDisplayString(r.mac || '—'), 1 /* TEXT */)
                           ]),
                           _createElementVNode("td", null, [
@@ -9429,29 +9455,31 @@ return function render(_ctx, _cache) {
                               onClick: $event => (r.remove = !r.remove)
                             }, [
                               (!r.remove)
-                                ? (_openBlock(), _createElementBlock("svg", _hoisted_1079, _hoisted_1083))
-                                : (_openBlock(), _createElementBlock("svg", _hoisted_1084, _hoisted_1087))
-                            ], 8 /* PROPS */, _hoisted_1078)
+                                ? (_openBlock(), _createElementBlock("svg", _hoisted_1080, _hoisted_1084))
+                                : (_openBlock(), _createElementBlock("svg", _hoisted_1085, _hoisted_1088))
+                            ], 8 /* PROPS */, _hoisted_1079)
                           ])
-                        ], 2 /* CLASS */))
+                        ], 10 /* CLASS, PROPS */, _hoisted_1053))
                       }), 128 /* KEYED_FRAGMENT */))
                     ])
                   ]))
             ]),
-            _createElementVNode("div", _hoisted_1088, [
-              (_ctx.editRegRows.some((r) => r.remove))
-                ? (_openBlock(), _createElementBlock("span", _hoisted_1089, _toDisplayString(_ctx.t('{n} to remove', {n: _ctx.editRegRows.filter((r) => r.remove).length})), 1 /* TEXT */))
-                : _createCommentVNode("v-if", true),
-              _hoisted_1090,
+            _createElementVNode("div", _hoisted_1089, [
+              (_ctx.regError)
+                ? (_openBlock(), _createElementBlock("span", _hoisted_1090, _toDisplayString(_ctx.regError), 1 /* TEXT */))
+                : (_ctx.editRegRows.some((r) => r.remove))
+                  ? (_openBlock(), _createElementBlock("span", _hoisted_1091, _toDisplayString(_ctx.t('{n} to remove', {n: _ctx.editRegRows.filter((r) => r.remove).length})), 1 /* TEXT */))
+                  : _createCommentVNode("v-if", true),
+              _hoisted_1092,
               _createElementVNode("button", {
                 class: "btn sm",
-                onClick: _cache[355] || (_cache[355] = $event => (_ctx.editReg=false))
+                onClick: _cache[356] || (_cache[356] = $event => (_ctx.editReg=false))
               }, _toDisplayString(_ctx.t('Cancel')), 1 /* TEXT */),
               _createElementVNode("button", {
                 class: _normalizeClass(["btn primary", {working: _ctx.busy.reg}]),
                 disabled: _ctx.busy.reg,
-                onClick: _cache[356] || (_cache[356] = (...args) => (_ctx.saveRegEditor && _ctx.saveRegEditor(...args)))
-              }, _toDisplayString(_ctx.busy.reg ? _ctx.t('Saving…') : _ctx.t('Save')), 11 /* TEXT, CLASS, PROPS */, _hoisted_1091)
+                onClick: _cache[357] || (_cache[357] = (...args) => (_ctx.saveRegEditor && _ctx.saveRegEditor(...args)))
+              }, _toDisplayString(_ctx.busy.reg ? _ctx.t('Saving…') : _ctx.t('Save')), 11 /* TEXT, CLASS, PROPS */, _hoisted_1093)
             ])
           ])
         ]))
@@ -9459,74 +9487,74 @@ return function render(_ctx, _cache) {
     _createCommentVNode(" How to switch the \"Clear the ARP table\" button on. NetBase runs\n         unprivileged and cannot flush the kernel table itself; an administrator\n         installs a tiny helper and a one-line sudoers rule, and NetBase then\n         detects it and enables the button on its own. "),
     _createCommentVNode(" Typing in it is work, so a click outside does not close it. "),
     (_ctx.addDev.open)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_1092, [
-          _createElementVNode("div", _hoisted_1093, [
-            _createElementVNode("div", _hoisted_1094, [
-              _hoisted_1095,
+      ? (_openBlock(), _createElementBlock("div", _hoisted_1094, [
+          _createElementVNode("div", _hoisted_1095, [
+            _createElementVNode("div", _hoisted_1096, [
+              _hoisted_1097,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.t('Add a device by address')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1096, _toDisplayString(_ctx.t('For a device the scan does not find — for example when NetBase runs in a container (Nextcloud AIO, Docker) and sees the LAN only through its bridge.')), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1098, _toDisplayString(_ctx.t('For a device the scan does not find — for example when NetBase runs in a container (Nextcloud AIO, Docker) and sees the LAN only through its bridge.')), 1 /* TEXT */)
               ]),
-              _hoisted_1097,
+              _hoisted_1099,
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[358] || (_cache[358] = $event => (_ctx.addDev.open=false))
-              }, _hoisted_1100, 8 /* PROPS */, _hoisted_1098)
+                onClick: _cache[359] || (_cache[359] = $event => (_ctx.addDev.open=false))
+              }, _hoisted_1102, 8 /* PROPS */, _hoisted_1100)
             ]),
-            _createElementVNode("div", _hoisted_1101, [
-              _createElementVNode("label", _hoisted_1102, [
-                _createElementVNode("span", _hoisted_1103, _toDisplayString(_ctx.t('IP address')), 1 /* TEXT */),
+            _createElementVNode("div", _hoisted_1103, [
+              _createElementVNode("label", _hoisted_1104, [
+                _createElementVNode("span", _hoisted_1105, _toDisplayString(_ctx.t('IP address')), 1 /* TEXT */),
                 _withDirectives(_createElementVNode("input", {
                   ref: "addDevIp",
-                  "onUpdate:modelValue": _cache[359] || (_cache[359] = $event => ((_ctx.addDev.ip) = $event)),
+                  "onUpdate:modelValue": _cache[360] || (_cache[360] = $event => ((_ctx.addDev.ip) = $event)),
                   placeholder: "192.168.1.20",
                   inputmode: "decimal",
-                  onKeyup: _cache[360] || (_cache[360] = _withKeys((...args) => (_ctx.addDevice && _ctx.addDevice(...args)), ["enter"]))
+                  onKeyup: _cache[361] || (_cache[361] = _withKeys((...args) => (_ctx.addDevice && _ctx.addDevice(...args)), ["enter"]))
                 }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                   [_vModelText, _ctx.addDev.ip]
                 ])
               ]),
-              _createElementVNode("label", _hoisted_1104, [
-                _createElementVNode("span", _hoisted_1105, _toDisplayString(_ctx.t('Name (optional)')), 1 /* TEXT */),
+              _createElementVNode("label", _hoisted_1106, [
+                _createElementVNode("span", _hoisted_1107, _toDisplayString(_ctx.t('Name (optional)')), 1 /* TEXT */),
                 _withDirectives(_createElementVNode("input", {
-                  "onUpdate:modelValue": _cache[361] || (_cache[361] = $event => ((_ctx.addDev.label) = $event)),
-                  onKeyup: _cache[362] || (_cache[362] = _withKeys((...args) => (_ctx.addDevice && _ctx.addDevice(...args)), ["enter"]))
+                  "onUpdate:modelValue": _cache[362] || (_cache[362] = $event => ((_ctx.addDev.label) = $event)),
+                  onKeyup: _cache[363] || (_cache[363] = _withKeys((...args) => (_ctx.addDevice && _ctx.addDevice(...args)), ["enter"]))
                 }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                   [_vModelText, _ctx.addDev.label]
                 ])
               ]),
               _createCommentVNode(" A device that is off answers nothing and is never found by a scan;\n               with its MAC it can still be woken the moment it is added. "),
-              _createElementVNode("label", _hoisted_1106, [
-                _createElementVNode("span", _hoisted_1107, _toDisplayString(_ctx.t('MAC address for Wake-on-LAN (optional)')), 1 /* TEXT */),
+              _createElementVNode("label", _hoisted_1108, [
+                _createElementVNode("span", _hoisted_1109, _toDisplayString(_ctx.t('MAC address for Wake-on-LAN (optional)')), 1 /* TEXT */),
                 _withDirectives(_createElementVNode("input", {
-                  "onUpdate:modelValue": _cache[363] || (_cache[363] = $event => ((_ctx.addDev.mac) = $event)),
+                  "onUpdate:modelValue": _cache[364] || (_cache[364] = $event => ((_ctx.addDev.mac) = $event)),
                   class: "mono",
                   placeholder: "aa:bb:cc:dd:ee:ff",
                   spellcheck: "false",
                   autocapitalize: "off",
-                  onKeyup: _cache[364] || (_cache[364] = _withKeys((...args) => (_ctx.addDevice && _ctx.addDevice(...args)), ["enter"]))
+                  onKeyup: _cache[365] || (_cache[365] = _withKeys((...args) => (_ctx.addDevice && _ctx.addDevice(...args)), ["enter"]))
                 }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                   [_vModelText, _ctx.addDev.mac]
                 ])
               ]),
-              _createElementVNode("p", _hoisted_1108, _toDisplayString(_ctx.t('A device that is switched off can be added too. With its MAC address — on its label or in its network settings — you can wake it right away.')), 1 /* TEXT */),
+              _createElementVNode("p", _hoisted_1110, _toDisplayString(_ctx.t('A device that is switched off can be added too. With its MAC address — on its label or in its network settings — you can wake it right away.')), 1 /* TEXT */),
               (_ctx.addDev.error)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1109, "⚠ " + _toDisplayString(_ctx.addDev.error), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1111, "⚠ " + _toDisplayString(_ctx.addDev.error), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true)
             ]),
-            _createElementVNode("div", _hoisted_1110, [
-              _hoisted_1111,
+            _createElementVNode("div", _hoisted_1112, [
+              _hoisted_1113,
               _createElementVNode("button", {
                 class: "btn sm",
-                onClick: _cache[365] || (_cache[365] = $event => (_ctx.addDev.open=false))
+                onClick: _cache[366] || (_cache[366] = $event => (_ctx.addDev.open=false))
               }, _toDisplayString(_ctx.t('Cancel')), 1 /* TEXT */),
               _createElementVNode("button", {
                 class: _normalizeClass(["btn sm primary", {working: _ctx.addDev.busy}]),
                 disabled: _ctx.addDev.busy || !_ctx.addDev.ip.trim(),
-                onClick: _cache[366] || (_cache[366] = (...args) => (_ctx.addDevice && _ctx.addDevice(...args)))
-              }, _toDisplayString(_ctx.t('Add')), 11 /* TEXT, CLASS, PROPS */, _hoisted_1112)
+                onClick: _cache[367] || (_cache[367] = (...args) => (_ctx.addDevice && _ctx.addDevice(...args)))
+              }, _toDisplayString(_ctx.t('Add')), 11 /* TEXT, CLASS, PROPS */, _hoisted_1114)
             ])
           ])
         ]))
@@ -9535,53 +9563,53 @@ return function render(_ctx, _cache) {
       ? (_openBlock(), _createElementBlock("div", {
           key: 7,
           class: "drawer-backdrop centred",
-          onClick: _cache[371] || (_cache[371] = _withModifiers($event => (_ctx.arpHelp=false), ["self"]))
+          onClick: _cache[372] || (_cache[372] = _withModifiers($event => (_ctx.arpHelp=false), ["self"]))
         }, [
-          _createElementVNode("div", _hoisted_1113, [
-            _createElementVNode("div", _hoisted_1114, [
-              _hoisted_1115,
+          _createElementVNode("div", _hoisted_1115, [
+            _createElementVNode("div", _hoisted_1116, [
+              _hoisted_1117,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.t('Switch on “Clear the ARP table”')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1116, _toDisplayString(_ctx.t('NetBase runs without special privileges, so clearing the kernel neighbour (ARP) table needs a small helper an administrator installs once.')), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1118, _toDisplayString(_ctx.t('NetBase runs without special privileges, so clearing the kernel neighbour (ARP) table needs a small helper an administrator installs once.')), 1 /* TEXT */)
               ]),
-              _hoisted_1117,
+              _hoisted_1119,
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[367] || (_cache[367] = $event => (_ctx.arpHelp=false))
-              }, _hoisted_1120, 8 /* PROPS */, _hoisted_1118)
+                onClick: _cache[368] || (_cache[368] = $event => (_ctx.arpHelp=false))
+              }, _hoisted_1122, 8 /* PROPS */, _hoisted_1120)
             ]),
-            _createElementVNode("div", _hoisted_1121, [
-              _createElementVNode("p", _hoisted_1122, "⚠ " + _toDisplayString(_ctx.t('This is optional. NetBase works fully without it — “Refresh devices” already re-checks what is online. It grants the web user one root command, so if you are not confident about the security trade-off, do not install it.')), 1 /* TEXT */),
-              _createElementVNode("p", _hoisted_1123, _toDisplayString(_ctx.t('When the helper is installed and the check passes, the button turns on by itself (reload this page).')), 1 /* TEXT */),
+            _createElementVNode("div", _hoisted_1123, [
+              _createElementVNode("p", _hoisted_1124, "⚠ " + _toDisplayString(_ctx.t('This is optional. NetBase works fully without it — “Refresh devices” already re-checks what is online. It grants the web user one root command, so if you are not confident about the security trade-off, do not install it.')), 1 /* TEXT */),
+              _createElementVNode("p", _hoisted_1125, _toDisplayString(_ctx.t('When the helper is installed and the check passes, the button turns on by itself (reload this page).')), 1 /* TEXT */),
               _createElementVNode("h4", null, _toDisplayString(_ctx.t('On the server (bare metal or VM)')), 1 /* TEXT */),
-              _createElementVNode("p", _hoisted_1124, _toDisplayString(_ctx.t('Run as an administrator. This writes the helper and a sudoers rule that lets only the web user ({user}) run only this one command.', {user: _ctx.arpUser()})), 1 /* TEXT */),
-              _createElementVNode("div", _hoisted_1125, [
+              _createElementVNode("p", _hoisted_1126, _toDisplayString(_ctx.t('Run as an administrator. This writes the helper and a sudoers rule that lets only the web user ({user}) run only this one command.', {user: _ctx.arpUser()})), 1 /* TEXT */),
+              _createElementVNode("div", _hoisted_1127, [
                 _createElementVNode("button", {
                   class: "btn xs ib arp-copy",
                   title: _ctx.t('Copy'),
-                  onClick: _cache[368] || (_cache[368] = $event => (_ctx.copyText(_ctx.arpBareSteps())))
-                }, _hoisted_1128, 8 /* PROPS */, _hoisted_1126),
+                  onClick: _cache[369] || (_cache[369] = $event => (_ctx.copyText(_ctx.arpBareSteps())))
+                }, _hoisted_1130, 8 /* PROPS */, _hoisted_1128),
                 _createElementVNode("pre", null, _toDisplayString(_ctx.arpBareSteps()), 1 /* TEXT */)
               ]),
               _createElementVNode("h4", null, _toDisplayString(_ctx.t('Docker / Podman')), 1 /* TEXT */),
-              _createElementVNode("p", _hoisted_1129, _toDisplayString(_ctx.t('The image is rebuilt as a whole, so install the helper from a start-up hook and give the container the NET_ADMIN capability (and the host network to reach the LAN).')), 1 /* TEXT */),
-              _createElementVNode("div", _hoisted_1130, [
+              _createElementVNode("p", _hoisted_1131, _toDisplayString(_ctx.t('The image is rebuilt as a whole, so install the helper from a start-up hook and give the container the NET_ADMIN capability (and the host network to reach the LAN).')), 1 /* TEXT */),
+              _createElementVNode("div", _hoisted_1132, [
                 _createElementVNode("button", {
                   class: "btn xs ib arp-copy",
                   title: _ctx.t('Copy'),
-                  onClick: _cache[369] || (_cache[369] = $event => (_ctx.copyText(_ctx.arpDockerHook())))
-                }, _hoisted_1133, 8 /* PROPS */, _hoisted_1131),
+                  onClick: _cache[370] || (_cache[370] = $event => (_ctx.copyText(_ctx.arpDockerHook())))
+                }, _hoisted_1135, 8 /* PROPS */, _hoisted_1133),
                 _createElementVNode("pre", null, _toDisplayString(_ctx.arpDockerHook()), 1 /* TEXT */)
               ]),
-              _createElementVNode("p", _hoisted_1134, _toDisplayString(_ctx.t('The helper only ever runs “ip neigh flush all”. You can read it before installing; NetBase probes it with a harmless “--check”.')), 1 /* TEXT */)
+              _createElementVNode("p", _hoisted_1136, _toDisplayString(_ctx.t('The helper only ever runs “ip neigh flush all”. You can read it before installing; NetBase probes it with a harmless “--check”.')), 1 /* TEXT */)
             ]),
-            _createElementVNode("div", _hoisted_1135, [
-              _hoisted_1136,
+            _createElementVNode("div", _hoisted_1137, [
+              _hoisted_1138,
               _createElementVNode("button", {
                 class: "btn sm",
-                onClick: _cache[370] || (_cache[370] = $event => (_ctx.arpHelp=false))
+                onClick: _cache[371] || (_cache[371] = $event => (_ctx.arpHelp=false))
               }, _toDisplayString(_ctx.t('Close')), 1 /* TEXT */)
             ])
           ])
@@ -9597,38 +9625,38 @@ return function render(_ctx, _cache) {
           class: "drawer-backdrop centred over-dialog",
           style: _normalizeStyle({ zIndex: _ctx.windowTop + 1 })
         }, [
-          _createElementVNode("div", _hoisted_1137, [
-            _createElementVNode("div", _hoisted_1138, [
-              _hoisted_1139,
+          _createElementVNode("div", _hoisted_1139, [
+            _createElementVNode("div", _hoisted_1140, [
+              _hoisted_1141,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.diagView.kind === 'scan' ? _ctx.t('What the scan did') : _ctx.t('What the page did')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1140, _toDisplayString(_ctx.diagView.title), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1142, _toDisplayString(_ctx.diagView.title), 1 /* TEXT */)
               ]),
-              _hoisted_1141,
+              _hoisted_1143,
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[372] || (_cache[372] = $event => (_ctx.diagView.open=false))
-              }, _hoisted_1144, 8 /* PROPS */, _hoisted_1142)
+                onClick: _cache[373] || (_cache[373] = $event => (_ctx.diagView.open=false))
+              }, _hoisted_1146, 8 /* PROPS */, _hoisted_1144)
             ]),
-            _createElementVNode("div", _hoisted_1145, [
+            _createElementVNode("div", _hoisted_1147, [
               (_ctx.diagView.kind === 'scan')
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1146, _toDisplayString(_ctx.t('This is what the scan did, step by step: which addresses it asked, which answered, and what changed on each device in the range. Device names are shown as labels (name-1, name-2 …) and MAC addresses without their last three bytes. You can paste it into a report.')), 1 /* TEXT */))
-                : (_openBlock(), _createElementBlock("p", _hoisted_1147, _toDisplayString(_ctx.t('This is what the page and this server saw while you used it. It holds no passwords, nothing typed into the page and none of its text — only addresses (with the values after “?” hidden), answers and errors. You can paste it into a report.')), 1 /* TEXT */)),
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1148, _toDisplayString(_ctx.t('This is what the scan did, step by step: which addresses it asked, which answered, and what changed on each device in the range. Device names are shown as labels (name-1, name-2 …) and MAC addresses without their last three bytes. You can paste it into a report.')), 1 /* TEXT */))
+                : (_openBlock(), _createElementBlock("p", _hoisted_1149, _toDisplayString(_ctx.t('This is what the page and this server saw while you used it. It holds no passwords, nothing typed into the page and none of its text — only addresses (with the values after “?” hidden), answers and errors. You can paste it into a report.')), 1 /* TEXT */)),
               _createElementVNode("textarea", {
                 class: "diag-text mono",
                 readonly: "",
                 value: _ctx.diagView.text
-              }, null, 8 /* PROPS */, _hoisted_1148),
-              _createElementVNode("div", _hoisted_1149, [
+              }, null, 8 /* PROPS */, _hoisted_1150),
+              _createElementVNode("div", _hoisted_1151, [
                 _createElementVNode("button", {
                   class: "btn sm primary",
-                  onClick: _cache[373] || (_cache[373] = $event => (_ctx.copyText(_ctx.diagView.text, _ctx.t('Copied'))))
+                  onClick: _cache[374] || (_cache[374] = $event => (_ctx.copyText(_ctx.diagView.text, _ctx.t('Copied'))))
                 }, _toDisplayString(_ctx.t('Copy')), 1 /* TEXT */),
                 _createElementVNode("button", {
                   class: "btn sm",
-                  onClick: _cache[374] || (_cache[374] = $event => (_ctx.diagView.open=false))
+                  onClick: _cache[375] || (_cache[375] = $event => (_ctx.diagView.open=false))
                 }, _toDisplayString(_ctx.t('Close')), 1 /* TEXT */)
               ])
             ])
@@ -9639,39 +9667,39 @@ return function render(_ctx, _cache) {
       ? (_openBlock(), _createElementBlock("div", {
           key: 9,
           class: "drawer-backdrop centred over-dialog",
-          onClick: _cache[379] || (_cache[379] = _withModifiers($event => (_ctx.termLog.open=false), ["self"]))
+          onClick: _cache[380] || (_cache[380] = _withModifiers($event => (_ctx.termLog.open=false), ["self"]))
         }, [
-          _createElementVNode("div", _hoisted_1150, [
-            _createElementVNode("div", _hoisted_1151, [
-              _hoisted_1152,
+          _createElementVNode("div", _hoisted_1152, [
+            _createElementVNode("div", _hoisted_1153, [
+              _hoisted_1154,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.termLog.session ? _ctx.t('What was done') : _ctx.t('Recorded sessions')), 1 /* TEXT */),
                 (_ctx.termLog.session)
-                  ? (_openBlock(), _createElementBlock("div", _hoisted_1153, _toDisplayString(_ctx.termLog.session.target), 1 /* TEXT */))
-                  : (_openBlock(), _createElementBlock("div", _hoisted_1154, _toDisplayString(_ctx.t('Kept for your account only. Nobody else can read these.')), 1 /* TEXT */))
+                  ? (_openBlock(), _createElementBlock("div", _hoisted_1155, _toDisplayString(_ctx.termLog.session.target), 1 /* TEXT */))
+                  : (_openBlock(), _createElementBlock("div", _hoisted_1156, _toDisplayString(_ctx.t('Kept for your account only. Nobody else can read these.')), 1 /* TEXT */))
               ]),
-              _hoisted_1155,
+              _hoisted_1157,
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[375] || (_cache[375] = $event => (_ctx.termLog.open=false))
-              }, _hoisted_1158, 8 /* PROPS */, _hoisted_1156)
+                onClick: _cache[376] || (_cache[376] = $event => (_ctx.termLog.open=false))
+              }, _hoisted_1160, 8 /* PROPS */, _hoisted_1158)
             ]),
-            _createElementVNode("div", _hoisted_1159, [
+            _createElementVNode("div", _hoisted_1161, [
               (_ctx.termLog.loading)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1160, _toDisplayString(_ctx.t('Reading…')), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1162, _toDisplayString(_ctx.t('Reading…')), 1 /* TEXT */))
                 : (!_ctx.termLog.session)
                   ? (_openBlock(), _createElementBlock(_Fragment, { key: 1 }, [
                       (!_ctx.termLog.sessions.length)
-                        ? (_openBlock(), _createElementBlock("p", _hoisted_1161, _toDisplayString(_ctx.t('Nothing has been kept yet. Set a number of steps above, then open a terminal.')), 1 /* TEXT */))
-                        : (_openBlock(), _createElementBlock("table", _hoisted_1162, [
+                        ? (_openBlock(), _createElementBlock("p", _hoisted_1163, _toDisplayString(_ctx.t('Nothing has been kept yet. Set a number of steps above, then open a terminal.')), 1 /* TEXT */))
+                        : (_openBlock(), _createElementBlock("table", _hoisted_1164, [
                             _createElementVNode("thead", null, [
                               _createElementVNode("tr", null, [
                                 _createElementVNode("th", null, _toDisplayString(_ctx.t('Where')), 1 /* TEXT */),
                                 _createElementVNode("th", null, _toDisplayString(_ctx.t('Steps')), 1 /* TEXT */),
                                 _createElementVNode("th", null, _toDisplayString(_ctx.t('Last used')), 1 /* TEXT */),
-                                _hoisted_1163
+                                _hoisted_1165
                               ])
                             ]),
                             _createElementVNode("tbody", null, [
@@ -9680,21 +9708,21 @@ return function render(_ctx, _cache) {
                                   key: s.session
                                 }, [
                                   _createElementVNode("td", null, [
-                                    _createElementVNode("span", _hoisted_1164, _toDisplayString(s.kind === 'shell' ? _ctx.t('Shell') : 'SSH'), 1 /* TEXT */),
+                                    _createElementVNode("span", _hoisted_1166, _toDisplayString(s.kind === 'shell' ? _ctx.t('Shell') : 'SSH'), 1 /* TEXT */),
                                     _createTextVNode(),
-                                    _createElementVNode("span", _hoisted_1165, _toDisplayString(s.target), 1 /* TEXT */)
+                                    _createElementVNode("span", _hoisted_1167, _toDisplayString(s.target), 1 /* TEXT */)
                                   ]),
                                   _createElementVNode("td", null, _toDisplayString(s.steps), 1 /* TEXT */),
-                                  _createElementVNode("td", _hoisted_1166, _toDisplayString(_ctx.ago(s.last)), 1 /* TEXT */),
-                                  _createElementVNode("td", _hoisted_1167, [
+                                  _createElementVNode("td", _hoisted_1168, _toDisplayString(_ctx.ago(s.last)), 1 /* TEXT */),
+                                  _createElementVNode("td", _hoisted_1169, [
                                     _createElementVNode("button", {
                                       class: "btn xs",
                                       onClick: $event => (_ctx.readTermLog(s))
-                                    }, _toDisplayString(_ctx.t('Open')), 9 /* TEXT, PROPS */, _hoisted_1168),
+                                    }, _toDisplayString(_ctx.t('Open')), 9 /* TEXT, PROPS */, _hoisted_1170),
                                     _createElementVNode("button", {
                                       class: "btn xs danger",
                                       onClick: $event => (_ctx.forgetTermLog(s.session))
-                                    }, _toDisplayString(_ctx.t('Forget')), 9 /* TEXT, PROPS */, _hoisted_1169)
+                                    }, _toDisplayString(_ctx.t('Forget')), 9 /* TEXT, PROPS */, _hoisted_1171)
                                   ])
                                 ]))
                               }), 128 /* KEYED_FRAGMENT */))
@@ -9707,36 +9735,36 @@ return function render(_ctx, _cache) {
                           class: "log-step",
                           key: st.id
                         }, [
-                          _createElementVNode("div", _hoisted_1170, _toDisplayString(st.typed.trim()), 1 /* TEXT */),
+                          _createElementVNode("div", _hoisted_1172, _toDisplayString(st.typed.trim()), 1 /* TEXT */),
                           (st.said.trim())
-                            ? (_openBlock(), _createElementBlock("pre", _hoisted_1171, _toDisplayString(st.said.trim()), 1 /* TEXT */))
+                            ? (_openBlock(), _createElementBlock("pre", _hoisted_1173, _toDisplayString(st.said.trim()), 1 /* TEXT */))
                             : _createCommentVNode("v-if", true),
-                          _createElementVNode("div", _hoisted_1172, _toDisplayString(_ctx.stamp(st.created)), 1 /* TEXT */)
+                          _createElementVNode("div", _hoisted_1174, _toDisplayString(_ctx.stamp(st.created)), 1 /* TEXT */)
                         ]))
                       }), 128 /* KEYED_FRAGMENT */)),
                       (!_ctx.termLog.steps.length)
-                        ? (_openBlock(), _createElementBlock("p", _hoisted_1173, _toDisplayString(_ctx.t('This session has no steps left.')), 1 /* TEXT */))
+                        ? (_openBlock(), _createElementBlock("p", _hoisted_1175, _toDisplayString(_ctx.t('This session has no steps left.')), 1 /* TEXT */))
                         : _createCommentVNode("v-if", true)
                     ], 64 /* STABLE_FRAGMENT */))
             ]),
-            _createElementVNode("div", _hoisted_1174, [
+            _createElementVNode("div", _hoisted_1176, [
               (_ctx.termLog.session)
                 ? (_openBlock(), _createElementBlock("button", {
                     key: 0,
                     class: "btn sm",
-                    onClick: _cache[376] || (_cache[376] = $event => {_ctx.termLog.session = null; _ctx.termLog.steps = []})
+                    onClick: _cache[377] || (_cache[377] = $event => {_ctx.termLog.session = null; _ctx.termLog.steps = []})
                   }, _toDisplayString(_ctx.t('Back to the list')), 1 /* TEXT */))
                 : (_ctx.termLog.sessions.length)
                   ? (_openBlock(), _createElementBlock("button", {
                       key: 1,
                       class: "btn sm danger",
-                      onClick: _cache[377] || (_cache[377] = $event => (_ctx.forgetTermLog('')))
+                      onClick: _cache[378] || (_cache[378] = $event => (_ctx.forgetTermLog('')))
                     }, _toDisplayString(_ctx.t('Forget all of them')), 1 /* TEXT */))
                   : _createCommentVNode("v-if", true),
-              _hoisted_1175,
+              _hoisted_1177,
               _createElementVNode("button", {
                 class: "btn sm",
-                onClick: _cache[378] || (_cache[378] = $event => (_ctx.termLog.open=false))
+                onClick: _cache[379] || (_cache[379] = $event => (_ctx.termLog.open=false))
               }, _toDisplayString(_ctx.t('Close')), 1 /* TEXT */)
             ])
           ])
@@ -9746,52 +9774,52 @@ return function render(_ctx, _cache) {
       ? (_openBlock(), _createElementBlock("div", {
           key: 10,
           class: "drawer-backdrop centred over-dialog",
-          onClick: _cache[384] || (_cache[384] = _withModifiers($event => (_ctx.localeHelp=false), ["self"]))
+          onClick: _cache[385] || (_cache[385] = _withModifiers($event => (_ctx.localeHelp=false), ["self"]))
         }, [
-          _createElementVNode("div", _hoisted_1176, [
-            _createElementVNode("div", _hoisted_1177, [
-              _hoisted_1178,
+          _createElementVNode("div", _hoisted_1178, [
+            _createElementVNode("div", _hoisted_1179, [
+              _hoisted_1180,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.t('Adding a language to this server')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1179, _toDisplayString(_ctx.t('The shell speaks the language of a locale the machine has installed.')), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1181, _toDisplayString(_ctx.t('The shell speaks the language of a locale the machine has installed.')), 1 /* TEXT */)
               ]),
-              _hoisted_1180,
+              _hoisted_1182,
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[380] || (_cache[380] = $event => (_ctx.localeHelp=false))
-              }, _hoisted_1183, 8 /* PROPS */, _hoisted_1181)
+                onClick: _cache[381] || (_cache[381] = $event => (_ctx.localeHelp=false))
+              }, _hoisted_1185, 8 /* PROPS */, _hoisted_1183)
             ]),
-            _createElementVNode("div", _hoisted_1184, [
-              _createElementVNode("p", _hoisted_1185, _toDisplayString(_ctx.t('NetBase offers only the locales this server already has, so a shell is never started in a language the machine cannot produce. Adding one is done on the server itself.')), 1 /* TEXT */),
+            _createElementVNode("div", _hoisted_1186, [
+              _createElementVNode("p", _hoisted_1187, _toDisplayString(_ctx.t('NetBase offers only the locales this server already has, so a shell is never started in a language the machine cannot produce. Adding one is done on the server itself.')), 1 /* TEXT */),
               _createElementVNode("h4", null, _toDisplayString(_ctx.t('On the server (bare metal or VM)')), 1 /* TEXT */),
-              _createElementVNode("p", _hoisted_1186, _toDisplayString(_ctx.t('Run as an administrator. Change LOCALE on the first line to the language you want.')), 1 /* TEXT */),
-              _createElementVNode("div", _hoisted_1187, [
+              _createElementVNode("p", _hoisted_1188, _toDisplayString(_ctx.t('Run as an administrator. Change LOCALE on the first line to the language you want.')), 1 /* TEXT */),
+              _createElementVNode("div", _hoisted_1189, [
                 _createElementVNode("button", {
                   class: "btn xs ib arp-copy",
                   title: _ctx.t('Copy'),
-                  onClick: _cache[381] || (_cache[381] = $event => (_ctx.copyText(_ctx.localeSteps())))
-                }, _hoisted_1190, 8 /* PROPS */, _hoisted_1188),
+                  onClick: _cache[382] || (_cache[382] = $event => (_ctx.copyText(_ctx.localeSteps())))
+                }, _hoisted_1192, 8 /* PROPS */, _hoisted_1190),
                 _createElementVNode("pre", null, _toDisplayString(_ctx.localeSteps()), 1 /* TEXT */)
               ]),
               _createElementVNode("h4", null, _toDisplayString(_ctx.t('Docker / Podman')), 1 /* TEXT */),
-              _createElementVNode("p", _hoisted_1191, _toDisplayString(_ctx.t('The image is rebuilt as a whole, so make the locale from a start-up hook; it then survives every image update.')), 1 /* TEXT */),
-              _createElementVNode("div", _hoisted_1192, [
+              _createElementVNode("p", _hoisted_1193, _toDisplayString(_ctx.t('The image is rebuilt as a whole, so make the locale from a start-up hook; it then survives every image update.')), 1 /* TEXT */),
+              _createElementVNode("div", _hoisted_1194, [
                 _createElementVNode("button", {
                   class: "btn xs ib arp-copy",
                   title: _ctx.t('Copy'),
-                  onClick: _cache[382] || (_cache[382] = $event => (_ctx.copyText(_ctx.localeDockerHook())))
-                }, _hoisted_1195, 8 /* PROPS */, _hoisted_1193),
+                  onClick: _cache[383] || (_cache[383] = $event => (_ctx.copyText(_ctx.localeDockerHook())))
+                }, _hoisted_1197, 8 /* PROPS */, _hoisted_1195),
                 _createElementVNode("pre", null, _toDisplayString(_ctx.localeDockerHook()), 1 /* TEXT */)
               ]),
-              _createElementVNode("p", _hoisted_1196, _toDisplayString(_ctx.t('Then open these settings again: the new locale is in the list. A shell that is already open keeps the language it started with.')), 1 /* TEXT */)
+              _createElementVNode("p", _hoisted_1198, _toDisplayString(_ctx.t('Then open these settings again: the new locale is in the list. A shell that is already open keeps the language it started with.')), 1 /* TEXT */)
             ]),
-            _createElementVNode("div", _hoisted_1197, [
-              _hoisted_1198,
+            _createElementVNode("div", _hoisted_1199, [
+              _hoisted_1200,
               _createElementVNode("button", {
                 class: "btn sm",
-                onClick: _cache[383] || (_cache[383] = $event => (_ctx.localeHelp=false))
+                onClick: _cache[384] || (_cache[384] = $event => (_ctx.localeHelp=false))
               }, _toDisplayString(_ctx.t('Close')), 1 /* TEXT */)
             ])
           ])
@@ -9799,25 +9827,25 @@ return function render(_ctx, _cache) {
       : _createCommentVNode("v-if", true),
     _createCommentVNode(" ============ settings (per user, NetBase only) ============\n         Four subjects, not eleven. The dialog had grown by addition: the\n         terminal's font, the shell's language and the shell's log ended up in\n         three separate places with the connection list wedged between them,\n         and the word \"language\" appeared twice at the same size meaning two\n         different things. Grouping them costs nothing and the reader stops\n         having to hold the whole column in their head. "),
     (_ctx.themeBox)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_1199, [
-          _createElementVNode("div", _hoisted_1200, [
-            _createElementVNode("div", _hoisted_1201, [
-              _hoisted_1202,
+      ? (_openBlock(), _createElementBlock("div", _hoisted_1201, [
+          _createElementVNode("div", _hoisted_1202, [
+            _createElementVNode("div", _hoisted_1203, [
+              _hoisted_1204,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.t('Settings')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1203, _toDisplayString(_ctx.t('Applies to NetBase only, for your account.')), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1205, _toDisplayString(_ctx.t('Applies to NetBase only, for your account.')), 1 /* TEXT */)
               ]),
-              _hoisted_1204,
+              _hoisted_1206,
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[385] || (_cache[385] = $event => (_ctx.themeBox=false))
-              }, _hoisted_1207, 8 /* PROPS */, _hoisted_1205)
+                onClick: _cache[386] || (_cache[386] = $event => (_ctx.themeBox=false))
+              }, _hoisted_1209, 8 /* PROPS */, _hoisted_1207)
             ]),
-            _createElementVNode("div", _hoisted_1208, [
+            _createElementVNode("div", _hoisted_1210, [
               _createCommentVNode(" The same tabs as the connection list. Four groups stacked made a\n               dialog longer than the screen, and the one being changed was\n               never wholly in view. "),
-              _createElementVNode("div", _hoisted_1209, [
+              _createElementVNode("div", _hoisted_1211, [
                 (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.settingTabsShown, (s) => {
                   return (_openBlock(), _createElementBlock("button", {
                     key: s.id,
@@ -9827,17 +9855,17 @@ return function render(_ctx, _cache) {
                     title: _ctx.t(s.label),
                     onClick: $event => (_ctx.settingTab = s.id)
                   }, [
-                    _createElementVNode("span", _hoisted_1211, _toDisplayString(s.icon), 1 /* TEXT */),
+                    _createElementVNode("span", _hoisted_1213, _toDisplayString(s.icon), 1 /* TEXT */),
                     _createTextVNode(_toDisplayString(_ctx.t(s.label)), 1 /* TEXT */)
-                  ], 10 /* CLASS, PROPS */, _hoisted_1210))
+                  ], 10 /* CLASS, PROPS */, _hoisted_1212))
                 }), 128 /* KEYED_FRAGMENT */))
               ]),
-              _withDirectives(_createElementVNode("section", _hoisted_1212, [
+              _withDirectives(_createElementVNode("section", _hoisted_1214, [
                 _createElementVNode("h3", null, [
-                  _hoisted_1213,
+                  _hoisted_1215,
                   _createTextVNode(_toDisplayString(_ctx.t('Appearance and language')), 1 /* TEXT */)
                 ]),
-                _createElementVNode("div", _hoisted_1214, [
+                _createElementVNode("div", _hoisted_1216, [
                   (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.themeOptions, (opt) => {
                     return (_openBlock(), _createElementBlock("button", {
                       key: opt.id,
@@ -9846,47 +9874,47 @@ return function render(_ctx, _cache) {
                     }, [
                       _createElementVNode("span", {
                         class: _normalizeClass(["swatch", opt.id])
-                      }, _hoisted_1219, 2 /* CLASS */),
+                      }, _hoisted_1221, 2 /* CLASS */),
                       _createElementVNode("strong", null, _toDisplayString(_ctx.t(opt.label)), 1 /* TEXT */),
-                      _createElementVNode("span", _hoisted_1220, _toDisplayString(_ctx.t(opt.hint)), 1 /* TEXT */),
+                      _createElementVNode("span", _hoisted_1222, _toDisplayString(_ctx.t(opt.hint)), 1 /* TEXT */),
                       (_ctx.settings.theme===opt.id)
-                        ? (_openBlock(), _createElementBlock("span", _hoisted_1221, "✓"))
+                        ? (_openBlock(), _createElementBlock("span", _hoisted_1223, "✓"))
                         : _createCommentVNode("v-if", true)
-                    ], 10 /* CLASS, PROPS */, _hoisted_1215))
+                    ], 10 /* CLASS, PROPS */, _hoisted_1217))
                   }), 128 /* KEYED_FRAGMENT */))
                 ]),
-                _createElementVNode("p", _hoisted_1222, _toDisplayString(_ctx.t('Saved to your account, so it follows you to every browser you sign in from.')), 1 /* TEXT */),
+                _createElementVNode("p", _hoisted_1224, _toDisplayString(_ctx.t('Saved to your account, so it follows you to every browser you sign in from.')), 1 /* TEXT */),
                 _createElementVNode("h4", null, _toDisplayString(_ctx.t('Language')), 1 /* TEXT */),
-                _createElementVNode("label", _hoisted_1223, [
+                _createElementVNode("label", _hoisted_1225, [
                   _createElementVNode("select", {
                     value: _ctx.settings.language || 'auto',
-                    onChange: _cache[386] || (_cache[386] = $event => (_ctx.setLanguage($event.target.value)))
+                    onChange: _cache[387] || (_cache[387] = $event => (_ctx.setLanguage($event.target.value)))
                   }, [
-                    _createElementVNode("option", _hoisted_1225, _toDisplayString(_ctx.t('Follow Nextcloud')), 1 /* TEXT */),
+                    _createElementVNode("option", _hoisted_1227, _toDisplayString(_ctx.t('Follow Nextcloud')), 1 /* TEXT */),
                     (_openBlock(true), _createElementBlock(_Fragment, null, _renderList((_ctx.settings.languages || []), (l) => {
                       return (_openBlock(), _createElementBlock("option", {
                         key: l.code,
                         value: l.code
-                      }, _toDisplayString(l.name), 9 /* TEXT, PROPS */, _hoisted_1226))
+                      }, _toDisplayString(l.name), 9 /* TEXT, PROPS */, _hoisted_1228))
                     }), 128 /* KEYED_FRAGMENT */))
-                  ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1224)
+                  ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1226)
                 ]),
-                _createElementVNode("p", _hoisted_1227, _toDisplayString(_ctx.t('NetBase can speak a different language from the rest of Nextcloud.')), 1 /* TEXT */),
+                _createElementVNode("p", _hoisted_1229, _toDisplayString(_ctx.t('NetBase can speak a different language from the rest of Nextcloud.')), 1 /* TEXT */),
                 _createCommentVNode(" The AI assistant's width lives here, with the other appearance\n                 settings, not in the column's own header -- so NetBase is set\n                 the way the other Base apps are (the owner's unification). "),
                 (_ctx.ai.show)
                   ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
                       _createElementVNode("h4", null, "🤖 " + _toDisplayString(_ctx.t('Width of the AI assistant')), 1 /* TEXT */),
-                      _createElementVNode("div", _hoisted_1228, [
-                        _createElementVNode("span", _hoisted_1229, [
+                      _createElementVNode("div", _hoisted_1230, [
+                        _createElementVNode("span", _hoisted_1231, [
                           _withDirectives(_createElementVNode("input", {
                             type: "number",
                             step: "1",
                             min: _ctx.ai.widthU === '%' ? 15 : 240,
                             max: _ctx.ai.widthU === '%' ? 60 : 1200,
-                            "onUpdate:modelValue": _cache[387] || (_cache[387] = $event => ((_ctx.ai.widthW) = $event)),
+                            "onUpdate:modelValue": _cache[388] || (_cache[388] = $event => ((_ctx.ai.widthW) = $event)),
                             "aria-label": _ctx.t('Width of the AI assistant'),
-                            onChange: _cache[388] || (_cache[388] = (...args) => (_ctx.aiSaveWidth && _ctx.aiSaveWidth(...args)))
-                          }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1230), [
+                            onChange: _cache[389] || (_cache[389] = (...args) => (_ctx.aiSaveWidth && _ctx.aiSaveWidth(...args)))
+                          }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1232), [
                             [
                               _vModelText,
                               _ctx.ai.widthW,
@@ -9895,36 +9923,36 @@ return function render(_ctx, _cache) {
                             ]
                           ]),
                           _withDirectives(_createElementVNode("select", {
-                            "onUpdate:modelValue": _cache[389] || (_cache[389] = $event => ((_ctx.ai.widthU) = $event)),
+                            "onUpdate:modelValue": _cache[390] || (_cache[390] = $event => ((_ctx.ai.widthU) = $event)),
                             "aria-label": _ctx.t('Width of the AI assistant'),
-                            onChange: _cache[390] || (_cache[390] = (...args) => (_ctx.aiSaveWidth && _ctx.aiSaveWidth(...args)))
-                          }, _hoisted_1234, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1231), [
+                            onChange: _cache[391] || (_cache[391] = (...args) => (_ctx.aiSaveWidth && _ctx.aiSaveWidth(...args)))
+                          }, _hoisted_1236, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1233), [
                             [_vModelSelect, _ctx.ai.widthU]
                           ])
                         ])
                       ]),
-                      _createElementVNode("p", _hoisted_1235, _toDisplayString(_ctx.t('In pixels (240 to 1200), or as a percentage of the width of the window (15 to 60).')), 1 /* TEXT */)
+                      _createElementVNode("p", _hoisted_1237, _toDisplayString(_ctx.t('In pixels (240 to 1200), or as a percentage of the width of the window (15 to 60).')), 1 /* TEXT */)
                     ], 64 /* STABLE_FRAGMENT */))
                   : _createCommentVNode("v-if", true)
               ], 512 /* NEED_PATCH */), [
                 [_vShow, _ctx.settingTab === 'look']
               ]),
-              _withDirectives(_createElementVNode("section", _hoisted_1236, [
+              _withDirectives(_createElementVNode("section", _hoisted_1238, [
                 _createElementVNode("h3", null, [
-                  _hoisted_1237,
+                  _hoisted_1239,
                   _createTextVNode(_toDisplayString(_ctx.t('Terminal (shell and SSH)')), 1 /* TEXT */)
                 ]),
                 _createElementVNode("h4", null, _toDisplayString(_ctx.t('Terminal font')), 1 /* TEXT */),
-                _createElementVNode("label", _hoisted_1238, [
+                _createElementVNode("label", _hoisted_1240, [
                   _withDirectives(_createElementVNode("select", {
-                    "onUpdate:modelValue": _cache[391] || (_cache[391] = $event => ((_ctx.settings.termFont) = $event)),
-                    onChange: _cache[392] || (_cache[392] = $event => (_ctx.applyTermFont()))
+                    "onUpdate:modelValue": _cache[392] || (_cache[392] = $event => ((_ctx.settings.termFont) = $event)),
+                    onChange: _cache[393] || (_cache[393] = $event => (_ctx.applyTermFont()))
                   }, [
                     (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.termFonts, (f) => {
                       return (_openBlock(), _createElementBlock("option", {
                         key: f.id,
                         value: f.id
-                      }, _toDisplayString(_ctx.t(f.label)), 9 /* TEXT, PROPS */, _hoisted_1239))
+                      }, _toDisplayString(_ctx.t(f.label)), 9 /* TEXT, PROPS */, _hoisted_1241))
                     }), 128 /* KEYED_FRAGMENT */)),
                     ((_ctx.settings.serverFonts || []).length)
                       ? (_openBlock(), _createElementBlock("optgroup", {
@@ -9935,57 +9963,57 @@ return function render(_ctx, _cache) {
                             return (_openBlock(), _createElementBlock("option", {
                               key: f.id,
                               value: 'server:' + f.id
-                            }, _toDisplayString(f.family) + " (" + _toDisplayString(_ctx.fontSize(f.bytes)) + ")", 9 /* TEXT, PROPS */, _hoisted_1241))
+                            }, _toDisplayString(f.family) + " (" + _toDisplayString(_ctx.fontSize(f.bytes)) + ")", 9 /* TEXT, PROPS */, _hoisted_1243))
                           }), 128 /* KEYED_FRAGMENT */))
-                        ], 8 /* PROPS */, _hoisted_1240))
+                        ], 8 /* PROPS */, _hoisted_1242))
                       : _createCommentVNode("v-if", true)
                   ], 544 /* NEED_HYDRATION, NEED_PATCH */), [
                     [_vModelSelect, _ctx.settings.termFont]
                   ])
                 ]),
-                _createElementVNode("p", _hoisted_1242, _toDisplayString(_ctx.t('The face the shell and SSH terminals are drawn in. The size is set in the terminal window itself.')), 1 /* TEXT */),
+                _createElementVNode("p", _hoisted_1244, _toDisplayString(_ctx.t('The face the shell and SSH terminals are drawn in. The size is set in the terminal window itself.')), 1 /* TEXT */),
                 (String(_ctx.settings.termFont || '').startsWith('server:'))
-                  ? (_openBlock(), _createElementBlock("p", _hoisted_1243, _toDisplayString(_ctx.t('A font from this server is sent to your browser the first time it is used, and kept afterwards.')), 1 /* TEXT */))
+                  ? (_openBlock(), _createElementBlock("p", _hoisted_1245, _toDisplayString(_ctx.t('A font from this server is sent to your browser the first time it is used, and kept afterwards.')), 1 /* TEXT */))
                   : _createCommentVNode("v-if", true),
                 (_ctx.status.isAdmin && _ctx.settings.admin)
                   ? (_openBlock(), _createElementBlock(_Fragment, { key: 1 }, [
-                      _createElementVNode("label", _hoisted_1244, [
-                        _createElementVNode("span", _hoisted_1245, [
+                      _createElementVNode("label", _hoisted_1246, [
+                        _createElementVNode("span", _hoisted_1247, [
                           _createTextVNode(_toDisplayString(_ctx.t('Extra font folder')), 1 /* TEXT */),
-                          _createElementVNode("span", _hoisted_1246, _toDisplayString(_ctx.t('For everyone on this server')), 1 /* TEXT */)
+                          _createElementVNode("span", _hoisted_1248, _toDisplayString(_ctx.t('For everyone on this server')), 1 /* TEXT */)
                         ]),
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[393] || (_cache[393] = $event => ((_ctx.settings.admin.fontDir) = $event)),
+                          "onUpdate:modelValue": _cache[394] || (_cache[394] = $event => ((_ctx.settings.admin.fontDir) = $event)),
                           spellcheck: "false",
                           autocomplete: "off",
                           placeholder: "/usr/local/share/fonts",
-                          onChange: _cache[394] || (_cache[394] = $event => (_ctx.saveFontDir()))
+                          onChange: _cache[395] || (_cache[395] = $event => (_ctx.saveFontDir()))
                         }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                           [_vModelText, _ctx.settings.admin.fontDir]
                         ])
                       ]),
-                      _createElementVNode("p", _hoisted_1247, _toDisplayString(_ctx.t('Another folder on this server to look in for fonts. What is found there is offered alongside the rest.')), 1 /* TEXT */)
+                      _createElementVNode("p", _hoisted_1249, _toDisplayString(_ctx.t('Another folder on this server to look in for fonts. What is found there is offered alongside the rest.')), 1 /* TEXT */)
                     ], 64 /* STABLE_FRAGMENT */))
                   : _createCommentVNode("v-if", true),
                 (_ctx.status.isAdmin)
                   ? (_openBlock(), _createElementBlock(_Fragment, { key: 2 }, [
                       _createElementVNode("h4", null, _toDisplayString(_ctx.t('Shell')), 1 /* TEXT */),
-                      _createElementVNode("div", _hoisted_1248, [
-                        _createElementVNode("span", _hoisted_1249, [
-                          _createTextVNode(_toDisplayString(_ctx.t('Language')), 1 /* TEXT */),
-                          _createElementVNode("span", _hoisted_1250, _toDisplayString(_ctx.t('For everyone on this server')), 1 /* TEXT */)
-                        ]),
+                      _createElementVNode("div", _hoisted_1250, [
                         _createElementVNode("span", _hoisted_1251, [
+                          _createTextVNode(_toDisplayString(_ctx.t('Language')), 1 /* TEXT */),
+                          _createElementVNode("span", _hoisted_1252, _toDisplayString(_ctx.t('For everyone on this server')), 1 /* TEXT */)
+                        ]),
+                        _createElementVNode("span", _hoisted_1253, [
                           _withDirectives(_createElementVNode("select", {
-                            "onUpdate:modelValue": _cache[395] || (_cache[395] = $event => ((_ctx.settings.shellLang) = $event)),
-                            onChange: _cache[396] || (_cache[396] = $event => (_ctx.saveShell()))
+                            "onUpdate:modelValue": _cache[396] || (_cache[396] = $event => ((_ctx.settings.shellLang) = $event)),
+                            onChange: _cache[397] || (_cache[397] = $event => (_ctx.saveShell()))
                           }, [
-                            _createElementVNode("option", _hoisted_1252, _toDisplayString(_ctx.t('Follow the server')), 1 /* TEXT */),
+                            _createElementVNode("option", _hoisted_1254, _toDisplayString(_ctx.t('Follow the server')), 1 /* TEXT */),
                             (_openBlock(true), _createElementBlock(_Fragment, null, _renderList((_ctx.settings.shellLocales || []), (l) => {
                               return (_openBlock(), _createElementBlock("option", {
                                 key: l,
                                 value: l
-                              }, _toDisplayString(l), 9 /* TEXT, PROPS */, _hoisted_1253))
+                              }, _toDisplayString(l), 9 /* TEXT, PROPS */, _hoisted_1255))
                             }), 128 /* KEYED_FRAGMENT */))
                           ], 544 /* NEED_HYDRATION, NEED_PATCH */), [
                             [_vModelSelect, _ctx.settings.shellLang]
@@ -9994,98 +10022,98 @@ return function render(_ctx, _cache) {
                             class: "btn xs ib shell-help-btn",
                             title: _ctx.t('How to add a language to this server'),
                             "aria-label": _ctx.t('How to add a language to this server'),
-                            onClick: _cache[397] || (_cache[397] = $event => (_ctx.localeHelp = true))
-                          }, "?", 8 /* PROPS */, _hoisted_1254)
+                            onClick: _cache[398] || (_cache[398] = $event => (_ctx.localeHelp = true))
+                          }, "?", 8 /* PROPS */, _hoisted_1256)
                         ])
                       ]),
                       ((_ctx.settings.shellLocales || []).length < 2)
-                        ? (_openBlock(), _createElementBlock("p", _hoisted_1255, _toDisplayString(_ctx.t('This server has only one locale installed, so the shell speaks that language. An administrator can install more on the server itself.')), 1 /* TEXT */))
+                        ? (_openBlock(), _createElementBlock("p", _hoisted_1257, _toDisplayString(_ctx.t('This server has only one locale installed, so the shell speaks that language. An administrator can install more on the server itself.')), 1 /* TEXT */))
                         : _createCommentVNode("v-if", true),
-                      _createElementVNode("label", _hoisted_1256, [
-                        _createElementVNode("span", _hoisted_1257, [
+                      _createElementVNode("label", _hoisted_1258, [
+                        _createElementVNode("span", _hoisted_1259, [
                           _createTextVNode(_toDisplayString(_ctx.t('Environment variables')), 1 /* TEXT */),
-                          _createElementVNode("span", _hoisted_1258, _toDisplayString(_ctx.t('For everyone on this server')), 1 /* TEXT */)
+                          _createElementVNode("span", _hoisted_1260, _toDisplayString(_ctx.t('For everyone on this server')), 1 /* TEXT */)
                         ]),
                         _withDirectives(_createElementVNode("textarea", {
-                          "onUpdate:modelValue": _cache[398] || (_cache[398] = $event => ((_ctx.settings.shellEnv) = $event)),
+                          "onUpdate:modelValue": _cache[399] || (_cache[399] = $event => ((_ctx.settings.shellEnv) = $event)),
                           rows: "4",
                           spellcheck: "false",
                           autocomplete: "off",
                           placeholder: "EDITOR=vi",
-                          onChange: _cache[399] || (_cache[399] = $event => (_ctx.saveShell()))
+                          onChange: _cache[400] || (_cache[400] = $event => (_ctx.saveShell()))
                         }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                           [_vModelText, _ctx.settings.shellEnv]
                         ])
                       ]),
-                      _createElementVNode("p", _hoisted_1259, _toDisplayString(_ctx.t('One NAME=value to a line. Both apply to shells opened from now on, not to a window that is already open.')), 1 /* TEXT */),
-                      _createElementVNode("p", _hoisted_1260, _toDisplayString(_ctx.t('These two are for the shell on this server only. An SSH window takes its language and environment from the machine it reaches.')), 1 /* TEXT */)
+                      _createElementVNode("p", _hoisted_1261, _toDisplayString(_ctx.t('One NAME=value to a line. Both apply to shells opened from now on, not to a window that is already open.')), 1 /* TEXT */),
+                      _createElementVNode("p", _hoisted_1262, _toDisplayString(_ctx.t('These two are for the shell on this server only. An SSH window takes its language and environment from the machine it reaches.')), 1 /* TEXT */)
                     ], 64 /* STABLE_FRAGMENT */))
                   : _createCommentVNode("v-if", true),
                 _createCommentVNode(" After TeraTerm's setup menus: what an SSH window tells the server it\n                 is, what it sends with the shell, and in which encoding it speaks. "),
                 _createElementVNode("h4", null, _toDisplayString(_ctx.t('SSH windows')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1261, [
-                  _createElementVNode("label", _hoisted_1262, [
-                    _createElementVNode("span", _hoisted_1263, _toDisplayString(_ctx.t('Terminal type (TERM)')), 1 /* TEXT */),
+                _createElementVNode("div", _hoisted_1263, [
+                  _createElementVNode("label", _hoisted_1264, [
+                    _createElementVNode("span", _hoisted_1265, _toDisplayString(_ctx.t('Terminal type (TERM)')), 1 /* TEXT */),
                     _withDirectives(_createElementVNode("input", {
-                      "onUpdate:modelValue": _cache[400] || (_cache[400] = $event => ((_ctx.settings.termType) = $event)),
+                      "onUpdate:modelValue": _cache[401] || (_cache[401] = $event => ((_ctx.settings.termType) = $event)),
                       list: "nb-term-types",
                       spellcheck: "false",
                       autocomplete: "off",
                       class: "mono",
-                      onChange: _cache[401] || (_cache[401] = $event => (_ctx.saveTermSettings()))
+                      onChange: _cache[402] || (_cache[402] = $event => (_ctx.saveTermSettings()))
                     }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                       [_vModelText, _ctx.settings.termType]
                     ]),
-                    _createElementVNode("datalist", _hoisted_1264, [
+                    _createElementVNode("datalist", _hoisted_1266, [
                       (_openBlock(true), _createElementBlock(_Fragment, null, _renderList((_ctx.settings.termTypes || []), (ty) => {
                         return (_openBlock(), _createElementBlock("option", {
                           key: ty,
                           value: ty
-                        }, null, 8 /* PROPS */, _hoisted_1265))
+                        }, null, 8 /* PROPS */, _hoisted_1267))
                       }), 128 /* KEYED_FRAGMENT */))
                     ])
                   ]),
-                  _createElementVNode("label", _hoisted_1266, [
-                    _createElementVNode("span", _hoisted_1267, _toDisplayString(_ctx.t('Character encoding')), 1 /* TEXT */),
+                  _createElementVNode("label", _hoisted_1268, [
+                    _createElementVNode("span", _hoisted_1269, _toDisplayString(_ctx.t('Character encoding')), 1 /* TEXT */),
                     _withDirectives(_createElementVNode("select", {
-                      "onUpdate:modelValue": _cache[402] || (_cache[402] = $event => ((_ctx.settings.termEncoding) = $event)),
-                      onChange: _cache[403] || (_cache[403] = $event => (_ctx.saveTermSettings()))
+                      "onUpdate:modelValue": _cache[403] || (_cache[403] = $event => ((_ctx.settings.termEncoding) = $event)),
+                      onChange: _cache[404] || (_cache[404] = $event => (_ctx.saveTermSettings()))
                     }, [
                       (_openBlock(true), _createElementBlock(_Fragment, null, _renderList((_ctx.settings.termEncodings || {}), (label, id) => {
                         return (_openBlock(), _createElementBlock("option", {
                           key: id,
                           value: id
-                        }, _toDisplayString(label), 9 /* TEXT, PROPS */, _hoisted_1268))
+                        }, _toDisplayString(label), 9 /* TEXT, PROPS */, _hoisted_1270))
                       }), 128 /* KEYED_FRAGMENT */))
                     ], 544 /* NEED_HYDRATION, NEED_PATCH */), [
                       [_vModelSelect, _ctx.settings.termEncoding]
                     ])
                   ])
                 ]),
-                _createElementVNode("p", _hoisted_1269, _toDisplayString(_ctx.t('xterm-256color suits nearly every server. Choose vt100 or another type only for a device that asks for it, and an encoding other than UTF-8 for an older server or device that speaks Shift_JIS, EUC-JP and the like.')), 1 /* TEXT */),
-                _createElementVNode("label", _hoisted_1270, [
-                  _createElementVNode("span", _hoisted_1271, _toDisplayString(_ctx.t('Environment variables sent to the server')), 1 /* TEXT */),
+                _createElementVNode("p", _hoisted_1271, _toDisplayString(_ctx.t('xterm-256color suits nearly every server. Choose vt100 or another type only for a device that asks for it, and an encoding other than UTF-8 for an older server or device that speaks Shift_JIS, EUC-JP and the like.')), 1 /* TEXT */),
+                _createElementVNode("label", _hoisted_1272, [
+                  _createElementVNode("span", _hoisted_1273, _toDisplayString(_ctx.t('Environment variables sent to the server')), 1 /* TEXT */),
                   _withDirectives(_createElementVNode("textarea", {
-                    "onUpdate:modelValue": _cache[404] || (_cache[404] = $event => ((_ctx.settings.termEnv) = $event)),
+                    "onUpdate:modelValue": _cache[405] || (_cache[405] = $event => ((_ctx.settings.termEnv) = $event)),
                     rows: "3",
                     spellcheck: "false",
                     autocomplete: "off",
                     placeholder: _ctx.termEnvExample(),
-                    onChange: _cache[405] || (_cache[405] = $event => (_ctx.saveTermSettings()))
-                  }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1272), [
+                    onChange: _cache[406] || (_cache[406] = $event => (_ctx.saveTermSettings()))
+                  }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1274), [
                     [_vModelText, _ctx.settings.termEnv]
                   ])
                 ]),
-                _createElementVNode("p", _hoisted_1273, _toDisplayString(_ctx.t('One NAME=value to a line, sent when the shell starts, as OpenSSH does with SendEnv. A server takes only the names its AcceptEnv setting allows — usually LANG and LC_* — and ignores the rest.')), 1 /* TEXT */),
-                _createElementVNode("label", _hoisted_1274, [
-                  _createElementVNode("span", _hoisted_1275, _toDisplayString(_ctx.t('Keep the connection alive every (seconds)')), 1 /* TEXT */),
+                _createElementVNode("p", _hoisted_1275, _toDisplayString(_ctx.t('One NAME=value to a line, sent when the shell starts, as OpenSSH does with SendEnv. A server takes only the names its AcceptEnv setting allows — usually LANG and LC_* — and ignores the rest.')), 1 /* TEXT */),
+                _createElementVNode("label", _hoisted_1276, [
+                  _createElementVNode("span", _hoisted_1277, _toDisplayString(_ctx.t('Keep the connection alive every (seconds)')), 1 /* TEXT */),
                   _withDirectives(_createElementVNode("input", {
-                    "onUpdate:modelValue": _cache[406] || (_cache[406] = $event => ((_ctx.settings.termKeepalive) = $event)),
+                    "onUpdate:modelValue": _cache[407] || (_cache[407] = $event => ((_ctx.settings.termKeepalive) = $event)),
                     type: "number",
                     min: "0",
                     max: "600",
                     step: "10",
-                    onChange: _cache[407] || (_cache[407] = $event => (_ctx.saveTermSettings()))
+                    onChange: _cache[408] || (_cache[408] = $event => (_ctx.saveTermSettings()))
                   }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                     [
                       _vModelText,
@@ -10095,38 +10123,38 @@ return function render(_ctx, _cache) {
                     ]
                   ])
                 ]),
-                _createElementVNode("p", _hoisted_1276, _toDisplayString(_ctx.t('0 is off. A small number keeps a router or firewall from dropping a quiet connection.')), 1 /* TEXT */),
+                _createElementVNode("p", _hoisted_1278, _toDisplayString(_ctx.t('0 is off. A small number keeps a router or firewall from dropping a quiet connection.')), 1 /* TEXT */),
                 _createElementVNode("h4", null, _toDisplayString(_ctx.t('Keyboard and screen')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1277, [
-                  _createElementVNode("label", _hoisted_1278, [
-                    _createElementVNode("span", _hoisted_1279, _toDisplayString(_ctx.t('Enter sends')), 1 /* TEXT */),
+                _createElementVNode("div", _hoisted_1279, [
+                  _createElementVNode("label", _hoisted_1280, [
+                    _createElementVNode("span", _hoisted_1281, _toDisplayString(_ctx.t('Enter sends')), 1 /* TEXT */),
                     _withDirectives(_createElementVNode("select", {
-                      "onUpdate:modelValue": _cache[408] || (_cache[408] = $event => ((_ctx.settings.termNewline) = $event)),
-                      onChange: _cache[409] || (_cache[409] = $event => (_ctx.saveTermSettings()))
-                    }, _hoisted_1282, 544 /* NEED_HYDRATION, NEED_PATCH */), [
+                      "onUpdate:modelValue": _cache[409] || (_cache[409] = $event => ((_ctx.settings.termNewline) = $event)),
+                      onChange: _cache[410] || (_cache[410] = $event => (_ctx.saveTermSettings()))
+                    }, _hoisted_1284, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                       [_vModelSelect, _ctx.settings.termNewline]
                     ])
                   ]),
-                  _createElementVNode("label", _hoisted_1283, [
-                    _createElementVNode("span", _hoisted_1284, _toDisplayString(_ctx.t('Backspace sends')), 1 /* TEXT */),
+                  _createElementVNode("label", _hoisted_1285, [
+                    _createElementVNode("span", _hoisted_1286, _toDisplayString(_ctx.t('Backspace sends')), 1 /* TEXT */),
                     _withDirectives(_createElementVNode("select", {
-                      "onUpdate:modelValue": _cache[410] || (_cache[410] = $event => ((_ctx.settings.termBackspace) = $event)),
-                      onChange: _cache[411] || (_cache[411] = $event => (_ctx.saveTermSettings()))
-                    }, _hoisted_1287, 544 /* NEED_HYDRATION, NEED_PATCH */), [
+                      "onUpdate:modelValue": _cache[411] || (_cache[411] = $event => ((_ctx.settings.termBackspace) = $event)),
+                      onChange: _cache[412] || (_cache[412] = $event => (_ctx.saveTermSettings()))
+                    }, _hoisted_1289, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                       [_vModelSelect, _ctx.settings.termBackspace]
                     ])
                   ])
                 ]),
-                _createElementVNode("div", _hoisted_1288, [
-                  _createElementVNode("label", _hoisted_1289, [
-                    _createElementVNode("span", _hoisted_1290, _toDisplayString(_ctx.t('Lines to scroll back')), 1 /* TEXT */),
+                _createElementVNode("div", _hoisted_1290, [
+                  _createElementVNode("label", _hoisted_1291, [
+                    _createElementVNode("span", _hoisted_1292, _toDisplayString(_ctx.t('Lines to scroll back')), 1 /* TEXT */),
                     _withDirectives(_createElementVNode("input", {
-                      "onUpdate:modelValue": _cache[412] || (_cache[412] = $event => ((_ctx.settings.termScrollback) = $event)),
+                      "onUpdate:modelValue": _cache[413] || (_cache[413] = $event => ((_ctx.settings.termScrollback) = $event)),
                       type: "number",
                       min: "100",
                       max: "100000",
                       step: "1000",
-                      onChange: _cache[413] || (_cache[413] = $event => (_ctx.saveTermSettings()))
+                      onChange: _cache[414] || (_cache[414] = $event => (_ctx.saveTermSettings()))
                     }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                       [
                         _vModelText,
@@ -10136,55 +10164,55 @@ return function render(_ctx, _cache) {
                       ]
                     ])
                   ]),
-                  _createElementVNode("label", _hoisted_1291, [
-                    _createElementVNode("span", _hoisted_1292, _toDisplayString(_ctx.t('Cursor')), 1 /* TEXT */),
+                  _createElementVNode("label", _hoisted_1293, [
+                    _createElementVNode("span", _hoisted_1294, _toDisplayString(_ctx.t('Cursor')), 1 /* TEXT */),
                     _withDirectives(_createElementVNode("select", {
-                      "onUpdate:modelValue": _cache[414] || (_cache[414] = $event => ((_ctx.settings.termCursor) = $event)),
-                      onChange: _cache[415] || (_cache[415] = $event => (_ctx.saveTermSettings()))
+                      "onUpdate:modelValue": _cache[415] || (_cache[415] = $event => ((_ctx.settings.termCursor) = $event)),
+                      onChange: _cache[416] || (_cache[416] = $event => (_ctx.saveTermSettings()))
                     }, [
-                      _createElementVNode("option", _hoisted_1293, _toDisplayString(_ctx.t('Block')), 1 /* TEXT */),
-                      _createElementVNode("option", _hoisted_1294, _toDisplayString(_ctx.t('Underline')), 1 /* TEXT */),
-                      _createElementVNode("option", _hoisted_1295, _toDisplayString(_ctx.t('Bar')), 1 /* TEXT */)
+                      _createElementVNode("option", _hoisted_1295, _toDisplayString(_ctx.t('Block')), 1 /* TEXT */),
+                      _createElementVNode("option", _hoisted_1296, _toDisplayString(_ctx.t('Underline')), 1 /* TEXT */),
+                      _createElementVNode("option", _hoisted_1297, _toDisplayString(_ctx.t('Bar')), 1 /* TEXT */)
                     ], 544 /* NEED_HYDRATION, NEED_PATCH */), [
                       [_vModelSelect, _ctx.settings.termCursor]
                     ])
                   ]),
-                  _createElementVNode("label", _hoisted_1296, [
+                  _createElementVNode("label", _hoisted_1298, [
                     _withDirectives(_createElementVNode("input", {
                       type: "checkbox",
-                      "onUpdate:modelValue": _cache[416] || (_cache[416] = $event => ((_ctx.settings.termCursorBlink) = $event)),
-                      onChange: _cache[417] || (_cache[417] = $event => (_ctx.saveTermSettings()))
+                      "onUpdate:modelValue": _cache[417] || (_cache[417] = $event => ((_ctx.settings.termCursorBlink) = $event)),
+                      onChange: _cache[418] || (_cache[418] = $event => (_ctx.saveTermSettings()))
                     }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                       [_vModelCheckbox, _ctx.settings.termCursorBlink]
                     ]),
                     _createTextVNode(" " + _toDisplayString(_ctx.t('Blinking')), 1 /* TEXT */)
                   ])
                 ]),
-                _createElementVNode("p", _hoisted_1297, _toDisplayString(_ctx.t('These apply to the shell and to SSH windows opened from now on, not to a window that is already open.')), 1 /* TEXT */),
+                _createElementVNode("p", _hoisted_1299, _toDisplayString(_ctx.t('These apply to the shell and to SSH windows opened from now on, not to a window that is already open.')), 1 /* TEXT */),
                 _createElementVNode("h4", null, _toDisplayString(_ctx.t('Shell log')), 1 /* TEXT */),
-                _createElementVNode("label", _hoisted_1298, [
+                _createElementVNode("label", _hoisted_1300, [
                   _withDirectives(_createElementVNode("input", {
                     type: "checkbox",
-                    "onUpdate:modelValue": _cache[418] || (_cache[418] = $event => ((_ctx.settings.termLogOn) = $event)),
-                    onChange: _cache[419] || (_cache[419] = $event => (_ctx.saveTermLog()))
+                    "onUpdate:modelValue": _cache[419] || (_cache[419] = $event => ((_ctx.settings.termLogOn) = $event)),
+                    onChange: _cache[420] || (_cache[420] = $event => (_ctx.saveTermLog()))
                   }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                     [_vModelCheckbox, _ctx.settings.termLogOn]
                   ]),
                   _createTextVNode(" " + _toDisplayString(_ctx.t('Keep a log of shell and SSH sessions')), 1 /* TEXT */)
                 ]),
-                _createElementVNode("p", _hoisted_1299, _toDisplayString(_ctx.t('One step is a line you typed together with what came back.')), 1 /* TEXT */),
+                _createElementVNode("p", _hoisted_1301, _toDisplayString(_ctx.t('One step is a line you typed together with what came back.')), 1 /* TEXT */),
                 (_ctx.settings.termLogOn)
                   ? (_openBlock(), _createElementBlock(_Fragment, { key: 3 }, [
-                      _createElementVNode("div", _hoisted_1300, [
-                        _createElementVNode("label", _hoisted_1301, [
-                          _createElementVNode("span", _hoisted_1302, _toDisplayString(_ctx.t('Steps to keep')), 1 /* TEXT */),
+                      _createElementVNode("div", _hoisted_1302, [
+                        _createElementVNode("label", _hoisted_1303, [
+                          _createElementVNode("span", _hoisted_1304, _toDisplayString(_ctx.t('Steps to keep')), 1 /* TEXT */),
                           _withDirectives(_createElementVNode("input", {
-                            "onUpdate:modelValue": _cache[420] || (_cache[420] = $event => ((_ctx.settings.termLogSteps) = $event)),
+                            "onUpdate:modelValue": _cache[421] || (_cache[421] = $event => ((_ctx.settings.termLogSteps) = $event)),
                             type: "number",
                             min: "1",
                             max: "10000",
                             step: "100",
-                            onChange: _cache[421] || (_cache[421] = $event => (_ctx.saveTermLog()))
+                            onChange: _cache[422] || (_cache[422] = $event => (_ctx.saveTermLog()))
                           }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                             [
                               _vModelText,
@@ -10194,14 +10222,14 @@ return function render(_ctx, _cache) {
                             ]
                           ])
                         ]),
-                        _createElementVNode("label", _hoisted_1303, [
-                          _createElementVNode("span", _hoisted_1304, _toDisplayString(_ctx.t('Days to keep')), 1 /* TEXT */),
+                        _createElementVNode("label", _hoisted_1305, [
+                          _createElementVNode("span", _hoisted_1306, _toDisplayString(_ctx.t('Days to keep')), 1 /* TEXT */),
                           _withDirectives(_createElementVNode("input", {
-                            "onUpdate:modelValue": _cache[422] || (_cache[422] = $event => ((_ctx.settings.termLogDays) = $event)),
+                            "onUpdate:modelValue": _cache[423] || (_cache[423] = $event => ((_ctx.settings.termLogDays) = $event)),
                             type: "number",
                             min: "1",
                             max: "3650",
-                            onChange: _cache[423] || (_cache[423] = $event => (_ctx.saveTermLog()))
+                            onChange: _cache[424] || (_cache[424] = $event => (_ctx.saveTermLog()))
                           }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                             [
                               _vModelText,
@@ -10212,46 +10240,46 @@ return function render(_ctx, _cache) {
                           ])
                         ])
                       ]),
-                      _createElementVNode("p", _hoisted_1305, _toDisplayString(_ctx.t('Per window, counting from the most recent.')), 1 /* TEXT */),
-                      _createElementVNode("p", _hoisted_1306, _toDisplayString(_ctx.t('Counted from the last step of a window, so one still being used is never cut short. When the days run out, that whole session goes.')), 1 /* TEXT */)
+                      _createElementVNode("p", _hoisted_1307, _toDisplayString(_ctx.t('Per window, counting from the most recent.')), 1 /* TEXT */),
+                      _createElementVNode("p", _hoisted_1308, _toDisplayString(_ctx.t('Counted from the last step of a window, so one still being used is never cut short. When the days run out, that whole session goes.')), 1 /* TEXT */)
                     ], 64 /* STABLE_FRAGMENT */))
                   : _createCommentVNode("v-if", true),
-                _createElementVNode("div", _hoisted_1307, [
+                _createElementVNode("div", _hoisted_1309, [
                   _createElementVNode("button", {
                     class: "btn sm",
-                    onClick: _cache[424] || (_cache[424] = $event => (_ctx.openTermLog()))
+                    onClick: _cache[425] || (_cache[425] = $event => (_ctx.openTermLog()))
                   }, _toDisplayString(_ctx.t('Show what was kept')), 1 /* TEXT */)
                 ])
               ], 512 /* NEED_PATCH */), [
                 [_vShow, _ctx.settingTab === 'term']
               ]),
-              _withDirectives(_createElementVNode("section", _hoisted_1308, [
+              _withDirectives(_createElementVNode("section", _hoisted_1310, [
                 _createElementVNode("h3", null, [
-                  _hoisted_1309,
+                  _hoisted_1311,
                   _createTextVNode(_toDisplayString(_ctx.t('Connections and keys')), 1 /* TEXT */)
                 ]),
                 _createElementVNode("h4", null, _toDisplayString(_ctx.t('Connection list for SSH, Telnet, FTP, SFTP and SCP')), 1 /* TEXT */),
-                _createElementVNode("p", _hoisted_1310, _toDisplayString(_ctx.t('The servers you connect to are kept in RegiBase, so a password is sealed with your own master key and not with a secret held on this server.')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1311, [
+                _createElementVNode("p", _hoisted_1312, _toDisplayString(_ctx.t('The servers you connect to are kept in RegiBase, so a password is sealed with your own master key and not with a secret held on this server.')), 1 /* TEXT */),
+                _createElementVNode("div", _hoisted_1313, [
                   _createElementVNode("button", {
                     class: "btn sm",
-                    onClick: _cache[425] || (_cache[425] = $event => (_ctx.openConnSetup()))
+                    onClick: _cache[426] || (_cache[426] = $event => (_ctx.openConnSetup()))
                   }, _toDisplayString(_ctx.t('Set up the connection list')), 1 /* TEXT */)
                 ]),
                 _createElementVNode("h4", null, _toDisplayString(_ctx.t('Acting as root')), 1 /* TEXT */),
-                _createElementVNode("p", _hoisted_1312, _toDisplayString(_ctx.t('Over SCP a command can be put through sudo. The password is asked for each time and kept nowhere, but it stays usable while the page is open — so it is let go after this long with nothing touched.')), 1 /* TEXT */),
-                _createElementVNode("label", _hoisted_1313, [
-                  _createElementVNode("span", _hoisted_1314, _toDisplayString(_ctx.t('Give up root after')), 1 /* TEXT */),
+                _createElementVNode("p", _hoisted_1314, _toDisplayString(_ctx.t('Over SCP a command can be put through sudo. The password is asked for each time and kept nowhere, but it stays usable while the page is open — so it is let go after this long with nothing touched.')), 1 /* TEXT */),
+                _createElementVNode("label", _hoisted_1315, [
+                  _createElementVNode("span", _hoisted_1316, _toDisplayString(_ctx.t('Give up root after')), 1 /* TEXT */),
                   _withDirectives(_createElementVNode("select", {
-                    "onUpdate:modelValue": _cache[426] || (_cache[426] = $event => ((_ctx.settings.rootIdleMinutes) = $event)),
-                    onChange: _cache[427] || (_cache[427] = (...args) => (_ctx.saveRootIdle && _ctx.saveRootIdle(...args)))
+                    "onUpdate:modelValue": _cache[427] || (_cache[427] = $event => ((_ctx.settings.rootIdleMinutes) = $event)),
+                    onChange: _cache[428] || (_cache[428] = (...args) => (_ctx.saveRootIdle && _ctx.saveRootIdle(...args)))
                   }, [
-                    _createElementVNode("option", _hoisted_1315, _toDisplayString(_ctx.t('1 minute')), 1 /* TEXT */),
-                    _createElementVNode("option", _hoisted_1316, _toDisplayString(_ctx.t('{n} minutes', {n: 3})), 1 /* TEXT */),
-                    _createElementVNode("option", _hoisted_1317, _toDisplayString(_ctx.t('{n} minutes', {n: 5})), 1 /* TEXT */),
-                    _createElementVNode("option", _hoisted_1318, _toDisplayString(_ctx.t('{n} minutes', {n: 10})), 1 /* TEXT */),
-                    _createElementVNode("option", _hoisted_1319, _toDisplayString(_ctx.t('{n} minutes', {n: 30})), 1 /* TEXT */),
-                    _createElementVNode("option", _hoisted_1320, _toDisplayString(_ctx.t('Do not give it up on its own')), 1 /* TEXT */)
+                    _createElementVNode("option", _hoisted_1317, _toDisplayString(_ctx.t('1 minute')), 1 /* TEXT */),
+                    _createElementVNode("option", _hoisted_1318, _toDisplayString(_ctx.t('{n} minutes', {n: 3})), 1 /* TEXT */),
+                    _createElementVNode("option", _hoisted_1319, _toDisplayString(_ctx.t('{n} minutes', {n: 5})), 1 /* TEXT */),
+                    _createElementVNode("option", _hoisted_1320, _toDisplayString(_ctx.t('{n} minutes', {n: 10})), 1 /* TEXT */),
+                    _createElementVNode("option", _hoisted_1321, _toDisplayString(_ctx.t('{n} minutes', {n: 30})), 1 /* TEXT */),
+                    _createElementVNode("option", _hoisted_1322, _toDisplayString(_ctx.t('Do not give it up on its own')), 1 /* TEXT */)
                   ], 544 /* NEED_HYDRATION, NEED_PATCH */), [
                     [
                       _vModelSelect,
@@ -10262,68 +10290,68 @@ return function render(_ctx, _cache) {
                   ])
                 ]),
                 _createElementVNode("h4", null, _toDisplayString(_ctx.t('Where your SSH keys are kept')), 1 /* TEXT */),
-                _createElementVNode("p", _hoisted_1321, _toDisplayString(_ctx.t('Name the folder your keys live in, and the file chooser starts there every time.')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1322, [
+                _createElementVNode("p", _hoisted_1323, _toDisplayString(_ctx.t('Name the folder your keys live in, and the file chooser starts there every time.')), 1 /* TEXT */),
+                _createElementVNode("div", _hoisted_1324, [
                   _withDirectives(_createElementVNode("input", {
-                    "onUpdate:modelValue": _cache[428] || (_cache[428] = $event => ((_ctx.settings.keyFolder) = $event)),
+                    "onUpdate:modelValue": _cache[429] || (_cache[429] = $event => ((_ctx.settings.keyFolder) = $event)),
                     class: "grow mono",
                     placeholder: _ctx.t('Anywhere in your Nextcloud files'),
-                    onChange: _cache[429] || (_cache[429] = (...args) => (_ctx.saveKeyFolder && _ctx.saveKeyFolder(...args)))
-                  }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1323), [
+                    onChange: _cache[430] || (_cache[430] = (...args) => (_ctx.saveKeyFolder && _ctx.saveKeyFolder(...args)))
+                  }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1325), [
                     [_vModelText, _ctx.settings.keyFolder]
                   ]),
                   _createElementVNode("button", {
                     class: "btn sm",
-                    onClick: _cache[430] || (_cache[430] = $event => {_ctx.pickFile(_ctx.t('Choose a folder'), (p) => { _ctx.settings.keyFolder = p; _ctx.saveKeyFolder(); }, true, _ctx.settings.keyFolder)})
+                    onClick: _cache[431] || (_cache[431] = $event => {_ctx.pickFile(_ctx.t('Choose a folder'), (p) => { _ctx.settings.keyFolder = p; _ctx.saveKeyFolder(); }, true, _ctx.settings.keyFolder)})
                   }, "📂 " + _toDisplayString(_ctx.t('Browse…')), 1 /* TEXT */),
                   _createElementVNode("button", {
                     class: "btn sm",
                     disabled: !_ctx.settings.keyFolder,
-                    onClick: _cache[431] || (_cache[431] = $event => {_ctx.settings.keyFolder = ''; _ctx.saveKeyFolder()})
-                  }, _toDisplayString(_ctx.t('Clear the folder')), 9 /* TEXT, PROPS */, _hoisted_1324)
+                    onClick: _cache[432] || (_cache[432] = $event => {_ctx.settings.keyFolder = ''; _ctx.saveKeyFolder()})
+                  }, _toDisplayString(_ctx.t('Clear the folder')), 9 /* TEXT, PROPS */, _hoisted_1326)
                 ])
               ], 512 /* NEED_PATCH */), [
                 [_vShow, _ctx.settingTab === 'conn']
               ]),
-              _withDirectives(_createElementVNode("section", _hoisted_1325, [
+              _withDirectives(_createElementVNode("section", _hoisted_1327, [
                 _createElementVNode("h3", null, [
-                  _hoisted_1326,
+                  _hoisted_1328,
                   _createTextVNode(_toDisplayString(_ctx.t('Diagnose the scan')), 1 /* TEXT */)
                 ]),
-                _createElementVNode("label", _hoisted_1327, [
+                _createElementVNode("label", _hoisted_1329, [
                   _withDirectives(_createElementVNode("input", {
                     type: "checkbox",
-                    "onUpdate:modelValue": _cache[432] || (_cache[432] = $event => ((_ctx.settings.scanDiagKeep) = $event)),
-                    onChange: _cache[433] || (_cache[433] = $event => (_ctx.saveScanDiagKeep()))
+                    "onUpdate:modelValue": _cache[433] || (_cache[433] = $event => ((_ctx.settings.scanDiagKeep) = $event)),
+                    onChange: _cache[434] || (_cache[434] = $event => (_ctx.saveScanDiagKeep()))
                   }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                     [_vModelCheckbox, _ctx.settings.scanDiagKeep]
                   ]),
                   _createTextVNode(" " + _toDisplayString(_ctx.t('Keep the last scan record while I visit other pages')), 1 /* TEXT */)
                 ]),
-                _createElementVNode("p", _hoisted_1328, _toDisplayString(_ctx.t('With “Diagnose the scan” ticked, a scan ends by showing its record (“What the scan did”) for you to copy into a report. That record is normally lost as soon as you leave NetBase for another page of Nextcloud: when you come back, it is gone and the scan has to be run again. With this on, the record is kept in this browser tab (its session storage) until you close the tab, and the “What the scan did” button opens it again after you come back. It is kept only in this browser, never on the server, and a new diagnosed scan replaces it. It holds the addresses of the scanned network, so leave this off on a browser that other people use.')), 1 /* TEXT */)
+                _createElementVNode("p", _hoisted_1330, _toDisplayString(_ctx.t('With “Diagnose the scan” ticked, a scan ends by showing its record (“What the scan did”) for you to copy into a report. That record is normally lost as soon as you leave NetBase for another page of Nextcloud: when you come back, it is gone and the scan has to be run again. With this on, the record is kept in this browser tab (its session storage) until you close the tab, and the “What the scan did” button opens it again after you come back. It is kept only in this browser, never on the server, and a new diagnosed scan replaces it. It holds the addresses of the scanned network, so leave this off on a browser that other people use.')), 1 /* TEXT */)
               ], 512 /* NEED_PATCH */), [
                 [_vShow, _ctx.settingTab === 'scan']
               ]),
-              _withDirectives(_createElementVNode("section", _hoisted_1329, [
+              _withDirectives(_createElementVNode("section", _hoisted_1331, [
                 _createElementVNode("h3", null, [
-                  _hoisted_1330,
+                  _hoisted_1332,
                   _createTextVNode(_toDisplayString(_ctx.t('The list of tools')), 1 /* TEXT */)
                 ]),
-                _createElementVNode("p", _hoisted_1331, _toDisplayString(_ctx.t('Drag the tools in the sidebar into the order you work in, or hold Alt and press the up and down arrows.')), 1 /* TEXT */),
+                _createElementVNode("p", _hoisted_1333, _toDisplayString(_ctx.t('Drag the tools in the sidebar into the order you work in, or hold Alt and press the up and down arrows.')), 1 /* TEXT */),
                 _createElementVNode("button", {
                   class: "btn sm",
                   disabled: !(_ctx.settings.tabOrder || []).length,
-                  onClick: _cache[434] || (_cache[434] = (...args) => (_ctx.resetTabOrder && _ctx.resetTabOrder(...args)))
-                }, _toDisplayString(_ctx.t('Put them back in the original order')), 9 /* TEXT, PROPS */, _hoisted_1332)
+                  onClick: _cache[435] || (_cache[435] = (...args) => (_ctx.resetTabOrder && _ctx.resetTabOrder(...args)))
+                }, _toDisplayString(_ctx.t('Put them back in the original order')), 9 /* TEXT, PROPS */, _hoisted_1334)
               ], 512 /* NEED_PATCH */), [
                 [_vShow, _ctx.settingTab === 'tools']
               ])
             ]),
-            _createElementVNode("div", _hoisted_1333, [
-              _hoisted_1334,
+            _createElementVNode("div", _hoisted_1335, [
+              _hoisted_1336,
               _createElementVNode("button", {
                 class: "btn primary",
-                onClick: _cache[435] || (_cache[435] = $event => (_ctx.themeBox=false))
+                onClick: _cache[436] || (_cache[436] = $event => (_ctx.themeBox=false))
               }, _toDisplayString(_ctx.t('Close')), 1 /* TEXT */)
             ])
           ])
@@ -10331,37 +10359,37 @@ return function render(_ctx, _cache) {
       : _createCommentVNode("v-if", true),
     _createCommentVNode(" ============ sign in to a server, asked for on the spot ============ "),
     (_ctx.sshAsk.open)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_1335, [
-          _createElementVNode("div", _hoisted_1336, [
-            _createElementVNode("div", _hoisted_1337, [
-              _hoisted_1338,
+      ? (_openBlock(), _createElementBlock("div", _hoisted_1337, [
+          _createElementVNode("div", _hoisted_1338, [
+            _createElementVNode("div", _hoisted_1339, [
+              _hoisted_1340,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.t('Sign in with details typed here')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1339, _toDisplayString(_ctx.t('Nothing has to be saved first. Fill this in and connect; save it to the list only if you want it again.')), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1341, _toDisplayString(_ctx.t('Nothing has to be saved first. Fill this in and connect; save it to the list only if you want it again.')), 1 /* TEXT */)
               ]),
-              _hoisted_1340,
+              _hoisted_1342,
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[436] || (_cache[436] = $event => (_ctx.sshAsk.open=false))
-              }, _hoisted_1343, 8 /* PROPS */, _hoisted_1341)
+                onClick: _cache[437] || (_cache[437] = $event => (_ctx.sshAsk.open=false))
+              }, _hoisted_1345, 8 /* PROPS */, _hoisted_1343)
             ]),
-            _createElementVNode("div", _hoisted_1344, [
-              _createElementVNode("div", _hoisted_1345, [
-                _createElementVNode("label", _hoisted_1346, [
-                  _createElementVNode("span", _hoisted_1347, _toDisplayString(_ctx.t('Host')), 1 /* TEXT */),
+            _createElementVNode("div", _hoisted_1346, [
+              _createElementVNode("div", _hoisted_1347, [
+                _createElementVNode("label", _hoisted_1348, [
+                  _createElementVNode("span", _hoisted_1349, _toDisplayString(_ctx.t('Host')), 1 /* TEXT */),
                   _withDirectives(_createElementVNode("input", {
-                    "onUpdate:modelValue": _cache[437] || (_cache[437] = $event => ((_ctx.sshAsk.host) = $event)),
+                    "onUpdate:modelValue": _cache[438] || (_cache[438] = $event => ((_ctx.sshAsk.host) = $event)),
                     class: "mono"
                   }, null, 512 /* NEED_PATCH */), [
                     [_vModelText, _ctx.sshAsk.host]
                   ])
                 ]),
-                _createElementVNode("label", _hoisted_1348, [
-                  _createElementVNode("span", _hoisted_1349, _toDisplayString(_ctx.t('Port')), 1 /* TEXT */),
+                _createElementVNode("label", _hoisted_1350, [
+                  _createElementVNode("span", _hoisted_1351, _toDisplayString(_ctx.t('Port')), 1 /* TEXT */),
                   _withDirectives(_createElementVNode("input", {
-                    "onUpdate:modelValue": _cache[438] || (_cache[438] = $event => ((_ctx.sshAsk.port) = $event)),
+                    "onUpdate:modelValue": _cache[439] || (_cache[439] = $event => ((_ctx.sshAsk.port) = $event)),
                     type: "number",
                     min: "1",
                     max: "65535"
@@ -10375,24 +10403,24 @@ return function render(_ctx, _cache) {
                   ])
                 ])
               ]),
-              _createElementVNode("div", _hoisted_1350, [
-                _createElementVNode("label", _hoisted_1351, [
-                  _createElementVNode("span", _hoisted_1352, _toDisplayString(_ctx.t('User name')), 1 /* TEXT */),
+              _createElementVNode("div", _hoisted_1352, [
+                _createElementVNode("label", _hoisted_1353, [
+                  _createElementVNode("span", _hoisted_1354, _toDisplayString(_ctx.t('User name')), 1 /* TEXT */),
                   _withDirectives(_createElementVNode("input", {
-                    "onUpdate:modelValue": _cache[439] || (_cache[439] = $event => ((_ctx.sshAsk.username) = $event)),
+                    "onUpdate:modelValue": _cache[440] || (_cache[440] = $event => ((_ctx.sshAsk.username) = $event)),
                     autocomplete: "off",
-                    onKeyup: _cache[440] || (_cache[440] = _withKeys((...args) => (_ctx.connectAsk && _ctx.connectAsk(...args)), ["enter"]))
+                    onKeyup: _cache[441] || (_cache[441] = _withKeys((...args) => (_ctx.connectAsk && _ctx.connectAsk(...args)), ["enter"]))
                   }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                     [_vModelText, _ctx.sshAsk.username]
                   ])
                 ]),
-                _createElementVNode("label", _hoisted_1353, [
-                  _createElementVNode("span", _hoisted_1354, _toDisplayString(_ctx.t('Sign in with')), 1 /* TEXT */),
+                _createElementVNode("label", _hoisted_1355, [
+                  _createElementVNode("span", _hoisted_1356, _toDisplayString(_ctx.t('Sign in with')), 1 /* TEXT */),
                   _withDirectives(_createElementVNode("select", {
-                    "onUpdate:modelValue": _cache[441] || (_cache[441] = $event => ((_ctx.sshAsk.authType) = $event))
+                    "onUpdate:modelValue": _cache[442] || (_cache[442] = $event => ((_ctx.sshAsk.authType) = $event))
                   }, [
-                    _createElementVNode("option", _hoisted_1355, _toDisplayString(_ctx.t('Password')), 1 /* TEXT */),
-                    _createElementVNode("option", _hoisted_1356, _toDisplayString(_ctx.t('Private key')), 1 /* TEXT */)
+                    _createElementVNode("option", _hoisted_1357, _toDisplayString(_ctx.t('Password')), 1 /* TEXT */),
+                    _createElementVNode("option", _hoisted_1358, _toDisplayString(_ctx.t('Private key')), 1 /* TEXT */)
                   ], 512 /* NEED_PATCH */), [
                     [_vModelSelect, _ctx.sshAsk.authType]
                   ])
@@ -10400,57 +10428,57 @@ return function render(_ctx, _cache) {
               ]),
               (_ctx.sshAsk.authType === 'key')
                 ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
-                    _createElementVNode("div", _hoisted_1357, [
-                      _createElementVNode("label", _hoisted_1358, [
-                        _createElementVNode("span", _hoisted_1359, _toDisplayString(_ctx.t('Private key')), 1 /* TEXT */),
+                    _createElementVNode("div", _hoisted_1359, [
+                      _createElementVNode("label", _hoisted_1360, [
+                        _createElementVNode("span", _hoisted_1361, _toDisplayString(_ctx.t('Private key')), 1 /* TEXT */),
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[442] || (_cache[442] = $event => ((_ctx.sshAsk.privateKeyPath) = $event)),
+                          "onUpdate:modelValue": _cache[443] || (_cache[443] = $event => ((_ctx.sshAsk.privateKeyPath) = $event)),
                           class: "mono",
                           placeholder: _ctx.t('Key file in your Nextcloud files')
-                        }, null, 8 /* PROPS */, _hoisted_1360), [
+                        }, null, 8 /* PROPS */, _hoisted_1362), [
                           [_vModelText, _ctx.sshAsk.privateKeyPath]
                         ])
                       ]),
                       _createElementVNode("button", {
                         class: "btn sm",
-                        onClick: _cache[443] || (_cache[443] = $event => {_ctx.pickFile(_ctx.t('Choose a key file'), (p) => { _ctx.sshAsk.privateKeyPath = p; }, false, _ctx.settings.keyFolder)})
+                        onClick: _cache[444] || (_cache[444] = $event => {_ctx.pickFile(_ctx.t('Choose a key file'), (p) => { _ctx.sshAsk.privateKeyPath = p; }, false, _ctx.settings.keyFolder)})
                       }, "📂 " + _toDisplayString(_ctx.t('Browse…')), 1 /* TEXT */)
                     ]),
-                    _createElementVNode("label", _hoisted_1361, [
-                      _createElementVNode("span", _hoisted_1362, _toDisplayString(_ctx.t('Key passphrase (if any)')), 1 /* TEXT */),
+                    _createElementVNode("label", _hoisted_1363, [
+                      _createElementVNode("span", _hoisted_1364, _toDisplayString(_ctx.t('Key passphrase (if any)')), 1 /* TEXT */),
                       _withDirectives(_createElementVNode("input", {
-                        "onUpdate:modelValue": _cache[444] || (_cache[444] = $event => ((_ctx.sshAsk.passphrase) = $event)),
+                        "onUpdate:modelValue": _cache[445] || (_cache[445] = $event => ((_ctx.sshAsk.passphrase) = $event)),
                         type: "password",
                         autocomplete: "new-password",
-                        onKeyup: _cache[445] || (_cache[445] = _withKeys((...args) => (_ctx.connectAsk && _ctx.connectAsk(...args)), ["enter"]))
+                        onKeyup: _cache[446] || (_cache[446] = _withKeys((...args) => (_ctx.connectAsk && _ctx.connectAsk(...args)), ["enter"]))
                       }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                         [_vModelText, _ctx.sshAsk.passphrase]
                       ])
                     ])
                   ], 64 /* STABLE_FRAGMENT */))
-                : (_openBlock(), _createElementBlock("label", _hoisted_1363, [
-                    _createElementVNode("span", _hoisted_1364, _toDisplayString(_ctx.t('Password')), 1 /* TEXT */),
+                : (_openBlock(), _createElementBlock("label", _hoisted_1365, [
+                    _createElementVNode("span", _hoisted_1366, _toDisplayString(_ctx.t('Password')), 1 /* TEXT */),
                     _withDirectives(_createElementVNode("input", {
-                      "onUpdate:modelValue": _cache[446] || (_cache[446] = $event => ((_ctx.sshAsk.secret) = $event)),
+                      "onUpdate:modelValue": _cache[447] || (_cache[447] = $event => ((_ctx.sshAsk.secret) = $event)),
                       type: "password",
                       autocomplete: "new-password",
-                      onKeyup: _cache[447] || (_cache[447] = _withKeys((...args) => (_ctx.connectAsk && _ctx.connectAsk(...args)), ["enter"]))
+                      onKeyup: _cache[448] || (_cache[448] = _withKeys((...args) => (_ctx.connectAsk && _ctx.connectAsk(...args)), ["enter"]))
                     }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                       [_vModelText, _ctx.sshAsk.secret]
                     ])
                   ]))
             ]),
-            _createElementVNode("div", _hoisted_1365, [
-              _hoisted_1366,
+            _createElementVNode("div", _hoisted_1367, [
+              _hoisted_1368,
               _createElementVNode("button", {
                 class: "btn",
-                onClick: _cache[448] || (_cache[448] = $event => (_ctx.sshAsk.open=false))
+                onClick: _cache[449] || (_cache[449] = $event => (_ctx.sshAsk.open=false))
               }, _toDisplayString(_ctx.t('Cancel')), 1 /* TEXT */),
               _createElementVNode("button", {
                 class: "btn primary",
                 disabled: !_ctx.sshAsk.host || !_ctx.sshAsk.username,
-                onClick: _cache[449] || (_cache[449] = (...args) => (_ctx.connectAsk && _ctx.connectAsk(...args)))
-              }, "🖳 " + _toDisplayString(_ctx.t('Connect')), 9 /* TEXT, PROPS */, _hoisted_1367)
+                onClick: _cache[450] || (_cache[450] = (...args) => (_ctx.connectAsk && _ctx.connectAsk(...args)))
+              }, "🖳 " + _toDisplayString(_ctx.t('Connect')), 9 /* TEXT, PROPS */, _hoisted_1369)
             ])
           ])
         ]))
@@ -10467,10 +10495,10 @@ return function render(_ctx, _cache) {
           class: "devwin-head",
           onMousedown: _withModifiers($event => (_ctx.startDrag(w, $event)), ["prevent"])
         }, [
-          _hoisted_1370,
-          _createElementVNode("strong", _hoisted_1371, _toDisplayString(w.title), 1 /* TEXT */),
-          _createElementVNode("span", _hoisted_1372, _toDisplayString(w.base) + _toDisplayString(w.path ? '/' + w.path : ''), 1 /* TEXT */),
-          _hoisted_1373,
+          _hoisted_1372,
+          _createElementVNode("strong", _hoisted_1373, _toDisplayString(w.title), 1 /* TEXT */),
+          _createElementVNode("span", _hoisted_1374, _toDisplayString(w.at || w.base) + _toDisplayString(w.path ? '/' + w.path : ''), 1 /* TEXT */),
+          _hoisted_1375,
           _createCommentVNode(" Drawn, not typed: the arrows and crosses a font happens to carry are\n             hairline thin at this size, and no two systems draw them alike. "),
           _createElementVNode("button", {
             class: "btn xs ib",
@@ -10478,19 +10506,19 @@ return function render(_ctx, _cache) {
             "aria-label": _ctx.t('Back'),
             disabled: w.trailAt < 1,
             onClick: _withModifiers($event => (_ctx.backWindow(w)), ["stop"])
-          }, _hoisted_1376, 8 /* PROPS */, _hoisted_1374),
+          }, _hoisted_1378, 8 /* PROPS */, _hoisted_1376),
           _createElementVNode("button", {
             class: "btn xs ib",
             title: _ctx.t('Front page'),
             "aria-label": _ctx.t('Front page'),
             onClick: _withModifiers($event => (_ctx.homeWindow(w)), ["stop"])
-          }, _hoisted_1379, 8 /* PROPS */, _hoisted_1377),
+          }, _hoisted_1381, 8 /* PROPS */, _hoisted_1379),
           _createElementVNode("button", {
             class: "btn xs ib",
             title: _ctx.t('Reload'),
             "aria-label": _ctx.t('Reload'),
             onClick: _withModifiers($event => (_ctx.reloadWindow(w)), ["stop"])
-          }, _hoisted_1382, 8 /* PROPS */, _hoisted_1380),
+          }, _hoisted_1384, 8 /* PROPS */, _hoisted_1382),
           (!_ctx.narrow)
             ? (_openBlock(), _createElementBlock("button", {
                 key: 0,
@@ -10498,7 +10526,7 @@ return function render(_ctx, _cache) {
                 title: _ctx.t('Fill the screen'),
                 "aria-label": _ctx.t('Fill the screen'),
                 onClick: _withModifiers($event => (_ctx.toggleFull(w)), ["stop"])
-              }, _hoisted_1385, 8 /* PROPS */, _hoisted_1383))
+              }, _hoisted_1387, 8 /* PROPS */, _hoisted_1385))
             : _createCommentVNode("v-if", true),
           _createCommentVNode(" Finding out why a device's page misbehaves here: what the page did,\n             and what the server saw, recorded while the person repeats it. "),
           _createElementVNode("button", {
@@ -10507,25 +10535,25 @@ return function render(_ctx, _cache) {
             "aria-label": _ctx.t('Diagnose'),
             disabled: w.diag && w.diag.busy,
             onClick: _withModifiers($event => (w.diag && w.diag.on ? _ctx.finishDiag(w) : _ctx.startDiag(w)), ["stop"])
-          }, _hoisted_1388, 10 /* CLASS, PROPS */, _hoisted_1386),
+          }, _hoisted_1390, 10 /* CLASS, PROPS */, _hoisted_1388),
           _createElementVNode("button", {
             class: "btn xs ib",
             title: _ctx.t('What this window can and cannot do'),
             "aria-label": _ctx.t('What this window can and cannot do'),
             onClick: _withModifiers($event => (w.help = !w.help), ["stop"])
-          }, _hoisted_1391, 8 /* PROPS */, _hoisted_1389),
+          }, _hoisted_1393, 8 /* PROPS */, _hoisted_1391),
           _createElementVNode("button", {
             class: "btn xs ib",
             title: _ctx.t('Close'),
             "aria-label": _ctx.t('Close'),
             onClick: _withModifiers($event => (_ctx.closeWindow(w)), ["stop"])
-          }, _hoisted_1394, 8 /* PROPS */, _hoisted_1392)
-        ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1369),
+          }, _hoisted_1396, 8 /* PROPS */, _hoisted_1394)
+        ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1371),
         (w.help)
           ? (_openBlock(), _createElementBlock("div", {
               key: 0,
               class: "devwin-help",
-              onMousedown: _cache[450] || (_cache[450] = _withModifiers(() => {}, ["stop"]))
+              onMousedown: _cache[451] || (_cache[451] = _withModifiers(() => {}, ["stop"]))
             }, [
               _createElementVNode("strong", null, _toDisplayString(_ctx.t('What works here')), 1 /* TEXT */),
               _createElementVNode("ul", null, [
@@ -10538,33 +10566,36 @@ return function render(_ctx, _cache) {
               _createElementVNode("strong", null, _toDisplayString(_ctx.t('What does not')), 1 /* TEXT */),
               _createElementVNode("ul", null, [
                 _createElementVNode("li", null, _toDisplayString(_ctx.t('A console that stays connected, which some switches offer')), 1 /* TEXT */),
-                _createElementVNode("li", null, _toDisplayString(_ctx.t('Anything needing Java or ActiveX in the browser')), 1 /* TEXT */)
+                _createElementVNode("li", null, _toDisplayString(_ctx.t('Anything needing Java or ActiveX in the browser')), 1 /* TEXT */),
+                (!w.compat)
+                  ? (_openBlock(), _createElementBlock("li", _hoisted_1397, _toDisplayString(_ctx.t('Without compatibility mode: pages built from frames, results shown in a hidden frame, print windows, reading back a drawn picture, and a database kept in the browser')), 1 /* TEXT */))
+                  : _createCommentVNode("v-if", true)
               ]),
               _createElementVNode("button", {
                 class: "btn xs",
                 onClick: _withModifiers($event => (w.help = false), ["stop"])
-              }, _toDisplayString(_ctx.t('Close')), 9 /* TEXT, PROPS */, _hoisted_1395)
+              }, _toDisplayString(_ctx.t('Close')), 9 /* TEXT, PROPS */, _hoisted_1398)
             ], 32 /* NEED_HYDRATION */))
           : _createCommentVNode("v-if", true),
         (w.diag && w.diag.on)
           ? (_openBlock(), _createElementBlock("div", {
               key: 1,
               class: "devwin-diag",
-              onMousedown: _cache[451] || (_cache[451] = _withModifiers(() => {}, ["stop"]))
+              onMousedown: _cache[452] || (_cache[452] = _withModifiers(() => {}, ["stop"]))
             }, [
-              _hoisted_1396,
-              _createElementVNode("span", _hoisted_1397, _toDisplayString(_ctx.t('Recording what this page does. Do whatever does not work, then press Finish.')), 1 /* TEXT */),
-              _hoisted_1398,
+              _hoisted_1399,
+              _createElementVNode("span", _hoisted_1400, _toDisplayString(_ctx.t('Recording what this page does. Do whatever does not work, then press Finish.')), 1 /* TEXT */),
+              _hoisted_1401,
               _createElementVNode("button", {
                 class: "btn xs primary",
                 disabled: w.diag.busy,
                 onClick: _withModifiers($event => (_ctx.finishDiag(w)), ["stop"])
-              }, _toDisplayString(_ctx.t('Finish')), 9 /* TEXT, PROPS */, _hoisted_1399),
+              }, _toDisplayString(_ctx.t('Finish')), 9 /* TEXT, PROPS */, _hoisted_1402),
               _createElementVNode("button", {
                 class: "btn xs",
                 disabled: w.diag.busy,
                 onClick: _withModifiers($event => (_ctx.finishDiag(w, false)), ["stop"])
-              }, _toDisplayString(_ctx.t('Cancel')), 9 /* TEXT, PROPS */, _hoisted_1400)
+              }, _toDisplayString(_ctx.t('Cancel')), 9 /* TEXT, PROPS */, _hoisted_1403)
             ], 32 /* NEED_HYDRATION */))
           : _createCommentVNode("v-if", true),
         _createCommentVNode(" What used to be here was a sentence explaining the window to someone\n           who had already opened it. This is the row of things a person\n           actually reaches for while signing into a device: its address, what\n           is on the page, and the clipboard going the other way, because a\n           device password is nearly always pasted. "),
@@ -10572,99 +10603,139 @@ return function render(_ctx, _cache) {
           ? (_openBlock(), _createElementBlock("div", {
               key: 2,
               class: "devwin-bar",
-              onMousedown: _cache[458] || (_cache[458] = _withModifiers(() => {}, ["stop"]))
+              onMousedown: _cache[460] || (_cache[460] = _withModifiers(() => {}, ["stop"]))
             }, [
               _createElementVNode("button", {
                 class: "btn xs",
                 title: _ctx.t('Copy this device\'s own address'),
-                onClick: _withModifiers($event => (_ctx.copyText(w.base + (w.path ? '/' + w.path : ''), _ctx.t('Address copied'))), ["stop"])
+                onClick: _withModifiers($event => (_ctx.copyText((w.at || w.base) + (w.path ? '/' + w.path : ''), _ctx.t('Address copied'))), ["stop"])
               }, [
-                _hoisted_1402,
-                _createElementVNode("span", _hoisted_1403, _toDisplayString(_ctx.t('Address')), 1 /* TEXT */)
-              ], 8 /* PROPS */, _hoisted_1401),
+                _hoisted_1405,
+                _createElementVNode("span", _hoisted_1406, _toDisplayString(_ctx.t('Address')), 1 /* TEXT */)
+              ], 8 /* PROPS */, _hoisted_1404),
               _createElementVNode("button", {
                 class: "btn xs",
                 title: _ctx.t('Copy whatever is selected on the page, or the whole page if nothing is'),
                 onClick: _withModifiers($event => (_ctx.copyFromWindow(w)), ["stop"])
               }, [
-                _hoisted_1405,
-                _createElementVNode("span", _hoisted_1406, _toDisplayString(_ctx.t('Page text')), 1 /* TEXT */)
-              ], 8 /* PROPS */, _hoisted_1404),
+                _hoisted_1408,
+                _createElementVNode("span", _hoisted_1409, _toDisplayString(_ctx.t('Page text')), 1 /* TEXT */)
+              ], 8 /* PROPS */, _hoisted_1407),
               _createElementVNode("button", {
                 class: "btn xs",
                 title: _ctx.t('Paste the clipboard into the field the cursor is in'),
-                onMousedown: _cache[452] || (_cache[452] = _withModifiers(() => {}, ["prevent"])),
+                onMousedown: _cache[453] || (_cache[453] = _withModifiers(() => {}, ["prevent"])),
                 onClick: _withModifiers($event => (_ctx.pasteIntoWindow(w)), ["stop"])
               }, [
-                _hoisted_1408,
-                _createElementVNode("span", _hoisted_1409, _toDisplayString(_ctx.t('Paste')), 1 /* TEXT */)
-              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1407),
-              _hoisted_1410,
+                _hoisted_1411,
+                _createElementVNode("span", _hoisted_1412, _toDisplayString(_ctx.t('Paste')), 1 /* TEXT */)
+              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1410),
+              _hoisted_1413,
+              (_ctx.canCompat(w) && !w.compat)
+                ? (_openBlock(), _createElementBlock("button", {
+                    key: 0,
+                    class: "btn xs",
+                    title: _ctx.t('For a page that stays blank or does not work in this window'),
+                    onMousedown: _cache[454] || (_cache[454] = _withModifiers(() => {}, ["prevent"])),
+                    onClick: _withModifiers($event => (_ctx.setCompat(w, true)), ["stop"])
+                  }, [
+                    _hoisted_1415,
+                    _createElementVNode("span", _hoisted_1416, _toDisplayString(_ctx.t('Compatibility mode')), 1 /* TEXT */)
+                  ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1414))
+                : _createCommentVNode("v-if", true),
               _createCommentVNode(" Device interfaces are drawn for a screen of their own era. Some\n             are unreadably small in a window; some waste half of it. "),
               _createElementVNode("button", {
                 class: "btn xs",
                 title: _ctx.t('Take a picture of this page'),
-                onMousedown: _cache[453] || (_cache[453] = _withModifiers(() => {}, ["prevent"])),
+                onMousedown: _cache[455] || (_cache[455] = _withModifiers(() => {}, ["prevent"])),
                 onClick: _withModifiers($event => (_ctx.shootWindow(w)), ["stop"])
               }, [
-                _hoisted_1412,
-                _createElementVNode("span", _hoisted_1413, _toDisplayString(_ctx.t('Screenshot')), 1 /* TEXT */)
-              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1411),
-              _createElementVNode("span", _hoisted_1414, [
+                _hoisted_1418,
+                _createElementVNode("span", _hoisted_1419, _toDisplayString(_ctx.t('Screenshot')), 1 /* TEXT */)
+              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1417),
+              _createElementVNode("span", _hoisted_1420, [
                 _createElementVNode("button", {
                   class: _normalizeClass(["btn xs ib", {active: w.fit}]),
                   title: _ctx.t('Fit the page to the window'),
                   "aria-label": _ctx.t('Fit the page to the window'),
-                  onMousedown: _cache[454] || (_cache[454] = _withModifiers(() => {}, ["prevent"])),
+                  onMousedown: _cache[456] || (_cache[456] = _withModifiers(() => {}, ["prevent"])),
                   onClick: _withModifiers($event => (_ctx.toggleFit(w)), ["stop"])
-                }, _hoisted_1417, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1415),
+                }, _hoisted_1423, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1421),
                 _createElementVNode("button", {
                   class: "btn xs ib",
                   title: _ctx.t('Smaller'),
                   "aria-label": _ctx.t('Smaller'),
                   disabled: !_ctx.canZoom(w, -1),
-                  onMousedown: _cache[455] || (_cache[455] = _withModifiers(() => {}, ["prevent"])),
+                  onMousedown: _cache[457] || (_cache[457] = _withModifiers(() => {}, ["prevent"])),
                   onClick: _withModifiers($event => (_ctx.zoomWindow(w, -1)), ["stop"])
-                }, _hoisted_1420, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1418),
+                }, _hoisted_1426, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1424),
                 _createElementVNode("button", {
                   class: "btn xs zoom-now",
                   title: _ctx.t('Back to 100%'),
-                  onMousedown: _cache[456] || (_cache[456] = _withModifiers(() => {}, ["prevent"])),
+                  onMousedown: _cache[458] || (_cache[458] = _withModifiers(() => {}, ["prevent"])),
                   onClick: _withModifiers($event => (_ctx.resetZoom(w)), ["stop"])
-                }, _toDisplayString(Math.round(w.zoom * 100)) + "%", 41 /* TEXT, PROPS, NEED_HYDRATION */, _hoisted_1421),
+                }, _toDisplayString(Math.round(w.zoom * 100)) + "%", 41 /* TEXT, PROPS, NEED_HYDRATION */, _hoisted_1427),
                 _createElementVNode("button", {
                   class: "btn xs ib",
                   title: _ctx.t('Larger'),
                   "aria-label": _ctx.t('Larger'),
                   disabled: !_ctx.canZoom(w, 1),
-                  onMousedown: _cache[457] || (_cache[457] = _withModifiers(() => {}, ["prevent"])),
+                  onMousedown: _cache[459] || (_cache[459] = _withModifiers(() => {}, ["prevent"])),
                   onClick: _withModifiers($event => (_ctx.zoomWindow(w, 1)), ["stop"])
-                }, _hoisted_1424, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1422)
+                }, _hoisted_1430, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1428)
               ]),
-              _createElementVNode("span", _hoisted_1425, _toDisplayString(w.base.replace(/^https?:\/\//, '')), 1 /* TEXT */)
+              _createElementVNode("span", _hoisted_1431, _toDisplayString((w.at || w.base).replace(/^https?:\/\//, '')), 1 /* TEXT */)
             ], 32 /* NEED_HYDRATION */))
           : _createCommentVNode("v-if", true),
+        (w.compat && !w.busy && !w.error)
+          ? (_openBlock(), _createElementBlock("div", _hoisted_1432, [
+              _createElementVNode("span", null, "⚠ " + _toDisplayString(_ctx.t('Compatibility mode is on: this device’s page can act with your Nextcloud permissions.')), 1 /* TEXT */),
+              (_ctx.status.isAdmin)
+                ? (_openBlock(), _createElementBlock("button", {
+                    key: 0,
+                    class: "btn xs",
+                    onMousedown: _cache[461] || (_cache[461] = _withModifiers(() => {}, ["stop"])),
+                    onClick: _withModifiers($event => (_ctx.setCompat(w, false)), ["stop"])
+                  }, _toDisplayString(_ctx.t('Turn off')), 41 /* TEXT, PROPS, NEED_HYDRATION */, _hoisted_1433))
+                : _createCommentVNode("v-if", true)
+            ]))
+          : (w.framed && !w.busy && !w.error)
+            ? (_openBlock(), _createElementBlock("div", _hoisted_1434, [
+                (w.framed === 'answer')
+                  ? (_openBlock(), _createElementBlock("span", _hoisted_1435, _toDisplayString(_ctx.t('This page puts the device’s answer into a hidden frame, which works only in compatibility mode. What you send reaches the device, but its answer is not shown.')), 1 /* TEXT */))
+                  : (_openBlock(), _createElementBlock("span", _hoisted_1436, _toDisplayString(_ctx.t('This page is built from frames, which can only be shown in compatibility mode.')), 1 /* TEXT */)),
+                (_ctx.canCompat(w))
+                  ? (_openBlock(), _createElementBlock("button", {
+                      key: 2,
+                      class: "btn xs",
+                      onMousedown: _cache[462] || (_cache[462] = _withModifiers(() => {}, ["stop"])),
+                      onClick: _withModifiers($event => (_ctx.setCompat(w, true)), ["stop"])
+                    }, _toDisplayString(_ctx.t('Turn on')), 41 /* TEXT, PROPS, NEED_HYDRATION */, _hoisted_1437))
+                  : (_openBlock(), _createElementBlock("span", _hoisted_1438, _toDisplayString(_ctx.t('Ask an administrator to turn it on.')), 1 /* TEXT */))
+              ]))
+            : _createCommentVNode("v-if", true),
         (w.busy)
-          ? (_openBlock(), _createElementBlock("div", _hoisted_1426, _toDisplayString(_ctx.t('Connecting…')), 1 /* TEXT */))
+          ? (_openBlock(), _createElementBlock("div", _hoisted_1439, _toDisplayString(_ctx.t('Connecting…')), 1 /* TEXT */))
           : (w.error)
-            ? (_openBlock(), _createElementBlock("div", _hoisted_1427, "⚠ " + _toDisplayString(w.error), 1 /* TEXT */))
-            : (_openBlock(), _createElementBlock(_Fragment, { key: 5 }, [
-                _createCommentVNode(" The page is sandboxed against navigating anything but itself, so a device\n           that tries to break out of frames cannot take the browser with it, and a\n           policy pins everything it loads or sends to the proxy path, so it cannot\n           reach a Nextcloud endpoint. The name is how its own \"replace everything\"\n           links find this window. "),
-                _createElementVNode("div", _hoisted_1428, [
-                  _createElementVNode("iframe", {
+            ? (_openBlock(), _createElementBlock("div", _hoisted_1440, "⚠ " + _toDisplayString(w.error), 1 /* TEXT */))
+            : (_openBlock(), _createElementBlock(_Fragment, { key: 7 }, [
+                _createCommentVNode(" The page has no origin of its own (this sandbox, and the same in the\n           proxy's own header), so it cannot use the Nextcloud session, unless an\n           administrator put the device into compatibility mode. It cannot take\n           the browser with it either. The name is how its own \"replace\n           everything\" links find this window. "),
+                _createElementVNode("div", _hoisted_1441, [
+                  (_openBlock(), _createElementBlock("iframe", {
+                    key: w.frame,
+                    sandbox: 'allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads' + (w.compat ? ' allow-same-origin' : ''),
                     src: w.src,
                     class: "devwin-frame",
                     title: w.title,
                     "data-window": w.id,
                     name: "_netbase_window",
-                    onLoad: $event => (_ctx.onWindowLoad(w, $event)),
-                    sandbox: "allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-same-origin"
-                  }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1429),
+                    onLoad: $event => (_ctx.onWindowLoad(w, $event))
+                  }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1442)),
                   _createCommentVNode(" A slow line or a sleepy device leaves the frame blank; this sits over\n             it until the page loads, so it is clear it is still working. "),
                   (w.loading)
-                    ? (_openBlock(), _createElementBlock("div", _hoisted_1430, [
-                        _hoisted_1431,
-                        _createElementVNode("span", _hoisted_1432, [
+                    ? (_openBlock(), _createElementBlock("div", _hoisted_1443, [
+                        _hoisted_1444,
+                        _createElementVNode("span", _hoisted_1445, [
                           _createTextVNode(_toDisplayString(_ctx.t('Loading…')), 1 /* TEXT */),
                           (w.loadSecs >= 3)
                             ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
@@ -10679,74 +10750,78 @@ return function render(_ctx, _cache) {
         _createCommentVNode(" A message about this window, shown inside it: a device window sits above\n           the app's own banner (its z-index is raised on every focus), so a note\n           put there would be hidden behind the window it is about. "),
         (w.toast)
           ? (_openBlock(), _createElementBlock("div", {
-              key: 6,
+              key: 8,
               class: _normalizeClass(["devwin-toast", w.toast.kind]),
               onClick: $event => (w.toast = null)
-            }, _toDisplayString(w.toast.text), 11 /* TEXT, CLASS, PROPS */, _hoisted_1433))
+            }, _toDisplayString(w.toast.text), 11 /* TEXT, CLASS, PROPS */, _hoisted_1446))
           : _createCommentVNode("v-if", true),
         _createElementVNode("div", {
           class: "devwin-grip",
           onMousedown: _withModifiers($event => (_ctx.startResize(w, $event)), ["prevent","stop"])
-        }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1434)
-      ], 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_1368))
+        }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1447)
+      ], 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_1370))
     }), 128 /* KEYED_FRAGMENT */)),
     _createCommentVNode(" ============ what can be done to the device under the pointer ============ "),
     _createCommentVNode(" A right-click asks the obvious question — how do I get into this thing —\n         and the answer is already known: whichever of its ports are open. "),
     _createCommentVNode(" One line of text, or a yes, asked in the page rather than by the\n         browser: a native prompt() freezes an embedded window. "),
     (_ctx.ask.open)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_1435, [
-          _createElementVNode("div", _hoisted_1436, [
-            _createElementVNode("div", _hoisted_1437, [
-              _createElementVNode("span", _hoisted_1438, _toDisplayString(_ctx.ask.icon), 1 /* TEXT */),
+      ? (_openBlock(), _createElementBlock("div", {
+          key: 13,
+          class: "drawer-backdrop centred topmost",
+          style: _normalizeStyle(_ctx.ask.above ? { zIndex: _ctx.windowTop + 10 } : null)
+        }, [
+          _createElementVNode("div", _hoisted_1448, [
+            _createElementVNode("div", _hoisted_1449, [
+              _createElementVNode("span", _hoisted_1450, _toDisplayString(_ctx.ask.icon), 1 /* TEXT */),
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.ask.title), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1439, _toDisplayString(_ctx.ask.subject), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1451, _toDisplayString(_ctx.ask.subject), 1 /* TEXT */)
               ])
             ]),
-            _createElementVNode("div", _hoisted_1440, [
+            _createElementVNode("div", _hoisted_1452, [
               (_ctx.ask.body)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1441, _toDisplayString(_ctx.ask.body), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1453, _toDisplayString(_ctx.ask.body), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true),
               (_ctx.ask.input)
                 ? (_openBlock(), _createElementBlock(_Fragment, { key: 1 }, [
                     (_ctx.ask.label)
-                      ? (_openBlock(), _createElementBlock("p", _hoisted_1442, _toDisplayString(_ctx.ask.label), 1 /* TEXT */))
+                      ? (_openBlock(), _createElementBlock("p", _hoisted_1454, _toDisplayString(_ctx.ask.label), 1 /* TEXT */))
                       : _createCommentVNode("v-if", true),
                     _withDirectives(_createElementVNode("input", {
                       ref: "askBox",
-                      "onUpdate:modelValue": _cache[459] || (_cache[459] = $event => ((_ctx.ask.value) = $event)),
+                      "onUpdate:modelValue": _cache[463] || (_cache[463] = $event => ((_ctx.ask.value) = $event)),
                       type: "text",
                       class: "grow mono",
                       autocomplete: "off",
-                      onKeyup: _cache[460] || (_cache[460] = _withKeys($event => (_ctx.askOk()), ["enter"]))
+                      onKeyup: _cache[464] || (_cache[464] = _withKeys($event => (_ctx.askOk()), ["enter"]))
                     }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                       [_vModelText, _ctx.ask.value]
                     ])
                   ], 64 /* STABLE_FRAGMENT */))
                 : _createCommentVNode("v-if", true)
             ]),
-            _createElementVNode("div", _hoisted_1443, [
-              _hoisted_1444,
+            _createElementVNode("div", _hoisted_1455, [
+              _hoisted_1456,
               _createElementVNode("button", {
                 class: "btn sm",
-                onClick: _cache[461] || (_cache[461] = $event => (_ctx.askClose(null)))
+                onClick: _cache[465] || (_cache[465] = $event => (_ctx.askClose(null)))
               }, _toDisplayString(_ctx.t('Cancel')), 1 /* TEXT */),
               _createElementVNode("button", {
                 class: _normalizeClass(["btn", _ctx.ask.danger ? 'danger' : 'primary']),
                 disabled: _ctx.ask.input && !String(_ctx.ask.value || '').trim(),
-                onClick: _cache[462] || (_cache[462] = $event => (_ctx.askOk()))
-              }, _toDisplayString(_ctx.ask.confirm), 11 /* TEXT, CLASS, PROPS */, _hoisted_1445)
+                onClick: _cache[466] || (_cache[466] = $event => (_ctx.askOk()))
+              }, _toDisplayString(_ctx.ask.confirm), 11 /* TEXT, CLASS, PROPS */, _hoisted_1457)
             ])
           ])
-        ]))
+        ], 4 /* STYLE */))
       : _createCommentVNode("v-if", true),
     _createCommentVNode(" What can be done with the file under the pointer. "),
     (_ctx.fileMenu.open)
       ? (_openBlock(), _createElementBlock("div", {
           key: 14,
           class: "row-menu-veil",
-          onClick: _cache[463] || (_cache[463] = $event => (_ctx.fileMenu.open = false)),
-          onContextmenu: _cache[464] || (_cache[464] = _withModifiers($event => (_ctx.fileMenu.open = false), ["prevent"]))
+          onClick: _cache[467] || (_cache[467] = $event => (_ctx.fileMenu.open = false)),
+          onContextmenu: _cache[468] || (_cache[468] = _withModifiers($event => (_ctx.fileMenu.open = false), ["prevent"]))
         }, null, 32 /* NEED_HYDRATION */))
       : _createCommentVNode("v-if", true),
     (_ctx.fileMenu.open)
@@ -10754,18 +10829,18 @@ return function render(_ctx, _cache) {
           key: 15,
           class: "row-menu",
           style: _normalizeStyle({ left: _ctx.fileMenu.x + 'px', top: _ctx.fileMenu.y + 'px' }),
-          onClick: _cache[481] || (_cache[481] = _withModifiers(() => {}, ["stop"]))
+          onClick: _cache[485] || (_cache[485] = _withModifiers(() => {}, ["stop"]))
         }, [
           (_ctx.fileMenuMany)
-            ? (_openBlock(), _createElementBlock("div", _hoisted_1446, "🗂️ " + _toDisplayString(_ctx.t('{n} chosen', {n: _ctx.fileMenu.rows.length})), 1 /* TEXT */))
-            : (_openBlock(), _createElementBlock("div", _hoisted_1447, _toDisplayString(_ctx.fileMenu.entry.directory ? '📁' : '📄') + " " + _toDisplayString(_ctx.fileMenu.entry.name), 1 /* TEXT */)),
+            ? (_openBlock(), _createElementBlock("div", _hoisted_1458, "🗂️ " + _toDisplayString(_ctx.t('{n} chosen', {n: _ctx.fileMenu.rows.length})), 1 /* TEXT */))
+            : (_openBlock(), _createElementBlock("div", _hoisted_1459, _toDisplayString(_ctx.fileMenu.entry.directory ? '📁' : '📄') + " " + _toDisplayString(_ctx.fileMenu.entry.name), 1 /* TEXT */)),
           (!_ctx.fileMenuMany)
             ? (_openBlock(), _createElementBlock(_Fragment, { key: 2 }, [
                 (_ctx.fileMenu.entry.directory)
                   ? (_openBlock(), _createElementBlock("button", {
                       key: 0,
                       class: "row-menu-item",
-                      onClick: _cache[465] || (_cache[465] = $event => (_ctx.runFileMenu('open')))
+                      onClick: _cache[469] || (_cache[469] = $event => (_ctx.runFileMenu('open')))
                     }, _toDisplayString(_ctx.t('Open')), 1 /* TEXT */))
                   : _createCommentVNode("v-if", true),
                 _createCommentVNode(" A text file opens in a window of its own, beside the listing rather\n             than instead of it, so it can be read against what is on the other\n             side. Anything larger than a megabyte is refused by the server with\n             a reason rather than filling the window with rubbish. "),
@@ -10773,129 +10848,129 @@ return function render(_ctx, _cache) {
                   ? (_openBlock(), _createElementBlock("button", {
                       key: 1,
                       class: "row-menu-item",
-                      onClick: _cache[466] || (_cache[466] = $event => (_ctx.runFileMenu('view')))
+                      onClick: _cache[470] || (_cache[470] = $event => (_ctx.runFileMenu('view')))
                     }, "📄 " + _toDisplayString(_ctx.t('Open in a window')), 1 /* TEXT */))
                   : _createCommentVNode("v-if", true)
               ], 64 /* STABLE_FRAGMENT */))
             : _createCommentVNode("v-if", true),
           _createElementVNode("button", {
             class: "row-menu-item",
-            onClick: _cache[467] || (_cache[467] = $event => (_ctx.runFileMenu('download')))
+            onClick: _cache[471] || (_cache[471] = $event => (_ctx.runFileMenu('download')))
           }, "⤓ " + _toDisplayString(_ctx.fileMenuMany ? _ctx.t('Download') : (_ctx.fileMenu.entry.directory ? _ctx.t('Download as ZIP') : _ctx.t('Download file'))), 1 /* TEXT */),
           (!_ctx.fileMenuMany)
             ? (_openBlock(), _createElementBlock(_Fragment, { key: 3 }, [
                 _createElementVNode("button", {
                   class: "row-menu-item",
-                  onClick: _cache[468] || (_cache[468] = $event => (_ctx.runFileMenu('copyPath')))
+                  onClick: _cache[472] || (_cache[472] = $event => (_ctx.runFileMenu('copyPath')))
                 }, _toDisplayString(_ctx.t('Copy the path')), 1 /* TEXT */),
                 _createElementVNode("button", {
                   class: "row-menu-item",
-                  onClick: _cache[469] || (_cache[469] = $event => (_ctx.runFileMenu('copyUrl')))
+                  onClick: _cache[473] || (_cache[473] = $event => (_ctx.runFileMenu('copyUrl')))
                 }, _toDisplayString(_ctx.t('Copy the URL')), 1 /* TEXT */)
               ], 64 /* STABLE_FRAGMENT */))
             : _createCommentVNode("v-if", true),
-          _hoisted_1448,
+          _hoisted_1460,
           _createElementVNode("button", {
             class: "row-menu-item",
-            onClick: _cache[470] || (_cache[470] = $event => (_ctx.runFileMenu('copyTo')))
+            onClick: _cache[474] || (_cache[474] = $event => (_ctx.runFileMenu('copyTo')))
           }, _toDisplayString(_ctx.t('Copy to…')), 1 /* TEXT */),
           _createElementVNode("button", {
             class: "row-menu-item",
-            onClick: _cache[471] || (_cache[471] = $event => (_ctx.runFileMenu('moveTo')))
+            onClick: _cache[475] || (_cache[475] = $event => (_ctx.runFileMenu('moveTo')))
           }, _toDisplayString(_ctx.t('Move to…')), 1 /* TEXT */),
           _createElementVNode("button", {
             class: "row-menu-item",
-            onClick: _cache[472] || (_cache[472] = $event => (_ctx.runFileMenu('compress')))
+            onClick: _cache[476] || (_cache[476] = $event => (_ctx.runFileMenu('compress')))
           }, "🗜️ " + _toDisplayString(_ctx.t('Compress…')), 1 /* TEXT */),
           (!_ctx.fileMenuMany && !_ctx.fileMenu.entry.directory && _ctx.archiveOf(_ctx.fileMenu.entry.name))
             ? (_openBlock(), _createElementBlock("button", {
                 key: 4,
                 class: "row-menu-item",
-                onClick: _cache[473] || (_cache[473] = $event => (_ctx.runFileMenu('extract')))
+                onClick: _cache[477] || (_cache[477] = $event => (_ctx.runFileMenu('extract')))
               }, "📦 " + _toDisplayString(_ctx.t('Extract…')), 1 /* TEXT */))
             : _createCommentVNode("v-if", true),
           (_ctx.fileMenu.rows.every((r) => !r.directory))
             ? (_openBlock(), _createElementBlock("button", {
                 key: 5,
                 class: "row-menu-item",
-                onClick: _cache[474] || (_cache[474] = $event => (_ctx.runFileMenu('textconv')))
+                onClick: _cache[478] || (_cache[478] = $event => (_ctx.runFileMenu('textconv')))
               }, "🔤 " + _toDisplayString(_ctx.t('Encoding and line endings…')), 1 /* TEXT */))
             : _createCommentVNode("v-if", true),
-          _hoisted_1449,
+          _hoisted_1461,
           (!_ctx.fileMenuMany)
             ? (_openBlock(), _createElementBlock("button", {
                 key: 6,
                 class: "row-menu-item",
-                onClick: _cache[475] || (_cache[475] = $event => (_ctx.runFileMenu('rename')))
+                onClick: _cache[479] || (_cache[479] = $event => (_ctx.runFileMenu('rename')))
               }, _toDisplayString(_ctx.t('Rename')), 1 /* TEXT */))
             : _createCommentVNode("v-if", true),
           _createElementVNode("button", {
             class: "row-menu-item",
-            onClick: _cache[476] || (_cache[476] = $event => (_ctx.runFileMenu('chmod')))
+            onClick: _cache[480] || (_cache[480] = $event => (_ctx.runFileMenu('chmod')))
           }, _toDisplayString(_ctx.t('Change permissions')), 1 /* TEXT */),
           _createCommentVNode(" The timestamp is yours to set on your own files, so it is always\n           offered. The owner and the group are not: every server refuses those\n           to an ordinary account, and showing them would be offering something\n           that cannot work. "),
           (!_ctx.fileMenuMany)
             ? (_openBlock(), _createElementBlock("button", {
                 key: 7,
                 class: "row-menu-item",
-                onClick: _cache[477] || (_cache[477] = $event => (_ctx.runFileMenu('touch')))
+                onClick: _cache[481] || (_cache[481] = $event => (_ctx.runFileMenu('touch')))
               }, _toDisplayString(_ctx.t('Set the time to now')), 1 /* TEXT */))
             : _createCommentVNode("v-if", true),
           (_ctx.sudoOn)
             ? (_openBlock(), _createElementBlock(_Fragment, { key: 8 }, [
                 _createElementVNode("button", {
                   class: "row-menu-item",
-                  onClick: _cache[478] || (_cache[478] = $event => (_ctx.runFileMenu('chown')))
+                  onClick: _cache[482] || (_cache[482] = $event => (_ctx.runFileMenu('chown')))
                 }, _toDisplayString(_ctx.t('Change owner')), 1 /* TEXT */),
                 _createElementVNode("button", {
                   class: "row-menu-item",
-                  onClick: _cache[479] || (_cache[479] = $event => (_ctx.runFileMenu('chgrp')))
+                  onClick: _cache[483] || (_cache[483] = $event => (_ctx.runFileMenu('chgrp')))
                 }, _toDisplayString(_ctx.t('Change group')), 1 /* TEXT */)
               ], 64 /* STABLE_FRAGMENT */))
             : _createCommentVNode("v-if", true),
-          _hoisted_1450,
+          _hoisted_1462,
           _createElementVNode("button", {
             class: "row-menu-item",
-            onClick: _cache[480] || (_cache[480] = $event => (_ctx.runFileMenu('delete')))
+            onClick: _cache[484] || (_cache[484] = $event => (_ctx.runFileMenu('delete')))
           }, _toDisplayString(_ctx.t('Delete')), 1 /* TEXT */)
         ], 4 /* STYLE */))
       : _createCommentVNode("v-if", true),
     _createCommentVNode(" Copy, move, compress and permissions: what is to be done, and where. "),
     (_ctx.fileOp.open)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_1451, [
-          _createElementVNode("div", _hoisted_1452, [
-            _createElementVNode("div", _hoisted_1453, [
-              _createElementVNode("span", _hoisted_1454, _toDisplayString({copy: '📋', move: '➡️', compress: '🗜️', extract: '📦', chmod: '🔒'}[_ctx.fileOp.kind]), 1 /* TEXT */),
+      ? (_openBlock(), _createElementBlock("div", _hoisted_1463, [
+          _createElementVNode("div", _hoisted_1464, [
+            _createElementVNode("div", _hoisted_1465, [
+              _createElementVNode("span", _hoisted_1466, _toDisplayString({copy: '📋', move: '➡️', compress: '🗜️', extract: '📦', chmod: '🔒'}[_ctx.fileOp.kind]), 1 /* TEXT */),
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.fileOpTitle), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1455, _toDisplayString(_ctx.fileOp.rows.length === 1 ? _ctx.fileOp.rows[0].name : _ctx.t('{n} chosen', {n: _ctx.fileOp.rows.length})), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1467, _toDisplayString(_ctx.fileOp.rows.length === 1 ? _ctx.fileOp.rows[0].name : _ctx.t('{n} chosen', {n: _ctx.fileOp.rows.length})), 1 /* TEXT */)
               ])
             ]),
-            _createElementVNode("div", _hoisted_1456, [
+            _createElementVNode("div", _hoisted_1468, [
               (_ctx.fileOp.kind === 'copy' || _ctx.fileOp.kind === 'move')
                 ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
-                    _createElementVNode("p", _hoisted_1457, _toDisplayString(_ctx.t('Folder on the server')), 1 /* TEXT */),
-                    _createElementVNode("div", _hoisted_1458, [
+                    _createElementVNode("p", _hoisted_1469, _toDisplayString(_ctx.t('Folder on the server')), 1 /* TEXT */),
+                    _createElementVNode("div", _hoisted_1470, [
                       _withDirectives(_createElementVNode("input", {
-                        "onUpdate:modelValue": _cache[482] || (_cache[482] = $event => ((_ctx.fileOp.dest) = $event)),
+                        "onUpdate:modelValue": _cache[486] || (_cache[486] = $event => ((_ctx.fileOp.dest) = $event)),
                         class: "grow mono",
-                        onKeyup: _cache[483] || (_cache[483] = _withKeys($event => (_ctx.confirmFileOp()), ["enter"]))
+                        onKeyup: _cache[487] || (_cache[487] = _withKeys($event => (_ctx.confirmFileOp()), ["enter"]))
                       }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                         [_vModelText, _ctx.fileOp.dest]
                       ]),
                       _createElementVNode("button", {
                         class: "btn sm",
-                        onClick: _cache[484] || (_cache[484] = $event => {_ctx.pickRemoteFolder(_ctx.fileOp.dest, (p) => { _ctx.fileOp.dest = p; })})
+                        onClick: _cache[488] || (_cache[488] = $event => {_ctx.pickRemoteFolder(_ctx.fileOp.dest, (p) => { _ctx.fileOp.dest = p; })})
                       }, "📂 " + _toDisplayString(_ctx.t('Browse…')), 1 /* TEXT */)
                     ])
                   ], 64 /* STABLE_FRAGMENT */))
                 : _createCommentVNode("v-if", true),
               (_ctx.fileOp.kind === 'compress')
                 ? (_openBlock(), _createElementBlock(_Fragment, { key: 1 }, [
-                    _createElementVNode("p", _hoisted_1459, _toDisplayString(_ctx.t('Format')), 1 /* TEXT */),
+                    _createElementVNode("p", _hoisted_1471, _toDisplayString(_ctx.t('Format')), 1 /* TEXT */),
                     _createCommentVNode(" Every format is listed; the ones this server cannot make are\n                 there but greyed, with the reason, so it is clear they exist. "),
                     _withDirectives(_createElementVNode("select", {
-                      "onUpdate:modelValue": _cache[485] || (_cache[485] = $event => ((_ctx.fileOp.format) = $event)),
+                      "onUpdate:modelValue": _cache[489] || (_cache[489] = $event => ((_ctx.fileOp.format) = $event)),
                       class: "grow"
                     }, [
                       (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.archiveChoices, (f) => {
@@ -10903,137 +10978,137 @@ return function render(_ctx, _cache) {
                           key: f.id,
                           value: f.id,
                           disabled: !!f.why
-                        }, _toDisplayString(f.label) + _toDisplayString(f.why ? ' — ' + f.why : ''), 9 /* TEXT, PROPS */, _hoisted_1460))
+                        }, _toDisplayString(f.label) + _toDisplayString(f.why ? ' — ' + f.why : ''), 9 /* TEXT, PROPS */, _hoisted_1472))
                       }), 128 /* KEYED_FRAGMENT */))
                     ], 512 /* NEED_PATCH */), [
                       [_vModelSelect, _ctx.fileOp.format]
                     ]),
                     (_ctx.fileOp.archLoading)
-                      ? (_openBlock(), _createElementBlock("p", _hoisted_1461, "⏳ " + _toDisplayString(_ctx.t('Looking at what this server can make…')), 1 /* TEXT */))
+                      ? (_openBlock(), _createElementBlock("p", _hoisted_1473, "⏳ " + _toDisplayString(_ctx.t('Looking at what this server can make…')), 1 /* TEXT */))
                       : _createCommentVNode("v-if", true),
-                    _createElementVNode("p", _hoisted_1462, _toDisplayString(_ctx.t('File name')), 1 /* TEXT */),
-                    _createElementVNode("div", _hoisted_1463, [
+                    _createElementVNode("p", _hoisted_1474, _toDisplayString(_ctx.t('File name')), 1 /* TEXT */),
+                    _createElementVNode("div", _hoisted_1475, [
                       _withDirectives(_createElementVNode("input", {
-                        "onUpdate:modelValue": _cache[486] || (_cache[486] = $event => ((_ctx.fileOp.name) = $event)),
+                        "onUpdate:modelValue": _cache[490] || (_cache[490] = $event => ((_ctx.fileOp.name) = $event)),
                         class: "grow mono"
                       }, null, 512 /* NEED_PATCH */), [
                         [_vModelText, _ctx.fileOp.name]
                       ]),
-                      _createElementVNode("span", _hoisted_1464, _toDisplayString(_ctx.archiveExt(_ctx.fileOp.format)), 1 /* TEXT */)
+                      _createElementVNode("span", _hoisted_1476, _toDisplayString(_ctx.archiveExt(_ctx.fileOp.format)), 1 /* TEXT */)
                     ]),
-                    _createElementVNode("p", _hoisted_1465, _toDisplayString(_ctx.t('Where to save it')), 1 /* TEXT */),
-                    _createElementVNode("label", _hoisted_1466, [
+                    _createElementVNode("p", _hoisted_1477, _toDisplayString(_ctx.t('Where to save it')), 1 /* TEXT */),
+                    _createElementVNode("label", _hoisted_1478, [
                       _withDirectives(_createElementVNode("input", {
                         type: "radio",
                         value: "server",
-                        "onUpdate:modelValue": _cache[487] || (_cache[487] = $event => ((_ctx.fileOp.where) = $event))
+                        "onUpdate:modelValue": _cache[491] || (_cache[491] = $event => ((_ctx.fileOp.where) = $event))
                       }, null, 512 /* NEED_PATCH */), [
                         [_vModelRadio, _ctx.fileOp.where]
                       ]),
                       _createTextVNode(" " + _toDisplayString(_ctx.t('A folder on this server')), 1 /* TEXT */)
                     ]),
-                    _createElementVNode("label", _hoisted_1467, [
+                    _createElementVNode("label", _hoisted_1479, [
                       _withDirectives(_createElementVNode("input", {
                         type: "radio",
                         value: "nextcloud",
-                        "onUpdate:modelValue": _cache[488] || (_cache[488] = $event => ((_ctx.fileOp.where) = $event))
+                        "onUpdate:modelValue": _cache[492] || (_cache[492] = $event => ((_ctx.fileOp.where) = $event))
                       }, null, 512 /* NEED_PATCH */), [
                         [_vModelRadio, _ctx.fileOp.where]
                       ]),
                       _createTextVNode(" " + _toDisplayString(_ctx.t('A folder in your Nextcloud files')), 1 /* TEXT */)
                     ]),
                     (_ctx.fileOp.where === 'server')
-                      ? (_openBlock(), _createElementBlock("div", _hoisted_1468, [
+                      ? (_openBlock(), _createElementBlock("div", _hoisted_1480, [
                           _withDirectives(_createElementVNode("input", {
-                            "onUpdate:modelValue": _cache[489] || (_cache[489] = $event => ((_ctx.fileOp.dest) = $event)),
+                            "onUpdate:modelValue": _cache[493] || (_cache[493] = $event => ((_ctx.fileOp.dest) = $event)),
                             class: "grow mono"
                           }, null, 512 /* NEED_PATCH */), [
                             [_vModelText, _ctx.fileOp.dest]
                           ]),
                           _createElementVNode("button", {
                             class: "btn sm",
-                            onClick: _cache[490] || (_cache[490] = $event => {_ctx.pickRemoteFolder(_ctx.fileOp.dest, (p) => { _ctx.fileOp.dest = p; })})
+                            onClick: _cache[494] || (_cache[494] = $event => {_ctx.pickRemoteFolder(_ctx.fileOp.dest, (p) => { _ctx.fileOp.dest = p; })})
                           }, "📂 " + _toDisplayString(_ctx.t('Browse…')), 1 /* TEXT */)
                         ]))
-                      : (_openBlock(), _createElementBlock("div", _hoisted_1469, [
+                      : (_openBlock(), _createElementBlock("div", _hoisted_1481, [
                           _withDirectives(_createElementVNode("input", {
-                            "onUpdate:modelValue": _cache[491] || (_cache[491] = $event => ((_ctx.fileOp.ncDest) = $event)),
+                            "onUpdate:modelValue": _cache[495] || (_cache[495] = $event => ((_ctx.fileOp.ncDest) = $event)),
                             class: "grow mono"
                           }, null, 512 /* NEED_PATCH */), [
                             [_vModelText, _ctx.fileOp.ncDest]
                           ]),
                           _createElementVNode("button", {
                             class: "btn sm",
-                            onClick: _cache[492] || (_cache[492] = $event => {_ctx.pickFile('Choose a folder', (p) => { _ctx.fileOp.ncDest = p; }, true)})
+                            onClick: _cache[496] || (_cache[496] = $event => {_ctx.pickFile('Choose a folder', (p) => { _ctx.fileOp.ncDest = p; }, true)})
                           }, "📂 " + _toDisplayString(_ctx.t('Browse…')), 1 /* TEXT */)
                         ]))
                   ], 64 /* STABLE_FRAGMENT */))
                 : _createCommentVNode("v-if", true),
               (_ctx.fileOp.kind === 'extract')
                 ? (_openBlock(), _createElementBlock(_Fragment, { key: 2 }, [
-                    _createElementVNode("p", _hoisted_1470, _toDisplayString(_ctx.t('Where to put what is inside')), 1 /* TEXT */),
-                    _createElementVNode("div", _hoisted_1471, [
+                    _createElementVNode("p", _hoisted_1482, _toDisplayString(_ctx.t('Where to put what is inside')), 1 /* TEXT */),
+                    _createElementVNode("div", _hoisted_1483, [
                       _withDirectives(_createElementVNode("input", {
-                        "onUpdate:modelValue": _cache[493] || (_cache[493] = $event => ((_ctx.fileOp.dest) = $event)),
+                        "onUpdate:modelValue": _cache[497] || (_cache[497] = $event => ((_ctx.fileOp.dest) = $event)),
                         class: "grow mono",
-                        onKeyup: _cache[494] || (_cache[494] = _withKeys($event => (_ctx.confirmFileOp()), ["enter"]))
+                        onKeyup: _cache[498] || (_cache[498] = _withKeys($event => (_ctx.confirmFileOp()), ["enter"]))
                       }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                         [_vModelText, _ctx.fileOp.dest]
                       ]),
                       _createElementVNode("button", {
                         class: "btn sm",
-                        onClick: _cache[495] || (_cache[495] = $event => {_ctx.pickRemoteFolder(_ctx.fileOp.dest, (p) => { _ctx.fileOp.dest = p; })})
+                        onClick: _cache[499] || (_cache[499] = $event => {_ctx.pickRemoteFolder(_ctx.fileOp.dest, (p) => { _ctx.fileOp.dest = p; })})
                       }, "📂 " + _toDisplayString(_ctx.t('Browse…')), 1 /* TEXT */)
                     ]),
                     (!_ctx.archiveSingle(_ctx.fileOp.rows[0].name))
                       ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
-                          _createElementVNode("label", _hoisted_1472, [
+                          _createElementVNode("label", _hoisted_1484, [
                             _withDirectives(_createElementVNode("input", {
                               type: "radio",
                               value: "folder",
-                              "onUpdate:modelValue": _cache[496] || (_cache[496] = $event => ((_ctx.fileOp.into) = $event))
+                              "onUpdate:modelValue": _cache[500] || (_cache[500] = $event => ((_ctx.fileOp.into) = $event))
                             }, null, 512 /* NEED_PATCH */), [
                               [_vModelRadio, _ctx.fileOp.into]
                             ]),
                             _createTextVNode(" " + _toDisplayString(_ctx.t('Into a new folder, {name}', {name: _ctx.archiveStem(_ctx.fileOp.rows[0].name)})), 1 /* TEXT */)
                           ]),
-                          _createElementVNode("label", _hoisted_1473, [
+                          _createElementVNode("label", _hoisted_1485, [
                             _withDirectives(_createElementVNode("input", {
                               type: "radio",
                               value: "here",
-                              "onUpdate:modelValue": _cache[497] || (_cache[497] = $event => ((_ctx.fileOp.into) = $event))
+                              "onUpdate:modelValue": _cache[501] || (_cache[501] = $event => ((_ctx.fileOp.into) = $event))
                             }, null, 512 /* NEED_PATCH */), [
                               [_vModelRadio, _ctx.fileOp.into]
                             ]),
                             _createTextVNode(" " + _toDisplayString(_ctx.t('Straight into that folder')), 1 /* TEXT */)
                           ]),
                           (_ctx.fileOp.into === 'here')
-                            ? (_openBlock(), _createElementBlock("div", _hoisted_1474, [
+                            ? (_openBlock(), _createElementBlock("div", _hoisted_1486, [
                                 _createElementVNode("button", {
                                   class: _normalizeClass(["seg-btn", {active: _ctx.fileOp.onExists === 'skip'}]),
-                                  onClick: _cache[498] || (_cache[498] = $event => (_ctx.fileOp.onExists = 'skip'))
+                                  onClick: _cache[502] || (_cache[502] = $event => (_ctx.fileOp.onExists = 'skip'))
                                 }, _toDisplayString(_ctx.t('Keep files already there')), 3 /* TEXT, CLASS */),
                                 _createElementVNode("button", {
                                   class: _normalizeClass(["seg-btn", {active: _ctx.fileOp.onExists === 'overwrite'}]),
-                                  onClick: _cache[499] || (_cache[499] = $event => (_ctx.fileOp.onExists = 'overwrite'))
+                                  onClick: _cache[503] || (_cache[503] = $event => (_ctx.fileOp.onExists = 'overwrite'))
                                 }, _toDisplayString(_ctx.t('Overwrite them')), 3 /* TEXT, CLASS */)
                               ]))
                             : _createCommentVNode("v-if", true)
                         ], 64 /* STABLE_FRAGMENT */))
-                      : (_openBlock(), _createElementBlock("p", _hoisted_1475, _toDisplayString(_ctx.t('This holds one file, which comes out as {name}.', {name: _ctx.archiveStem(_ctx.fileOp.rows[0].name)})), 1 /* TEXT */)),
+                      : (_openBlock(), _createElementBlock("p", _hoisted_1487, _toDisplayString(_ctx.t('This holds one file, which comes out as {name}.', {name: _ctx.archiveStem(_ctx.fileOp.rows[0].name)})), 1 /* TEXT */)),
                     (_ctx.fileOp.archLoading)
-                      ? (_openBlock(), _createElementBlock("p", _hoisted_1476, "⏳ " + _toDisplayString(_ctx.t('Looking at what this server can open…')), 1 /* TEXT */))
+                      ? (_openBlock(), _createElementBlock("p", _hoisted_1488, "⏳ " + _toDisplayString(_ctx.t('Looking at what this server can open…')), 1 /* TEXT */))
                       : (_ctx.extractBlocked)
-                        ? (_openBlock(), _createElementBlock("p", _hoisted_1477, _toDisplayString(_ctx.extractBlocked), 1 /* TEXT */))
+                        ? (_openBlock(), _createElementBlock("p", _hoisted_1489, _toDisplayString(_ctx.extractBlocked), 1 /* TEXT */))
                         : _createCommentVNode("v-if", true)
                   ], 64 /* STABLE_FRAGMENT */))
                 : _createCommentVNode("v-if", true),
               (_ctx.fileOp.kind === 'chmod')
                 ? (_openBlock(), _createElementBlock(_Fragment, { key: 3 }, [
-                    _createElementVNode("table", _hoisted_1478, [
+                    _createElementVNode("table", _hoisted_1490, [
                       _createElementVNode("thead", null, [
                         _createElementVNode("tr", null, [
-                          _hoisted_1479,
+                          _hoisted_1491,
                           _createElementVNode("th", null, _toDisplayString(_ctx.t('Read')), 1 /* TEXT */),
                           _createElementVNode("th", null, _toDisplayString(_ctx.t('Write')), 1 /* TEXT */),
                           _createElementVNode("th", null, _toDisplayString(_ctx.t('Execute')), 1 /* TEXT */)
@@ -11049,48 +11124,48 @@ return function render(_ctx, _cache) {
                                   type: "checkbox",
                                   checked: _ctx.opBit(i, bit),
                                   onChange: $event => (_ctx.setOpBit(i, bit, $event.target.checked))
-                                }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1480)
+                                }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1492)
                               ])
                             }), 64 /* STABLE_FRAGMENT */))
                           ]))
                         }), 128 /* KEYED_FRAGMENT */))
                       ])
                     ]),
-                    _createElementVNode("div", _hoisted_1481, [
-                      _createElementVNode("span", _hoisted_1482, _toDisplayString(_ctx.t('As a number')), 1 /* TEXT */),
+                    _createElementVNode("div", _hoisted_1493, [
+                      _createElementVNode("span", _hoisted_1494, _toDisplayString(_ctx.t('As a number')), 1 /* TEXT */),
                       _withDirectives(_createElementVNode("input", {
-                        "onUpdate:modelValue": _cache[500] || (_cache[500] = $event => ((_ctx.fileOp.mode) = $event)),
+                        "onUpdate:modelValue": _cache[504] || (_cache[504] = $event => ((_ctx.fileOp.mode) = $event)),
                         class: "short mono",
                         maxlength: "4",
-                        onKeyup: _cache[501] || (_cache[501] = _withKeys($event => (_ctx.confirmFileOp()), ["enter"]))
+                        onKeyup: _cache[505] || (_cache[505] = _withKeys($event => (_ctx.confirmFileOp()), ["enter"]))
                       }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                         [_vModelText, _ctx.fileOp.mode]
                       ])
                     ]),
                     (_ctx.fileOp.rows.some((r) => r.directory))
                       ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
-                          _createElementVNode("label", _hoisted_1483, [
+                          _createElementVNode("label", _hoisted_1495, [
                             _withDirectives(_createElementVNode("input", {
                               type: "checkbox",
-                              "onUpdate:modelValue": _cache[502] || (_cache[502] = $event => ((_ctx.fileOp.recurse) = $event))
+                              "onUpdate:modelValue": _cache[506] || (_cache[506] = $event => ((_ctx.fileOp.recurse) = $event))
                             }, null, 512 /* NEED_PATCH */), [
                               [_vModelCheckbox, _ctx.fileOp.recurse]
                             ]),
                             _createTextVNode(" " + _toDisplayString(_ctx.t('Apply to everything inside the folders too')), 1 /* TEXT */)
                           ]),
                           (_ctx.fileOp.recurse)
-                            ? (_openBlock(), _createElementBlock("div", _hoisted_1484, [
+                            ? (_openBlock(), _createElementBlock("div", _hoisted_1496, [
                                 _createElementVNode("button", {
                                   class: _normalizeClass(["seg-btn", {active: _ctx.fileOp.applyTo === 'all'}]),
-                                  onClick: _cache[503] || (_cache[503] = $event => (_ctx.fileOp.applyTo = 'all'))
+                                  onClick: _cache[507] || (_cache[507] = $event => (_ctx.fileOp.applyTo = 'all'))
                                 }, _toDisplayString(_ctx.t('Files and folders')), 3 /* TEXT, CLASS */),
                                 _createElementVNode("button", {
                                   class: _normalizeClass(["seg-btn", {active: _ctx.fileOp.applyTo === 'files'}]),
-                                  onClick: _cache[504] || (_cache[504] = $event => (_ctx.fileOp.applyTo = 'files'))
+                                  onClick: _cache[508] || (_cache[508] = $event => (_ctx.fileOp.applyTo = 'files'))
                                 }, _toDisplayString(_ctx.t('Files only')), 3 /* TEXT, CLASS */),
                                 _createElementVNode("button", {
                                   class: _normalizeClass(["seg-btn", {active: _ctx.fileOp.applyTo === 'dirs'}]),
-                                  onClick: _cache[505] || (_cache[505] = $event => (_ctx.fileOp.applyTo = 'dirs'))
+                                  onClick: _cache[509] || (_cache[509] = $event => (_ctx.fileOp.applyTo = 'dirs'))
                                 }, _toDisplayString(_ctx.t('Folders only')), 3 /* TEXT, CLASS */)
                               ]))
                             : _createCommentVNode("v-if", true)
@@ -11099,90 +11174,90 @@ return function render(_ctx, _cache) {
                   ], 64 /* STABLE_FRAGMENT */))
                 : _createCommentVNode("v-if", true),
               (_ctx.fileOp.busy)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1485, "⏳ " + _toDisplayString(_ctx.fileOp.progress || _ctx.t('Working…')), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1497, "⏳ " + _toDisplayString(_ctx.fileOp.progress || _ctx.t('Working…')), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true)
             ]),
-            _createElementVNode("div", _hoisted_1486, [
-              _hoisted_1487,
+            _createElementVNode("div", _hoisted_1498, [
+              _hoisted_1499,
               _createElementVNode("button", {
                 class: "btn sm",
                 disabled: _ctx.fileOp.busy,
-                onClick: _cache[506] || (_cache[506] = $event => (_ctx.fileOp.open = false))
-              }, _toDisplayString(_ctx.t('Cancel')), 9 /* TEXT, PROPS */, _hoisted_1488),
+                onClick: _cache[510] || (_cache[510] = $event => (_ctx.fileOp.open = false))
+              }, _toDisplayString(_ctx.t('Cancel')), 9 /* TEXT, PROPS */, _hoisted_1500),
               _createElementVNode("button", {
                 class: "btn primary",
                 disabled: _ctx.fileOp.busy,
-                onClick: _cache[507] || (_cache[507] = $event => (_ctx.confirmFileOp()))
-              }, _toDisplayString(_ctx.fileOpConfirm), 9 /* TEXT, PROPS */, _hoisted_1489)
+                onClick: _cache[511] || (_cache[511] = $event => (_ctx.confirmFileOp()))
+              }, _toDisplayString(_ctx.fileOpConfirm), 9 /* TEXT, PROPS */, _hoisted_1501)
             ])
           ])
         ]))
       : _createCommentVNode("v-if", true),
     _createCommentVNode(" Writing a message: new, a reply or a forward. It goes out through the\n         account's outgoing server; an IMAP account files a copy in Sent. "),
     (_ctx.compose.open)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_1490, [
-          _createElementVNode("div", _hoisted_1491, [
-            _createElementVNode("div", _hoisted_1492, [
-              _hoisted_1493,
+      ? (_openBlock(), _createElementBlock("div", _hoisted_1502, [
+          _createElementVNode("div", _hoisted_1503, [
+            _createElementVNode("div", _hoisted_1504, [
+              _hoisted_1505,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString({new: _ctx.t('New message'), reply: _ctx.t('Reply to sender'), all: _ctx.t('Reply to all'), forward: _ctx.t('Forward')}[_ctx.compose.mode]), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1494, _toDisplayString(_ctx.t('From')) + ": " + _toDisplayString(_ctx.composeFrom), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1506, _toDisplayString(_ctx.t('From')) + ": " + _toDisplayString(_ctx.compose.from), 1 /* TEXT */)
               ])
             ]),
-            _createElementVNode("div", _hoisted_1495, [
-              _createElementVNode("div", _hoisted_1496, [
-                _createElementVNode("label", _hoisted_1497, _toDisplayString(_ctx.t('To')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1498, [
+            _createElementVNode("div", _hoisted_1507, [
+              _createElementVNode("div", _hoisted_1508, [
+                _createElementVNode("label", _hoisted_1509, _toDisplayString(_ctx.t('To')), 1 /* TEXT */),
+                _createElementVNode("div", _hoisted_1510, [
                   _withDirectives(_createElementVNode("input", {
                     id: "nb-compose-to",
-                    "onUpdate:modelValue": _cache[508] || (_cache[508] = $event => ((_ctx.compose.to) = $event)),
+                    "onUpdate:modelValue": _cache[512] || (_cache[512] = $event => ((_ctx.compose.to) = $event)),
                     class: "grow",
                     placeholder: _ctx.t('name@example.com, another@example.com')
-                  }, null, 8 /* PROPS */, _hoisted_1499), [
+                  }, null, 8 /* PROPS */, _hoisted_1511), [
                     [_vModelText, _ctx.compose.to]
                   ]),
                   (!_ctx.compose.showCc)
                     ? (_openBlock(), _createElementBlock("button", {
                         key: 0,
                         class: "btn xs",
-                        onClick: _cache[509] || (_cache[509] = $event => (_ctx.compose.showCc = true))
+                        onClick: _cache[513] || (_cache[513] = $event => (_ctx.compose.showCc = true))
                       }, "Cc / Bcc"))
                     : _createCommentVNode("v-if", true)
                 ]),
                 (_ctx.compose.showCc)
                   ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
-                      _hoisted_1500,
+                      _hoisted_1512,
                       _withDirectives(_createElementVNode("input", {
                         id: "nb-compose-cc",
-                        "onUpdate:modelValue": _cache[510] || (_cache[510] = $event => ((_ctx.compose.cc) = $event))
+                        "onUpdate:modelValue": _cache[514] || (_cache[514] = $event => ((_ctx.compose.cc) = $event))
                       }, null, 512 /* NEED_PATCH */), [
                         [_vModelText, _ctx.compose.cc]
                       ]),
-                      _hoisted_1501,
+                      _hoisted_1513,
                       _withDirectives(_createElementVNode("input", {
                         id: "nb-compose-bcc",
-                        "onUpdate:modelValue": _cache[511] || (_cache[511] = $event => ((_ctx.compose.bcc) = $event))
+                        "onUpdate:modelValue": _cache[515] || (_cache[515] = $event => ((_ctx.compose.bcc) = $event))
                       }, null, 512 /* NEED_PATCH */), [
                         [_vModelText, _ctx.compose.bcc]
                       ])
                     ], 64 /* STABLE_FRAGMENT */))
                   : _createCommentVNode("v-if", true),
-                _createElementVNode("label", _hoisted_1502, _toDisplayString(_ctx.t('Mail subject')), 1 /* TEXT */),
+                _createElementVNode("label", _hoisted_1514, _toDisplayString(_ctx.t('Mail subject')), 1 /* TEXT */),
                 _withDirectives(_createElementVNode("input", {
                   id: "nb-compose-subject",
-                  "onUpdate:modelValue": _cache[512] || (_cache[512] = $event => ((_ctx.compose.subject) = $event))
+                  "onUpdate:modelValue": _cache[516] || (_cache[516] = $event => ((_ctx.compose.subject) = $event))
                 }, null, 512 /* NEED_PATCH */), [
                   [_vModelText, _ctx.compose.subject]
                 ])
               ]),
               _withDirectives(_createElementVNode("textarea", {
-                "onUpdate:modelValue": _cache[513] || (_cache[513] = $event => ((_ctx.compose.body) = $event)),
+                "onUpdate:modelValue": _cache[517] || (_cache[517] = $event => ((_ctx.compose.body) = $event)),
                 class: "compose-body",
                 rows: "14"
               }, null, 512 /* NEED_PATCH */), [
                 [_vModelText, _ctx.compose.body]
               ]),
-              _createElementVNode("div", _hoisted_1503, [
+              _createElementVNode("div", _hoisted_1515, [
                 (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.compose.attach, (a, i) => {
                   return (_openBlock(), _createElementBlock("span", {
                     key: i,
@@ -11190,73 +11265,73 @@ return function render(_ctx, _cache) {
                   }, [
                     _createTextVNode("📎 " + _toDisplayString(a.name) + " ", 1 /* TEXT */),
                     (a.size)
-                      ? (_openBlock(), _createElementBlock("span", _hoisted_1504, _toDisplayString(_ctx.fmtBytes(a.size)), 1 /* TEXT */))
+                      ? (_openBlock(), _createElementBlock("span", _hoisted_1516, _toDisplayString(_ctx.fmtBytes(a.size)), 1 /* TEXT */))
                       : _createCommentVNode("v-if", true),
                     _createElementVNode("button", {
                       class: "btn xs ib",
                       title: _ctx.t('Remove'),
                       "aria-label": _ctx.t('Remove'),
                       onClick: $event => (_ctx.compose.attach.splice(i, 1))
-                    }, "✕", 8 /* PROPS */, _hoisted_1505)
+                    }, "✕", 8 /* PROPS */, _hoisted_1517)
                   ]))
                 }), 128 /* KEYED_FRAGMENT */)),
                 _createElementVNode("button", {
                   class: "btn xs",
-                  onClick: _cache[514] || (_cache[514] = (...args) => (_ctx.attachFromNextcloud && _ctx.attachFromNextcloud(...args)))
+                  onClick: _cache[518] || (_cache[518] = (...args) => (_ctx.attachFromNextcloud && _ctx.attachFromNextcloud(...args)))
                 }, "📎 " + _toDisplayString(_ctx.t('Attach a file from Nextcloud')), 1 /* TEXT */)
               ]),
-              (_ctx.mailList && _ctx.mailList.kind === 'imap')
-                ? (_openBlock(), _createElementBlock("label", _hoisted_1506, [
+              (_ctx.compose.imap)
+                ? (_openBlock(), _createElementBlock("label", _hoisted_1518, [
                     _withDirectives(_createElementVNode("input", {
                       type: "checkbox",
-                      "onUpdate:modelValue": _cache[515] || (_cache[515] = $event => ((_ctx.compose.saveSent) = $event))
+                      "onUpdate:modelValue": _cache[519] || (_cache[519] = $event => ((_ctx.compose.saveSent) = $event))
                     }, null, 512 /* NEED_PATCH */), [
                       [_vModelCheckbox, _ctx.compose.saveSent]
                     ]),
                     _createTextVNode(" " + _toDisplayString(_ctx.t('Keep a copy in the Sent folder')), 1 /* TEXT */)
                   ]))
                 : _createCommentVNode("v-if", true),
-              (_ctx.mailList && _ctx.mailList.kind === 'imap' && !_ctx.compose.saveSent)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1507, _toDisplayString(_ctx.t('Some servers, Gmail among them, keep sent mail by themselves; there a copy here would be a second one.')), 1 /* TEXT */))
+              (_ctx.compose.imap && !_ctx.compose.saveSent)
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1519, _toDisplayString(_ctx.t('Some servers, Gmail among them, keep sent mail by themselves; there a copy here would be a second one.')), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true)
             ]),
-            _createElementVNode("div", _hoisted_1508, [
-              _hoisted_1509,
+            _createElementVNode("div", _hoisted_1520, [
+              _hoisted_1521,
               _createElementVNode("button", {
                 class: "btn sm",
                 disabled: _ctx.compose.busy,
-                onClick: _cache[516] || (_cache[516] = $event => (_ctx.compose.open = false))
-              }, _toDisplayString(_ctx.t('Cancel')), 9 /* TEXT, PROPS */, _hoisted_1510),
+                onClick: _cache[520] || (_cache[520] = $event => (_ctx.compose.open = false))
+              }, _toDisplayString(_ctx.t('Cancel')), 9 /* TEXT, PROPS */, _hoisted_1522),
               _createElementVNode("button", {
                 class: _normalizeClass(["btn primary", {working: _ctx.compose.busy}]),
                 disabled: _ctx.compose.busy || !(_ctx.compose.to.trim() || _ctx.compose.cc.trim() || _ctx.compose.bcc.trim()),
-                onClick: _cache[517] || (_cache[517] = (...args) => (_ctx.sendCompose && _ctx.sendCompose(...args)))
-              }, _toDisplayString(_ctx.compose.busy ? _ctx.t('Sending…') : _ctx.t('Send')), 11 /* TEXT, CLASS, PROPS */, _hoisted_1511)
+                onClick: _cache[521] || (_cache[521] = (...args) => (_ctx.sendCompose && _ctx.sendCompose(...args)))
+              }, _toDisplayString(_ctx.compose.busy ? _ctx.t('Sending…') : _ctx.t('Send')), 11 /* TEXT, CLASS, PROPS */, _hoisted_1523)
             ])
           ])
         ]))
       : _createCommentVNode("v-if", true),
     _createCommentVNode(" A text file's encoding, line endings and BOM: what they are now, read\n         from the file, and what they should be. The first lines are shown as\n         read, so a wrong guess is seen before anything is written. "),
     (_ctx.textConv.open)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_1512, [
-          _createElementVNode("div", _hoisted_1513, [
-            _createElementVNode("div", _hoisted_1514, [
-              _hoisted_1515,
+      ? (_openBlock(), _createElementBlock("div", _hoisted_1524, [
+          _createElementVNode("div", _hoisted_1525, [
+            _createElementVNode("div", _hoisted_1526, [
+              _hoisted_1527,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.t('Encoding and line endings')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1516, _toDisplayString(_ctx.textConv.rows.length === 1 ? _ctx.textConv.rows[0].name : _ctx.t('{n} chosen', {n: _ctx.textConv.rows.length})), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1528, _toDisplayString(_ctx.textConv.rows.length === 1 ? _ctx.textConv.rows[0].name : _ctx.t('{n} chosen', {n: _ctx.textConv.rows.length})), 1 /* TEXT */)
               ])
             ]),
-            _createElementVNode("div", _hoisted_1517, [
+            _createElementVNode("div", _hoisted_1529, [
               (_ctx.textConv.loading)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1518, "⏳ " + _toDisplayString(_ctx.t('Reading the files…')), 1 /* TEXT */))
-                : (_openBlock(), _createElementBlock("table", _hoisted_1519, [
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1530, "⏳ " + _toDisplayString(_ctx.t('Reading the files…')), 1 /* TEXT */))
+                : (_openBlock(), _createElementBlock("table", _hoisted_1531, [
                     _createElementVNode("thead", null, [
                       _createElementVNode("tr", null, [
                         _createElementVNode("th", null, _toDisplayString(_ctx.t('Name')), 1 /* TEXT */),
                         _createElementVNode("th", null, _toDisplayString(_ctx.t('Encoding')), 1 /* TEXT */),
                         _createElementVNode("th", null, _toDisplayString(_ctx.t('Line endings')), 1 /* TEXT */),
-                        _hoisted_1520
+                        _hoisted_1532
                       ])
                     ]),
                     _createElementVNode("tbody", null, [
@@ -11264,16 +11339,16 @@ return function render(_ctx, _cache) {
                         return (_openBlock(), _createElementBlock("tr", {
                           key: f.path
                         }, [
-                          _createElementVNode("td", _hoisted_1521, _toDisplayString(f.name), 1 /* TEXT */),
+                          _createElementVNode("td", _hoisted_1533, _toDisplayString(f.name), 1 /* TEXT */),
                           (f.error)
-                            ? (_openBlock(), _createElementBlock("td", _hoisted_1522, _toDisplayString(f.error), 1 /* TEXT */))
+                            ? (_openBlock(), _createElementBlock("td", _hoisted_1534, _toDisplayString(f.error), 1 /* TEXT */))
                             : (f.binary)
-                              ? (_openBlock(), _createElementBlock("td", _hoisted_1523, _toDisplayString(_ctx.t('Not a text file')), 1 /* TEXT */))
+                              ? (_openBlock(), _createElementBlock("td", _hoisted_1535, _toDisplayString(_ctx.t('Not a text file')), 1 /* TEXT */))
                               : (_openBlock(), _createElementBlock(_Fragment, { key: 2 }, [
                                   _createElementVNode("td", null, [
                                     _createTextVNode(_toDisplayString(_ctx.encodingLabel(f.encoding)), 1 /* TEXT */),
                                     (f.guessed)
-                                      ? (_openBlock(), _createElementBlock("span", _hoisted_1524, " (" + _toDisplayString(_ctx.t('guessed')) + ")", 1 /* TEXT */))
+                                      ? (_openBlock(), _createElementBlock("span", _hoisted_1536, " (" + _toDisplayString(_ctx.t('guessed')) + ")", 1 /* TEXT */))
                                       : _createCommentVNode("v-if", true)
                                   ]),
                                   _createElementVNode("td", null, _toDisplayString(_ctx.newlineLabel(f.newline)), 1 /* TEXT */),
@@ -11285,147 +11360,147 @@ return function render(_ctx, _cache) {
                   ])),
               (_ctx.textConvPreview)
                 ? (_openBlock(), _createElementBlock(_Fragment, { key: 2 }, [
-                    _createElementVNode("pre", _hoisted_1525, _toDisplayString(_ctx.textConvPreview), 1 /* TEXT */),
-                    _createElementVNode("p", _hoisted_1526, _toDisplayString(_ctx.t('The first lines, read that way. If they look garbled, choose under "Read as" the encoding the file is really in.')), 1 /* TEXT */)
+                    _createElementVNode("pre", _hoisted_1537, _toDisplayString(_ctx.textConvPreview), 1 /* TEXT */),
+                    _createElementVNode("p", _hoisted_1538, _toDisplayString(_ctx.t('The first lines, read that way. If they look garbled, choose under "Read as" the encoding the file is really in.')), 1 /* TEXT */)
                   ], 64 /* STABLE_FRAGMENT */))
                 : _createCommentVNode("v-if", true),
-              _createElementVNode("div", _hoisted_1527, [
+              _createElementVNode("div", _hoisted_1539, [
                 _createElementVNode("label", null, [
-                  _createElementVNode("span", _hoisted_1528, _toDisplayString(_ctx.t('Read as')), 1 /* TEXT */),
+                  _createElementVNode("span", _hoisted_1540, _toDisplayString(_ctx.t('Read as')), 1 /* TEXT */),
                   _withDirectives(_createElementVNode("select", {
-                    "onUpdate:modelValue": _cache[518] || (_cache[518] = $event => ((_ctx.textConv.from) = $event)),
-                    onChange: _cache[519] || (_cache[519] = $event => (_ctx.inspectTextConv()))
+                    "onUpdate:modelValue": _cache[522] || (_cache[522] = $event => ((_ctx.textConv.from) = $event)),
+                    onChange: _cache[523] || (_cache[523] = $event => (_ctx.inspectTextConv()))
                   }, [
-                    _createElementVNode("option", _hoisted_1529, _toDisplayString(_ctx.t('Work it out')), 1 /* TEXT */),
+                    _createElementVNode("option", _hoisted_1541, _toDisplayString(_ctx.t('Work it out')), 1 /* TEXT */),
                     (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.textEncodings, (e) => {
                       return (_openBlock(), _createElementBlock("option", {
                         key: e,
                         value: e
-                      }, _toDisplayString(_ctx.encodingLabel(e)), 9 /* TEXT, PROPS */, _hoisted_1530))
+                      }, _toDisplayString(_ctx.encodingLabel(e)), 9 /* TEXT, PROPS */, _hoisted_1542))
                     }), 128 /* KEYED_FRAGMENT */))
                   ], 544 /* NEED_HYDRATION, NEED_PATCH */), [
                     [_vModelSelect, _ctx.textConv.from]
                   ])
                 ]),
                 _createElementVNode("label", null, [
-                  _createElementVNode("span", _hoisted_1531, _toDisplayString(_ctx.t('Write as')), 1 /* TEXT */),
+                  _createElementVNode("span", _hoisted_1543, _toDisplayString(_ctx.t('Write as')), 1 /* TEXT */),
                   _withDirectives(_createElementVNode("select", {
-                    "onUpdate:modelValue": _cache[520] || (_cache[520] = $event => ((_ctx.textConv.to) = $event))
+                    "onUpdate:modelValue": _cache[524] || (_cache[524] = $event => ((_ctx.textConv.to) = $event))
                   }, [
-                    _createElementVNode("option", _hoisted_1532, _toDisplayString(_ctx.t('Keep as it is')), 1 /* TEXT */),
+                    _createElementVNode("option", _hoisted_1544, _toDisplayString(_ctx.t('Keep as it is')), 1 /* TEXT */),
                     (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.textEncodings, (e) => {
                       return (_openBlock(), _createElementBlock("option", {
                         key: e,
                         value: e
-                      }, _toDisplayString(_ctx.encodingLabel(e)), 9 /* TEXT, PROPS */, _hoisted_1533))
+                      }, _toDisplayString(_ctx.encodingLabel(e)), 9 /* TEXT, PROPS */, _hoisted_1545))
                     }), 128 /* KEYED_FRAGMENT */))
                   ], 512 /* NEED_PATCH */), [
                     [_vModelSelect, _ctx.textConv.to]
                   ])
                 ]),
                 _createElementVNode("label", null, [
-                  _createElementVNode("span", _hoisted_1534, _toDisplayString(_ctx.t('Line endings')), 1 /* TEXT */),
+                  _createElementVNode("span", _hoisted_1546, _toDisplayString(_ctx.t('Line endings')), 1 /* TEXT */),
                   _withDirectives(_createElementVNode("select", {
-                    "onUpdate:modelValue": _cache[521] || (_cache[521] = $event => ((_ctx.textConv.newline) = $event))
+                    "onUpdate:modelValue": _cache[525] || (_cache[525] = $event => ((_ctx.textConv.newline) = $event))
                   }, [
-                    _createElementVNode("option", _hoisted_1535, _toDisplayString(_ctx.t('Keep as they are')), 1 /* TEXT */),
-                    _hoisted_1536,
-                    _hoisted_1537,
-                    _hoisted_1538
+                    _createElementVNode("option", _hoisted_1547, _toDisplayString(_ctx.t('Keep as they are')), 1 /* TEXT */),
+                    _hoisted_1548,
+                    _hoisted_1549,
+                    _hoisted_1550
                   ], 512 /* NEED_PATCH */), [
                     [_vModelSelect, _ctx.textConv.newline]
                   ])
                 ]),
                 _createElementVNode("label", null, [
-                  _hoisted_1539,
+                  _hoisted_1551,
                   _withDirectives(_createElementVNode("select", {
-                    "onUpdate:modelValue": _cache[522] || (_cache[522] = $event => ((_ctx.textConv.bom) = $event))
+                    "onUpdate:modelValue": _cache[526] || (_cache[526] = $event => ((_ctx.textConv.bom) = $event))
                   }, [
-                    _createElementVNode("option", _hoisted_1540, _toDisplayString(_ctx.t('Keep as it is')), 1 /* TEXT */),
-                    _createElementVNode("option", _hoisted_1541, _toDisplayString(_ctx.t('Add a BOM')), 1 /* TEXT */),
-                    _createElementVNode("option", _hoisted_1542, _toDisplayString(_ctx.t('Remove the BOM')), 1 /* TEXT */)
+                    _createElementVNode("option", _hoisted_1552, _toDisplayString(_ctx.t('Keep as it is')), 1 /* TEXT */),
+                    _createElementVNode("option", _hoisted_1553, _toDisplayString(_ctx.t('Add a BOM')), 1 /* TEXT */),
+                    _createElementVNode("option", _hoisted_1554, _toDisplayString(_ctx.t('Remove the BOM')), 1 /* TEXT */)
                   ], 512 /* NEED_PATCH */), [
                     [_vModelSelect, _ctx.textConv.bom]
                   ])
                 ])
               ]),
               (_ctx.textConv.bom === 'add' && _ctx.textConv.to !== 'keep' && !/^UTF/.test(_ctx.textConv.to))
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1543, _toDisplayString(_ctx.t('Only UTF-8 and UTF-16 have a BOM; for {enc} it is left out.', {enc: _ctx.textConv.to})), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1555, _toDisplayString(_ctx.t('Only UTF-8 and UTF-16 have a BOM; for {enc} it is left out.', {enc: _ctx.textConv.to})), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true),
-              _createElementVNode("label", _hoisted_1544, [
+              _createElementVNode("label", _hoisted_1556, [
                 _withDirectives(_createElementVNode("input", {
                   type: "radio",
                   value: "copy",
-                  "onUpdate:modelValue": _cache[523] || (_cache[523] = $event => ((_ctx.textConv.output) = $event))
+                  "onUpdate:modelValue": _cache[527] || (_cache[527] = $event => ((_ctx.textConv.output) = $event))
                 }, null, 512 /* NEED_PATCH */), [
                   [_vModelRadio, _ctx.textConv.output]
                 ]),
                 _createTextVNode(" " + _toDisplayString(_ctx.t('Save as a new file beside it (the original stays as it is)')), 1 /* TEXT */)
               ]),
-              _createElementVNode("label", _hoisted_1545, [
+              _createElementVNode("label", _hoisted_1557, [
                 _withDirectives(_createElementVNode("input", {
                   type: "radio",
                   value: "overwrite",
-                  "onUpdate:modelValue": _cache[524] || (_cache[524] = $event => ((_ctx.textConv.output) = $event))
+                  "onUpdate:modelValue": _cache[528] || (_cache[528] = $event => ((_ctx.textConv.output) = $event))
                 }, null, 512 /* NEED_PATCH */), [
                   [_vModelRadio, _ctx.textConv.output]
                 ]),
                 _createTextVNode(" " + _toDisplayString(_ctx.t('Overwrite the file')), 1 /* TEXT */)
               ]),
               (_ctx.textConv.lost.length)
-                ? (_openBlock(), _createElementBlock("div", _hoisted_1546, [
+                ? (_openBlock(), _createElementBlock("div", _hoisted_1558, [
                     _createElementVNode("p", null, _toDisplayString(_ctx.t('These have characters {enc} cannot hold, so they were not changed:', {enc: _ctx.textConv.to})), 1 /* TEXT */),
                     _createElementVNode("ul", null, [
                       (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.textConv.lost, (x) => {
                         return (_openBlock(), _createElementBlock("li", {
                           key: x.path
                         }, [
-                          _createElementVNode("span", _hoisted_1547, _toDisplayString(x.name), 1 /* TEXT */),
+                          _createElementVNode("span", _hoisted_1559, _toDisplayString(x.name), 1 /* TEXT */),
                           _createTextVNode(": "),
-                          _createElementVNode("span", _hoisted_1548, _toDisplayString(x.chars.join(' ')), 1 /* TEXT */)
+                          _createElementVNode("span", _hoisted_1560, _toDisplayString(x.chars.join(' ')), 1 /* TEXT */)
                         ]))
                       }), 128 /* KEYED_FRAGMENT */))
                     ]),
                     _createElementVNode("button", {
                       class: "btn sm",
                       disabled: _ctx.textConv.busy,
-                      onClick: _cache[525] || (_cache[525] = $event => (_ctx.runTextConv(true)))
-                    }, _toDisplayString(_ctx.t('Convert them anyway, writing "?" for those characters')), 9 /* TEXT, PROPS */, _hoisted_1549)
+                      onClick: _cache[529] || (_cache[529] = $event => (_ctx.runTextConv(true)))
+                    }, _toDisplayString(_ctx.t('Convert them anyway, writing "?" for those characters')), 9 /* TEXT, PROPS */, _hoisted_1561)
                   ]))
                 : _createCommentVNode("v-if", true),
               (_ctx.textConv.busy)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1550, "⏳ " + _toDisplayString(_ctx.textConv.progress || _ctx.t('Working…')), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1562, "⏳ " + _toDisplayString(_ctx.textConv.progress || _ctx.t('Working…')), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true)
             ]),
-            _createElementVNode("div", _hoisted_1551, [
-              _hoisted_1552,
+            _createElementVNode("div", _hoisted_1563, [
+              _hoisted_1564,
               _createElementVNode("button", {
                 class: "btn sm",
                 disabled: _ctx.textConv.busy,
-                onClick: _cache[526] || (_cache[526] = $event => (_ctx.textConv.open = false))
-              }, _toDisplayString(_ctx.t('Close')), 9 /* TEXT, PROPS */, _hoisted_1553),
+                onClick: _cache[530] || (_cache[530] = $event => (_ctx.textConv.open = false))
+              }, _toDisplayString(_ctx.t('Close')), 9 /* TEXT, PROPS */, _hoisted_1565),
               _createElementVNode("button", {
                 class: "btn primary",
                 disabled: _ctx.textConv.busy || _ctx.textConv.loading || !_ctx.textConvChanges,
-                onClick: _cache[527] || (_cache[527] = $event => (_ctx.runTextConv(false)))
-              }, _toDisplayString(_ctx.t('Convert')), 9 /* TEXT, PROPS */, _hoisted_1554)
+                onClick: _cache[531] || (_cache[531] = $event => (_ctx.runTextConv(false)))
+              }, _toDisplayString(_ctx.t('Convert')), 9 /* TEXT, PROPS */, _hoisted_1566)
             ])
           ])
         ]))
       : _createCommentVNode("v-if", true),
     _createCommentVNode(" A name that is already taken where something is going. Nothing has\n         been done yet; the choice is made once for all of them. "),
     (_ctx.clash.open)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_1555, [
-          _createElementVNode("div", _hoisted_1556, [
-            _createElementVNode("div", _hoisted_1557, [
-              _hoisted_1558,
+      ? (_openBlock(), _createElementBlock("div", _hoisted_1567, [
+          _createElementVNode("div", _hoisted_1568, [
+            _createElementVNode("div", _hoisted_1569, [
+              _hoisted_1570,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.t('The name is already taken')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1559, _toDisplayString(_ctx.t('{n} of them have a name that is already there.', {n: _ctx.clash.items.length})), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1571, _toDisplayString(_ctx.t('{n} of them have a name that is already there.', {n: _ctx.clash.items.length})), 1 /* TEXT */)
               ])
             ]),
-            _createElementVNode("div", _hoisted_1560, [
-              _createElementVNode("table", _hoisted_1561, [
+            _createElementVNode("div", _hoisted_1572, [
+              _createElementVNode("table", _hoisted_1573, [
                 _createElementVNode("thead", null, [
                   _createElementVNode("tr", null, [
                     _createElementVNode("th", null, _toDisplayString(_ctx.t('Name')), 1 /* TEXT */),
@@ -11438,15 +11513,15 @@ return function render(_ctx, _cache) {
                     return (_openBlock(), _createElementBlock("tr", {
                       key: c.path
                     }, [
-                      _createElementVNode("td", _hoisted_1562, _toDisplayString(c.directory ? '📁' : '📄') + " " + _toDisplayString(c.name), 1 /* TEXT */),
-                      _createElementVNode("td", _hoisted_1563, _toDisplayString(_ctx.clashSide(c.size, c.modified)), 1 /* TEXT */),
-                      _createElementVNode("td", _hoisted_1564, _toDisplayString(_ctx.clashSide(c.sourceSize, c.sourceModified)), 1 /* TEXT */)
+                      _createElementVNode("td", _hoisted_1574, _toDisplayString(c.directory ? '📁' : '📄') + " " + _toDisplayString(c.name), 1 /* TEXT */),
+                      _createElementVNode("td", _hoisted_1575, _toDisplayString(_ctx.clashSide(c.size, c.modified)), 1 /* TEXT */),
+                      _createElementVNode("td", _hoisted_1576, _toDisplayString(_ctx.clashSide(c.sourceSize, c.sourceModified)), 1 /* TEXT */)
                     ]))
                   }), 128 /* KEYED_FRAGMENT */))
                 ])
               ]),
               (_ctx.clash.items.length > 8)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1565, _toDisplayString(_ctx.t('and {n} more', {n: _ctx.clash.items.length - 8})), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1577, _toDisplayString(_ctx.t('and {n} more', {n: _ctx.clash.items.length - 8})), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true),
               (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.clash.choices, (c) => {
                 return (_openBlock(), _createElementBlock("label", {
@@ -11456,37 +11531,37 @@ return function render(_ctx, _cache) {
                   _withDirectives(_createElementVNode("input", {
                     type: "radio",
                     value: c,
-                    "onUpdate:modelValue": _cache[528] || (_cache[528] = $event => ((_ctx.clash.choice) = $event))
-                  }, null, 8 /* PROPS */, _hoisted_1566), [
+                    "onUpdate:modelValue": _cache[532] || (_cache[532] = $event => ((_ctx.clash.choice) = $event))
+                  }, null, 8 /* PROPS */, _hoisted_1578), [
                     [_vModelRadio, _ctx.clash.choice]
                   ]),
                   _createTextVNode(" " + _toDisplayString(_ctx.clashLabel(c)), 1 /* TEXT */)
                 ]))
               }), 128 /* KEYED_FRAGMENT */)),
               (_ctx.clash.choice === 'overwrite' && _ctx.clash.items.some((c) => c.directory))
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1567, _toDisplayString(_ctx.t('A folder is merged into the one already there.')), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1579, _toDisplayString(_ctx.t('A folder is merged into the one already there.')), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true),
               (_ctx.clash.offerAll)
-                ? (_openBlock(), _createElementBlock("label", _hoisted_1568, [
+                ? (_openBlock(), _createElementBlock("label", _hoisted_1580, [
                     _withDirectives(_createElementVNode("input", {
                       type: "checkbox",
-                      "onUpdate:modelValue": _cache[529] || (_cache[529] = $event => ((_ctx.clash.all) = $event))
+                      "onUpdate:modelValue": _cache[533] || (_cache[533] = $event => ((_ctx.clash.all) = $event))
                     }, null, 512 /* NEED_PATCH */), [
                       [_vModelCheckbox, _ctx.clash.all]
                     ]),
                     _createTextVNode(" " + _toDisplayString(_ctx.t('Use this for the rest of the transfers in the queue')), 1 /* TEXT */)
                   ]))
-                : (_openBlock(), _createElementBlock("p", _hoisted_1569, _toDisplayString(_ctx.t('The choice applies to all of them.')), 1 /* TEXT */))
+                : (_openBlock(), _createElementBlock("p", _hoisted_1581, _toDisplayString(_ctx.t('The choice applies to all of them.')), 1 /* TEXT */))
             ]),
-            _createElementVNode("div", _hoisted_1570, [
-              _hoisted_1571,
+            _createElementVNode("div", _hoisted_1582, [
+              _hoisted_1583,
               _createElementVNode("button", {
                 class: "btn sm",
-                onClick: _cache[530] || (_cache[530] = $event => (_ctx.clashClose(null)))
+                onClick: _cache[534] || (_cache[534] = $event => (_ctx.clashClose(null)))
               }, _toDisplayString(_ctx.t('Cancel')), 1 /* TEXT */),
               _createElementVNode("button", {
                 class: "btn primary",
-                onClick: _cache[531] || (_cache[531] = $event => (_ctx.clashClose(_ctx.clash.choice)))
+                onClick: _cache[535] || (_cache[535] = $event => (_ctx.clashClose(_ctx.clash.choice)))
               }, _toDisplayString(_ctx.t('Continue')), 1 /* TEXT */)
             ])
           ])
@@ -11497,8 +11572,8 @@ return function render(_ctx, _cache) {
       ? (_openBlock(), _createElementBlock("div", {
           key: 20,
           class: "row-menu-veil",
-          onClick: _cache[532] || (_cache[532] = $event => (_ctx.localMenu.open = false)),
-          onContextmenu: _cache[533] || (_cache[533] = _withModifiers($event => (_ctx.localMenu.open = false), ["prevent"]))
+          onClick: _cache[536] || (_cache[536] = $event => (_ctx.localMenu.open = false)),
+          onContextmenu: _cache[537] || (_cache[537] = _withModifiers($event => (_ctx.localMenu.open = false), ["prevent"]))
         }, null, 32 /* NEED_HYDRATION */))
       : _createCommentVNode("v-if", true),
     (_ctx.localMenu.open)
@@ -11506,41 +11581,41 @@ return function render(_ctx, _cache) {
           key: 21,
           class: "row-menu",
           style: _normalizeStyle({ left: _ctx.localMenu.x + 'px', top: _ctx.localMenu.y + 'px' }),
-          onClick: _cache[539] || (_cache[539] = _withModifiers(() => {}, ["stop"]))
+          onClick: _cache[543] || (_cache[543] = _withModifiers(() => {}, ["stop"]))
         }, [
           (_ctx.localMenu.rows.length > 1)
-            ? (_openBlock(), _createElementBlock("div", _hoisted_1572, "🗂️ " + _toDisplayString(_ctx.t('{n} chosen', {n: _ctx.localMenu.rows.length})), 1 /* TEXT */))
-            : (_openBlock(), _createElementBlock("div", _hoisted_1573, _toDisplayString(_ctx.localMenu.entry.directory ? '📁' : '📄') + " " + _toDisplayString(_ctx.localMenu.entry.name), 1 /* TEXT */)),
+            ? (_openBlock(), _createElementBlock("div", _hoisted_1584, "🗂️ " + _toDisplayString(_ctx.t('{n} chosen', {n: _ctx.localMenu.rows.length})), 1 /* TEXT */))
+            : (_openBlock(), _createElementBlock("div", _hoisted_1585, _toDisplayString(_ctx.localMenu.entry.directory ? '📁' : '📄') + " " + _toDisplayString(_ctx.localMenu.entry.name), 1 /* TEXT */)),
           (_ctx.localMenu.rows.length <= 1 && _ctx.localMenu.entry.directory)
             ? (_openBlock(), _createElementBlock("button", {
                 key: 2,
                 class: "row-menu-item",
-                onClick: _cache[534] || (_cache[534] = $event => (_ctx.runLocalMenu('open')))
+                onClick: _cache[538] || (_cache[538] = $event => (_ctx.runLocalMenu('open')))
               }, _toDisplayString(_ctx.t('Open')), 1 /* TEXT */))
             : _createCommentVNode("v-if", true),
           _createElementVNode("button", {
             class: "row-menu-item",
-            onClick: _cache[535] || (_cache[535] = $event => (_ctx.runLocalMenu('send')))
+            onClick: _cache[539] || (_cache[539] = $event => (_ctx.runLocalMenu('send')))
           }, "⤒ " + _toDisplayString(_ctx.t('Send')), 1 /* TEXT */),
-          _hoisted_1574,
+          _hoisted_1586,
           (_ctx.localMenu.rows.every((r) => !r.directory))
             ? (_openBlock(), _createElementBlock("button", {
                 key: 3,
                 class: "row-menu-item",
-                onClick: _cache[536] || (_cache[536] = $event => (_ctx.runLocalMenu('textconv')))
+                onClick: _cache[540] || (_cache[540] = $event => (_ctx.runLocalMenu('textconv')))
               }, "🔤 " + _toDisplayString(_ctx.t('Encoding and line endings…')), 1 /* TEXT */))
             : _createCommentVNode("v-if", true),
-          _hoisted_1575,
+          _hoisted_1587,
           (_ctx.localMenu.rows.length <= 1)
             ? (_openBlock(), _createElementBlock("button", {
                 key: 4,
                 class: "row-menu-item",
-                onClick: _cache[537] || (_cache[537] = $event => (_ctx.runLocalMenu('rename')))
+                onClick: _cache[541] || (_cache[541] = $event => (_ctx.runLocalMenu('rename')))
               }, _toDisplayString(_ctx.t('Rename')), 1 /* TEXT */))
             : _createCommentVNode("v-if", true),
           _createElementVNode("button", {
             class: "row-menu-item",
-            onClick: _cache[538] || (_cache[538] = $event => (_ctx.runLocalMenu('delete')))
+            onClick: _cache[542] || (_cache[542] = $event => (_ctx.runLocalMenu('delete')))
           }, _toDisplayString(_ctx.t('Delete')), 1 /* TEXT */)
         ], 4 /* STYLE */))
       : _createCommentVNode("v-if", true),
@@ -11549,7 +11624,7 @@ return function render(_ctx, _cache) {
       ? (_openBlock(), _createElementBlock("div", {
           key: 22,
           class: "row-menu-veil",
-          onClick: _cache[540] || (_cache[540] = $event => (_ctx.bookmarkMenu.open = false))
+          onClick: _cache[544] || (_cache[544] = $event => (_ctx.bookmarkMenu.open = false))
         }))
       : _createCommentVNode("v-if", true),
     (_ctx.bookmarkMenu.open)
@@ -11557,9 +11632,9 @@ return function render(_ctx, _cache) {
           key: 23,
           class: "row-menu bookmark-menu",
           style: _normalizeStyle({ left: _ctx.bookmarkMenu.x + 'px', top: _ctx.bookmarkMenu.y + 'px' }),
-          onClick: _cache[542] || (_cache[542] = _withModifiers(() => {}, ["stop"]))
+          onClick: _cache[546] || (_cache[546] = _withModifiers(() => {}, ["stop"]))
         }, [
-          _createElementVNode("div", _hoisted_1576, "★ " + _toDisplayString(_ctx.t('Bookmarks')), 1 /* TEXT */),
+          _createElementVNode("div", _hoisted_1588, "★ " + _toDisplayString(_ctx.t('Bookmarks')), 1 /* TEXT */),
           (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.currentBookmarks, (b, i) => {
             return (_openBlock(), _createElementBlock("div", {
               key: i,
@@ -11569,72 +11644,72 @@ return function render(_ctx, _cache) {
                 class: "row-menu-item",
                 onClick: $event => (_ctx.goBookmark(b)),
                 title: b.remote + (b.local ? '  ⇄  ' + b.local : '')
-              }, _toDisplayString(b.name || b.remote), 9 /* TEXT, PROPS */, _hoisted_1577),
+              }, _toDisplayString(b.name || b.remote), 9 /* TEXT, PROPS */, _hoisted_1589),
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Remove'),
                 "aria-label": _ctx.t('Remove'),
                 onClick: $event => (_ctx.removeBookmark(i))
-              }, "✕", 8 /* PROPS */, _hoisted_1578)
+              }, "✕", 8 /* PROPS */, _hoisted_1590)
             ]))
           }), 128 /* KEYED_FRAGMENT */)),
           (!_ctx.currentBookmarks.length)
-            ? (_openBlock(), _createElementBlock("p", _hoisted_1579, _toDisplayString(_ctx.t('No bookmarks yet.')), 1 /* TEXT */))
+            ? (_openBlock(), _createElementBlock("p", _hoisted_1591, _toDisplayString(_ctx.t('No bookmarks yet.')), 1 /* TEXT */))
             : _createCommentVNode("v-if", true),
-          _hoisted_1580,
+          _hoisted_1592,
           _createElementVNode("button", {
             class: "row-menu-item",
-            onClick: _cache[541] || (_cache[541] = $event => (_ctx.addBookmark()))
+            onClick: _cache[545] || (_cache[545] = $event => (_ctx.addBookmark()))
           }, "＋ " + _toDisplayString(_ctx.t('Add this folder')), 1 /* TEXT */)
         ], 4 /* STYLE */))
       : _createCommentVNode("v-if", true),
     _createCommentVNode(" Searching the server, from the folder that is open. "),
     (_ctx.searchBox.open)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_1581, [
-          _createElementVNode("div", _hoisted_1582, [
-            _createElementVNode("div", _hoisted_1583, [
-              _hoisted_1584,
+      ? (_openBlock(), _createElementBlock("div", _hoisted_1593, [
+          _createElementVNode("div", _hoisted_1594, [
+            _createElementVNode("div", _hoisted_1595, [
+              _hoisted_1596,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.t('Search on the server')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1585, _toDisplayString(_ctx.searchBox.path), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1597, _toDisplayString(_ctx.searchBox.path), 1 /* TEXT */)
               ]),
-              _hoisted_1586,
+              _hoisted_1598,
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[543] || (_cache[543] = $event => (_ctx.closeSearch()))
-              }, _hoisted_1589, 8 /* PROPS */, _hoisted_1587)
+                onClick: _cache[547] || (_cache[547] = $event => (_ctx.closeSearch()))
+              }, _hoisted_1601, 8 /* PROPS */, _hoisted_1599)
             ]),
-            _createElementVNode("div", _hoisted_1590, [
-              _createElementVNode("div", _hoisted_1591, [
+            _createElementVNode("div", _hoisted_1602, [
+              _createElementVNode("div", _hoisted_1603, [
                 _withDirectives(_createElementVNode("input", {
                   ref: "searchInput",
-                  "onUpdate:modelValue": _cache[544] || (_cache[544] = $event => ((_ctx.searchBox.pattern) = $event)),
+                  "onUpdate:modelValue": _cache[548] || (_cache[548] = $event => ((_ctx.searchBox.pattern) = $event)),
                   class: "grow mono",
                   placeholder: _ctx.t('Name, or a pattern such as *.conf'),
-                  onKeyup: _cache[545] || (_cache[545] = _withKeys($event => (_ctx.runSearch()), ["enter"]))
-                }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1592), [
+                  onKeyup: _cache[549] || (_cache[549] = _withKeys($event => (_ctx.runSearch()), ["enter"]))
+                }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1604), [
                   [_vModelText, _ctx.searchBox.pattern]
                 ]),
                 _createElementVNode("button", {
                   class: "btn primary",
                   disabled: _ctx.searchBox.busy || !_ctx.searchBox.pattern.trim(),
-                  onClick: _cache[546] || (_cache[546] = $event => (_ctx.runSearch()))
-                }, _toDisplayString(_ctx.t('Search')), 9 /* TEXT, PROPS */, _hoisted_1593)
+                  onClick: _cache[550] || (_cache[550] = $event => (_ctx.runSearch()))
+                }, _toDisplayString(_ctx.t('Search')), 9 /* TEXT, PROPS */, _hoisted_1605)
               ]),
-              _createElementVNode("p", _hoisted_1594, _toDisplayString(_ctx.t('Looks in this folder and every folder under it. Letter case is ignored.')), 1 /* TEXT */),
+              _createElementVNode("p", _hoisted_1606, _toDisplayString(_ctx.t('Looks in this folder and every folder under it. Letter case is ignored.')), 1 /* TEXT */),
               (_ctx.searchBox.busy)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1595, [
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1607, [
                     _createTextVNode("⏳ " + _toDisplayString(_ctx.t('Searching…')) + " ", 1 /* TEXT */),
                     _createElementVNode("button", {
                       class: "btn xs",
-                      onClick: _cache[547] || (_cache[547] = $event => (_ctx.stopSearch()))
+                      onClick: _cache[551] || (_cache[551] = $event => (_ctx.stopSearch()))
                     }, _toDisplayString(_ctx.t('Stop')), 1 /* TEXT */)
                   ]))
                 : _createCommentVNode("v-if", true),
               (_ctx.searchBox.results.length)
-                ? (_openBlock(), _createElementBlock("table", _hoisted_1596, [
+                ? (_openBlock(), _createElementBlock("table", _hoisted_1608, [
                     _createElementVNode("tbody", null, [
                       (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.searchBox.results, (r) => {
                         return (_openBlock(), _createElementBlock("tr", {
@@ -11643,26 +11718,26 @@ return function render(_ctx, _cache) {
                           onClick: $event => (_ctx.goSearchHit(r))
                         }, [
                           _createElementVNode("td", null, [
-                            _createElementVNode("span", _hoisted_1598, _toDisplayString(r.directory ? '📁' : '📄') + " " + _toDisplayString(r.path), 1 /* TEXT */)
+                            _createElementVNode("span", _hoisted_1610, _toDisplayString(r.directory ? '📁' : '📄') + " " + _toDisplayString(r.path), 1 /* TEXT */)
                           ])
-                        ], 8 /* PROPS */, _hoisted_1597))
+                        ], 8 /* PROPS */, _hoisted_1609))
                       }), 128 /* KEYED_FRAGMENT */))
                     ])
                   ]))
                 : _createCommentVNode("v-if", true),
               (_ctx.searchBox.done && !_ctx.searchBox.results.length)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1599, _toDisplayString(_ctx.t('Nothing was found.')), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1611, _toDisplayString(_ctx.t('Nothing was found.')), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true),
               (_ctx.searchBox.more)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1600, _toDisplayString(_ctx.t('Only the first {n} are shown. Narrow the search to see the rest.', {n: _ctx.searchBox.results.length})), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1612, _toDisplayString(_ctx.t('Only the first {n} are shown. Narrow the search to see the rest.', {n: _ctx.searchBox.results.length})), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true)
             ]),
-            _createElementVNode("div", _hoisted_1601, [
-              _createElementVNode("span", _hoisted_1602, _toDisplayString(_ctx.t('Click a result to open its folder.')), 1 /* TEXT */),
-              _hoisted_1603,
+            _createElementVNode("div", _hoisted_1613, [
+              _createElementVNode("span", _hoisted_1614, _toDisplayString(_ctx.t('Click a result to open its folder.')), 1 /* TEXT */),
+              _hoisted_1615,
               _createElementVNode("button", {
                 class: "btn sm",
-                onClick: _cache[548] || (_cache[548] = $event => (_ctx.closeSearch()))
+                onClick: _cache[552] || (_cache[552] = $event => (_ctx.closeSearch()))
               }, _toDisplayString(_ctx.t('Close')), 1 /* TEXT */)
             ])
           ])
@@ -11673,21 +11748,21 @@ return function render(_ctx, _cache) {
       ? (_openBlock(), _createElementBlock("div", {
           key: 25,
           class: "drawer-backdrop centred topmost",
-          onClick: _cache[551] || (_cache[551] = _withModifiers($event => (_ctx.pingBox.open = false), ["self"]))
+          onClick: _cache[555] || (_cache[555] = _withModifiers($event => (_ctx.pingBox.open = false), ["self"]))
         }, [
-          _createElementVNode("div", _hoisted_1604, [
-            _createElementVNode("div", _hoisted_1605, [
-              _hoisted_1606,
+          _createElementVNode("div", _hoisted_1616, [
+            _createElementVNode("div", _hoisted_1617, [
+              _hoisted_1618,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.pingBox.device ? (_ctx.pingBox.device.name || _ctx.pingBox.device.ip) : ''), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1607, _toDisplayString(_ctx.pingBox.device ? _ctx.pingBox.device.ip : ''), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1619, _toDisplayString(_ctx.pingBox.device ? _ctx.pingBox.device.ip : ''), 1 /* TEXT */)
               ])
             ]),
-            _createElementVNode("div", _hoisted_1608, [
+            _createElementVNode("div", _hoisted_1620, [
               (_ctx.pingBox.busy)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1609, _toDisplayString(_ctx.t('Waiting for a reply…')), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1621, _toDisplayString(_ctx.t('Waiting for a reply…')), 1 /* TEXT */))
                 : (_ctx.pingBox.error)
-                  ? (_openBlock(), _createElementBlock("p", _hoisted_1610, [
+                  ? (_openBlock(), _createElementBlock("p", _hoisted_1622, [
                       _createElementVNode("span", null, _toDisplayString(_ctx.pingBox.error), 1 /* TEXT */)
                     ]))
                   : (_ctx.pingBox.result)
@@ -11697,12 +11772,12 @@ return function render(_ctx, _cache) {
                             key: i,
                             class: _normalizeClass(["finding", f.level])
                           }, [
-                            _createElementVNode("span", _hoisted_1611, _toDisplayString(f.area), 1 /* TEXT */),
+                            _createElementVNode("span", _hoisted_1623, _toDisplayString(f.area), 1 /* TEXT */),
                             _createElementVNode("span", null, _toDisplayString(f.text), 1 /* TEXT */)
                           ], 2 /* CLASS */))
                         }), 128 /* KEYED_FRAGMENT */)),
                         (_ctx.pingBox.result.stats && _ctx.pingBox.result.stats.sent)
-                          ? (_openBlock(), _createElementBlock("div", _hoisted_1612, [
+                          ? (_openBlock(), _createElementBlock("div", _hoisted_1624, [
                               _createElementVNode("div", null, [
                                 _createElementVNode("span", null, _toDisplayString(_ctx.t('Sent')), 1 /* TEXT */),
                                 _createElementVNode("code", null, _toDisplayString(_ctx.pingBox.result.stats.sent), 1 /* TEXT */)
@@ -11716,7 +11791,7 @@ return function render(_ctx, _cache) {
                                 _createElementVNode("code", null, _toDisplayString(_ctx.pingBox.result.stats.loss) + "%", 1 /* TEXT */)
                               ]),
                               (_ctx.pingBox.result.stats.avg)
-                                ? (_openBlock(), _createElementBlock("div", _hoisted_1613, [
+                                ? (_openBlock(), _createElementBlock("div", _hoisted_1625, [
                                     _createElementVNode("span", null, _toDisplayString(_ctx.t('Average')), 1 /* TEXT */),
                                     _createElementVNode("code", null, _toDisplayString(_ctx.pingBox.result.stats.avg) + " ms", 1 /* TEXT */)
                                   ]))
@@ -11724,21 +11799,21 @@ return function render(_ctx, _cache) {
                             ]))
                           : _createCommentVNode("v-if", true),
                         (_ctx.pingBox.result.output)
-                          ? (_openBlock(), _createElementBlock("pre", _hoisted_1614, _toDisplayString(_ctx.pingBox.result.output), 1 /* TEXT */))
+                          ? (_openBlock(), _createElementBlock("pre", _hoisted_1626, _toDisplayString(_ctx.pingBox.result.output), 1 /* TEXT */))
                           : _createCommentVNode("v-if", true)
                       ], 64 /* STABLE_FRAGMENT */))
                     : _createCommentVNode("v-if", true)
             ]),
-            _createElementVNode("div", _hoisted_1615, [
-              _hoisted_1616,
+            _createElementVNode("div", _hoisted_1627, [
+              _hoisted_1628,
               _createElementVNode("button", {
                 class: "btn sm",
                 disabled: _ctx.pingBox.busy,
-                onClick: _cache[549] || (_cache[549] = $event => (_ctx.pingDevice(_ctx.pingBox.device)))
-              }, _toDisplayString(_ctx.t('Again')), 9 /* TEXT, PROPS */, _hoisted_1617),
+                onClick: _cache[553] || (_cache[553] = $event => (_ctx.pingDevice(_ctx.pingBox.device)))
+              }, _toDisplayString(_ctx.t('Again')), 9 /* TEXT, PROPS */, _hoisted_1629),
               _createElementVNode("button", {
                 class: "btn primary",
-                onClick: _cache[550] || (_cache[550] = $event => (_ctx.pingBox.open = false))
+                onClick: _cache[554] || (_cache[554] = $event => (_ctx.pingBox.open = false))
               }, _toDisplayString(_ctx.t('Close')), 1 /* TEXT */)
             ])
           ])
@@ -11749,8 +11824,8 @@ return function render(_ctx, _cache) {
       ? (_openBlock(), _createElementBlock("div", {
           key: 26,
           class: "nb-ctx-back",
-          onMousedown: _cache[552] || (_cache[552] = (...args) => (_ctx.ctxmClose && _ctx.ctxmClose(...args))),
-          onContextmenu: _cache[553] || (_cache[553] = _withModifiers((...args) => (_ctx.ctxmClose && _ctx.ctxmClose(...args)), ["prevent"]))
+          onMousedown: _cache[556] || (_cache[556] = (...args) => (_ctx.ctxmClose && _ctx.ctxmClose(...args))),
+          onContextmenu: _cache[557] || (_cache[557] = _withModifiers((...args) => (_ctx.ctxmClose && _ctx.ctxmClose(...args)), ["prevent"]))
         }, null, 32 /* NEED_HYDRATION */))
       : _createCommentVNode("v-if", true),
     (_ctx.nbctx.open)
@@ -11758,24 +11833,24 @@ return function render(_ctx, _cache) {
           key: 27,
           class: "nb-ctxmenu",
           style: _normalizeStyle({ left: _ctx.nbctx.x + 'px', top: _ctx.nbctx.y + 'px' }),
-          onContextmenu: _cache[554] || (_cache[554] = _withModifiers(() => {}, ["prevent"]))
+          onContextmenu: _cache[558] || (_cache[558] = _withModifiers(() => {}, ["prevent"]))
         }, [
           (_ctx.nbctx.head)
-            ? (_openBlock(), _createElementBlock("div", _hoisted_1618, _toDisplayString(_ctx.nbctx.head), 1 /* TEXT */))
+            ? (_openBlock(), _createElementBlock("div", _hoisted_1630, _toDisplayString(_ctx.nbctx.head), 1 /* TEXT */))
             : _createCommentVNode("v-if", true),
           (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.nbctx.items, (it, i) => {
             return (_openBlock(), _createElementBlock(_Fragment, { key: i }, [
               (it.sep)
-                ? (_openBlock(), _createElementBlock("div", _hoisted_1619))
+                ? (_openBlock(), _createElementBlock("div", _hoisted_1631))
                 : (_openBlock(), _createElementBlock("button", {
                     key: 1,
                     class: _normalizeClass(["ci", {danger: it.danger}]),
                     disabled: it.disabled,
                     onClick: $event => (_ctx.ctxmRun(it))
                   }, [
-                    _createElementVNode("span", _hoisted_1621, _toDisplayString(it.icon || ''), 1 /* TEXT */),
-                    _createElementVNode("span", _hoisted_1622, _toDisplayString(it.label), 1 /* TEXT */)
-                  ], 10 /* CLASS, PROPS */, _hoisted_1620))
+                    _createElementVNode("span", _hoisted_1633, _toDisplayString(it.icon || ''), 1 /* TEXT */),
+                    _createElementVNode("span", _hoisted_1634, _toDisplayString(it.label), 1 /* TEXT */)
+                  ], 10 /* CLASS, PROPS */, _hoisted_1632))
             ], 64 /* STABLE_FRAGMENT */))
           }), 128 /* KEYED_FRAGMENT */))
         ], 36 /* STYLE, NEED_HYDRATION */))
@@ -11793,8 +11868,8 @@ return function render(_ctx, _cache) {
           class: "devwin-head",
           onMousedown: _withModifiers($event => (_ctx.startDrag(w, $event)), ["prevent"])
         }, [
-          _hoisted_1625,
-          _createElementVNode("strong", _hoisted_1626, [
+          _hoisted_1637,
+          _createElementVNode("strong", _hoisted_1638, [
             _createTextVNode(_toDisplayString(w.name), 1 /* TEXT */),
             (_ctx.textChanged(w))
               ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
@@ -11802,15 +11877,15 @@ return function render(_ctx, _cache) {
                 ], 64 /* STABLE_FRAGMENT */))
               : _createCommentVNode("v-if", true)
           ]),
-          _createElementVNode("span", _hoisted_1627, _toDisplayString(w.path), 1 /* TEXT */),
-          _hoisted_1628,
-          _createElementVNode("span", _hoisted_1629, _toDisplayString(w.encoding) + " · " + _toDisplayString(w.newline === 'crlf' ? 'CRLF' : 'LF') + " · " + _toDisplayString(_ctx.fmtBytes(w.bytes)), 1 /* TEXT */),
+          _createElementVNode("span", _hoisted_1639, _toDisplayString(w.where ? w.where + ' · ' : '') + _toDisplayString(w.path), 1 /* TEXT */),
+          _hoisted_1640,
+          _createElementVNode("span", _hoisted_1641, _toDisplayString(w.encoding) + " · " + _toDisplayString(w.newline === 'crlf' ? 'CRLF' : 'LF') + " · " + _toDisplayString(_ctx.fmtBytes(w.bytes)), 1 /* TEXT */),
           _createElementVNode("button", {
             class: "btn xs ib",
             title: _ctx.t('Reload'),
             "aria-label": _ctx.t('Reload'),
             onClick: _withModifiers($event => (_ctx.reloadText(w)), ["stop"])
-          }, _hoisted_1632, 8 /* PROPS */, _hoisted_1630),
+          }, _hoisted_1644, 8 /* PROPS */, _hoisted_1642),
           (!_ctx.narrow)
             ? (_openBlock(), _createElementBlock("button", {
                 key: 0,
@@ -11818,40 +11893,40 @@ return function render(_ctx, _cache) {
                 title: _ctx.t('Fill the screen'),
                 "aria-label": _ctx.t('Fill the screen'),
                 onClick: _withModifiers($event => (_ctx.toggleFull(w)), ["stop"])
-              }, _hoisted_1635, 8 /* PROPS */, _hoisted_1633))
+              }, _hoisted_1647, 8 /* PROPS */, _hoisted_1645))
             : _createCommentVNode("v-if", true),
           _createElementVNode("button", {
             class: "btn xs ib",
             title: _ctx.t('Close'),
             "aria-label": _ctx.t('Close'),
             onClick: _withModifiers($event => (_ctx.closeText(w)), ["stop"])
-          }, _hoisted_1638, 8 /* PROPS */, _hoisted_1636)
-        ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1624),
+          }, _hoisted_1650, 8 /* PROPS */, _hoisted_1648)
+        ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1636),
         _withDirectives(_createElementVNode("textarea", {
           "onUpdate:modelValue": $event => ((w.text) = $event),
           class: "text-body mono",
           spellcheck: "false"
-        }, null, 8 /* PROPS */, _hoisted_1639), [
+        }, null, 8 /* PROPS */, _hoisted_1651), [
           [_vModelText, w.text]
         ]),
-        _createElementVNode("div", _hoisted_1640, [
+        _createElementVNode("div", _hoisted_1652, [
           (w.note)
-            ? (_openBlock(), _createElementBlock("span", _hoisted_1641, _toDisplayString(w.note), 1 /* TEXT */))
+            ? (_openBlock(), _createElementBlock("span", _hoisted_1653, _toDisplayString(w.note), 1 /* TEXT */))
             : (_ctx.textChanged(w))
-              ? (_openBlock(), _createElementBlock("span", _hoisted_1642, _toDisplayString(_ctx.t('Changed — not saved yet')), 1 /* TEXT */))
+              ? (_openBlock(), _createElementBlock("span", _hoisted_1654, _toDisplayString(_ctx.t('Changed — not saved yet')), 1 /* TEXT */))
               : _createCommentVNode("v-if", true),
-          _hoisted_1643,
+          _hoisted_1655,
           _createElementVNode("button", {
             class: _normalizeClass(["btn sm primary", {working: w.saving}]),
             disabled: w.saving || !_ctx.textChanged(w),
             onClick: $event => (_ctx.saveText(w))
-          }, _toDisplayString(_ctx.t('Save')), 11 /* TEXT, CLASS, PROPS */, _hoisted_1644)
+          }, _toDisplayString(_ctx.t('Save')), 11 /* TEXT, CLASS, PROPS */, _hoisted_1656)
         ]),
         _createElementVNode("div", {
           class: "devwin-grip",
           onMousedown: _withModifiers($event => (_ctx.startResize(w, $event)), ["prevent","stop"])
-        }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1645)
-      ], 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_1623))
+        }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1657)
+      ], 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_1635))
     }), 128 /* KEYED_FRAGMENT */)),
     _createCommentVNode(" ============ terminal windows (SSH and Telnet) ============ "),
     _createCommentVNode(" The same frame as a device window: moved, resized, several at once, and\n         open beside the list rather than instead of it. "),
@@ -11866,8 +11941,8 @@ return function render(_ctx, _cache) {
           class: "devwin-head",
           onMousedown: _withModifiers($event => (_ctx.startDrag(w, $event)), ["prevent"])
         }, [
-          _hoisted_1648,
-          _createElementVNode("strong", _hoisted_1649, [
+          _hoisted_1660,
+          _createElementVNode("strong", _hoisted_1661, [
             _createTextVNode(_toDisplayString(w.kind === 'shell' ? _ctx.t('Shell') : (w.kind === 'telnet' ? 'Telnet' : 'SSH')), 1 /* TEXT */),
             (w.kind !== 'shell')
               ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
@@ -11875,14 +11950,14 @@ return function render(_ctx, _cache) {
                 ], 64 /* STABLE_FRAGMENT */))
               : _createCommentVNode("v-if", true)
           ]),
-          _createElementVNode("span", _hoisted_1650, _toDisplayString(w.kind === 'shell' ? _ctx.t('This server') : (w.prompt || (w.user ? w.user + '@' + w.host : w.host + ':' + w.port))), 1 /* TEXT */),
-          _hoisted_1651,
+          _createElementVNode("span", _hoisted_1662, _toDisplayString(w.kind === 'shell' ? _ctx.t('This server') : (w.prompt || (w.user ? w.user + '@' + w.host : w.host + ':' + w.port))), 1 /* TEXT */),
+          _hoisted_1663,
           _createElementVNode("button", {
             class: "btn xs ib",
             title: _ctx.t('Clear'),
             "aria-label": _ctx.t('Clear'),
             onClick: _withModifiers($event => (_ctx.clearTerm(w)), ["stop"])
-          }, _hoisted_1654, 8 /* PROPS */, _hoisted_1652),
+          }, _hoisted_1666, 8 /* PROPS */, _hoisted_1664),
           (!_ctx.narrow)
             ? (_openBlock(), _createElementBlock("button", {
                 key: 0,
@@ -11890,186 +11965,186 @@ return function render(_ctx, _cache) {
                 title: _ctx.t('Fill the screen'),
                 "aria-label": _ctx.t('Fill the screen'),
                 onClick: _withModifiers($event => (_ctx.toggleFull(w)), ["stop"])
-              }, _hoisted_1657, 8 /* PROPS */, _hoisted_1655))
+              }, _hoisted_1669, 8 /* PROPS */, _hoisted_1667))
             : _createCommentVNode("v-if", true),
           _createElementVNode("button", {
             class: "btn xs ib",
             title: _ctx.t('Close'),
             "aria-label": _ctx.t('Close'),
             onClick: _withModifiers($event => (_ctx.closeTerm(w)), ["stop"])
-          }, _hoisted_1660, 8 /* PROPS */, _hoisted_1658)
-        ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1647),
+          }, _hoisted_1672, 8 /* PROPS */, _hoisted_1670)
+        ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1659),
         _createCommentVNode(" A word about what just happened, inside this window. The app's own\n           banner sits across the top of everything, which is the wrong place\n           for something only this terminal did. "),
         (w.toast)
           ? (_openBlock(), _createElementBlock("div", {
               key: 0,
               class: _normalizeClass(["devwin-toast", w.toast.kind]),
               onClick: $event => (w.toast = null)
-            }, _toDisplayString(w.toast.text), 11 /* TEXT, CLASS, PROPS */, _hoisted_1661))
+            }, _toDisplayString(w.toast.text), 11 /* TEXT, CLASS, PROPS */, _hoisted_1673))
           : _createCommentVNode("v-if", true),
         _createCommentVNode(" The same copy-and-paste row a device window has, for the screen\n           terminals (SSH and the local shell). The line-at-a-time Telnet\n           console has its own input, so it keeps out of this. "),
         (w.kind === 'ssh' || w.kind === 'shell')
           ? (_openBlock(), _createElementBlock("div", {
               key: 1,
               class: "devwin-bar term-bar",
-              onMousedown: _cache[575] || (_cache[575] = _withModifiers(() => {}, ["stop"]))
+              onMousedown: _cache[579] || (_cache[579] = _withModifiers(() => {}, ["stop"]))
             }, [
               _createElementVNode("button", {
                 class: "btn xs",
                 title: _ctx.t('Copy whatever is selected, or the whole screen if nothing is'),
-                onMousedown: _cache[555] || (_cache[555] = _withModifiers(() => {}, ["prevent"])),
+                onMousedown: _cache[559] || (_cache[559] = _withModifiers(() => {}, ["prevent"])),
                 onClick: _withModifiers($event => (_ctx.copyTerm(w)), ["stop"])
               }, [
-                _hoisted_1663,
-                _createElementVNode("span", _hoisted_1664, _toDisplayString(_ctx.t('Copy')), 1 /* TEXT */)
-              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1662),
+                _hoisted_1675,
+                _createElementVNode("span", _hoisted_1676, _toDisplayString(_ctx.t('Copy')), 1 /* TEXT */)
+              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1674),
               _createElementVNode("button", {
                 class: "btn xs",
                 title: _ctx.t('Paste the clipboard into the terminal'),
-                onMousedown: _cache[556] || (_cache[556] = _withModifiers(() => {}, ["prevent"])),
+                onMousedown: _cache[560] || (_cache[560] = _withModifiers(() => {}, ["prevent"])),
                 onClick: _withModifiers($event => (_ctx.pasteTerm(w)), ["stop"])
               }, [
-                _hoisted_1666,
-                _createElementVNode("span", _hoisted_1667, _toDisplayString(_ctx.t('Paste')), 1 /* TEXT */)
-              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1665),
+                _hoisted_1678,
+                _createElementVNode("span", _hoisted_1679, _toDisplayString(_ctx.t('Paste')), 1 /* TEXT */)
+              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1677),
               _createCommentVNode(" Meta onward lives in this menu, so the row stays a single line.\n             An armed Meta or Ctrl still shows on the button itself, which is\n             the one thing that must be visible while the menu is shut. "),
-              _createElementVNode("span", _hoisted_1668, [
+              _createElementVNode("span", _hoisted_1680, [
                 _createElementVNode("button", {
                   class: _normalizeClass(["btn xs", {active: w.meta || w.ctrl || w.keyMenu}]),
                   title: _ctx.t('Keys, and the terminal font'),
-                  onMousedown: _cache[557] || (_cache[557] = _withModifiers(() => {}, ["prevent"])),
+                  onMousedown: _cache[561] || (_cache[561] = _withModifiers(() => {}, ["prevent"])),
                   onClick: _withModifiers($event => (_ctx.toggleKeyMenu(w, $event)), ["stop"])
                 }, [
-                  _hoisted_1670,
-                  _createElementVNode("span", _hoisted_1671, _toDisplayString(_ctx.t('Keys')), 1 /* TEXT */)
-                ], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1669),
+                  _hoisted_1682,
+                  _createElementVNode("span", _hoisted_1683, _toDisplayString(_ctx.t('Keys')), 1 /* TEXT */)
+                ], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1681),
                 (w.keyMenu)
                   ? (_openBlock(), _createElementBlock("div", {
                       key: 0,
                       class: "term-menu-veil",
                       onClick: _withModifiers($event => (w.keyMenu = false), ["stop"]),
                       onContextmenu: _withModifiers($event => (w.keyMenu = false), ["prevent"])
-                    }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1672))
+                    }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1684))
                   : _createCommentVNode("v-if", true),
                 (w.keyMenu)
                   ? (_openBlock(), _createElementBlock("div", {
                       key: 1,
                       class: "term-menu",
                       style: _normalizeStyle({ left: w.menuX + 'px', top: w.menuY + 'px' }),
-                      onMousedown: _cache[567] || (_cache[567] = _withModifiers(() => {}, ["stop"])),
-                      onClick: _cache[568] || (_cache[568] = _withModifiers(() => {}, ["stop"]))
+                      onMousedown: _cache[571] || (_cache[571] = _withModifiers(() => {}, ["stop"])),
+                      onClick: _cache[572] || (_cache[572] = _withModifiers(() => {}, ["stop"]))
                     }, [
-                      _createElementVNode("div", _hoisted_1673, _toDisplayString(_ctx.t('Send a key')), 1 /* TEXT */),
-                      _createElementVNode("div", _hoisted_1674, [
+                      _createElementVNode("div", _hoisted_1685, _toDisplayString(_ctx.t('Send a key')), 1 /* TEXT */),
+                      _createElementVNode("div", _hoisted_1686, [
                         _createElementVNode("button", {
                           class: _normalizeClass(["btn xs key wide", {active: w.meta}]),
                           title: _ctx.t('Send the next key with Meta (Alt) held down'),
-                          onMousedown: _cache[558] || (_cache[558] = _withModifiers(() => {}, ["prevent"])),
+                          onMousedown: _cache[562] || (_cache[562] = _withModifiers(() => {}, ["prevent"])),
                           onClick: $event => (_ctx.toggleMeta(w))
-                        }, _toDisplayString(_ctx.t('Meta')), 43 /* TEXT, CLASS, PROPS, NEED_HYDRATION */, _hoisted_1675),
+                        }, _toDisplayString(_ctx.t('Meta')), 43 /* TEXT, CLASS, PROPS, NEED_HYDRATION */, _hoisted_1687),
                         _createElementVNode("button", {
                           class: _normalizeClass(["btn xs key wide", {active: w.ctrl}]),
                           title: _ctx.t('Send the next key with Ctrl held down'),
-                          onMousedown: _cache[559] || (_cache[559] = _withModifiers(() => {}, ["prevent"])),
+                          onMousedown: _cache[563] || (_cache[563] = _withModifiers(() => {}, ["prevent"])),
                           onClick: $event => (_ctx.toggleCtrl(w))
-                        }, _toDisplayString(_ctx.t('Ctrl')), 43 /* TEXT, CLASS, PROPS, NEED_HYDRATION */, _hoisted_1676),
+                        }, _toDisplayString(_ctx.t('Ctrl')), 43 /* TEXT, CLASS, PROPS, NEED_HYDRATION */, _hoisted_1688),
                         _createElementVNode("button", {
                           class: "btn xs key",
                           title: _ctx.t('Send Escape'),
-                          onMousedown: _cache[560] || (_cache[560] = _withModifiers(() => {}, ["prevent"])),
+                          onMousedown: _cache[564] || (_cache[564] = _withModifiers(() => {}, ["prevent"])),
                           onClick: $event => (_ctx.sendKey(w, 'esc'))
-                        }, "Esc", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1677),
+                        }, "Esc", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1689),
                         _createElementVNode("button", {
                           class: "btn xs key",
                           title: _ctx.t('Send a Tab, to complete a name'),
-                          onMousedown: _cache[561] || (_cache[561] = _withModifiers(() => {}, ["prevent"])),
+                          onMousedown: _cache[565] || (_cache[565] = _withModifiers(() => {}, ["prevent"])),
                           onClick: $event => (_ctx.sendKey(w, 'tab'))
-                        }, "Tab", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1678),
+                        }, "Tab", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1690),
                         _createElementVNode("button", {
                           class: "btn xs key",
                           title: _ctx.t('Interrupt what is running (Ctrl+C)'),
-                          onMousedown: _cache[562] || (_cache[562] = _withModifiers(() => {}, ["prevent"])),
+                          onMousedown: _cache[566] || (_cache[566] = _withModifiers(() => {}, ["prevent"])),
                           onClick: $event => (_ctx.sendKey(w, 'intr'))
-                        }, "^C", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1679),
+                        }, "^C", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1691),
                         _createElementVNode("button", {
                           class: "btn xs key",
                           title: _ctx.t('End of input (Ctrl+D)'),
-                          onMousedown: _cache[563] || (_cache[563] = _withModifiers(() => {}, ["prevent"])),
+                          onMousedown: _cache[567] || (_cache[567] = _withModifiers(() => {}, ["prevent"])),
                           onClick: $event => (_ctx.sendKey(w, 'eof'))
-                        }, "^D", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1680),
+                        }, "^D", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1692),
                         _createElementVNode("button", {
                           class: "btn xs key",
                           title: _ctx.t('Suspend what is running (Ctrl+Z)'),
-                          onMousedown: _cache[564] || (_cache[564] = _withModifiers(() => {}, ["prevent"])),
+                          onMousedown: _cache[568] || (_cache[568] = _withModifiers(() => {}, ["prevent"])),
                           onClick: $event => (_ctx.sendKey(w, 'susp'))
-                        }, "^Z", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1681),
+                        }, "^Z", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1693),
                         _createElementVNode("button", {
                           class: "btn xs key",
                           title: _ctx.t('Clear the screen (Ctrl+L)'),
-                          onMousedown: _cache[565] || (_cache[565] = _withModifiers(() => {}, ["prevent"])),
+                          onMousedown: _cache[569] || (_cache[569] = _withModifiers(() => {}, ["prevent"])),
                           onClick: $event => (_ctx.sendKey(w, 'clear'))
-                        }, "^L", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1682),
+                        }, "^L", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1694),
                         _createElementVNode("button", {
                           class: "btn xs key",
                           title: _ctx.t('Search the command history (Ctrl+R)'),
-                          onMousedown: _cache[566] || (_cache[566] = _withModifiers(() => {}, ["prevent"])),
+                          onMousedown: _cache[570] || (_cache[570] = _withModifiers(() => {}, ["prevent"])),
                           onClick: $event => (_ctx.sendKey(w, 'search'))
-                        }, "^R", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1683)
+                        }, "^R", 40 /* PROPS, NEED_HYDRATION */, _hoisted_1695)
                       ])
                     ], 36 /* STYLE, NEED_HYDRATION */))
                   : _createCommentVNode("v-if", true)
               ]),
               _createCommentVNode(" The size is set here, while looking at the screen it changes. The\n             face itself is chosen once, and lives in Settings. "),
-              _createElementVNode("span", _hoisted_1684, [
+              _createElementVNode("span", _hoisted_1696, [
                 _createElementVNode("button", {
                   class: "btn xs ib",
                   title: _ctx.t('Smaller'),
                   "aria-label": _ctx.t('Smaller'),
                   disabled: _ctx.settings.termFontSize <= 9,
-                  onMousedown: _cache[569] || (_cache[569] = _withModifiers(() => {}, ["prevent"])),
-                  onClick: _cache[570] || (_cache[570] = _withModifiers($event => (_ctx.stepTermSize(-1)), ["stop"]))
-                }, _hoisted_1687, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1685),
-                _createElementVNode("span", _hoisted_1688, _toDisplayString(_ctx.settings.termFontSize) + "px", 1 /* TEXT */),
+                  onMousedown: _cache[573] || (_cache[573] = _withModifiers(() => {}, ["prevent"])),
+                  onClick: _cache[574] || (_cache[574] = _withModifiers($event => (_ctx.stepTermSize(-1)), ["stop"]))
+                }, _hoisted_1699, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1697),
+                _createElementVNode("span", _hoisted_1700, _toDisplayString(_ctx.settings.termFontSize) + "px", 1 /* TEXT */),
                 _createElementVNode("button", {
                   class: "btn xs ib",
                   title: _ctx.t('Larger'),
                   "aria-label": _ctx.t('Larger'),
                   disabled: _ctx.settings.termFontSize >= 24,
-                  onMousedown: _cache[571] || (_cache[571] = _withModifiers(() => {}, ["prevent"])),
-                  onClick: _cache[572] || (_cache[572] = _withModifiers($event => (_ctx.stepTermSize(1)), ["stop"]))
-                }, _hoisted_1691, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1689)
+                  onMousedown: _cache[575] || (_cache[575] = _withModifiers(() => {}, ["prevent"])),
+                  onClick: _cache[576] || (_cache[576] = _withModifiers($event => (_ctx.stepTermSize(1)), ["stop"]))
+                }, _hoisted_1703, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1701)
               ]),
-              _hoisted_1692,
+              _hoisted_1704,
               _createElementVNode("button", {
                 class: "btn xs",
                 title: _ctx.t('Save the screen as a picture'),
-                onMousedown: _cache[573] || (_cache[573] = _withModifiers(() => {}, ["prevent"])),
+                onMousedown: _cache[577] || (_cache[577] = _withModifiers(() => {}, ["prevent"])),
                 onClick: _withModifiers($event => (_ctx.shootTerm(w)), ["stop"])
               }, [
-                _hoisted_1694,
-                _createElementVNode("span", _hoisted_1695, _toDisplayString(_ctx.t('Save screen')), 1 /* TEXT */)
-              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1693),
+                _hoisted_1706,
+                _createElementVNode("span", _hoisted_1707, _toDisplayString(_ctx.t('Save screen')), 1 /* TEXT */)
+              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1705),
               _createElementVNode("button", {
                 class: "btn xs",
                 title: _ctx.t('Copy the whole screen, including what has scrolled off'),
-                onMousedown: _cache[574] || (_cache[574] = _withModifiers(() => {}, ["prevent"])),
+                onMousedown: _cache[578] || (_cache[578] = _withModifiers(() => {}, ["prevent"])),
                 onClick: _withModifiers($event => (_ctx.copyTerm(w, true)), ["stop"])
               }, [
-                _hoisted_1697,
-                _createElementVNode("span", _hoisted_1698, _toDisplayString(_ctx.t('Copy all')), 1 /* TEXT */)
-              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1696)
+                _hoisted_1709,
+                _createElementVNode("span", _hoisted_1710, _toDisplayString(_ctx.t('Copy all')), 1 /* TEXT */)
+              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1708)
             ], 32 /* NEED_HYDRATION */))
           : _createCommentVNode("v-if", true),
         _createCommentVNode(" Telnet asks who you are before it will say anything useful, and PHP\n           cannot hold the answer between requests, so it is kept here and sent\n           with every line. "),
         (w.kind === 'telnet' && !w.signedIn)
-          ? (_openBlock(), _createElementBlock("div", _hoisted_1699, [
+          ? (_openBlock(), _createElementBlock("div", _hoisted_1711, [
               _withDirectives(_createElementVNode("input", {
                 "onUpdate:modelValue": $event => ((w.user) = $event),
                 placeholder: _ctx.t('User name'),
                 autocomplete: "off",
                 spellcheck: "false",
                 onKeyup: _withKeys($event => (_ctx.signInTerm(w)), ["enter"])
-              }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1700), [
+              }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1712), [
                 [_vModelText, w.user]
               ]),
               _withDirectives(_createElementVNode("input", {
@@ -12078,15 +12153,15 @@ return function render(_ctx, _cache) {
                 placeholder: _ctx.t('Password'),
                 autocomplete: "off",
                 onKeyup: _withKeys($event => (_ctx.signInTerm(w)), ["enter"])
-              }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1701), [
+              }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1713), [
                 [_vModelText, w.password]
               ]),
               _createElementVNode("button", {
                 class: "btn sm primary",
                 disabled: w.busy,
                 onClick: $event => (_ctx.signInTerm(w))
-              }, _toDisplayString(w.busy ? _ctx.t('Connecting…') : _ctx.t('Connect')), 9 /* TEXT, PROPS */, _hoisted_1702),
-              _createElementVNode("span", _hoisted_1703, _toDisplayString(_ctx.t('Leave both empty if the device does not ask.')), 1 /* TEXT */)
+              }, _toDisplayString(w.busy ? _ctx.t('Connecting…') : _ctx.t('Connect')), 9 /* TEXT, PROPS */, _hoisted_1714),
+              _createElementVNode("span", _hoisted_1715, _toDisplayString(_ctx.t('Leave both empty if the device does not ask.')), 1 /* TEXT */)
             ]))
           : _createCommentVNode("v-if", true),
         _createCommentVNode(" SSH gets a screen, not a transcript: one connection stays open and\n           the far end draws on it, so vi, top and a password prompt all work\n           exactly as they do at the machine itself. "),
@@ -12103,25 +12178,25 @@ return function render(_ctx, _cache) {
               ref_for: true,
               ref: 'term' + w.id
             }, [
-              _createElementVNode("p", _hoisted_1704, _toDisplayString(_ctx.t('Each line is its own connection: it signs in, sends the line, reads the answer and hangs up. Telnet carries everything in the clear, this window included.')), 1 /* TEXT */),
+              _createElementVNode("p", _hoisted_1716, _toDisplayString(_ctx.t('Each line is its own connection: it signs in, sends the line, reads the answer and hangs up. Telnet carries everything in the clear, this window included.')), 1 /* TEXT */),
               (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(w.lines, (l, i) => {
                 return (_openBlock(), _createElementBlock("div", {
                   key: i,
                   class: _normalizeClass('term-line ' + l.kind)
                 }, [
                   (l.kind==='cmd')
-                    ? (_openBlock(), _createElementBlock("span", _hoisted_1705, _toDisplayString(l.prompt), 1 /* TEXT */))
+                    ? (_openBlock(), _createElementBlock("span", _hoisted_1717, _toDisplayString(l.prompt), 1 /* TEXT */))
                     : _createCommentVNode("v-if", true),
                   _createTextVNode(_toDisplayString(l.text), 1 /* TEXT */)
                 ], 2 /* CLASS */))
               }), 128 /* KEYED_FRAGMENT */)),
               (w.busy)
-                ? (_openBlock(), _createElementBlock("div", _hoisted_1706, "…"))
+                ? (_openBlock(), _createElementBlock("div", _hoisted_1718, "…"))
                 : _createCommentVNode("v-if", true)
             ], 512 /* NEED_PATCH */)),
         (w.kind === 'telnet' && w.signedIn)
-          ? (_openBlock(), _createElementBlock("div", _hoisted_1707, [
-              _createElementVNode("span", _hoisted_1708, _toDisplayString(_ctx.termPrompt(w)), 1 /* TEXT */),
+          ? (_openBlock(), _createElementBlock("div", _hoisted_1719, [
+              _createElementVNode("span", _hoisted_1720, _toDisplayString(_ctx.termPrompt(w)), 1 /* TEXT */),
               _withDirectives(_createElementVNode("input", {
                 "onUpdate:modelValue": $event => ((w.command) = $event),
                 class: "mono",
@@ -12133,7 +12208,7 @@ return function render(_ctx, _cache) {
                   _withKeys(_withModifiers($event => (_ctx.termHistory(w, -1)), ["prevent"]), ["up"]),
                   _withKeys(_withModifiers($event => (_ctx.termHistory(w, 1)), ["prevent"]), ["down"])
                 ]
-              }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1709), [
+              }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1721), [
                 [_vModelText, w.command]
               ])
             ]))
@@ -12141,41 +12216,41 @@ return function render(_ctx, _cache) {
         _createElementVNode("div", {
           class: "devwin-grip",
           onMousedown: _withModifiers($event => (_ctx.startResize(w, $event)), ["prevent","stop"])
-        }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1710)
-      ], 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_1646))
+        }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1722)
+      ], 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_1658))
     }), 128 /* KEYED_FRAGMENT */)),
     _createCommentVNode(" ============ Nextcloud file picker ============ "),
     (_ctx.picker.open)
       ? (_openBlock(), _createElementBlock("div", {
           key: 28,
           class: "drawer-backdrop centred",
-          onClick: _cache[580] || (_cache[580] = _withModifiers($event => (_ctx.picker.open=false), ["self"]))
+          onClick: _cache[584] || (_cache[584] = _withModifiers($event => (_ctx.picker.open=false), ["self"]))
         }, [
-          _createElementVNode("div", _hoisted_1711, [
-            _createElementVNode("div", _hoisted_1712, [
-              _hoisted_1713,
+          _createElementVNode("div", _hoisted_1723, [
+            _createElementVNode("div", _hoisted_1724, [
+              _hoisted_1725,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.t(_ctx.picker.title)), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1714, _toDisplayString(_ctx.picker.remote ? _ctx.t('On the server') : _ctx.t('Your Nextcloud files')), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1726, _toDisplayString(_ctx.picker.remote ? _ctx.t('On the server') : _ctx.t('Your Nextcloud files')), 1 /* TEXT */)
               ]),
-              _hoisted_1715,
+              _hoisted_1727,
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[576] || (_cache[576] = $event => (_ctx.picker.open=false))
-              }, _hoisted_1718, 8 /* PROPS */, _hoisted_1716)
+                onClick: _cache[580] || (_cache[580] = $event => (_ctx.picker.open=false))
+              }, _hoisted_1730, 8 /* PROPS */, _hoisted_1728)
             ]),
-            _createElementVNode("div", _hoisted_1719, [
-              _createElementVNode("div", _hoisted_1720, [
+            _createElementVNode("div", _hoisted_1731, [
+              _createElementVNode("div", _hoisted_1732, [
                 _createElementVNode("button", {
                   class: "btn xs",
                   disabled: _ctx.picker.remote ? !_ctx.picker.parent : _ctx.picker.path==='',
-                  onClick: _cache[577] || (_cache[577] = $event => (_ctx.pickerOpen(_ctx.picker.parent || '')))
-                }, "↑ " + _toDisplayString(_ctx.t('Up')), 9 /* TEXT, PROPS */, _hoisted_1721),
-                _createElementVNode("span", _hoisted_1722, _toDisplayString(_ctx.picker.remote ? _ctx.picker.path : '/' + _ctx.picker.path), 1 /* TEXT */)
+                  onClick: _cache[581] || (_cache[581] = $event => (_ctx.pickerOpen(_ctx.picker.parent || '')))
+                }, "↑ " + _toDisplayString(_ctx.t('Up')), 9 /* TEXT, PROPS */, _hoisted_1733),
+                _createElementVNode("span", _hoisted_1734, _toDisplayString(_ctx.picker.remote ? _ctx.picker.path : '/' + _ctx.picker.path), 1 /* TEXT */)
               ]),
-              _createElementVNode("table", _hoisted_1723, [
+              _createElementVNode("table", _hoisted_1735, [
                 _createElementVNode("tbody", null, [
                   (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.picker.entries, (e) => {
                     return (_openBlock(), _createElementBlock("tr", {
@@ -12188,35 +12263,35 @@ return function render(_ctx, _cache) {
                               key: 0,
                               href: "#",
                               onClick: _withModifiers($event => (_ctx.pickerOpen(e.path)), ["prevent"])
-                            }, "📁 " + _toDisplayString(e.name), 9 /* TEXT, PROPS */, _hoisted_1724))
+                            }, "📁 " + _toDisplayString(e.name), 9 /* TEXT, PROPS */, _hoisted_1736))
                           : (_openBlock(), _createElementBlock("a", {
                               key: 1,
                               href: "#",
                               onClick: _withModifiers($event => (_ctx.pickerChoose(e.path)), ["prevent"])
-                            }, "📄 " + _toDisplayString(e.name), 9 /* TEXT, PROPS */, _hoisted_1725))
+                            }, "📄 " + _toDisplayString(e.name), 9 /* TEXT, PROPS */, _hoisted_1737))
                       ]),
-                      _createElementVNode("td", _hoisted_1726, _toDisplayString(e.directory ? '' : _ctx.fmtBytes(e.size)), 1 /* TEXT */),
-                      _createElementVNode("td", _hoisted_1727, _toDisplayString(e.modified ? _ctx.ago(e.modified) : ''), 1 /* TEXT */)
+                      _createElementVNode("td", _hoisted_1738, _toDisplayString(e.directory ? '' : _ctx.fmtBytes(e.size)), 1 /* TEXT */),
+                      _createElementVNode("td", _hoisted_1739, _toDisplayString(e.modified ? _ctx.ago(e.modified) : ''), 1 /* TEXT */)
                     ], 2 /* CLASS */))
                   }), 128 /* KEYED_FRAGMENT */))
                 ])
               ]),
               (!_ctx.picker.entries.length)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1728, _toDisplayString(_ctx.t('This folder is empty.')), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1740, _toDisplayString(_ctx.t('This folder is empty.')), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true)
             ]),
-            _createElementVNode("div", _hoisted_1729, [
-              _createElementVNode("span", _hoisted_1730, _toDisplayString(_ctx.picker.foldersOnly ? _ctx.t('Choose the folder you are in, or open another.') : _ctx.t('Click a file to choose it.')), 1 /* TEXT */),
-              _hoisted_1731,
+            _createElementVNode("div", _hoisted_1741, [
+              _createElementVNode("span", _hoisted_1742, _toDisplayString(_ctx.picker.foldersOnly ? _ctx.t('Choose the folder you are in, or open another.') : _ctx.t('Click a file to choose it.')), 1 /* TEXT */),
+              _hoisted_1743,
               _createElementVNode("button", {
                 class: "btn sm",
-                onClick: _cache[578] || (_cache[578] = $event => (_ctx.picker.open=false))
+                onClick: _cache[582] || (_cache[582] = $event => (_ctx.picker.open=false))
               }, _toDisplayString(_ctx.t('Cancel')), 1 /* TEXT */),
               (_ctx.picker.foldersOnly)
                 ? (_openBlock(), _createElementBlock("button", {
                     key: 0,
                     class: "btn primary",
-                    onClick: _cache[579] || (_cache[579] = $event => (_ctx.pickerChoose(_ctx.picker.path)))
+                    onClick: _cache[583] || (_cache[583] = $event => (_ctx.pickerChoose(_ctx.picker.path)))
                   }, _toDisplayString(_ctx.t('Use this folder')), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true)
             ])
@@ -12228,16 +12303,16 @@ return function render(_ctx, _cache) {
       ? (_openBlock(), _createElementBlock("div", {
           key: 29,
           class: "drawer-backdrop centred",
-          onClick: _cache[588] || (_cache[588] = _withModifiers((...args) => (_ctx.closePreview && _ctx.closePreview(...args)), ["self"]))
+          onClick: _cache[592] || (_cache[592] = _withModifiers((...args) => (_ctx.closePreview && _ctx.closePreview(...args)), ["self"]))
         }, [
-          _createElementVNode("div", _hoisted_1732, [
-            _createElementVNode("div", _hoisted_1733, [
-              _hoisted_1734,
+          _createElementVNode("div", _hoisted_1744, [
+            _createElementVNode("div", _hoisted_1745, [
+              _hoisted_1746,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.t('Page preview')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1735, _toDisplayString(_ctx.preview.url), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1747, _toDisplayString(_ctx.preview.url), 1 /* TEXT */)
               ]),
-              _hoisted_1736,
+              _hoisted_1748,
               _createElementVNode("a", {
                 class: "btn sm ib",
                 href: _ctx.preview.url,
@@ -12245,51 +12320,51 @@ return function render(_ctx, _cache) {
                 rel: "noopener noreferrer",
                 title: _ctx.t('Only works from inside that network'),
                 "aria-label": _ctx.t('Only works from inside that network')
-              }, _hoisted_1739, 8 /* PROPS */, _hoisted_1737),
+              }, _hoisted_1751, 8 /* PROPS */, _hoisted_1749),
               _createElementVNode("button", {
                 class: "btn sm",
                 disabled: _ctx.preview.loading,
-                onClick: _cache[581] || (_cache[581] = (...args) => (_ctx.reloadPreview && _ctx.reloadPreview(...args)))
-              }, _toDisplayString(_ctx.t('Reload')), 9 /* TEXT, PROPS */, _hoisted_1740),
+                onClick: _cache[585] || (_cache[585] = (...args) => (_ctx.reloadPreview && _ctx.reloadPreview(...args)))
+              }, _toDisplayString(_ctx.t('Reload')), 9 /* TEXT, PROPS */, _hoisted_1752),
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[582] || (_cache[582] = (...args) => (_ctx.closePreview && _ctx.closePreview(...args)))
-              }, _hoisted_1743, 8 /* PROPS */, _hoisted_1741)
+                onClick: _cache[586] || (_cache[586] = (...args) => (_ctx.closePreview && _ctx.closePreview(...args)))
+              }, _hoisted_1755, 8 /* PROPS */, _hoisted_1753)
             ]),
-            _createElementVNode("div", _hoisted_1744, [
+            _createElementVNode("div", _hoisted_1756, [
               (_ctx.preview.loading)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1745, _toDisplayString(_ctx.t('Rendering the page on the server…')), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1757, _toDisplayString(_ctx.t('Rendering the page on the server…')), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true),
               (_ctx.preview.error)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1746, "⚠ " + _toDisplayString(_ctx.preview.error), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1758, "⚠ " + _toDisplayString(_ctx.preview.error), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true),
               _withDirectives(_createElementVNode("img", {
                 src: _ctx.preview.src,
                 class: "preview-shot",
-                onLoad: _cache[583] || (_cache[583] = $event => (_ctx.preview.loading=false)),
-                onError: _cache[584] || (_cache[584] = (...args) => (_ctx.previewFailed && _ctx.previewFailed(...args))),
+                onLoad: _cache[587] || (_cache[587] = $event => (_ctx.preview.loading=false)),
+                onError: _cache[588] || (_cache[588] = (...args) => (_ctx.previewFailed && _ctx.previewFailed(...args))),
                 alt: _ctx.t('Page preview')
-              }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1747), [
+              }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1759), [
                 [_vShow, !_ctx.preview.loading && !_ctx.preview.error]
               ])
             ]),
-            _createElementVNode("div", _hoisted_1748, [
-              _createElementVNode("label", _hoisted_1749, [
+            _createElementVNode("div", _hoisted_1760, [
+              _createElementVNode("label", _hoisted_1761, [
                 _withDirectives(_createElementVNode("input", {
                   type: "checkbox",
-                  "onUpdate:modelValue": _cache[585] || (_cache[585] = $event => ((_ctx.preview.full) = $event)),
-                  onChange: _cache[586] || (_cache[586] = (...args) => (_ctx.reloadPreview && _ctx.reloadPreview(...args)))
+                  "onUpdate:modelValue": _cache[589] || (_cache[589] = $event => ((_ctx.preview.full) = $event)),
+                  onChange: _cache[590] || (_cache[590] = (...args) => (_ctx.reloadPreview && _ctx.reloadPreview(...args)))
                 }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
                   [_vModelCheckbox, _ctx.preview.full]
                 ]),
                 _createTextVNode(" " + _toDisplayString(_ctx.t('Whole page, not just the first screen')), 1 /* TEXT */)
               ]),
-              _hoisted_1750,
+              _hoisted_1762,
               _createElementVNode("button", {
                 class: "btn primary",
-                onClick: _cache[587] || (_cache[587] = (...args) => (_ctx.closePreview && _ctx.closePreview(...args)))
+                onClick: _cache[591] || (_cache[591] = (...args) => (_ctx.closePreview && _ctx.closePreview(...args)))
               }, _toDisplayString(_ctx.t('Close')), 1 /* TEXT */)
             ])
           ])
@@ -12297,39 +12372,39 @@ return function render(_ctx, _cache) {
       : _createCommentVNode("v-if", true),
     _createCommentVNode(" ============ saved connection editor ============ "),
     (_ctx.keyAsk)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_1751, [
-          _createElementVNode("div", _hoisted_1752, [
-            _createElementVNode("div", _hoisted_1753, [
-              _hoisted_1754,
+      ? (_openBlock(), _createElementBlock("div", _hoisted_1763, [
+          _createElementVNode("div", _hoisted_1764, [
+            _createElementVNode("div", _hoisted_1765, [
+              _hoisted_1766,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.t('RegiBase master key')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1755, _toDisplayString(_ctx.t('Held for this browser session only.')), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1767, _toDisplayString(_ctx.t('Held for this browser session only.')), 1 /* TEXT */)
               ])
             ]),
-            _createElementVNode("div", _hoisted_1756, [
-              _createElementVNode("p", _hoisted_1757, _toDisplayString(_ctx.t('Enter the RegiBase master key to use this connection. It is never stored: close the browser and it is gone.')), 1 /* TEXT */),
+            _createElementVNode("div", _hoisted_1768, [
+              _createElementVNode("p", _hoisted_1769, _toDisplayString(_ctx.t('Enter the RegiBase master key to use this connection. It is never stored: close the browser and it is gone.')), 1 /* TEXT */),
               _withDirectives(_createElementVNode("input", {
-                "onUpdate:modelValue": _cache[589] || (_cache[589] = $event => ((_ctx.keyAskValue) = $event)),
+                "onUpdate:modelValue": _cache[593] || (_cache[593] = $event => ((_ctx.keyAskValue) = $event)),
                 type: "password",
                 class: "grow mono",
                 autocomplete: "off",
                 placeholder: _ctx.t('RegiBase master key'),
-                onKeyup: _cache[590] || (_cache[590] = _withKeys($event => (_ctx.unlockFromAsk()), ["enter"]))
-              }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1758), [
+                onKeyup: _cache[594] || (_cache[594] = _withKeys($event => (_ctx.unlockFromAsk()), ["enter"]))
+              }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1770), [
                 [_vModelText, _ctx.keyAskValue]
               ])
             ]),
-            _createElementVNode("div", _hoisted_1759, [
-              _hoisted_1760,
+            _createElementVNode("div", _hoisted_1771, [
+              _hoisted_1772,
               _createElementVNode("button", {
                 class: "btn sm",
-                onClick: _cache[591] || (_cache[591] = $event => {_ctx.keyAsk=false; _ctx.keyAskValue=''})
+                onClick: _cache[595] || (_cache[595] = $event => {_ctx.keyAsk=false; _ctx.keyAskValue=''})
               }, _toDisplayString(_ctx.t('Cancel')), 1 /* TEXT */),
               _createElementVNode("button", {
                 class: "btn primary",
                 disabled: !_ctx.keyAskValue || _ctx.busy.connsetup,
-                onClick: _cache[592] || (_cache[592] = $event => (_ctx.unlockFromAsk()))
-              }, _toDisplayString(_ctx.t('Unlock')), 9 /* TEXT, PROPS */, _hoisted_1761)
+                onClick: _cache[596] || (_cache[596] = $event => (_ctx.unlockFromAsk()))
+              }, _toDisplayString(_ctx.t('Unlock')), 9 /* TEXT, PROPS */, _hoisted_1773)
             ])
           ])
         ]))
@@ -12338,68 +12413,68 @@ return function render(_ctx, _cache) {
       ? (_openBlock(), _createElementBlock("div", {
           key: 31,
           class: "drawer-backdrop centred over-dialog",
-          onClick: _cache[599] || (_cache[599] = _withModifiers($event => (_ctx.connSetupModal=false), ["self"]))
+          onClick: _cache[603] || (_cache[603] = _withModifiers($event => (_ctx.connSetupModal=false), ["self"]))
         }, [
-          _createElementVNode("div", _hoisted_1762, [
-            _createElementVNode("div", _hoisted_1763, [
-              _hoisted_1764,
+          _createElementVNode("div", _hoisted_1774, [
+            _createElementVNode("div", _hoisted_1775, [
+              _hoisted_1776,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.t('Connection list for SSH, Telnet, FTP, SFTP and SCP')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1765, _toDisplayString(_ctx.t('Kept in RegiBase, in a collection of your own.')), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1777, _toDisplayString(_ctx.t('Kept in RegiBase, in a collection of your own.')), 1 /* TEXT */)
               ]),
-              _hoisted_1766,
+              _hoisted_1778,
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[593] || (_cache[593] = $event => (_ctx.connSetupModal=false))
-              }, _hoisted_1769, 8 /* PROPS */, _hoisted_1767)
+                onClick: _cache[597] || (_cache[597] = $event => (_ctx.connSetupModal=false))
+              }, _hoisted_1781, 8 /* PROPS */, _hoisted_1779)
             ]),
-            _createElementVNode("div", _hoisted_1770, [
+            _createElementVNode("div", _hoisted_1782, [
               (_ctx.connSetup && !_ctx.connSetup.ready)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1771, _toDisplayString(_ctx.t('Connections used to be kept by NetBase itself. They are kept in RegiBase now, and any that were saved before this version are gone — please enter them again. A password there is sealed with your own master key, which this server never holds.')), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1783, _toDisplayString(_ctx.t('Connections used to be kept by NetBase itself. They are kept in RegiBase now, and any that were saved before this version are gone — please enter them again. A password there is sealed with your own master key, which this server never holds.')), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true),
               (!_ctx.connSetup)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1772, _toDisplayString(_ctx.t('Reading…')), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1784, _toDisplayString(_ctx.t('Reading…')), 1 /* TEXT */))
                 : (!_ctx.connSetup.available)
-                  ? (_openBlock(), _createElementBlock("p", _hoisted_1773, _toDisplayString(_ctx.t('RegiBase is not installed on this server, so there is nowhere to keep a connection. You can still reach a server by typing its details each time.')), 1 /* TEXT */))
+                  ? (_openBlock(), _createElementBlock("p", _hoisted_1785, _toDisplayString(_ctx.t('RegiBase is not installed on this server, so there is nowhere to keep a connection. You can still reach a server by typing its details each time.')), 1 /* TEXT */))
                   : (!_ctx.connSetup.encrypted)
-                    ? (_openBlock(), _createElementBlock("p", _hoisted_1774, _toDisplayString(_ctx.t('Set a master key in RegiBase first. Without one, a password would be stored as plain text.')), 1 /* TEXT */))
+                    ? (_openBlock(), _createElementBlock("p", _hoisted_1786, _toDisplayString(_ctx.t('Set a master key in RegiBase first. Without one, a password would be stored as plain text.')), 1 /* TEXT */))
                     : (_openBlock(), _createElementBlock(_Fragment, { key: 4 }, [
                         _createElementVNode("h3", null, _toDisplayString(_ctx.t('RegiBase master key')), 1 /* TEXT */),
-                        _createElementVNode("p", _hoisted_1775, _toDisplayString(_ctx.t('Held for this browser session only and never stored — not in these settings, not anywhere on this server.')), 1 /* TEXT */),
+                        _createElementVNode("p", _hoisted_1787, _toDisplayString(_ctx.t('Held for this browser session only and never stored — not in these settings, not anywhere on this server.')), 1 /* TEXT */),
                         (!_ctx.connSetup.unlocked)
                           ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
-                              _createElementVNode("p", _hoisted_1776, _toDisplayString(_ctx.t('Enter the master key to change these settings')), 1 /* TEXT */),
-                              _createElementVNode("div", _hoisted_1777, [
+                              _createElementVNode("p", _hoisted_1788, _toDisplayString(_ctx.t('Enter the master key to change these settings')), 1 /* TEXT */),
+                              _createElementVNode("div", _hoisted_1789, [
                                 _withDirectives(_createElementVNode("input", {
-                                  "onUpdate:modelValue": _cache[594] || (_cache[594] = $event => ((_ctx.connMaster) = $event)),
+                                  "onUpdate:modelValue": _cache[598] || (_cache[598] = $event => ((_ctx.connMaster) = $event)),
                                   type: "password",
                                   class: "grow mono",
                                   autocomplete: "new-password",
                                   placeholder: _ctx.t('RegiBase master key'),
-                                  onKeyup: _cache[595] || (_cache[595] = _withKeys($event => (_ctx.unlockConns()), ["enter"]))
-                                }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1778), [
+                                  onKeyup: _cache[599] || (_cache[599] = _withKeys($event => (_ctx.unlockConns()), ["enter"]))
+                                }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1790), [
                                   [_vModelText, _ctx.connMaster]
                                 ]),
                                 _createElementVNode("button", {
                                   class: "btn sm",
                                   disabled: !_ctx.connMaster || _ctx.busy.connsetup,
-                                  onClick: _cache[596] || (_cache[596] = $event => (_ctx.unlockConns()))
-                                }, _toDisplayString(_ctx.t('Unlock')), 9 /* TEXT, PROPS */, _hoisted_1779)
+                                  onClick: _cache[600] || (_cache[600] = $event => (_ctx.unlockConns()))
+                                }, _toDisplayString(_ctx.t('Unlock')), 9 /* TEXT, PROPS */, _hoisted_1791)
                               ])
                             ], 64 /* STABLE_FRAGMENT */))
                           : (_openBlock(), _createElementBlock("button", {
                               key: 1,
                               class: "btn sm",
-                              onClick: _cache[597] || (_cache[597] = $event => (_ctx.lockConns()))
+                              onClick: _cache[601] || (_cache[601] = $event => (_ctx.lockConns()))
                             }, _toDisplayString(_ctx.t('Forget it now')), 1 /* TEXT */)),
-                        _createElementVNode("p", _hoisted_1780, _toDisplayString(_ctx.t('Each kind is kept in its own collection. Choosing the same collection for several kinds is perfectly fine — SSH and SCP are usually the same list.')), 1 /* TEXT */),
+                        _createElementVNode("p", _hoisted_1792, _toDisplayString(_ctx.t('Each kind is kept in its own collection. Choosing the same collection for several kinds is perfectly fine — SSH and SCP are usually the same list.')), 1 /* TEXT */),
                         (!_ctx.connSetup.unlocked)
-                          ? (_openBlock(), _createElementBlock("p", _hoisted_1781, _toDisplayString(_ctx.t('Changing where connections are kept needs the master key. You will be asked for it when you save.')), 1 /* TEXT */))
+                          ? (_openBlock(), _createElementBlock("p", _hoisted_1793, _toDisplayString(_ctx.t('Changing where connections are kept needs the master key. You will be asked for it when you save.')), 1 /* TEXT */))
                           : _createCommentVNode("v-if", true),
                         _createCommentVNode(" Four kinds, four tabs, two to a row. Stacked one under another\n                 the dialog ran far past the bottom of the screen and the one\n                 being worked on was never wholly in view; behind a single\n                 selector, three of the four were invisible and there was no\n                 telling what was set up. The tabs say both at once: which one\n                 is open, and which of the others still need doing. "),
-                        _createElementVNode("div", _hoisted_1782, [
+                        _createElementVNode("div", _hoisted_1794, [
                           (_openBlock(true), _createElementBlock(_Fragment, null, _renderList((_ctx.connSetup.groups || {}), (g, key) => {
                             return (_openBlock(), _createElementBlock("button", {
                               key: key,
@@ -12415,9 +12490,9 @@ return function render(_ctx, _cache) {
                                     key: 0,
                                     class: _normalizeClass(["dot-todo", {gone: g.gone}]),
                                     title: g.gone ? _ctx.t('its collection is gone') : _ctx.t('not set up yet')
-                                  }, null, 10 /* CLASS, PROPS */, _hoisted_1784))
+                                  }, null, 10 /* CLASS, PROPS */, _hoisted_1796))
                                 : _createCommentVNode("v-if", true)
-                            ], 10 /* CLASS, PROPS */, _hoisted_1783))
+                            ], 10 /* CLASS, PROPS */, _hoisted_1795))
                           }), 128 /* KEYED_FRAGMENT */))
                         ]),
                         (_openBlock(true), _createElementBlock(_Fragment, null, _renderList((_ctx.connSetup.groups || {}), (g, key) => {
@@ -12428,78 +12503,78 @@ return function render(_ctx, _cache) {
                             _createElementVNode("h3", null, [
                               _createTextVNode(_toDisplayString(_ctx.t(g.label)) + " ", 1 /* TEXT */),
                               (!g.ready)
-                                ? (_openBlock(), _createElementBlock("span", _hoisted_1785, "— " + _toDisplayString(g.gone ? _ctx.t('its collection is gone') : _ctx.t('not set up yet')), 1 /* TEXT */))
+                                ? (_openBlock(), _createElementBlock("span", _hoisted_1797, "— " + _toDisplayString(g.gone ? _ctx.t('its collection is gone') : _ctx.t('not set up yet')), 1 /* TEXT */))
                                 : _createCommentVNode("v-if", true)
                             ]),
                             (g.gone)
-                              ? (_openBlock(), _createElementBlock("p", _hoisted_1786, _toDisplayString(_ctx.t('The RegiBase collection this was kept in has been deleted. Choose another one below, or make a new one — the connections that were in it are gone with it.')), 1 /* TEXT */))
+                              ? (_openBlock(), _createElementBlock("p", _hoisted_1798, _toDisplayString(_ctx.t('The RegiBase collection this was kept in has been deleted. Choose another one below, or make a new one — the connections that were in it are gone with it.')), 1 /* TEXT */))
                               : _createCommentVNode("v-if", true),
-                            _createElementVNode("label", _hoisted_1787, [
-                              _createElementVNode("span", _hoisted_1788, _toDisplayString(_ctx.t('RegiBase collection')), 1 /* TEXT */),
+                            _createElementVNode("label", _hoisted_1799, [
+                              _createElementVNode("span", _hoisted_1800, _toDisplayString(_ctx.t('RegiBase collection')), 1 /* TEXT */),
                               _createElementVNode("select", {
                                 value: g.collection || 0,
                                 onChange: $event => (_ctx.setConnCollection(key, $event.target.value))
                               }, [
-                                _createElementVNode("option", _hoisted_1790, _toDisplayString(_ctx.t('Not chosen yet')), 1 /* TEXT */),
+                                _createElementVNode("option", _hoisted_1802, _toDisplayString(_ctx.t('Not chosen yet')), 1 /* TEXT */),
                                 (_openBlock(true), _createElementBlock(_Fragment, null, _renderList((_ctx.connSetup.collections || []), (c) => {
                                   return (_openBlock(), _createElementBlock("option", {
                                     key: c.id,
                                     value: c.id
-                                  }, _toDisplayString(c.name) + " — " + _toDisplayString(c.records), 9 /* TEXT, PROPS */, _hoisted_1791))
+                                  }, _toDisplayString(c.name) + " — " + _toDisplayString(c.records), 9 /* TEXT, PROPS */, _hoisted_1803))
                                 }), 128 /* KEYED_FRAGMENT */))
-                              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1789)
+                              ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1801)
                             ]),
-                            _createElementVNode("div", _hoisted_1792, [
+                            _createElementVNode("div", _hoisted_1804, [
                               _withDirectives(_createElementVNode("input", {
                                 "onUpdate:modelValue": $event => ((_ctx.connNewName[key]) = $event),
                                 class: "grow",
                                 placeholder: _ctx.t('Name for a new collection')
-                              }, null, 8 /* PROPS */, _hoisted_1793), [
+                              }, null, 8 /* PROPS */, _hoisted_1805), [
                                 [_vModelText, _ctx.connNewName[key]]
                               ]),
                               _createElementVNode("button", {
                                 class: "btn sm",
                                 onClick: $event => (_ctx.makeConnCollection(key))
-                              }, _toDisplayString(_ctx.t('Create new')), 9 /* TEXT, PROPS */, _hoisted_1794)
+                              }, _toDisplayString(_ctx.t('Create new')), 9 /* TEXT, PROPS */, _hoisted_1806)
                             ]),
                             (g.collection)
                               ? (_openBlock(), _createElementBlock(_Fragment, { key: 1 }, [
                                   _createElementVNode("h4", null, _toDisplayString(_ctx.t('Field assignment')), 1 /* TEXT */),
-                                  _createElementVNode("p", _hoisted_1795, _toDisplayString(_ctx.t('Tell NetBase which field to use for each part of a connection. Only the host is required; anything left unset is not stored.')), 1 /* TEXT */),
-                                  _createElementVNode("div", _hoisted_1796, [
+                                  _createElementVNode("p", _hoisted_1807, _toDisplayString(_ctx.t('Tell NetBase which field to use for each part of a connection. Only the host is required; anything left unset is not stored.')), 1 /* TEXT */),
+                                  _createElementVNode("div", _hoisted_1808, [
                                     (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.connSetup.slots, (meta, slot) => {
                                       return (_openBlock(), _createElementBlock("label", {
                                         class: "fl",
                                         key: slot
                                       }, [
-                                        _createElementVNode("span", _hoisted_1797, [
+                                        _createElementVNode("span", _hoisted_1809, [
                                           _createTextVNode(_toDisplayString(_ctx.t(meta.label)), 1 /* TEXT */),
                                           (meta.secret)
-                                            ? (_openBlock(), _createElementBlock("span", _hoisted_1798, " 🔒"))
+                                            ? (_openBlock(), _createElementBlock("span", _hoisted_1810, " 🔒"))
                                             : _createCommentVNode("v-if", true)
                                         ]),
                                         _createElementVNode("select", {
                                           value: _ctx.connMapValue(key, slot),
                                           onChange: $event => (_ctx.setConnMap(key, slot, $event.target.value))
                                         }, [
-                                          _createElementVNode("option", _hoisted_1800, _toDisplayString(_ctx.t('Not stored')), 1 /* TEXT */),
+                                          _createElementVNode("option", _hoisted_1812, _toDisplayString(_ctx.t('Not stored')), 1 /* TEXT */),
                                           (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.connFieldsFor(key, meta.secret), (f) => {
                                             return (_openBlock(), _createElementBlock("option", {
                                               key: f.key,
                                               value: f.key
-                                            }, _toDisplayString(f.label || f.key), 9 /* TEXT, PROPS */, _hoisted_1801))
+                                            }, _toDisplayString(f.label || f.key), 9 /* TEXT, PROPS */, _hoisted_1813))
                                           }), 128 /* KEYED_FRAGMENT */))
-                                        ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1799)
+                                        ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1811)
                                       ]))
                                     }), 128 /* KEYED_FRAGMENT */))
                                   ]),
-                                  _createElementVNode("div", _hoisted_1802, [
-                                    _hoisted_1803,
+                                  _createElementVNode("div", _hoisted_1814, [
+                                    _hoisted_1815,
                                     _createElementVNode("button", {
                                       class: "btn primary",
                                       disabled: _ctx.busy.connsetup,
                                       onClick: $event => (_ctx.saveConnMapping(key))
-                                    }, _toDisplayString(_ctx.t('Save')), 9 /* TEXT, PROPS */, _hoisted_1804)
+                                    }, _toDisplayString(_ctx.t('Save')), 9 /* TEXT, PROPS */, _hoisted_1816)
                                   ])
                                 ], 64 /* STABLE_FRAGMENT */))
                               : _createCommentVNode("v-if", true)
@@ -12507,93 +12582,93 @@ return function render(_ctx, _cache) {
                             [_vShow, _ctx.connGroup === key]
                           ])
                         }), 128 /* KEYED_FRAGMENT */)),
-                        _createElementVNode("p", _hoisted_1805, _toDisplayString(_ctx.t('The marked ones can only be matched to a field RegiBase treats as secret, so a password is never written in the clear.')), 1 /* TEXT */)
+                        _createElementVNode("p", _hoisted_1817, _toDisplayString(_ctx.t('The marked ones can only be matched to a field RegiBase treats as secret, so a password is never written in the clear.')), 1 /* TEXT */)
                       ], 64 /* STABLE_FRAGMENT */))
             ]),
-            _createElementVNode("div", _hoisted_1806, [
-              _hoisted_1807,
+            _createElementVNode("div", _hoisted_1818, [
+              _hoisted_1819,
               _createElementVNode("button", {
                 class: "btn sm",
-                onClick: _cache[598] || (_cache[598] = $event => (_ctx.connSetupModal=false))
+                onClick: _cache[602] || (_cache[602] = $event => (_ctx.connSetupModal=false))
               }, _toDisplayString(_ctx.t('Close')), 1 /* TEXT */)
             ])
           ])
         ]))
       : _createCommentVNode("v-if", true),
     (_ctx.connModal)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_1808, [
-          _createElementVNode("div", _hoisted_1809, [
-            _createElementVNode("div", _hoisted_1810, [
-              _hoisted_1811,
+      ? (_openBlock(), _createElementBlock("div", _hoisted_1820, [
+          _createElementVNode("div", _hoisted_1821, [
+            _createElementVNode("div", _hoisted_1822, [
+              _hoisted_1823,
               _createElementVNode("div", null, [
                 _createElementVNode("strong", null, _toDisplayString(_ctx.connForm.id ? _ctx.t('Edit connection') : _ctx.t('New connection')), 1 /* TEXT */),
-                _createElementVNode("div", _hoisted_1812, _toDisplayString(_ctx.t('Saved for your account only. The password is encrypted on the server and never sent back to the browser.')), 1 /* TEXT */)
+                _createElementVNode("div", _hoisted_1824, _toDisplayString(_ctx.t('Saved for your account only. The password is encrypted on the server and never sent back to the browser.')), 1 /* TEXT */)
               ]),
-              _hoisted_1813,
+              _hoisted_1825,
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[600] || (_cache[600] = $event => (_ctx.connModal=false))
-              }, _hoisted_1816, 8 /* PROPS */, _hoisted_1814)
+                onClick: _cache[604] || (_cache[604] = $event => (_ctx.connModal=false))
+              }, _hoisted_1828, 8 /* PROPS */, _hoisted_1826)
             ]),
-            _createElementVNode("div", _hoisted_1817, [
+            _createElementVNode("div", _hoisted_1829, [
               (_ctx.connSetup && !_ctx.connSetup.ready)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1818, [
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1830, [
                     _createTextVNode(_toDisplayString(_ctx.t('There is nowhere to keep this yet.')) + " ", 1 /* TEXT */),
                     _createElementVNode("button", {
                       class: "btn xs",
-                      onClick: _cache[601] || (_cache[601] = $event => (_ctx.openConnSetup()))
+                      onClick: _cache[605] || (_cache[605] = $event => (_ctx.openConnSetup()))
                     }, _toDisplayString(_ctx.t('Choose where')), 1 /* TEXT */)
                   ]))
                 : (_ctx.connSetup && !_ctx.connSetup.unlocked)
-                  ? (_openBlock(), _createElementBlock("p", _hoisted_1819, [
+                  ? (_openBlock(), _createElementBlock("p", _hoisted_1831, [
                       _createTextVNode(_toDisplayString(_ctx.t('The RegiBase master key is needed before a password can be saved.')) + " ", 1 /* TEXT */),
                       _createElementVNode("button", {
                         class: "btn xs",
-                        onClick: _cache[602] || (_cache[602] = $event => (_ctx.keyAsk = true))
+                        onClick: _cache[606] || (_cache[606] = $event => (_ctx.keyAsk = true))
                       }, _toDisplayString(_ctx.t('Enter it')), 1 /* TEXT */)
                     ]))
                   : _createCommentVNode("v-if", true),
-              _createElementVNode("label", _hoisted_1820, [
-                _createElementVNode("span", _hoisted_1821, _toDisplayString(_ctx.t('Type')), 1 /* TEXT */),
+              _createElementVNode("label", _hoisted_1832, [
+                _createElementVNode("span", _hoisted_1833, _toDisplayString(_ctx.t('Type')), 1 /* TEXT */),
                 _withDirectives(_createElementVNode("select", {
-                  "onUpdate:modelValue": _cache[603] || (_cache[603] = $event => ((_ctx.connForm.kind) = $event)),
-                  onChange: _cache[604] || (_cache[604] = (...args) => (_ctx.connKindChanged && _ctx.connKindChanged(...args)))
+                  "onUpdate:modelValue": _cache[607] || (_cache[607] = $event => ((_ctx.connForm.kind) = $event)),
+                  onChange: _cache[608] || (_cache[608] = (...args) => (_ctx.connKindChanged && _ctx.connKindChanged(...args)))
                 }, [
                   (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.offeredKinds, (k, id) => {
                     return (_openBlock(), _createElementBlock("option", {
                       key: id,
                       value: id
-                    }, _toDisplayString(_ctx.t(k.label)), 9 /* TEXT, PROPS */, _hoisted_1822))
+                    }, _toDisplayString(_ctx.t(k.label)), 9 /* TEXT, PROPS */, _hoisted_1834))
                   }), 128 /* KEYED_FRAGMENT */))
                 ], 544 /* NEED_HYDRATION, NEED_PATCH */), [
                   [_vModelSelect, _ctx.connForm.kind]
                 ])
               ]),
-              _createElementVNode("label", _hoisted_1823, [
-                _createElementVNode("span", _hoisted_1824, _toDisplayString(_ctx.t('Name')), 1 /* TEXT */),
+              _createElementVNode("label", _hoisted_1835, [
+                _createElementVNode("span", _hoisted_1836, _toDisplayString(_ctx.t('Name')), 1 /* TEXT */),
                 _withDirectives(_createElementVNode("input", {
-                  "onUpdate:modelValue": _cache[605] || (_cache[605] = $event => ((_ctx.connForm.name) = $event)),
+                  "onUpdate:modelValue": _cache[609] || (_cache[609] = $event => ((_ctx.connForm.name) = $event)),
                   placeholder: _ctx.t('Office file server')
-                }, null, 8 /* PROPS */, _hoisted_1825), [
+                }, null, 8 /* PROPS */, _hoisted_1837), [
                   [_vModelText, _ctx.connForm.name]
                 ])
               ]),
-              _createElementVNode("div", _hoisted_1826, [
-                _createElementVNode("label", _hoisted_1827, [
-                  _createElementVNode("span", _hoisted_1828, _toDisplayString(_ctx.t('Host')), 1 /* TEXT */),
+              _createElementVNode("div", _hoisted_1838, [
+                _createElementVNode("label", _hoisted_1839, [
+                  _createElementVNode("span", _hoisted_1840, _toDisplayString(_ctx.t('Host')), 1 /* TEXT */),
                   _withDirectives(_createElementVNode("input", {
-                    "onUpdate:modelValue": _cache[606] || (_cache[606] = $event => ((_ctx.connForm.host) = $event)),
+                    "onUpdate:modelValue": _cache[610] || (_cache[610] = $event => ((_ctx.connForm.host) = $event)),
                     placeholder: "server.example.com"
                   }, null, 512 /* NEED_PATCH */), [
                     [_vModelText, _ctx.connForm.host]
                   ])
                 ]),
-                _createElementVNode("label", _hoisted_1829, [
-                  _createElementVNode("span", _hoisted_1830, _toDisplayString(_ctx.t('Port')), 1 /* TEXT */),
+                _createElementVNode("label", _hoisted_1841, [
+                  _createElementVNode("span", _hoisted_1842, _toDisplayString(_ctx.t('Port')), 1 /* TEXT */),
                   _withDirectives(_createElementVNode("input", {
-                    "onUpdate:modelValue": _cache[607] || (_cache[607] = $event => ((_ctx.connForm.port) = $event)),
+                    "onUpdate:modelValue": _cache[611] || (_cache[611] = $event => ((_ctx.connForm.port) = $event)),
                     type: "number",
                     min: "1",
                     max: "65535"
@@ -12609,16 +12684,16 @@ return function render(_ctx, _cache) {
               ]),
               _createCommentVNode(" A mail account has two of these, one for each direction. Naming\n               them both \"Encryption\" left the reader to guess which was which. "),
               (_ctx.connModes.length > 1)
-                ? (_openBlock(), _createElementBlock("label", _hoisted_1831, [
-                    _createElementVNode("span", _hoisted_1832, _toDisplayString(_ctx.connForm.kind==='imap' || _ctx.connForm.kind==='pop3' ? _ctx.t('Incoming encryption') : _ctx.t('Encryption')), 1 /* TEXT */),
+                ? (_openBlock(), _createElementBlock("label", _hoisted_1843, [
+                    _createElementVNode("span", _hoisted_1844, _toDisplayString(_ctx.connForm.kind==='imap' || _ctx.connForm.kind==='pop3' ? _ctx.t('Incoming encryption') : _ctx.t('Encryption')), 1 /* TEXT */),
                     _withDirectives(_createElementVNode("select", {
-                      "onUpdate:modelValue": _cache[608] || (_cache[608] = $event => ((_ctx.connForm.mode) = $event))
+                      "onUpdate:modelValue": _cache[612] || (_cache[612] = $event => ((_ctx.connForm.mode) = $event))
                     }, [
                       (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.connModes, (m) => {
                         return (_openBlock(), _createElementBlock("option", {
                           key: m,
                           value: m
-                        }, _toDisplayString(_ctx.t(_ctx.modeLabel(m))), 9 /* TEXT, PROPS */, _hoisted_1833))
+                        }, _toDisplayString(_ctx.t(_ctx.modeLabel(m))), 9 /* TEXT, PROPS */, _hoisted_1845))
                       }), 128 /* KEYED_FRAGMENT */))
                     ], 512 /* NEED_PATCH */), [
                       [_vModelSelect, _ctx.connForm.mode]
@@ -12626,43 +12701,43 @@ return function render(_ctx, _cache) {
                   ]))
                 : _createCommentVNode("v-if", true),
               (_ctx.connForm.kind==='sftp' || _ctx.connForm.kind==='ssh')
-                ? (_openBlock(), _createElementBlock("label", _hoisted_1834, [
-                    _createElementVNode("span", _hoisted_1835, _toDisplayString(_ctx.t('Sign in with')), 1 /* TEXT */),
+                ? (_openBlock(), _createElementBlock("label", _hoisted_1846, [
+                    _createElementVNode("span", _hoisted_1847, _toDisplayString(_ctx.t('Sign in with')), 1 /* TEXT */),
                     _withDirectives(_createElementVNode("select", {
-                      "onUpdate:modelValue": _cache[609] || (_cache[609] = $event => ((_ctx.connForm.authType) = $event))
+                      "onUpdate:modelValue": _cache[613] || (_cache[613] = $event => ((_ctx.connForm.authType) = $event))
                     }, [
-                      _createElementVNode("option", _hoisted_1836, _toDisplayString(_ctx.t('Password')), 1 /* TEXT */),
-                      _createElementVNode("option", _hoisted_1837, _toDisplayString(_ctx.t('Private key')), 1 /* TEXT */)
+                      _createElementVNode("option", _hoisted_1848, _toDisplayString(_ctx.t('Password')), 1 /* TEXT */),
+                      _createElementVNode("option", _hoisted_1849, _toDisplayString(_ctx.t('Private key')), 1 /* TEXT */)
                     ], 512 /* NEED_PATCH */), [
                       [_vModelSelect, _ctx.connForm.authType]
                     ])
                   ]))
                 : _createCommentVNode("v-if", true),
-              _createElementVNode("div", _hoisted_1838, [
-                _createElementVNode("label", _hoisted_1839, [
-                  _createElementVNode("span", _hoisted_1840, _toDisplayString(_ctx.t('User name')), 1 /* TEXT */),
+              _createElementVNode("div", _hoisted_1850, [
+                _createElementVNode("label", _hoisted_1851, [
+                  _createElementVNode("span", _hoisted_1852, _toDisplayString(_ctx.t('User name')), 1 /* TEXT */),
                   _withDirectives(_createElementVNode("input", {
-                    "onUpdate:modelValue": _cache[610] || (_cache[610] = $event => ((_ctx.connForm.username) = $event)),
+                    "onUpdate:modelValue": _cache[614] || (_cache[614] = $event => ((_ctx.connForm.username) = $event)),
                     autocomplete: "off"
                   }, null, 512 /* NEED_PATCH */), [
                     [_vModelText, _ctx.connForm.username]
                   ])
                 ]),
                 (_ctx.connForm.authType !== 'key')
-                  ? (_openBlock(), _createElementBlock("label", _hoisted_1841, [
-                      _createElementVNode("span", _hoisted_1842, _toDisplayString(_ctx.connForm.id && _ctx.connForm.hasSecret ? _ctx.t('Password (leave blank to keep)') : _ctx.t('Password')), 1 /* TEXT */),
+                  ? (_openBlock(), _createElementBlock("label", _hoisted_1853, [
+                      _createElementVNode("span", _hoisted_1854, _toDisplayString(_ctx.connForm.id && _ctx.connForm.hasSecret ? _ctx.t('Password (leave blank to keep)') : _ctx.t('Password')), 1 /* TEXT */),
                       _withDirectives(_createElementVNode("input", {
-                        "onUpdate:modelValue": _cache[611] || (_cache[611] = $event => ((_ctx.connForm.secret) = $event)),
+                        "onUpdate:modelValue": _cache[615] || (_cache[615] = $event => ((_ctx.connForm.secret) = $event)),
                         type: "password",
                         autocomplete: "new-password"
                       }, null, 512 /* NEED_PATCH */), [
                         [_vModelText, _ctx.connForm.secret]
                       ])
                     ]))
-                  : (_openBlock(), _createElementBlock("label", _hoisted_1843, [
-                      _createElementVNode("span", _hoisted_1844, _toDisplayString(_ctx.t('Key passphrase (if any)')), 1 /* TEXT */),
+                  : (_openBlock(), _createElementBlock("label", _hoisted_1855, [
+                      _createElementVNode("span", _hoisted_1856, _toDisplayString(_ctx.t('Key passphrase (if any)')), 1 /* TEXT */),
                       _withDirectives(_createElementVNode("input", {
-                        "onUpdate:modelValue": _cache[612] || (_cache[612] = $event => ((_ctx.connForm.passphrase) = $event)),
+                        "onUpdate:modelValue": _cache[616] || (_cache[616] = $event => ((_ctx.connForm.passphrase) = $event)),
                         type: "password",
                         autocomplete: "new-password"
                       }, null, 512 /* NEED_PATCH */), [
@@ -12672,11 +12747,11 @@ return function render(_ctx, _cache) {
               ]),
               (_ctx.connForm.authType === 'key')
                 ? (_openBlock(), _createElementBlock(_Fragment, { key: 4 }, [
-                    _createElementVNode("label", _hoisted_1845, [
-                      _createElementVNode("span", _hoisted_1846, _toDisplayString(_ctx.t('Key file in your Nextcloud files')), 1 /* TEXT */),
-                      _createElementVNode("span", _hoisted_1847, [
+                    _createElementVNode("label", _hoisted_1857, [
+                      _createElementVNode("span", _hoisted_1858, _toDisplayString(_ctx.t('Key file in your Nextcloud files')), 1 /* TEXT */),
+                      _createElementVNode("span", _hoisted_1859, [
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[613] || (_cache[613] = $event => ((_ctx.connForm.privateKeyPath) = $event)),
+                          "onUpdate:modelValue": _cache[617] || (_cache[617] = $event => ((_ctx.connForm.privateKeyPath) = $event)),
                           class: "mono",
                           placeholder: "Keys/id_ed25519"
                         }, null, 512 /* NEED_PATCH */), [
@@ -12684,15 +12759,15 @@ return function render(_ctx, _cache) {
                         ]),
                         _createElementVNode("button", {
                           class: "btn sm",
-                          onClick: _cache[614] || (_cache[614] = $event => {_ctx.pickFile(_ctx.t('Choose a key file'), (p) => { _ctx.connForm.privateKeyPath = p; }, false, _ctx.settings.keyFolder)})
+                          onClick: _cache[618] || (_cache[618] = $event => {_ctx.pickFile(_ctx.t('Choose a key file'), (p) => { _ctx.connForm.privateKeyPath = p; }, false, _ctx.settings.keyFolder)})
                         }, "📂 " + _toDisplayString(_ctx.t('Browse…')), 1 /* TEXT */)
                       ])
                     ]),
-                    _createElementVNode("p", _hoisted_1848, _toDisplayString(_ctx.t('Give the path of the private key inside your own Nextcloud files — the one without .pub. The server reads it when you save; the key itself never passes through the browser. Or paste it below instead.')), 1 /* TEXT */),
-                    _createElementVNode("label", _hoisted_1849, [
-                      _createElementVNode("span", _hoisted_1850, _toDisplayString(_ctx.connForm.id && _ctx.connForm.hasSecret ? _ctx.t('Private key (leave blank to keep)') : _ctx.t('Private key (paste)')), 1 /* TEXT */),
+                    _createElementVNode("p", _hoisted_1860, _toDisplayString(_ctx.t('Give the path of the private key inside your own Nextcloud files — the one without .pub. The server reads it when you save; the key itself never passes through the browser. Or paste it below instead.')), 1 /* TEXT */),
+                    _createElementVNode("label", _hoisted_1861, [
+                      _createElementVNode("span", _hoisted_1862, _toDisplayString(_ctx.connForm.id && _ctx.connForm.hasSecret ? _ctx.t('Private key (leave blank to keep)') : _ctx.t('Private key (paste)')), 1 /* TEXT */),
                       _withDirectives(_createElementVNode("textarea", {
-                        "onUpdate:modelValue": _cache[615] || (_cache[615] = $event => ((_ctx.connForm.privateKey) = $event)),
+                        "onUpdate:modelValue": _cache[619] || (_cache[619] = $event => ((_ctx.connForm.privateKey) = $event)),
                         rows: "4",
                         class: "mono tiny",
                         placeholder: "-----BEGIN OPENSSH PRIVATE KEY-----"
@@ -12705,21 +12780,21 @@ return function render(_ctx, _cache) {
               _createCommentVNode(" The sending half of a mail account. One address is one record, so\n               the fields above are where it is read and these are where it is\n               sent from; the user name and password above serve both. "),
               (_ctx.connForm.kind==='imap' || _ctx.connForm.kind==='pop3')
                 ? (_openBlock(), _createElementBlock(_Fragment, { key: 5 }, [
-                    _createElementVNode("p", _hoisted_1851, _toDisplayString(_ctx.t('The fields above are where this address is read. Below is where it sends from — the same user name and password.')), 1 /* TEXT */),
-                    _createElementVNode("div", _hoisted_1852, [
-                      _createElementVNode("label", _hoisted_1853, [
-                        _createElementVNode("span", _hoisted_1854, _toDisplayString(_ctx.t('Outgoing server (blank if the same)')), 1 /* TEXT */),
+                    _createElementVNode("p", _hoisted_1863, _toDisplayString(_ctx.t('The fields above are where this address is read. Below is where it sends from — the same user name and password.')), 1 /* TEXT */),
+                    _createElementVNode("div", _hoisted_1864, [
+                      _createElementVNode("label", _hoisted_1865, [
+                        _createElementVNode("span", _hoisted_1866, _toDisplayString(_ctx.t('Outgoing server (blank if the same)')), 1 /* TEXT */),
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[616] || (_cache[616] = $event => ((_ctx.connForm.sendHost) = $event)),
+                          "onUpdate:modelValue": _cache[620] || (_cache[620] = $event => ((_ctx.connForm.sendHost) = $event)),
                           placeholder: "smtp.example.com"
                         }, null, 512 /* NEED_PATCH */), [
                           [_vModelText, _ctx.connForm.sendHost]
                         ])
                       ]),
-                      _createElementVNode("label", _hoisted_1855, [
-                        _createElementVNode("span", _hoisted_1856, _toDisplayString(_ctx.t('Outgoing port')), 1 /* TEXT */),
+                      _createElementVNode("label", _hoisted_1867, [
+                        _createElementVNode("span", _hoisted_1868, _toDisplayString(_ctx.t('Outgoing port')), 1 /* TEXT */),
                         _withDirectives(_createElementVNode("input", {
-                          "onUpdate:modelValue": _cache[617] || (_cache[617] = $event => ((_ctx.connForm.sendPort) = $event)),
+                          "onUpdate:modelValue": _cache[621] || (_cache[621] = $event => ((_ctx.connForm.sendPort) = $event)),
                           type: "number",
                           min: "1",
                           max: "65535"
@@ -12733,14 +12808,14 @@ return function render(_ctx, _cache) {
                         ])
                       ])
                     ]),
-                    _createElementVNode("label", _hoisted_1857, [
-                      _createElementVNode("span", _hoisted_1858, _toDisplayString(_ctx.t('Outgoing encryption')), 1 /* TEXT */),
+                    _createElementVNode("label", _hoisted_1869, [
+                      _createElementVNode("span", _hoisted_1870, _toDisplayString(_ctx.t('Outgoing encryption')), 1 /* TEXT */),
                       _withDirectives(_createElementVNode("select", {
-                        "onUpdate:modelValue": _cache[618] || (_cache[618] = $event => ((_ctx.connForm.sendMode) = $event))
+                        "onUpdate:modelValue": _cache[622] || (_cache[622] = $event => ((_ctx.connForm.sendMode) = $event))
                       }, [
-                        _hoisted_1859,
-                        _hoisted_1860,
-                        _createElementVNode("option", _hoisted_1861, _toDisplayString(_ctx.t('No encryption')), 1 /* TEXT */)
+                        _hoisted_1871,
+                        _hoisted_1872,
+                        _createElementVNode("option", _hoisted_1873, _toDisplayString(_ctx.t('No encryption')), 1 /* TEXT */)
                       ], 512 /* NEED_PATCH */), [
                         [_vModelSelect, _ctx.connForm.sendMode]
                       ])
@@ -12748,10 +12823,10 @@ return function render(_ctx, _cache) {
                   ], 64 /* STABLE_FRAGMENT */))
                 : _createCommentVNode("v-if", true),
               (_ctx.connForm.kind==='smtp' || _ctx.connForm.kind==='imap' || _ctx.connForm.kind==='pop3')
-                ? (_openBlock(), _createElementBlock("label", _hoisted_1862, [
-                    _createElementVNode("span", _hoisted_1863, _toDisplayString(_ctx.t('Sender address')), 1 /* TEXT */),
+                ? (_openBlock(), _createElementBlock("label", _hoisted_1874, [
+                    _createElementVNode("span", _hoisted_1875, _toDisplayString(_ctx.t('Sender address')), 1 /* TEXT */),
                     _withDirectives(_createElementVNode("input", {
-                      "onUpdate:modelValue": _cache[619] || (_cache[619] = $event => ((_ctx.connForm.from) = $event)),
+                      "onUpdate:modelValue": _cache[623] || (_cache[623] = $event => ((_ctx.connForm.from) = $event)),
                       placeholder: "notify@example.com"
                     }, null, 512 /* NEED_PATCH */), [
                       [_vModelText, _ctx.connForm.from]
@@ -12759,10 +12834,10 @@ return function render(_ctx, _cache) {
                   ]))
                 : _createCommentVNode("v-if", true),
               (_ctx.connForm.kind==='ftp' || _ctx.connForm.kind==='sftp')
-                ? (_openBlock(), _createElementBlock("label", _hoisted_1864, [
-                    _createElementVNode("span", _hoisted_1865, _toDisplayString(_ctx.t('Start folder')), 1 /* TEXT */),
+                ? (_openBlock(), _createElementBlock("label", _hoisted_1876, [
+                    _createElementVNode("span", _hoisted_1877, _toDisplayString(_ctx.t('Start folder')), 1 /* TEXT */),
                     _withDirectives(_createElementVNode("input", {
-                      "onUpdate:modelValue": _cache[620] || (_cache[620] = $event => ((_ctx.connForm.path) = $event)),
+                      "onUpdate:modelValue": _cache[624] || (_cache[624] = $event => ((_ctx.connForm.path) = $event)),
                       class: "mono",
                       placeholder: "/"
                     }, null, 512 /* NEED_PATCH */), [
@@ -12771,47 +12846,47 @@ return function render(_ctx, _cache) {
                   ]))
                 : _createCommentVNode("v-if", true),
               (_ctx.connForm.kind==='ftp')
-                ? (_openBlock(), _createElementBlock("label", _hoisted_1866, [
+                ? (_openBlock(), _createElementBlock("label", _hoisted_1878, [
                     _withDirectives(_createElementVNode("input", {
                       type: "checkbox",
-                      "onUpdate:modelValue": _cache[621] || (_cache[621] = $event => ((_ctx.connForm.passive) = $event))
+                      "onUpdate:modelValue": _cache[625] || (_cache[625] = $event => ((_ctx.connForm.passive) = $event))
                     }, null, 512 /* NEED_PATCH */), [
                       [_vModelCheckbox, _ctx.connForm.passive]
                     ]),
                     _createTextVNode(" " + _toDisplayString(_ctx.t('Passive mode (usually right)')), 1 /* TEXT */)
                   ]))
                 : _createCommentVNode("v-if", true),
-              _createElementVNode("label", _hoisted_1867, [
-                _createElementVNode("span", _hoisted_1868, _toDisplayString(_ctx.t('Notes')), 1 /* TEXT */),
+              _createElementVNode("label", _hoisted_1879, [
+                _createElementVNode("span", _hoisted_1880, _toDisplayString(_ctx.t('Notes')), 1 /* TEXT */),
                 _withDirectives(_createElementVNode("textarea", {
-                  "onUpdate:modelValue": _cache[622] || (_cache[622] = $event => ((_ctx.connForm.notes) = $event)),
+                  "onUpdate:modelValue": _cache[626] || (_cache[626] = $event => ((_ctx.connForm.notes) = $event)),
                   rows: "2"
                 }, null, 512 /* NEED_PATCH */), [
                   [_vModelText, _ctx.connForm.notes]
                 ])
               ]),
               (_ctx.connNote)
-                ? (_openBlock(), _createElementBlock("p", _hoisted_1869, _toDisplayString(_ctx.connNote), 1 /* TEXT */))
+                ? (_openBlock(), _createElementBlock("p", _hoisted_1881, _toDisplayString(_ctx.connNote), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true)
             ]),
-            _createElementVNode("div", _hoisted_1870, [
+            _createElementVNode("div", _hoisted_1882, [
               (_ctx.connForm.id)
                 ? (_openBlock(), _createElementBlock("button", {
                     key: 0,
                     class: "btn danger sm",
-                    onClick: _cache[623] || (_cache[623] = $event => (_ctx.deleteConn(_ctx.connForm)))
+                    onClick: _cache[627] || (_cache[627] = $event => (_ctx.deleteConn(_ctx.connForm)))
                   }, _toDisplayString(_ctx.t('Delete')), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true),
-              _hoisted_1871,
+              _hoisted_1883,
               _createElementVNode("button", {
                 class: "btn sm",
-                onClick: _cache[624] || (_cache[624] = $event => (_ctx.connModal=false))
+                onClick: _cache[628] || (_cache[628] = $event => (_ctx.connModal=false))
               }, _toDisplayString(_ctx.t('Cancel')), 1 /* TEXT */),
               _createElementVNode("button", {
                 class: _normalizeClass(["btn primary", {working: _ctx.busy.conn}]),
                 disabled: _ctx.busy.conn,
-                onClick: _cache[625] || (_cache[625] = (...args) => (_ctx.saveConn && _ctx.saveConn(...args)))
-              }, _toDisplayString(_ctx.t('Save')), 11 /* TEXT, CLASS, PROPS */, _hoisted_1872)
+                onClick: _cache[629] || (_cache[629] = (...args) => (_ctx.saveConn && _ctx.saveConn(...args)))
+              }, _toDisplayString(_ctx.t('Save')), 11 /* TEXT, CLASS, PROPS */, _hoisted_1884)
             ])
           ])
         ]))
@@ -12821,65 +12896,65 @@ return function render(_ctx, _cache) {
       ? (_openBlock(), _createElementBlock("div", {
           key: 33,
           class: "drawer-backdrop",
-          onClick: _cache[665] || (_cache[665] = _withModifiers($event => (_ctx.selected=null), ["self"]))
+          onClick: _cache[669] || (_cache[669] = _withModifiers($event => (_ctx.selected=null), ["self"]))
         }, [
-          _createElementVNode("div", _hoisted_1873, [
-            _createElementVNode("div", _hoisted_1874, [
+          _createElementVNode("div", _hoisted_1885, [
+            _createElementVNode("div", _hoisted_1886, [
               _createElementVNode("span", {
                 class: "dv-slot big",
                 innerHTML: _ctx.icon(_ctx.selected)
-              }, null, 8 /* PROPS */, _hoisted_1875),
+              }, null, 8 /* PROPS */, _hoisted_1887),
               _createElementVNode("div", null, [
                 _createElementVNode("div", {
                   class: _normalizeClass(["dev-title", {unnamed: !(_ctx.selected.label || _ctx.selected.hostname)}])
                 }, _toDisplayString(_ctx.selected.label || _ctx.selected.hostname || _ctx.selected.ip), 3 /* TEXT, CLASS */)
               ]),
-              _hoisted_1876,
+              _hoisted_1888,
               _createCommentVNode(" The whole record, and below, each row on its own: a device is\n               quoted into a ticket or a stock list far more often than it is\n               read on the screen. "),
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Copy everything about this device'),
                 "aria-label": _ctx.t('Copy all'),
-                onClick: _cache[626] || (_cache[626] = $event => (_ctx.copyDevice(_ctx.selected)))
-              }, _hoisted_1879, 8 /* PROPS */, _hoisted_1877),
+                onClick: _cache[630] || (_cache[630] = $event => (_ctx.copyDevice(_ctx.selected)))
+              }, _hoisted_1891, 8 /* PROPS */, _hoisted_1889),
               _createElementVNode("button", {
                 class: "btn xs ib",
                 title: _ctx.t('Close'),
                 "aria-label": _ctx.t('Close'),
-                onClick: _cache[627] || (_cache[627] = $event => (_ctx.selected=null))
-              }, _hoisted_1882, 8 /* PROPS */, _hoisted_1880)
+                onClick: _cache[631] || (_cache[631] = $event => (_ctx.selected=null))
+              }, _hoisted_1894, 8 /* PROPS */, _hoisted_1892)
             ]),
-            _createElementVNode("div", _hoisted_1883, [
-              _createElementVNode("div", _hoisted_1884, [
+            _createElementVNode("div", _hoisted_1895, [
+              _createElementVNode("div", _hoisted_1896, [
                 _createCommentVNode(" Name first, and as a bordered field so it is clearly the one\n                 thing here you fill in yourself; then the address, MAC and\n                 vendor, top to bottom. "),
-                _createElementVNode("div", _hoisted_1885, [
+                _createElementVNode("div", _hoisted_1897, [
                   _createElementVNode("span", null, _toDisplayString(_ctx.t('Name')), 1 /* TEXT */),
                   (_ctx.allowed('scan'))
                     ? _withDirectives((_openBlock(), _createElementBlock("input", {
                         key: 0,
                         class: "kv-input",
-                        "onUpdate:modelValue": _cache[628] || (_cache[628] = $event => ((_ctx.editLabel) = $event)),
+                        "onUpdate:modelValue": _cache[632] || (_cache[632] = $event => ((_ctx.editLabel) = $event)),
                         placeholder: _ctx.selected.hostname || _ctx.selected.ip,
                         title: _ctx.t('A name you give this device. It is kept against the device (its MAC) and shown in place of the obtained name, so you can tell a device apart even when it reports no name of its own.')
-                      }, null, 8 /* PROPS */, _hoisted_1886)), [
+                      }, null, 8 /* PROPS */, _hoisted_1898)), [
                         [_vModelText, _ctx.editLabel]
                       ])
-                    : (_openBlock(), _createElementBlock("code", _hoisted_1887, _toDisplayString(_ctx.selected.label || '—'), 1 /* TEXT */))
+                    : (_openBlock(), _createElementBlock("code", _hoisted_1899, _toDisplayString(_ctx.selected.label || '—'), 1 /* TEXT */))
                 ]),
                 _createElementVNode("div", null, [
                   _createElementVNode("span", null, _toDisplayString(_ctx.t('IPv4')) + " / " + _toDisplayString(_ctx.t('Netmask')), 1 /* TEXT */),
                   _createElementVNode("code", null, [
                     _createTextVNode(_toDisplayString(_ctx.selected.ip), 1 /* TEXT */),
                     (_ctx.netmaskFor(_ctx.selected))
-                      ? (_openBlock(), _createElementBlock("span", _hoisted_1888, " / " + _toDisplayString(_ctx.netmaskFor(_ctx.selected)), 1 /* TEXT */))
+                      ? (_openBlock(), _createElementBlock("span", _hoisted_1900, " / " + _toDisplayString(_ctx.netmaskFor(_ctx.selected)), 1 /* TEXT */))
                       : _createCommentVNode("v-if", true)
                   ]),
                   _createElementVNode("button", {
                     class: "btn xs ib copy-one",
                     title: _ctx.t('Copy this'),
                     "aria-label": _ctx.t('Copy this'),
-                    onClick: _cache[629] || (_cache[629] = $event => (_ctx.copyField(_ctx.t('IPv4'), _ctx.selected.ip)))
-                  }, _hoisted_1891, 8 /* PROPS */, _hoisted_1889)
+                    onClick: _cache[633] || (_cache[633] = $event => (_ctx.copyField(_ctx.t('IPv4'), _ctx.selected.ip)))
+                  }, _hoisted_1903, 8 /* PROPS */, _hoisted_1901)
                 ]),
                 _createElementVNode("div", null, [
                   _createElementVNode("span", null, _toDisplayString(_ctx.t('MAC address')), 1 /* TEXT */),
@@ -12890,20 +12965,20 @@ return function render(_ctx, _cache) {
                         class: "btn xs ib copy-one",
                         title: _ctx.t('Copy this'),
                         "aria-label": _ctx.t('Copy this'),
-                        onClick: _cache[630] || (_cache[630] = $event => (_ctx.copyField(_ctx.t('MAC address'), _ctx.selected.mac)))
-                      }, _hoisted_1894, 8 /* PROPS */, _hoisted_1892))
+                        onClick: _cache[634] || (_cache[634] = $event => (_ctx.copyField(_ctx.t('MAC address'), _ctx.selected.mac)))
+                      }, _hoisted_1906, 8 /* PROPS */, _hoisted_1904))
                     : _createCommentVNode("v-if", true)
                 ]),
                 (_ctx.selected.wakeMac && _ctx.selected.wakeMac !== _ctx.selected.mac)
-                  ? (_openBlock(), _createElementBlock("div", _hoisted_1895, [
+                  ? (_openBlock(), _createElementBlock("div", _hoisted_1907, [
                       _createElementVNode("span", null, _toDisplayString(_ctx.t('MAC for Wake-on-LAN')), 1 /* TEXT */),
                       _createElementVNode("code", null, _toDisplayString(_ctx.selected.wakeMac), 1 /* TEXT */),
                       _createElementVNode("button", {
                         class: "btn xs ib copy-one",
                         title: _ctx.t('Copy this'),
                         "aria-label": _ctx.t('Copy this'),
-                        onClick: _cache[631] || (_cache[631] = $event => (_ctx.copyField(_ctx.t('MAC for Wake-on-LAN'), _ctx.selected.wakeMac)))
-                      }, _hoisted_1898, 8 /* PROPS */, _hoisted_1896)
+                        onClick: _cache[635] || (_cache[635] = $event => (_ctx.copyField(_ctx.t('MAC for Wake-on-LAN'), _ctx.selected.wakeMac)))
+                      }, _hoisted_1910, 8 /* PROPS */, _hoisted_1908)
                     ]))
                   : _createCommentVNode("v-if", true),
                 _createElementVNode("div", null, [
@@ -12913,34 +12988,34 @@ return function render(_ctx, _cache) {
                     class: "btn xs ib copy-one",
                     title: _ctx.t('Copy this'),
                     "aria-label": _ctx.t('Copy this'),
-                    onClick: _cache[632] || (_cache[632] = $event => (_ctx.copyField(_ctx.t('Vendor'), _ctx.vendorText(_ctx.selected))))
-                  }, _hoisted_1901, 8 /* PROPS */, _hoisted_1899)
+                    onClick: _cache[636] || (_cache[636] = $event => (_ctx.copyField(_ctx.t('Vendor'), _ctx.vendorText(_ctx.selected))))
+                  }, _hoisted_1913, 8 /* PROPS */, _hoisted_1911)
                 ]),
                 _createElementVNode("div", null, [
                   _createElementVNode("span", null, _toDisplayString(_ctx.t('Reported name')), 1 /* TEXT */),
                   _createElementVNode("code", null, [
                     _createTextVNode(_toDisplayString(_ctx.selected.hostname || '—'), 1 /* TEXT */),
                     (_ctx.selected.hostname && _ctx.nameSource(_ctx.selected))
-                      ? (_openBlock(), _createElementBlock("span", _hoisted_1902, " · " + _toDisplayString(_ctx.nameSource(_ctx.selected)), 1 /* TEXT */))
+                      ? (_openBlock(), _createElementBlock("span", _hoisted_1914, " · " + _toDisplayString(_ctx.nameSource(_ctx.selected)), 1 /* TEXT */))
                       : _createCommentVNode("v-if", true)
                   ]),
                   _createElementVNode("button", {
                     class: "btn xs ib copy-one",
                     title: _ctx.t('Copy this'),
                     "aria-label": _ctx.t('Copy this'),
-                    onClick: _cache[633] || (_cache[633] = $event => (_ctx.copyField(_ctx.t('Reported name'), _ctx.selected.hostname)))
-                  }, _hoisted_1905, 8 /* PROPS */, _hoisted_1903)
+                    onClick: _cache[637] || (_cache[637] = $event => (_ctx.copyField(_ctx.t('Reported name'), _ctx.selected.hostname)))
+                  }, _hoisted_1917, 8 /* PROPS */, _hoisted_1915)
                 ]),
                 (_ctx.selected.workgroup)
-                  ? (_openBlock(), _createElementBlock("div", _hoisted_1906, [
+                  ? (_openBlock(), _createElementBlock("div", _hoisted_1918, [
                       _createElementVNode("span", null, _toDisplayString(_ctx.t('Workgroup')), 1 /* TEXT */),
                       _createElementVNode("code", null, _toDisplayString(_ctx.selected.workgroup), 1 /* TEXT */),
                       _createElementVNode("button", {
                         class: "btn xs ib copy-one",
                         title: _ctx.t('Copy this'),
                         "aria-label": _ctx.t('Copy this'),
-                        onClick: _cache[634] || (_cache[634] = $event => (_ctx.copyField(_ctx.t('Workgroup'), _ctx.selected.workgroup)))
-                      }, _hoisted_1909, 8 /* PROPS */, _hoisted_1907)
+                        onClick: _cache[638] || (_cache[638] = $event => (_ctx.copyField(_ctx.t('Workgroup'), _ctx.selected.workgroup)))
+                      }, _hoisted_1921, 8 /* PROPS */, _hoisted_1919)
                     ]))
                   : _createCommentVNode("v-if", true),
                 _createElementVNode("div", null, [
@@ -12954,30 +13029,30 @@ return function render(_ctx, _cache) {
                               href: "#",
                               title: _ctx.portLink(_ctx.selected, p).title,
                               onClick: _withModifiers($event => (_ctx.openDeviceWindow(_ctx.selected, p)), ["prevent"])
-                            }, _toDisplayString(p), 9 /* TEXT, PROPS */, _hoisted_1910))
+                            }, _toDisplayString(p), 9 /* TEXT, PROPS */, _hoisted_1922))
                           : (_ctx.portTool(_ctx.selected, p))
                             ? (_openBlock(), _createElementBlock("a", {
                                 key: 1,
                                 href: "#",
                                 title: _ctx.portTool(_ctx.selected, p).title,
                                 onClick: _withModifiers($event => (_ctx.openPortTool(_ctx.selected, p)), ["prevent"])
-                              }, _toDisplayString(p), 9 /* TEXT, PROPS */, _hoisted_1911))
-                            : (_openBlock(), _createElementBlock("span", _hoisted_1912, _toDisplayString(p), 1 /* TEXT */)),
+                              }, _toDisplayString(p), 9 /* TEXT, PROPS */, _hoisted_1923))
+                            : (_openBlock(), _createElementBlock("span", _hoisted_1924, _toDisplayString(p), 1 /* TEXT */)),
                         (i < _ctx.selected.ports.length - 1)
-                          ? (_openBlock(), _createElementBlock("span", _hoisted_1913, ", "))
+                          ? (_openBlock(), _createElementBlock("span", _hoisted_1925, ", "))
                           : _createCommentVNode("v-if", true)
                       ], 64 /* STABLE_FRAGMENT */))
                     }), 128 /* KEYED_FRAGMENT */)),
                     (!_ctx.selected.ports.length)
-                      ? (_openBlock(), _createElementBlock("span", _hoisted_1914, "—"))
+                      ? (_openBlock(), _createElementBlock("span", _hoisted_1926, "—"))
                       : _createCommentVNode("v-if", true)
                   ]),
                   _createElementVNode("button", {
                     class: "btn xs ib copy-one",
                     title: _ctx.t('Copy this'),
                     "aria-label": _ctx.t('Copy this'),
-                    onClick: _cache[635] || (_cache[635] = $event => (_ctx.copyField(_ctx.t('Open ports'), _ctx.selected.ports.join(', '))))
-                  }, _hoisted_1917, 8 /* PROPS */, _hoisted_1915)
+                    onClick: _cache[639] || (_cache[639] = $event => (_ctx.copyField(_ctx.t('Open ports'), _ctx.selected.ports.join(', '))))
+                  }, _hoisted_1929, 8 /* PROPS */, _hoisted_1927)
                 ]),
                 _createElementVNode("div", null, [
                   _createElementVNode("span", null, _toDisplayString(_ctx.t('Found by')), 1 /* TEXT */),
@@ -12986,8 +13061,8 @@ return function render(_ctx, _cache) {
                     class: "btn xs ib copy-one",
                     title: _ctx.t('Copy this'),
                     "aria-label": _ctx.t('Copy this'),
-                    onClick: _cache[636] || (_cache[636] = $event => (_ctx.copyField(_ctx.t('Found by'), _ctx.selected.sources.join(', '))))
-                  }, _hoisted_1920, 8 /* PROPS */, _hoisted_1918)
+                    onClick: _cache[640] || (_cache[640] = $event => (_ctx.copyField(_ctx.t('Found by'), _ctx.selected.sources.join(', '))))
+                  }, _hoisted_1932, 8 /* PROPS */, _hoisted_1930)
                 ]),
                 _createElementVNode("div", null, [
                   _createElementVNode("span", null, _toDisplayString(_ctx.t('First seen')), 1 /* TEXT */),
@@ -12996,8 +13071,8 @@ return function render(_ctx, _cache) {
                     class: "btn xs ib copy-one",
                     title: _ctx.t('Copy this'),
                     "aria-label": _ctx.t('Copy this'),
-                    onClick: _cache[637] || (_cache[637] = $event => (_ctx.copyField(_ctx.t('First seen'), _ctx.stamp(_ctx.selected.firstSeen))))
-                  }, _hoisted_1923, 8 /* PROPS */, _hoisted_1921)
+                    onClick: _cache[641] || (_cache[641] = $event => (_ctx.copyField(_ctx.t('First seen'), _ctx.stamp(_ctx.selected.firstSeen))))
+                  }, _hoisted_1935, 8 /* PROPS */, _hoisted_1933)
                 ]),
                 _createElementVNode("div", null, [
                   _createElementVNode("span", null, _toDisplayString(_ctx.t('Last seen')), 1 /* TEXT */),
@@ -13006,57 +13081,57 @@ return function render(_ctx, _cache) {
                     class: "btn xs ib copy-one",
                     title: _ctx.t('Copy this'),
                     "aria-label": _ctx.t('Copy this'),
-                    onClick: _cache[638] || (_cache[638] = $event => (_ctx.copyField(_ctx.t('Last seen'), _ctx.stamp(_ctx.selected.lastSeen))))
-                  }, _hoisted_1926, 8 /* PROPS */, _hoisted_1924)
+                    onClick: _cache[642] || (_cache[642] = $event => (_ctx.copyField(_ctx.t('Last seen'), _ctx.stamp(_ctx.selected.lastSeen))))
+                  }, _hoisted_1938, 8 /* PROPS */, _hoisted_1936)
                 ]),
                 (_ctx.selected.extra && _ctx.selected.extra.mdns)
-                  ? (_openBlock(), _createElementBlock("div", _hoisted_1927, [
-                      _hoisted_1928,
+                  ? (_openBlock(), _createElementBlock("div", _hoisted_1939, [
+                      _hoisted_1940,
                       _createElementVNode("code", null, _toDisplayString(_ctx.selected.extra.mdns), 1 /* TEXT */),
                       _createElementVNode("button", {
                         class: "btn xs ib copy-one",
                         title: _ctx.t('Copy this'),
                         "aria-label": _ctx.t('Copy this'),
-                        onClick: _cache[639] || (_cache[639] = $event => (_ctx.copyField('mDNS', _ctx.selected.extra.mdns)))
-                      }, _hoisted_1931, 8 /* PROPS */, _hoisted_1929)
+                        onClick: _cache[643] || (_cache[643] = $event => (_ctx.copyField('mDNS', _ctx.selected.extra.mdns)))
+                      }, _hoisted_1943, 8 /* PROPS */, _hoisted_1941)
                     ]))
                   : _createCommentVNode("v-if", true),
                 (_ctx.selected.extra && _ctx.selected.extra.rdns)
-                  ? (_openBlock(), _createElementBlock("div", _hoisted_1932, [
+                  ? (_openBlock(), _createElementBlock("div", _hoisted_1944, [
                       _createElementVNode("span", null, _toDisplayString(_ctx.t('Reverse DNS')), 1 /* TEXT */),
                       _createElementVNode("code", null, _toDisplayString(_ctx.selected.extra.rdns), 1 /* TEXT */),
                       _createElementVNode("button", {
                         class: "btn xs ib copy-one",
                         title: _ctx.t('Copy this'),
                         "aria-label": _ctx.t('Copy this'),
-                        onClick: _cache[640] || (_cache[640] = $event => (_ctx.copyField(_ctx.t('Reverse DNS'), _ctx.selected.extra.rdns)))
-                      }, _hoisted_1935, 8 /* PROPS */, _hoisted_1933)
+                        onClick: _cache[644] || (_cache[644] = $event => (_ctx.copyField(_ctx.t('Reverse DNS'), _ctx.selected.extra.rdns)))
+                      }, _hoisted_1947, 8 /* PROPS */, _hoisted_1945)
                     ]))
                   : _createCommentVNode("v-if", true),
                 (_ctx.selected.extra && _ctx.selected.extra.ssdp)
-                  ? (_openBlock(), _createElementBlock("div", _hoisted_1936, [
-                      _hoisted_1937,
-                      _createElementVNode("code", _hoisted_1938, _toDisplayString(_ctx.selected.extra.ssdp), 1 /* TEXT */),
+                  ? (_openBlock(), _createElementBlock("div", _hoisted_1948, [
+                      _hoisted_1949,
+                      _createElementVNode("code", _hoisted_1950, _toDisplayString(_ctx.selected.extra.ssdp), 1 /* TEXT */),
                       _createElementVNode("button", {
                         class: "btn xs ib copy-one",
                         title: _ctx.t('Copy this'),
                         "aria-label": _ctx.t('Copy this'),
-                        onClick: _cache[641] || (_cache[641] = $event => (_ctx.copyField('SSDP', _ctx.selected.extra.ssdp)))
-                      }, _hoisted_1941, 8 /* PROPS */, _hoisted_1939)
+                        onClick: _cache[645] || (_cache[645] = $event => (_ctx.copyField('SSDP', _ctx.selected.extra.ssdp)))
+                      }, _hoisted_1953, 8 /* PROPS */, _hoisted_1951)
                     ]))
                   : _createCommentVNode("v-if", true)
               ]),
               (_ctx.allowed('scan'))
                 ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
-                    _createElementVNode("div", _hoisted_1942, [
-                      _createElementVNode("span", _hoisted_1943, _toDisplayString(_ctx.t('Type')), 1 /* TEXT */),
-                      _createElementVNode("div", _hoisted_1944, [
+                    _createElementVNode("div", _hoisted_1954, [
+                      _createElementVNode("span", _hoisted_1955, _toDisplayString(_ctx.t('Type')), 1 /* TEXT */),
+                      _createElementVNode("div", _hoisted_1956, [
                         (_ctx.editType !== _ctx.customType)
                           ? _withDirectives((_openBlock(), _createElementBlock("select", {
                               key: 0,
-                              "onUpdate:modelValue": _cache[642] || (_cache[642] = $event => ((_ctx.editType) = $event)),
+                              "onUpdate:modelValue": _cache[646] || (_cache[646] = $event => ((_ctx.editType) = $event)),
                               "aria-label": _ctx.t('Type'),
-                              onChange: _cache[643] || (_cache[643] = $event => (_ctx.focusOwnType($event)))
+                              onChange: _cache[647] || (_cache[647] = $event => (_ctx.focusOwnType($event)))
                             }, [
                               (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.typeOptions, (cg) => {
                                 return (_openBlock(), _createElementBlock("optgroup", {
@@ -13067,22 +13142,22 @@ return function render(_ctx, _cache) {
                                     return (_openBlock(), _createElementBlock("option", {
                                       key: o.v,
                                       value: o.v
-                                    }, _toDisplayString(o.label), 9 /* TEXT, PROPS */, _hoisted_1947))
+                                    }, _toDisplayString(o.label), 9 /* TEXT, PROPS */, _hoisted_1959))
                                   }), 128 /* KEYED_FRAGMENT */))
-                                ], 8 /* PROPS */, _hoisted_1946))
+                                ], 8 /* PROPS */, _hoisted_1958))
                               }), 128 /* KEYED_FRAGMENT */)),
-                              _createElementVNode("option", { value: _ctx.customType }, _toDisplayString(_ctx.t('Other (enter your own)')), 9 /* TEXT, PROPS */, _hoisted_1948)
-                            ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1945)), [
+                              _createElementVNode("option", { value: _ctx.customType }, _toDisplayString(_ctx.t('Other (enter your own)')), 9 /* TEXT, PROPS */, _hoisted_1960)
+                            ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1957)), [
                               [_vModelSelect, _ctx.editType]
                             ])
-                          : (_openBlock(), _createElementBlock("span", _hoisted_1949, [
+                          : (_openBlock(), _createElementBlock("span", _hoisted_1961, [
                               _withDirectives(_createElementVNode("input", {
-                                "onUpdate:modelValue": _cache[644] || (_cache[644] = $event => ((_ctx.editTypeText) = $event)),
+                                "onUpdate:modelValue": _cache[648] || (_cache[648] = $event => ((_ctx.editTypeText) = $event)),
                                 maxlength: "32",
                                 placeholder: _ctx.t('Enter a type'),
                                 "aria-label": _ctx.t('Enter a type'),
-                                onKeydown: _cache[645] || (_cache[645] = _withKeys(_withModifiers($event => (_ctx.editType = _ctx.typeBack(_ctx.selected.type)), ["stop"]), ["esc"]))
-                              }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1950), [
+                                onKeydown: _cache[649] || (_cache[649] = _withKeys(_withModifiers($event => (_ctx.editType = _ctx.typeBack(_ctx.selected.type)), ["stop"]), ["esc"]))
+                              }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1962), [
                                 [_vModelText, _ctx.editTypeText]
                               ]),
                               _createElementVNode("button", {
@@ -13090,8 +13165,8 @@ return function render(_ctx, _cache) {
                                 class: "btn xs ib type-back",
                                 title: _ctx.t('Choose from the list'),
                                 "aria-label": _ctx.t('Choose from the list'),
-                                onClick: _cache[646] || (_cache[646] = $event => (_ctx.editType = _ctx.typeBack(_ctx.selected.type)))
-                              }, _hoisted_1953, 8 /* PROPS */, _hoisted_1951)
+                                onClick: _cache[650] || (_cache[650] = $event => (_ctx.editType = _ctx.typeBack(_ctx.selected.type)))
+                              }, _hoisted_1965, 8 /* PROPS */, _hoisted_1963)
                             ]))
                       ])
                     ]),
@@ -13101,8 +13176,8 @@ return function render(_ctx, _cache) {
                         class: "fl",
                         key: f.key
                       }, [
-                        _createElementVNode("span", _hoisted_1954, _toDisplayString(_ctx.t(f.label)), 1 /* TEXT */),
-                        _createElementVNode("div", _hoisted_1955, [
+                        _createElementVNode("span", _hoisted_1966, _toDisplayString(_ctx.t(f.label)), 1 /* TEXT */),
+                        _createElementVNode("div", _hoisted_1967, [
                           (!_ctx.whereOwn[f.key])
                             ? (_openBlock(), _createElementBlock("select", {
                                 key: 0,
@@ -13111,7 +13186,7 @@ return function render(_ctx, _cache) {
                                 "aria-label": _ctx.t(f.label),
                                 onChange: $event => (_ctx.pickWhere(f.key, $event))
                               }, [
-                                _createElementVNode("option", _hoisted_1957, _toDisplayString(_ctx.t('Not set')), 1 /* TEXT */),
+                                _createElementVNode("option", _hoisted_1969, _toDisplayString(_ctx.t('Not set')), 1 /* TEXT */),
                                 (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.whereChoices(f, _ctx.editWhere[f.key]), (g) => {
                                   return (_openBlock(), _createElementBlock("optgroup", {
                                     key: g.label,
@@ -13121,20 +13196,20 @@ return function render(_ctx, _cache) {
                                       return (_openBlock(), _createElementBlock("option", {
                                         key: o.v,
                                         value: o.v
-                                      }, _toDisplayString(o.label), 9 /* TEXT, PROPS */, _hoisted_1959))
+                                      }, _toDisplayString(o.label), 9 /* TEXT, PROPS */, _hoisted_1971))
                                     }), 128 /* KEYED_FRAGMENT */))
-                                  ], 8 /* PROPS */, _hoisted_1958))
+                                  ], 8 /* PROPS */, _hoisted_1970))
                                 }), 128 /* KEYED_FRAGMENT */)),
-                                _createElementVNode("option", { value: _ctx.customType }, _toDisplayString(_ctx.t('Other (enter your own)')), 9 /* TEXT, PROPS */, _hoisted_1960)
-                              ], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1956))
-                            : (_openBlock(), _createElementBlock("span", _hoisted_1961, [
+                                _createElementVNode("option", { value: _ctx.customType }, _toDisplayString(_ctx.t('Other (enter your own)')), 9 /* TEXT, PROPS */, _hoisted_1972)
+                              ], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1968))
+                            : (_openBlock(), _createElementBlock("span", _hoisted_1973, [
                                 _withDirectives(_createElementVNode("input", {
                                   "onUpdate:modelValue": $event => ((_ctx.editWhere[f.key]) = $event),
                                   maxlength: "255",
                                   placeholder: _ctx.t(f.hint),
                                   "aria-label": _ctx.t(f.label),
                                   onKeydown: _withKeys(_withModifiers($event => (_ctx.whereOwn[f.key] = false), ["stop"]), ["esc"])
-                                }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1962), [
+                                }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1974), [
                                   [_vModelText, _ctx.editWhere[f.key]]
                                 ]),
                                 _createElementVNode("button", {
@@ -13143,59 +13218,59 @@ return function render(_ctx, _cache) {
                                   title: _ctx.t('Choose from the list'),
                                   "aria-label": _ctx.t('Choose from the list'),
                                   onClick: $event => (_ctx.whereOwn[f.key] = false)
-                                }, _hoisted_1965, 8 /* PROPS */, _hoisted_1963)
+                                }, _hoisted_1977, 8 /* PROPS */, _hoisted_1975)
                               ]))
                         ])
                       ]))
                     }), 128 /* KEYED_FRAGMENT */)),
-                    _createElementVNode("label", _hoisted_1966, [
-                      _createElementVNode("span", _hoisted_1967, _toDisplayString(_ctx.t('Notes')), 1 /* TEXT */),
+                    _createElementVNode("label", _hoisted_1978, [
+                      _createElementVNode("span", _hoisted_1979, _toDisplayString(_ctx.t('Notes')), 1 /* TEXT */),
                       _withDirectives(_createElementVNode("textarea", {
-                        "onUpdate:modelValue": _cache[647] || (_cache[647] = $event => ((_ctx.editNotes) = $event)),
+                        "onUpdate:modelValue": _cache[651] || (_cache[651] = $event => ((_ctx.editNotes) = $event)),
                         rows: "2"
                       }, null, 512 /* NEED_PATCH */), [
                         [_vModelText, _ctx.editNotes]
                       ])
                     ]),
-                    _createElementVNode("label", _hoisted_1968, [
-                      _createElementVNode("span", _hoisted_1969, _toDisplayString(_ctx.t('MAC for Wake-on-LAN')), 1 /* TEXT */),
+                    _createElementVNode("label", _hoisted_1980, [
+                      _createElementVNode("span", _hoisted_1981, _toDisplayString(_ctx.t('MAC for Wake-on-LAN')), 1 /* TEXT */),
                       _withDirectives(_createElementVNode("input", {
-                        "onUpdate:modelValue": _cache[648] || (_cache[648] = $event => ((_ctx.editWakeMac) = $event)),
+                        "onUpdate:modelValue": _cache[652] || (_cache[652] = $event => ((_ctx.editWakeMac) = $event)),
                         class: "mono",
                         placeholder: _ctx.selected.mac || 'aa:bb:cc:dd:ee:ff',
                         spellcheck: "false",
                         autocapitalize: "off"
-                      }, null, 8 /* PROPS */, _hoisted_1970), [
+                      }, null, 8 /* PROPS */, _hoisted_1982), [
                         [_vModelText, _ctx.editWakeMac]
                       ])
                     ]),
                     (!_ctx.selected.mac)
-                      ? (_openBlock(), _createElementBlock("p", _hoisted_1971, _toDisplayString(_ctx.t('This device\'s own MAC address cannot be seen from here (across a router, or from inside a container). Enter it to wake the device when it is off.')), 1 /* TEXT */))
+                      ? (_openBlock(), _createElementBlock("p", _hoisted_1983, _toDisplayString(_ctx.t('This device\'s own MAC address cannot be seen from here (across a router, or from inside a container). Enter it to wake the device when it is off.')), 1 /* TEXT */))
                       : _createCommentVNode("v-if", true)
                   ], 64 /* STABLE_FRAGMENT */))
                 : (_ctx.selected.notes || _ctx.whereText(_ctx.selected))
-                  ? (_openBlock(), _createElementBlock("div", _hoisted_1972, [
+                  ? (_openBlock(), _createElementBlock("div", _hoisted_1984, [
                       (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.whereFields, (f) => {
                         return (_openBlock(), _createElementBlock(_Fragment, {
                           key: f.key
                         }, [
                           (_ctx.selected[f.key])
-                            ? (_openBlock(), _createElementBlock("div", _hoisted_1973, [
+                            ? (_openBlock(), _createElementBlock("div", _hoisted_1985, [
                                 _createElementVNode("span", null, _toDisplayString(_ctx.t(f.label)), 1 /* TEXT */),
-                                _createElementVNode("code", _hoisted_1974, _toDisplayString(_ctx.selected[f.key]), 1 /* TEXT */)
+                                _createElementVNode("code", _hoisted_1986, _toDisplayString(_ctx.selected[f.key]), 1 /* TEXT */)
                               ]))
                             : _createCommentVNode("v-if", true)
                         ], 64 /* STABLE_FRAGMENT */))
                       }), 128 /* KEYED_FRAGMENT */)),
                       (_ctx.selected.notes)
-                        ? (_openBlock(), _createElementBlock("div", _hoisted_1975, [
+                        ? (_openBlock(), _createElementBlock("div", _hoisted_1987, [
                             _createElementVNode("span", null, _toDisplayString(_ctx.t('Notes')), 1 /* TEXT */),
-                            _createElementVNode("code", _hoisted_1976, _toDisplayString(_ctx.selected.notes), 1 /* TEXT */)
+                            _createElementVNode("code", _hoisted_1988, _toDisplayString(_ctx.selected.notes), 1 /* TEXT */)
                           ]))
                         : _createCommentVNode("v-if", true)
                     ]))
                   : _createCommentVNode("v-if", true),
-              _createElementVNode("div", _hoisted_1977, [
+              _createElementVNode("div", _hoisted_1989, [
                 (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.webLinks(_ctx.selected), (l) => {
                   return (_openBlock(), _createElementBlock("div", {
                     class: "tool-line",
@@ -13206,7 +13281,7 @@ return function render(_ctx, _cache) {
                           key: 0,
                           class: "btn sm",
                           onClick: $event => (_ctx.openDeviceWindow(_ctx.selected, l.port))
-                        }, "🖥 " + _toDisplayString(l.label), 9 /* TEXT, PROPS */, _hoisted_1978))
+                        }, "🖥 " + _toDisplayString(l.label), 9 /* TEXT, PROPS */, _hoisted_1990))
                       : _createCommentVNode("v-if", true),
                     (_ctx.allowed('preview') && _ctx.status.preview)
                       ? (_openBlock(), _createElementBlock("button", {
@@ -13215,7 +13290,7 @@ return function render(_ctx, _cache) {
                           title: _ctx.t('Show the page'),
                           "aria-label": _ctx.t('Show the page'),
                           onClick: $event => (_ctx.showPage(l.href))
-                        }, "🖼", 8 /* PROPS */, _hoisted_1979))
+                        }, "🖼", 8 /* PROPS */, _hoisted_1991))
                       : _createCommentVNode("v-if", true),
                     _createElementVNode("a", {
                       class: "btn sm ib",
@@ -13224,55 +13299,55 @@ return function render(_ctx, _cache) {
                       rel: "noopener noreferrer",
                       title: _ctx.t('Only works from inside that network'),
                       "aria-label": _ctx.t('Only works from inside that network')
-                    }, _hoisted_1982, 8 /* PROPS */, _hoisted_1980)
+                    }, _hoisted_1994, 8 /* PROPS */, _hoisted_1992)
                   ]))
                 }), 128 /* KEYED_FRAGMENT */))
               ]),
               _createCommentVNode(" A device on another network answers nothing, so the two\n               searches below would report \"nothing found\" when the truth is\n               \"never asked\". Say which it is, and say what would fix it. "),
               (_ctx.offNetwork(_ctx.selected))
-                ? (_openBlock(), _createElementBlock("div", _hoisted_1983, [
+                ? (_openBlock(), _createElementBlock("div", _hoisted_1995, [
                     _createElementVNode("p", null, [
                       _createElementVNode("strong", null, _toDisplayString(_ctx.t('This device is not on the same network as the Nextcloud server.')), 1 /* TEXT */),
                       _createTextVNode(" " + _toDisplayString(_ctx.t('To connect to its address or scan its ports, the Nextcloud server needs an address on the same network as this device.')), 1 /* TEXT */)
                     ]),
                     _createElementVNode("p", null, _toDisplayString(_ctx.t('Open a console over SSH or similar and run the following command with administrator privileges.')), 1 /* TEXT */),
-                    _createElementVNode("div", _hoisted_1984, [
-                      _createElementVNode("code", _hoisted_1985, _toDisplayString(_ctx.joinCommand(_ctx.selected)), 1 /* TEXT */),
+                    _createElementVNode("div", _hoisted_1996, [
+                      _createElementVNode("code", _hoisted_1997, _toDisplayString(_ctx.joinCommand(_ctx.selected)), 1 /* TEXT */),
                       _createElementVNode("button", {
                         class: "btn xs ib",
                         title: _ctx.t('Copy this'),
                         "aria-label": _ctx.t('Copy this'),
-                        onClick: _cache[649] || (_cache[649] = $event => (_ctx.copyField(_ctx.t('Command'), _ctx.joinCommand(_ctx.selected))))
-                      }, _hoisted_1988, 8 /* PROPS */, _hoisted_1986)
+                        onClick: _cache[653] || (_cache[653] = $event => (_ctx.copyField(_ctx.t('Command'), _ctx.joinCommand(_ctx.selected))))
+                      }, _hoisted_2000, 8 /* PROPS */, _hoisted_1998)
                     ]),
                     (_ctx.serverAddress && _ctx.allowed('sshexec'))
-                      ? (_openBlock(), _createElementBlock("p", _hoisted_1989, [
+                      ? (_openBlock(), _createElementBlock("p", _hoisted_2001, [
                           _createElementVNode("button", {
                             class: "btn sm",
-                            onClick: _cache[650] || (_cache[650] = $event => (_ctx.askSsh(_ctx.serverAddress, 22)))
+                            onClick: _cache[654] || (_cache[654] = $event => (_ctx.askSsh(_ctx.serverAddress, 22)))
                           }, "🖳 " + _toDisplayString(_ctx.t('Open an SSH window')), 1 /* TEXT */)
                         ]))
                       : _createCommentVNode("v-if", true),
-                    _createElementVNode("p", _hoisted_1990, _toDisplayString(_ctx.t('Note that the setting is erased when the server restarts.')), 1 /* TEXT */)
+                    _createElementVNode("p", _hoisted_2002, _toDisplayString(_ctx.t('Note that the setting is erased when the server restarts.')), 1 /* TEXT */)
                   ]))
                 : _createCommentVNode("v-if", true),
-              _createElementVNode("div", _hoisted_1991, [
+              _createElementVNode("div", _hoisted_2003, [
                 _createCommentVNode(" Asking this one device what a sweep has no time to ask: every\n                 port it has, and which of those are really web pages. "),
                 (_ctx.allowed('scan'))
                   ? (_openBlock(), _createElementBlock("button", {
                       key: 0,
                       class: "btn sm",
                       disabled: !!_ctx.deep.busy || _ctx.offNetwork(_ctx.selected),
-                      onClick: _cache[651] || (_cache[651] = $event => (_ctx.scanAllPorts(_ctx.selected)))
-                    }, " 🔎 " + _toDisplayString(_ctx.deep.busy === 'ports' ? _ctx.t('Scanning… {done}%', { done: _ctx.deep.percent }) : _ctx.t('Scan every port')), 9 /* TEXT, PROPS */, _hoisted_1992))
+                      onClick: _cache[655] || (_cache[655] = $event => (_ctx.scanAllPorts(_ctx.selected)))
+                    }, " 🔎 " + _toDisplayString(_ctx.deep.busy === 'ports' && _ctx.deep.id === _ctx.selected.id ? _ctx.t('Scanning… {done}%', { done: _ctx.deep.percent }) : _ctx.t('Scan every port')), 9 /* TEXT, PROPS */, _hoisted_2004))
                   : _createCommentVNode("v-if", true),
                 (_ctx.allowed('scan'))
                   ? (_openBlock(), _createElementBlock("button", {
                       key: 1,
                       class: "btn sm",
                       disabled: !!_ctx.deep.busy || !_ctx.selected.ports.length || _ctx.offNetwork(_ctx.selected),
-                      onClick: _cache[652] || (_cache[652] = $event => (_ctx.findWebPages(_ctx.selected)))
-                    }, " 🌐 " + _toDisplayString(_ctx.deep.busy === 'web' ? _ctx.t('Looking…') : _ctx.t('Find web pages')), 9 /* TEXT, PROPS */, _hoisted_1993))
+                      onClick: _cache[656] || (_cache[656] = $event => (_ctx.findWebPages(_ctx.selected)))
+                    }, " 🌐 " + _toDisplayString(_ctx.deep.busy === 'web' && _ctx.deep.id === _ctx.selected.id ? _ctx.t('Looking…') : _ctx.t('Find web pages')), 9 /* TEXT, PROPS */, _hoisted_2005))
                   : _createCommentVNode("v-if", true),
                 _createCommentVNode(" A device's page is not always on a port the scan noticed, and\n                 a maker is free to put it anywhere, so the number can simply\n                 be typed. "),
                 (_ctx.allowed('preview'))
@@ -13282,64 +13357,64 @@ return function render(_ctx, _cache) {
                       title: _ctx.t('Opens a page on this device at a port of your choosing, through this server.')
                     }, [
                       _withDirectives(_createElementVNode("input", {
-                        "onUpdate:modelValue": _cache[653] || (_cache[653] = $event => ((_ctx.openPort) = $event)),
+                        "onUpdate:modelValue": _cache[657] || (_cache[657] = $event => ((_ctx.openPort) = $event)),
                         class: "tiny",
                         inputmode: "numeric",
                         placeholder: _ctx.t('Port'),
                         "aria-label": _ctx.t('Port'),
-                        onKeyup: _cache[654] || (_cache[654] = _withKeys((...args) => (_ctx.openTypedPort && _ctx.openTypedPort(...args)), ["enter"]))
-                      }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_1995), [
+                        onKeyup: _cache[658] || (_cache[658] = _withKeys((...args) => (_ctx.openTypedPort && _ctx.openTypedPort(...args)), ["enter"]))
+                      }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_2007), [
                         [_vModelText, _ctx.openPort]
                       ]),
                       _withDirectives(_createElementVNode("select", {
-                        "onUpdate:modelValue": _cache[655] || (_cache[655] = $event => ((_ctx.openScheme) = $event)),
+                        "onUpdate:modelValue": _cache[659] || (_cache[659] = $event => ((_ctx.openScheme) = $event)),
                         "aria-label": _ctx.t('Protocol')
-                      }, _hoisted_1999, 8 /* PROPS */, _hoisted_1996), [
+                      }, _hoisted_2011, 8 /* PROPS */, _hoisted_2008), [
                         [_vModelSelect, _ctx.openScheme]
                       ]),
                       _createElementVNode("button", {
                         class: "btn sm",
                         disabled: !_ctx.openPortReady,
-                        onClick: _cache[656] || (_cache[656] = (...args) => (_ctx.openTypedPort && _ctx.openTypedPort(...args)))
-                      }, "🖥 " + _toDisplayString(_ctx.t('Open this port')), 9 /* TEXT, PROPS */, _hoisted_2000)
-                    ], 8 /* PROPS */, _hoisted_1994))
+                        onClick: _cache[660] || (_cache[660] = (...args) => (_ctx.openTypedPort && _ctx.openTypedPort(...args)))
+                      }, "🖥 " + _toDisplayString(_ctx.t('Open this port')), 9 /* TEXT, PROPS */, _hoisted_2012)
+                    ], 8 /* PROPS */, _hoisted_2006))
                   : _createCommentVNode("v-if", true),
                 _createCommentVNode(" Through a machine that is always on: whose, is the reader's own\n                 saved SSH connection, asked for here and remembered. "),
                 ((_ctx.selected.mac || _ctx.selected.wakeMac) && _ctx.allowed('wol') && _ctx.wolMethod === 'ssh')
-                  ? (_openBlock(), _createElementBlock("span", _hoisted_2001, [
+                  ? (_openBlock(), _createElementBlock("span", _hoisted_2013, [
                       (_ctx.connLocked)
                         ? (_openBlock(), _createElementBlock(_Fragment, { key: 0 }, [
                             _withDirectives(_createElementVNode("input", {
-                              "onUpdate:modelValue": _cache[657] || (_cache[657] = $event => ((_ctx.connMaster) = $event)),
+                              "onUpdate:modelValue": _cache[661] || (_cache[661] = $event => ((_ctx.connMaster) = $event)),
                               type: "password",
                               class: "mono",
                               autocomplete: "new-password",
                               placeholder: _ctx.t('RegiBase master key'),
                               "aria-label": _ctx.t('RegiBase master key'),
-                              onKeyup: _cache[658] || (_cache[658] = _withKeys($event => (_ctx.unlockConns()), ["enter"]))
-                            }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_2002), [
+                              onKeyup: _cache[662] || (_cache[662] = _withKeys($event => (_ctx.unlockConns()), ["enter"]))
+                            }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_2014), [
                               [_vModelText, _ctx.connMaster]
                             ]),
                             _createElementVNode("button", {
                               class: "btn sm",
                               disabled: !_ctx.connMaster || _ctx.busy.connsetup,
-                              onClick: _cache[659] || (_cache[659] = $event => (_ctx.unlockConns()))
-                            }, _toDisplayString(_ctx.t('Unlock')), 9 /* TEXT, PROPS */, _hoisted_2003)
+                              onClick: _cache[663] || (_cache[663] = $event => (_ctx.unlockConns()))
+                            }, _toDisplayString(_ctx.t('Unlock')), 9 /* TEXT, PROPS */, _hoisted_2015)
                           ], 64 /* STABLE_FRAGMENT */))
                         : _withDirectives((_openBlock(), _createElementBlock("select", {
                             key: 1,
-                            "onUpdate:modelValue": _cache[660] || (_cache[660] = $event => ((_ctx.wolConn) = $event)),
+                            "onUpdate:modelValue": _cache[664] || (_cache[664] = $event => ((_ctx.wolConn) = $event)),
                             "aria-label": _ctx.t('Send through'),
                             title: _ctx.t('The machine that sends the wake-up: a saved SSH connection to something that is always on, on the same network.')
                           }, [
-                            _createElementVNode("option", _hoisted_2005, _toDisplayString(_ctx.t('Send through…')), 1 /* TEXT */),
+                            _createElementVNode("option", _hoisted_2017, _toDisplayString(_ctx.t('Send through…')), 1 /* TEXT */),
                             (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.sshConnections, (c) => {
                               return (_openBlock(), _createElementBlock("option", {
                                 key: c.id,
                                 value: String(c.id)
-                              }, _toDisplayString(c.name) + " — " + _toDisplayString(c.username) + "@" + _toDisplayString(c.host), 9 /* TEXT, PROPS */, _hoisted_2006))
+                              }, _toDisplayString(c.name) + " — " + _toDisplayString(c.username) + "@" + _toDisplayString(c.host), 9 /* TEXT, PROPS */, _hoisted_2018))
                             }), 128 /* KEYED_FRAGMENT */))
-                          ], 8 /* PROPS */, _hoisted_2004)), [
+                          ], 8 /* PROPS */, _hoisted_2016)), [
                             [_vModelSelect, _ctx.wolConn]
                           ])
                     ]))
@@ -13349,23 +13424,23 @@ return function render(_ctx, _cache) {
                       key: 4,
                       class: _normalizeClass(["btn sm", {working: _ctx.wolBusy}]),
                       disabled: _ctx.wolBusy || (_ctx.wolMethod === 'ssh' && !_ctx.wolConn),
-                      onClick: _cache[661] || (_cache[661] = $event => (_ctx.wake(_ctx.selected)))
-                    }, "⏻ " + _toDisplayString(_ctx.t('Wake on LAN')), 11 /* TEXT, CLASS, PROPS */, _hoisted_2007))
+                      onClick: _cache[665] || (_cache[665] = $event => (_ctx.wake(_ctx.selected)))
+                    }, "⏻ " + _toDisplayString(_ctx.t('Wake on LAN')), 11 /* TEXT, CLASS, PROPS */, _hoisted_2019))
                   : _createCommentVNode("v-if", true)
               ]),
               _createCommentVNode(" What the two searches came back with, for this device. "),
-              (_ctx.deep.note || _ctx.deep.pages.length)
-                ? (_openBlock(), _createElementBlock("div", _hoisted_2008, [
+              (_ctx.deep.id === _ctx.selected.id && (_ctx.deep.note || _ctx.deep.pages.length))
+                ? (_openBlock(), _createElementBlock("div", _hoisted_2020, [
                     (_ctx.deep.note)
-                      ? (_openBlock(), _createElementBlock("p", _hoisted_2009, _toDisplayString(_ctx.deep.note), 1 /* TEXT */))
+                      ? (_openBlock(), _createElementBlock("p", _hoisted_2021, _toDisplayString(_ctx.deep.note), 1 /* TEXT */))
                       : _createCommentVNode("v-if", true),
                     (_ctx.deep.pages.length)
-                      ? (_openBlock(), _createElementBlock("div", _hoisted_2010, [
+                      ? (_openBlock(), _createElementBlock("div", _hoisted_2022, [
                           (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.deep.pages, (page) => {
                             return (_openBlock(), _createElementBlock("div", {
                               key: page.port
                             }, [
-                              _createElementVNode("span", _hoisted_2011, _toDisplayString(page.scheme) + " · " + _toDisplayString(page.port), 1 /* TEXT */),
+                              _createElementVNode("span", _hoisted_2023, _toDisplayString(page.scheme) + " · " + _toDisplayString(page.port), 1 /* TEXT */),
                               _createElementVNode("code", null, [
                                 _createTextVNode(_toDisplayString(page.title || page.server || _ctx.t('a page')), 1 /* TEXT */),
                                 (_ctx.allowed('preview'))
@@ -13373,7 +13448,7 @@ return function render(_ctx, _cache) {
                                       key: 0,
                                       class: "btn xs",
                                       onClick: $event => (_ctx.openDeviceWindow(_ctx.selected, page.port, page.scheme))
-                                    }, _toDisplayString(_ctx.t('Open')), 9 /* TEXT, PROPS */, _hoisted_2012))
+                                    }, _toDisplayString(_ctx.t('Open')), 9 /* TEXT, PROPS */, _hoisted_2024))
                                   : _createCommentVNode("v-if", true)
                               ])
                             ]))
@@ -13383,24 +13458,24 @@ return function render(_ctx, _cache) {
                   ], 512 /* NEED_PATCH */))
                 : _createCommentVNode("v-if", true)
             ]),
-            _createElementVNode("div", _hoisted_2013, [
+            _createElementVNode("div", _hoisted_2025, [
               (_ctx.allowed('scan'))
                 ? (_openBlock(), _createElementBlock("button", {
                     key: 0,
                     class: "btn danger sm",
-                    onClick: _cache[662] || (_cache[662] = $event => (_ctx.removeDevice(_ctx.selected)))
+                    onClick: _cache[666] || (_cache[666] = $event => (_ctx.removeDevice(_ctx.selected)))
                   }, _toDisplayString(_ctx.t('Forget this device')), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true),
-              _hoisted_2014,
+              _hoisted_2026,
               _createElementVNode("button", {
                 class: "btn sm",
-                onClick: _cache[663] || (_cache[663] = $event => (_ctx.selected=null))
+                onClick: _cache[667] || (_cache[667] = $event => (_ctx.selected=null))
               }, _toDisplayString(_ctx.allowed('scan') ? _ctx.t('Cancel') : _ctx.t('Close')), 1 /* TEXT */),
               (_ctx.allowed('scan'))
                 ? (_openBlock(), _createElementBlock("button", {
                     key: 1,
                     class: "btn primary",
-                    onClick: _cache[664] || (_cache[664] = (...args) => (_ctx.saveDevice && _ctx.saveDevice(...args)))
+                    onClick: _cache[668] || (_cache[668] = (...args) => (_ctx.saveDevice && _ctx.saveDevice(...args)))
                   }, _toDisplayString(_ctx.t('Save')), 1 /* TEXT */))
                 : _createCommentVNode("v-if", true)
             ])
@@ -13598,7 +13673,7 @@ return function render(_ctx, _cache) {
         openPort: '', openScheme: 'http',
         // One device asked about itself: which search is running, how far it
         // has got, and what it came back with.
-        deep: { busy: '', percent: 0, note: '', pages: [] },
+        deep: { id: 0, busy: '', percent: 0, note: '', pages: [] },
         filter: '', onlyOnline: true, sortKey: 'ip', sortDir: 1,
         cardTip: null, cardTipTimer: null,
         deviceView: (function(){try{return localStorage.getItem('netbase.deviceView')==='card'?'card':'list';}catch(e){return 'list';}})(),
@@ -13629,7 +13704,7 @@ return function render(_ctx, _cache) {
         // undetermined (?) hidden by default so the list leads with what is free
         // or clearly taken, not the ones that could not be checked.
         availShowTaken: true, availShowUnknown: false,
-        editReg: false, editRegRows: [],
+        editReg: false, editRegRows: [], regError: '',
         arpHelp: false,
         addDev: { open: false, ip: '', label: '', mac: '', busy: false, error: '' },
         // NETBASE-STORE-REMOVED: pingHost: '', pingResult: null, traceResult: null,
@@ -13738,7 +13813,7 @@ return function render(_ctx, _cache) {
         // as long as the page is open and goes nowhere else: not to
         // localStorage, not to the settings, not to RegiBase. Reloading the
         // page asks again, which is the whole point of it.
-        asRoot: false, sudoDraft: '', sudoPassword: '', sudoUser: 'root', sudoOn: false, sudoFrom: '',
+        asRoot: false, sudoDraft: '', sudoPassword: '', sudoUser: 'root', sudoOn: false, sudoFrom: '', sudoAt: null,
         sudoUserChoices: ['root', 'www-data', 'nginx', 'apache', 'http', 'nobody'],
         // When the page was last touched while acting as root, and how many
         // minutes are left before it is given up.
@@ -15149,7 +15224,7 @@ return function render(_ctx, _cache) {
        */
       async scanAllPorts(device) {
         if (this.deep.busy || !device) return;
-        this.deep = { busy: 'ports', percent: 0, note: '', pages: [] };
+        this.deep = { id: device.id, busy: 'ports', percent: 0, note: '', pages: [] };
         const open = [];
         try {
           let from = 1;
@@ -15188,7 +15263,7 @@ return function render(_ctx, _cache) {
        */
       async findWebPages(device) {
         if (this.deep.busy || !device || !device.ports.length) return;
-        this.deep = { busy: 'web', percent: 0, note: '', pages: [] };
+        this.deep = { id: device.id, busy: 'web', percent: 0, note: '', pages: [] };
         try {
           const answer = await api('device/web', {
             method: 'POST',
@@ -15383,7 +15458,11 @@ return function render(_ctx, _cache) {
       },
 
       async startScan(override = {}) {
-        if (this.scanning) return;
+        if (this.scanning || this._scanStarting) return;
+        this._scanStarting = true;
+        // The one before puts its devices back first: this one takes note of
+        // which are online when it begins.
+        await this._scanEnding;
         // A new scan clears whatever the last one, or another tool, left in the
         // notice bar, so "scan finished" from before is never shown over a scan
         // that is only just under way.
@@ -15401,17 +15480,34 @@ return function render(_ctx, _cache) {
           this.scan = r.scan;
           this.scanning = true;
           api('settings', { method: 'POST', body: JSON.stringify({ settings: { lastTargets: this.scanTargets } }) }).catch(() => {});
-          this.pump();
-        } catch (e) { this.fail(e); this.scanning = false; }
+          this.pump(r.scan.id);
+        } catch (e) { this.fail(e); this.scanning = false; } finally { this._scanStarting = false; }
       },
-      async pump() {
-        while (this.scanning && this.scan && this.scan.state === 'running') {
+      async pump(id) {
+        // An answer about a scan that was stopped must not touch the next one.
+        const mine = () => this.scanning && !!this.scan && this.scan.id === id;
+        let missed = 0;
+        while (mine() && this.scan.state === 'running') {
           try {
-            const r = await api('scan/' + this.scan.id + '/step', { method: 'POST', body: '{}' });
+            const r = await api('scan/' + id + '/step', { method: 'POST', body: '{}' });
+            if (!mine()) return;
+            missed = 0;
             this.scan = r.scan;
             this.devices = r.devices || this.devices;
-          } catch (e) { this.fail(e); break; }
+          } catch (e) {
+            if (!mine()) return;
+            // One lost request is not the end of a scan. A refusal is, and so
+            // is a server that stays away.
+            const refused = e.sessionLost || (e.status >= 400 && e.status < 500 && e.status !== 408 && e.status !== 429);
+            if (refused || ++missed > 4) {
+              await this.cancelScan();
+              this.fail(e);
+              return;
+            }
+            await new Promise((done) => setTimeout(done, Math.min(8000, 1000 * 2 ** (missed - 1))));
+          }
         }
+        if (!mine()) return;
         this.scanning = false;
         if (this.scan && this.scan.state === 'done') {
           // The devices online in the range just scanned (counted by the
@@ -15433,8 +15529,14 @@ return function render(_ctx, _cache) {
       },
       async cancelScan() {
         if (!this.scan) return;
+        const id = this.scan.id;
         this.scanning = false;
-        try { await api('scan/' + this.scan.id, { method: 'DELETE' }); } catch (e) { /* already gone */ }
+        this._scanEnding = (async () => {
+          try { await api('scan/' + id, { method: 'DELETE' }); } catch (e) { /* the server ends it itself after a while */ }
+          // What had not been looked at yet is online again.
+          await this.loadDevices();
+        })();
+        await this._scanEnding;
       },
       // Clear the kernel neighbour (ARP) table through the admin-installed helper,
       // then refresh so the list shows only what answers now.
@@ -15521,34 +15623,63 @@ return function render(_ctx, _cache) {
       // drawer at a time. "Named" is anything you have saved — given a name, or
       // otherwise marked as known.
       openRegEditor() {
+        this.regError = '';
         this.editRegRows = this.devices
           .filter((d) => d.known || d.label)
           .slice()
           .sort((a, b) => String(a.label || a.hostname || a.ip).localeCompare(String(b.label || b.hostname || b.ip)))
           .map((d) => {
             const pick = this.typePick(d.type);
-            return { id: d.id, ip: d.ip, mac: d.mac, hostname: d.hostname, label: d.label || '', type: pick.type, typeText: pick.text, oldType: d.type, notes: d.notes || '', location: d.location || '', room: d.room || '', mount: d.mount || '', own: { location: false, room: false, mount: false }, remove: false };
+            return { was: null, error: '', id: d.id, ip: d.ip, mac: d.mac, hostname: d.hostname, label: d.label || '', type: pick.type, typeText: pick.text, oldType: d.type, notes: d.notes || '', location: d.location || '', room: d.room || '', mount: d.mount || '', own: { location: false, room: false, mount: false }, remove: false };
           });
+        this.editRegRows.forEach((r) => { r.was = this.regValues(r); });
         this.editReg = true;
+      },
+      /** What one row would save. */
+      regValues(r) {
+        return { label: r.label, notes: r.notes, location: r.location, room: r.room, mount: r.mount, dtype: this.typeToSave(r.type, r.typeText, r.oldType) };
       },
       async saveRegEditor() {
         this.busy.reg = true;
+        this.regError = '';
         try {
-          for (const r of this.editRegRows) {
-            if (r.remove) {
-              await api('devices/' + r.id, { method: 'DELETE' }).catch(() => {});
-              continue;
+          const failed = [];
+          for (const r of this.editRegRows.slice()) {
+            r.error = '';
+            // Only what was changed here is sent, so that what somebody else
+            // changed in the meantime stays.
+            const now = this.regValues(r);
+            const changed = Object.fromEntries(Object.entries(now).filter(([k, v]) => v !== r.was[k]));
+            if (!r.remove && !Object.keys(changed).length) continue;
+            try {
+              if (r.remove) {
+                await api('devices/' + r.id, { method: 'DELETE' });
+                this.editRegRows = this.editRegRows.filter((x) => x.id !== r.id);
+              } else {
+                await api('devices/' + r.id, { method: 'PATCH', body: JSON.stringify({ ...changed, known: true }) });
+                r.was = now;
+              }
+            } catch (e) {
+              r.error = String((e && e.message) || e);
+              failed.push(r.label || r.hostname || r.ip);
+              // Nothing after it would be accepted either.
+              if (e && e.sessionLost) break;
             }
-            await api('devices/' + r.id, {
-              method: 'PATCH',
-              body: JSON.stringify({ label: r.label, notes: r.notes, location: r.location, room: r.room, mount: r.mount, dtype: this.typeToSave(r.type, r.typeText, r.oldType), known: true }),
-            }).catch(() => {});
           }
           await this.loadDevices();
+          if (failed.length) {
+            const first = this.editRegRows.find((r) => r.error);
+            this.regError = T('Not saved: {names}', { names: failed.join(', ') }) + (first ? ' — ' + first.error : '');
+            return;
+          }
           this.editReg = false;
         } finally { this.busy.reg = false; }
       },
       async removeDevice(d) {
+        if (!await this.askFor({
+          icon: '🗑️', title: T('Forget this device'), subject: d.label || d.name || d.hostname || d.ip, input: false, danger: true, above: true,
+          body: T('Its name, notes and place are deleted. A scan lists the device again if it still answers.'), confirm: T('Forget this device'),
+        })) return;
         try {
           await api('devices/' + d.id, { method: 'DELETE' });
           this.devices = this.devices.filter((x) => x.id !== d.id);
@@ -15693,7 +15824,9 @@ return function render(_ctx, _cache) {
         const w = {
           id: ++this.windowSeq, base, url: '', src: '', error: '', busy: true, full: false, escapes: 0, field: null, zoom: 1, fit: false, shooting: false, toast: null,
           loading: false, loadSecs: 0, loadTimer: null,
-          here: '', trail: [], trailAt: -1, rewinding: false, help: false, diag: null, z: ++this.windowTop,
+          compat: false, key: '', frame: 0, framed: false, pending: {},
+          here: '', path: '', at: '', trail: [], trailAt: -1, rewinding: false, help: false, diag: null, z: ++this.windowTop,
+          heard: false, checking: 0, broughtBack: 0, asking: false, refusedAt: 0, framedAt: 0, loadAt: 0, seen: '',
           title: (device.name || device.ip) + ' · ' + port,
           x: this.narrow ? 0 : Math.max(20, Math.round(window.innerWidth / 2 - 520) + offset),
           y: this.narrow ? 0 : 90 + offset,
@@ -15707,14 +15840,59 @@ return function render(_ctx, _cache) {
         try {
           // The address is issued by the server, signed: the window itself is
           // kept away from Nextcloud, so it cannot ask on its own behalf.
-          const res = await api('proxy/ticket', { method: 'POST', body: JSON.stringify({ base }) });
-          live.url = res.url;
-          live.src = res.url + '?_nb=' + Date.now();
-          this.startWindowLoad(live);
+          await this.loadWindowTicket(live);
         } catch (e) {
           live.error = e.message || String(e);
         }
         live.busy = false;
+      },
+      /** A fresh address for a window, and whether its frame is sandboxed. */
+      async loadWindowTicket(w, path = '') {
+        const res = await api('proxy/ticket', { method: 'POST', body: JSON.stringify({ base: w.base }) });
+        // Closed while the answer was on its way: nothing to load, no clock to start.
+        if (!this.windows.some((x) => x.id === w.id)) return;
+        w.url = res.url;
+        // The window starts over: what it had been through belongs to the
+        // address it had before, and "Back" would lead to that.
+        Object.assign(w, { here: '', path: '', at: '', trail: [], trailAt: -1, rewinding: false, escapes: 0, error: '', seen: '' });
+        w.compat = !!res.compat;
+        w.key = res.key;
+        // A new frame: its sandbox is fixed by what it has when it loads.
+        w.frame += 1;
+        w.framed = false;
+        this.sendWindow(w, res.url + path);
+      },
+      /** Show an address of the proxy's in a window. The mark at its end makes it a new address, so the frame loads it again. */
+      sendWindow(w, href) {
+        const [address, hash] = href.split('#');
+        w.error = '';
+        w.src = address + (address.includes('?') ? '&' : '?') + '_nb=' + Date.now() + (hash === undefined ? '' : '#' + hash);
+        this.startWindowLoad(w);
+      },
+      /** Whether compatibility mode can be offered: it is kept by IP address. */
+      canCompat(w) {
+        return !!this.status.isAdmin && /^https?:\/\/(\[[0-9a-fA-F:]+\]|\d{1,3}(\.\d{1,3}){3})(:\d+)?$/.test(w.base);
+      },
+      async setCompat(w, on) {
+        if (on) {
+          const yes = await this.askFor({
+            icon: '⚠️', title: T('Compatibility mode'), subject: w.base.replace(/^https?:\/\//, ''), input: false, danger: true, above: true,
+            body: T('This device’s page will be able to act with the Nextcloud permissions of whoever opens it. Turn it on only for a device you trust.') + ' '
+              + T('It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.'),
+            confirm: T('Turn on'),
+          });
+          if (!yes || !await this.confirmPassword()) return;
+        }
+        try {
+          await api('proxy/compat', { method: on ? 'POST' : 'DELETE', body: JSON.stringify({ base: w.base }) });
+          await this.loadWindowTicket(w);
+        } catch (e) { this.windowToast(w, e.message || String(e), 'error'); }
+      },
+      /** Nextcloud's own password box, where this account is asked for one. */
+      confirmPassword() {
+        const box = window.OC && OC.PasswordConfirmation;
+        if (!box || !box.requiresPasswordConfirmation()) return Promise.resolve(true);
+        return new Promise((done) => box.requirePasswordConfirmation(() => done(true), {}, () => done(false)));
       },
       // A slow line or a sleepy device can leave the frame blank for a while;
       // this shows that it is working, and how long it has been, until the page
@@ -15722,6 +15900,7 @@ return function render(_ctx, _cache) {
       startWindowLoad(w) {
         if (!w) return;
         w.loading = true;
+        w.loadAt = Date.now();
         w.loadSecs = 0;
         clearInterval(w.loadTimer);
         const t0 = Date.now();
@@ -15749,7 +15928,7 @@ return function render(_ctx, _cache) {
       onWindowLoad(w, event) {
         const frame = event && event.target;
         let here = '';
-        try { here = frame.contentWindow.location.pathname + frame.contentWindow.location.search; } catch (e) { this.endWindowLoad(w); return; }
+        try { here = frame.contentWindow.location.pathname + frame.contentWindow.location.search; } catch (e) { this.endWindowLoad(w); this.applyZoom(w); this.checkInside(w); return; }
         if (!here || !w.url) { this.endWindowLoad(w); return; }
         const prefix = w.url.replace(/\/$/, '');
         // A ticket of its own, which the server issues when a device sends the
@@ -15786,6 +15965,33 @@ return function render(_ctx, _cache) {
         this.startWindowLoad(w);                         // a correction reload is coming; keep showing progress
         frame.contentWindow.location.replace(prefix + here);
       },
+      /**
+       * The same net under a sandboxed window, which cannot be looked into.
+       *
+       * A page served by NetBase says so when asked. When nothing in the window
+       * does, it is either a file shown as it is — the server knows — or a page
+       * that has gone somewhere else. Then the last page that was the device's
+       * is brought back, and the person is told. A page that leaves again at
+       * once would only go round in circles, and is not.
+       */
+      async checkInside(w) {
+        if (w.compat || !w.url) return;
+        const src = w.src, check = w.checking = (w.checking || 0) + 1;
+        const stale = () => w.checking !== check || w.src !== src || !this.windows.some((x) => x.id === w.id);
+        w.heard = false;
+        this.tellPage(w, { netbase: 'hello' });
+        await new Promise((done) => setTimeout(done, 1500));
+        if (stale() || w.heard) return;
+        let file = true;
+        try { file = (await api('proxy/shown', { method: 'POST', body: JSON.stringify({ base: w.seen || w.base }) })).file; } catch (e) { /* not known: left as it is */ }
+        if (stale() || w.heard) return;
+        if (file) { w.framed = false; return; }
+        if (Date.now() - w.broughtBack < 15000) { w.error = T('This page keeps leaving the device window.'); return; }
+        w.broughtBack = Date.now();
+        w.rewinding = true;
+        this.sendWindow(w, w.here || w.url);
+        this.windowToast(w, T('The page tried to leave this window, so NetBase brought it back. If this keeps happening, the page may need compatibility mode.'), 'info', 12000);
+      },
       canZoom(w, direction) {
         const at = ZOOM_STEPS.indexOf(w.zoom);
         const next = (at < 0 ? ZOOM_STEPS.indexOf(1) : at) + direction;
@@ -15811,7 +16017,8 @@ return function render(_ctx, _cache) {
         try {
           const target = win || this.windowFrame(w);
           const frame = document.querySelector('.devwin-frame[data-window="' + w.id + '"]');
-          if (!target || !target.document || !frame) return;
+          if (!target) { this.tellPage(w, { netbase: 'zoom', fit: true, zoom: w.zoom }); return; }
+          if (!target.document || !frame) return;
           const root = target.document.documentElement;
           const body = target.document.body;
           // Measured at its own size, or the last factor is measured with it.
@@ -15845,7 +16052,7 @@ return function render(_ctx, _cache) {
         w.shooting = true;
         try {
           const frame = document.querySelector('.devwin-frame[data-window="' + w.id + '"]');
-          const token = w.url.replace(/\/$/, '').split('/').pop();
+          const token = (w.here || w.url).slice(this.proxyRoot(w).length).split('/')[0];
           const url = BASE + 'api/window/shot?' + qs({
             token,
             path: w.path || '',
@@ -15897,9 +16104,53 @@ return function render(_ctx, _cache) {
       applyZoom(w, win) {
         try {
           const target = win || this.windowFrame(w);
-          if (!target || !target.document || !target.document.documentElement) return;
+          if (!target) { this.tellPage(w, { netbase: 'zoom', fit: !!w.fit, zoom: w.zoom }); return; }
+          if (!target.document || !target.document.documentElement) return;
           target.document.documentElement.style.zoom = w.zoom === 1 ? '' : String(w.zoom);
         } catch (e) { /* a document we may not touch */ }
+      },
+      /** Ask a sandboxed page to do what cannot be done by reaching into it. */
+      tellPage(w, message) {
+        const el = document.querySelector('.devwin-frame[data-window="' + w.id + '"]');
+        // "*": the page has no origin to name. Only that frame receives it.
+        if (el && el.contentWindow) el.contentWindow.postMessage(message, '*');
+      },
+      /** tellPage(), where one answer is awaited; answers nobody asked for are ignored. */
+      askPage(w, answer, message, keep = true) {
+        if (w.pending[answer]) clearTimeout(w.pending[answer].wait);
+        const wait = setTimeout(() => { delete w.pending[answer]; this.note(T('The page cannot be read yet')); }, 3000);
+        w.pending[answer] = { wait, keep };
+        this.tellPage(w, message);
+      },
+      answered(w, answer) {
+        const asked = w.pending[answer];
+        if (!asked) return null;
+        clearTimeout(asked.wait);
+        delete w.pending[answer];
+        return asked.keep;
+      },
+      /** What a sandboxed page says back. Only the window's own page is listened to. */
+      onPageAnswer(event, data) {
+        const frame = [...document.querySelectorAll('.devwin-frame')].find((f) => f.contentWindow === event.source);
+        const w = frame && this.windows.find((x) => String(x.id) === frame.getAttribute('data-window'));
+        if (!w) return;
+        if (data.netbase === 'framed') { w.framed = true; w.framedAt = Date.now(); return; }
+        if (data.netbase === 'answerframe') { if (w.framed !== true) { w.framed = 'answer'; w.framedAt = Date.now(); } return; }
+        // Any answer shows that the window still holds a page of the proxy's.
+        if (data.netbase !== 'hello' || data.key === w.key) w.heard = true;
+        if (data.netbase === 'empty') { this.windowToast(w, T('The device sent an empty page. Its web interface may be at another address or port.'), 'info', 12000); return; }
+        if (data.netbase === 'zoomed') { if (w.fit && Number(data.zoom) > 0) w.zoom = Number(data.zoom); return; }
+        const kept = this.answered(w, data.netbase);
+        if (kept === null) return;
+        if (data.netbase === 'hello') {
+          if (data.key === w.key) this.askPage(w, 'pasted', { netbase: 'paste', text: kept });
+        } else if (data.netbase === 'pasted') {
+          this.note(data.ok ? T('Pasted') : T('Put the cursor in a field on the page first'));
+        } else if (data.netbase === 'copied') {
+          const text = String(data.text || '').replace(/\n{3,}/g, '\n\n').trim();
+          if (!text) { this.note(T('There is no text on this page')); return; }
+          this.copyText(text, T('Page text copied'));
+        }
       },
       /** The frame of a window, while it is still showing what we put there. */
       windowFrame(w) {
@@ -15915,7 +16166,7 @@ return function render(_ctx, _cache) {
        */
       copyFromWindow(w) {
         const win = this.windowFrame(w);
-        if (!win) { this.note(T('The page cannot be read yet')); return; }
+        if (!win) { this.askPage(w, 'copied', { netbase: 'copy' }); return; }
         let text = '';
         try {
           const picked = String(win.getSelection ? win.getSelection() : '');
@@ -15935,13 +16186,13 @@ return function render(_ctx, _cache) {
        */
       async pasteIntoWindow(w) {
         const win = this.windowFrame(w);
-        if (!win) { this.note(T('The page cannot be read yet')); return; }
         let text = '';
         try { text = await navigator.clipboard.readText(); } catch (e) {
           this.note(T('The browser did not allow the clipboard to be read'));
           return;
         }
         if (!text) { this.note(T('The clipboard is empty')); return; }
+        if (!win) { this.askPage(w, 'hello', { netbase: 'hello' }, text); return; }
         // Whatever had the focus last, falling back to whatever has it now.
         let field = w.field;
         try {
@@ -15995,11 +16246,17 @@ return function render(_ctx, _cache) {
       },
       onWindowMessage(event) {
         const data = event && event.data;
+        // A sandboxed page says "null"; who it is comes from the frame it sits in.
+        const ours = event.origin === location.origin || event.origin === 'null';
+        if (data && ['zoomed', 'copied', 'pasted', 'hello', 'framed', 'answerframe', 'empty'].indexOf(data.netbase) >= 0) {
+          if (ours) this.onPageAnswer(event, data);
+          return;
+        }
         // A click inside the window: the next page is on its way. Shown as
         // loading until a page (or a frame's page) says it has arrived, so a slow
         // device does not look as if the click did nothing. A download fires the
         // first and never the second, hence the limit.
-        if (data && data.netbase === 'busy' && event.origin === location.origin) {
+        if (data && data.netbase === 'busy' && ours) {
           const w = this.windowOfSource(event.source);
           if (!w || w.error) return;
           if (data.state === 'loading') {
@@ -16014,7 +16271,7 @@ return function render(_ctx, _cache) {
           }
           return;
         }
-        if (data && data.netbase === 'diag' && data.ev && event.origin === location.origin) {
+        if (data && data.netbase === 'diag' && data.ev && ours) {
           // From the page itself or from a frame inside it: the window is the one
           // whose frame the sender sits in.
           const frames = [...document.querySelectorAll('.devwin-frame')];
@@ -16028,28 +16285,103 @@ return function render(_ctx, _cache) {
           if (w && w.diag && w.diag.on && w.diag.events.length < 600) w.diag.events.push(data.ev);
           return;
         }
-        if (!data || (data.netbase !== 'frames' && data.netbase !== 'here')) return;
+        if (data && data.netbase === 'elsewhere' && ours) {
+          const w = this.windowOfSource(event.source);
+          if (w) this.openElsewhere(w, String(data.to || ''));
+          return;
+        }
+        if (!data || !ours || (data.netbase !== 'frames' && data.netbase !== 'here')) return;
         const frame = [...document.querySelectorAll('.devwin-frame')].find((f) => f.contentWindow === event.source);
         if (!frame) return;
-        const w = this.windows.find((x) => x.src === frame.getAttribute('src'));
-        if (!w) return;
+        const w = this.windows.find((x) => String(x.id) === frame.getAttribute('data-window'));
+        if (!w || !w.url) return;
         // The window says where it has got to, so the address line follows the
         // page the way a browser's would, and a reload comes back to it.
         // The cache-buster is ours, not the page's; it has no place in a trail.
-        const href = data.href ? data.href.replace(/([?&])_nb=\d+&?/, '$1').replace(/[?&]$/, '') : '';
-        if (href && w.url && href.startsWith(w.url.replace(/\/$/, ''))) {
+        const href = data.href ? String(data.href).replace(/([?&])_nb=\d+&?/, '$1').replace(/[?&]$/, '') : '';
+        const place = this.proxyPlace(w, href);
+        if (place) {
+          w.heard = true;
+          // What the page before this one needed says nothing about this one.
+          if (w.here !== href && w.framedAt < w.loadAt) w.framed = false;
+          if (data.netbase === 'frames' && !w.compat) { w.framed = true; w.framedAt = Date.now(); }
           w.here = href;
-          w.path = href.slice(w.url.length).replace(/\?.*$/, '');
+          w.path = place.path;
+          w.at = place.base;
+          w.seen = place.seen;
           // The window keeps its own trail, because a page held at arm's
           // length cannot be asked to go back by the app around it.
-          if (w.rewinding) {
-            w.rewinding = false;
+          const back = w.rewinding && w.trailAt >= 0;
+          w.rewinding = false;
+          if (back) {
+            // Where "Back" has led; a page that sends itself on counts as that place.
+            w.trail[w.trailAt] = href;
           } else if (w.trail[w.trailAt] !== href) {
             w.trail = w.trail.slice(0, w.trailAt + 1);
             w.trail.push(href);
             w.trailAt = w.trail.length - 1;
           }
         }
+      },
+      /** The part of the proxy's addresses that comes before the ticket. */
+      proxyRoot(w) { return w.url.slice(0, w.url.indexOf('/proxy/') + 7); },
+      /**
+       * What device address an address of the proxy's stands for.
+       *
+       * A device that moves its page to https, or to another port, is served
+       * under a second ticket, so the ticket itself is read. It has to be the
+       * same device: a page cannot make the window say it is another one.
+       */
+      proxyPlace(w, href) {
+        const root = this.proxyRoot(w);
+        if (root.length < 8 || href.indexOf(root) !== 0) return null;
+        const m = /^([^/?#]+)\/?([^?#]*)/.exec(href.slice(root.length));
+        if (!m) return null;
+        const path = m[2].indexOf('__nb/') === 0 ? '' : m[2];
+        if (href.indexOf(w.url.replace(/\/$/, '')) === 0) return { base: w.base, path, seen: w.base };
+        try {
+          const claim = m[1].split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+          const base = String(JSON.parse(atob(claim)).b);
+          const host = new URL(base).hostname;
+          if (host === new URL(w.base).hostname) return { base, path, seen: base };
+          // A router that sends you to its own name. The server made sure of it
+          // before it gave the ticket; here it cannot be, so the window goes on
+          // showing the address it was opened by.
+          if (/[a-z]/i.test(host) && host[0] !== '[') return { base: w.base, path, seen: base };
+        } catch (e) { /* not a ticket */ }
+        return null;
+      },
+      /**
+       * A page in a window leads to another device.
+       *
+       * It is not opened on the page's word: NetBase may hold a password for
+       * that device. The person is asked, here and not in the page, and what
+       * opens then is a window like any other.
+       */
+      async openElsewhere(w, to) {
+        let base = '', path = '';
+        try {
+          const u = new URL(to);
+          if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
+          base = u.protocol + '//' + u.host;
+          path = (u.pathname + u.search + u.hash).replace(/^\//, '');
+        } catch (e) { return; }
+        this.endWindowLoad(w);
+        w.heard = true;
+        // One question at a time, never in place of another that is open, and
+        // not again right after a no.
+        if (w.asking || this.ask.open || Date.now() - w.refusedAt < 10000) return;
+        w.asking = true;
+        const yes = await this.askFor({
+          icon: '🔗', title: T('Open another device?'), subject: (w.at || w.base).replace(/^https?:\/\//, ''), input: false, above: true,
+          body: T('The page in this window leads to another device: {address}. If NetBase remembers a password for it, it will be signed in with that. Open it only if this is where you meant to go.', { address: base + '/' + path }),
+          confirm: T('Open'),
+        });
+        w.asking = false;
+        if (!yes) { w.refusedAt = Date.now(); return; }
+        w.base = base;
+        w.title = base.replace(/^https?:\/\//, '');
+        try { await this.loadWindowTicket(w, path); } catch (e) { this.windowToast(w, e.message || String(e), 'error'); }
       },
       // ---- one right-button menu for the whole app (modelled on EditBase) ----
       // The native menu is refused everywhere inside NetBase, except inside an
@@ -16203,6 +16535,8 @@ return function render(_ctx, _cache) {
       closeWindow(w) {
         if (w.diag && w.diag.on) this.finishDiag(w, false);
         clearInterval(w.loadTimer);
+        clearTimeout(w.navGuard);
+        for (const asked of Object.values(w.pending)) clearTimeout(asked.wait);
         this.windows = this.windows.filter((x) => x.id !== w.id);
       },
       /**
@@ -16637,7 +16971,14 @@ return function render(_ctx, _cache) {
           return;
         }
         if (!text) { this.windowToast(w, T('The clipboard is empty'), 'error', 2500); return; }
-        this.ptyType(w, text);
+        // Through the terminal, which tells a shell that asked to know that this
+        // is pasted text: several lines then wait for Enter instead of running
+        // one after the other as they arrive. Text cannot end that mark itself,
+        // and a Ctrl or Meta that is armed waits for a key.
+        const { ctrl, meta } = w;
+        w.ctrl = false; w.meta = false;
+        live.term.paste(text.replace(/\x1b\[20[01]~/g, ''));
+        w.ctrl = ctrl; w.meta = meta;
         live.term.focus();
       },
       /**
@@ -17200,16 +17541,15 @@ return function render(_ctx, _cache) {
         if (w.trailAt < 1) return;
         w.trailAt -= 1;
         w.rewinding = true;
-        const at = w.trail[w.trailAt];
-        w.src = at + (at.includes('?') ? '&' : '?') + '_nb=' + Date.now();
+        this.sendWindow(w, w.trail[w.trailAt]);
       },
       homeWindow(w) {
         if (!w.url) return;
-        w.src = w.url + '?_nb=' + Date.now();
+        this.sendWindow(w, w.url);
       },
       reloadWindow(w) {
         const at = w.here || w.url;
-        if (at) { w.src = at + (at.includes('?') ? '&' : '?') + '_nb=' + Date.now(); this.startWindowLoad(w); }
+        if (at) this.sendWindow(w, at);
       },
       toggleFull(w) {
         if (w.full) {
@@ -17505,7 +17845,7 @@ return function render(_ctx, _cache) {
         if (this.adhocActive && (saved.connection.kind === 'ftp' || saved.connection.kind === 'sftp')) {
           this.adhocActive = false;
           this.filesConn = saved.connection.id;
-          this.browse(this.filesPath || '');
+          this.browse(this.filesPath || '', this.filesHere());
         }
         if (!this.filesConn && ['ftp', 'sftp', 'scp'].includes(saved.connection.kind)) {
           // Saved into the list its own type is kept in, and the screen moves
@@ -17521,7 +17861,10 @@ return function render(_ctx, _cache) {
         // vanished. Moving the screen matters twice over here — leaving the
         // toggle on "enter it by hand" while an id was set would test the saved
         // account while the typed one was on screen.
+        // The same record may lead to another mailbox now.
+        if (this.mailList && this.mailList.at.id && this.mailList.at.id === saved.connection.id) this.leaveMailbox();
         if (!this.mailAccountId && ['imap', 'pop3', 'smtp'].includes(saved.connection.kind)) {
+          if (this.acctMode !== 'saved') this.leaveMailbox();
           this.acctMode = 'saved';
           this.mailAccountId = saved.connection.id;
         }
@@ -17530,8 +17873,9 @@ return function render(_ctx, _cache) {
         if (!conn || !conn.id) return;
         const r = await this.guarded('conn', () => api('connections/' + conn.id, { method: 'DELETE' }));
         if (!r) return;
-        if (this.filesConn === conn.id) { this.filesConn = 0; this.filesData = null; }
+        if (this.filesConn === conn.id) { this.filesConn = 0; this.leaveServer(); }
         if (this.mailAccountId === conn.id) this.mailAccountId = 0;
+        if (this.mailList && this.mailList.at.id === conn.id) this.leaveMailbox();
         this.connModal = false;
         await this.loadConnections();
       },
@@ -17680,9 +18024,33 @@ return function render(_ctx, _cache) {
        * before it, so an account picked earlier cannot quietly take over a
        * test whose details are plainly being typed.
        */
-      mailTarget(extra) {
+      mailHere() {
         const id = this.acctMode === 'saved' ? this.mailAccountId : 0;
-        return { id, connection: id ? {} : { ...this.mailAdhoc }, ...extra };
+        return { id, connection: id ? {} : { ...this.mailAdhoc } };
+      },
+      /**
+       * The body of a request about mail.
+       *
+       * What is done to a message goes to the account and the folder its list
+       * was read from (mailList.at, mailList.folder), never to what is chosen at
+       * the moment: message numbers mean something else in every mailbox.
+       */
+      mailTarget(extra, at = this.mailHere()) {
+        return { id: at.id, connection: { ...at.connection }, ...extra };
+      },
+      /** Close the open mailbox; an answer still on its way is not shown any more. */
+      leaveMailbox() {
+        this._mailTurn = (this._mailTurn || 0) + 1;
+        this.mailList = null;
+        this.mailOpen = null;
+        this.mailFolder = '';
+        this.mailSearch = '';
+      },
+      /** Open the mailbox of the account chosen above. */
+      enterMailbox() {
+        const at = this.mailHere();
+        if (this.mailList && JSON.stringify(this.mailList.at) !== JSON.stringify(at)) this.leaveMailbox();
+        return this.loadMail(0, false, at);
       },
       async runSend() {
         const body = this.mailTarget({ to: this.sendTo, subject: this.sendSubject, body: this.sendBody });
@@ -17690,24 +18058,35 @@ return function render(_ctx, _cache) {
         if (this.sendResult) this.note(this.sendResult.ok ? T('The server accepted the message') : T('Sending failed: {error}', { error: this.sendResult.error }));
       },
       /** The newest messages, or older ones added under them. */
-      async loadMail(offset, more = false) {
-        const body = this.mailTarget({ folder: this.mailFolder, offset, limit: 50, search: this.mailSearch.trim() });
+      async loadMail(offset, more = false, at = (this.mailList && this.mailList.at) || this.mailHere()) {
+        const turn = this._mailTurn = (this._mailTurn || 0) + 1;
+        const folder = more && this.mailList ? this.mailList.folder : this.mailFolder;
+        const body = this.mailTarget({ folder, offset, limit: 50, search: this.mailSearch.trim() }, at);
         const r = await this.guarded('mailread', () => api('mail/messages', { method: 'POST', body: JSON.stringify(body) }));
-        if (!r) return;
+        if (turn !== this._mailTurn) return;
+        if (!r) {
+          // The list on screen is still the one of the folder before.
+          if (this.mailList) this.mailFolder = this.mailList.folder;
+          return;
+        }
         if (more && this.mailList) {
-          this.mailList = { ...r, offset: this.mailList.offset, messages: this.mailList.messages.concat(r.messages) };
+          this.mailList = { ...r, at, offset: this.mailList.offset, messages: this.mailList.messages.concat(r.messages) };
         } else {
-          this.mailList = r;
+          this.mailList = { ...r, at };
           this.mailOpen = null;
         }
         this.mailFolder = r.folder;
       },
       async openMail(m) {
+        const list = this.mailList;
+        if (!list) return;
         this.mailOpen = null;
-        const mark = this.mailMarkSeen && this.mailList && this.mailList.kind === 'imap' && m.seen === false;
-        const body = this.mailTarget({ folder: this.mailFolder, ref: m.ref, markSeen: mark });
+        const turn = this._mailRead = (this._mailRead || 0) + 1;
+        const mark = this.mailMarkSeen && list.kind === 'imap' && m.seen === false;
+        const body = this.mailTarget({ folder: list.folder, ref: m.ref, markSeen: mark }, list.at);
         const r = await this.guarded('mailopen', () => api('mail/message', { method: 'POST', body: JSON.stringify(body) }));
-        if (!r) return;
+        // Another message, or another mailbox, is on screen by now.
+        if (!r || turn !== this._mailRead || !this.mailList || this.mailList.folder !== list.folder || this.mailList.at !== list.at) return;
         this.mailOpen = r;
         this.mailShow = r.html ? 'html' : 'text';
         this.mailMoveTo = '';
@@ -17728,9 +18107,13 @@ return function render(_ctx, _cache) {
       },
       openCompose(mode) {
         const o = this.mailOpen;
-        const me = String(this.composeFrom || '').toLowerCase();
+        const list = this.mailList;
+        const from = String(this.composeFrom || '');
+        const me = from.toLowerCase();
         const c = { open: true, mode, to: '', cc: '', bcc: '', showCc: false, subject: '', body: '', attach: [], saveSent: !/gmail|googlemail/i.test(String(this.mailAdhoc.sendHost || this.mailAdhoc.host || '')),
-          inReplyTo: '', references: '', answered: null, forwarded: null, busy: false };
+          inReplyTo: '', references: '', answered: null, forwarded: null, busy: false,
+          // Sent from the account whose mailbox it was started in, whatever is chosen by the time it goes.
+          at: (list && list.at) || this.mailHere(), from, imap: !!list && list.kind === 'imap', row: this.mailRow };
         if (o && mode !== 'new') {
           const when = o.date ? new Date(o.date * 1000).toLocaleString() : (o.dateText || '');
           const quote = String(o.quote || o.text || '').replace(/\r\n?/g, '\n').replace(/\s+$/, '');
@@ -17738,8 +18121,8 @@ return function render(_ctx, _cache) {
             c.subject = /^\s*(fwd?|fw|wg|tr|rv)\s*:/i.test(o.subject || '') ? o.subject : 'Fwd: ' + (o.subject || '');
             c.body = '\n\n---------- ' + T('Forwarded message') + ' ----------\n' + T('From') + ': ' + (o.from || '') + '\n' + T('Date') + ': ' + when + '\n'
               + T('Mail subject') + ': ' + (o.subject || '') + '\n' + T('To') + ': ' + (o.to || '') + '\n\n' + quote + '\n';
-            c.attach = (o.attachments || []).map((a) => ({ kind: 'original', folder: this.mailFolder, ref: o.ref, index: a.index, name: a.name, size: a.size }));
-            if (this.mailList.kind === 'imap') c.forwarded = { folder: this.mailFolder, ref: o.ref };
+            c.attach = (o.attachments || []).map((a) => ({ kind: 'original', folder: list.folder, ref: o.ref, index: a.index, name: a.name, size: a.size }));
+            if (list.kind === 'imap') c.forwarded = { folder: list.folder, ref: o.ref };
           } else {
             const target = (o.replyToList && o.replyToList.length ? o.replyToList : o.fromList) || [];
             c.to = target.map((a) => this.mailAddr(a)).join(', ');
@@ -17753,7 +18136,7 @@ return function render(_ctx, _cache) {
             c.body = '\n\n' + T('On {date}, {from} wrote:', { date: when, from: this.mailName(o.from) }) + '\n' + quote.split('\n').map((l) => '> ' + l).join('\n') + '\n';
             c.inReplyTo = o.messageId || '';
             c.references = o.references || '';
-            if (this.mailList.kind === 'imap') c.answered = { folder: this.mailFolder, ref: o.ref };
+            if (list.kind === 'imap') c.answered = { folder: list.folder, ref: o.ref };
           }
         }
         this.compose = c;
@@ -17773,13 +18156,13 @@ return function render(_ctx, _cache) {
           const body = this.mailTarget({
             to: c.to, cc: c.cc, bcc: c.bcc, subject: c.subject, body: c.body, inReplyTo: c.inReplyTo, references: c.references,
             attach: c.attach.map((a) => (a.kind === 'original' ? { kind: 'original', folder: a.folder, ref: a.ref, index: a.index } : { kind: 'nextcloud', path: a.path })),
-            saveSent: !!(this.mailList && this.mailList.kind === 'imap' && c.saveSent), answered: c.answered, forwarded: c.forwarded,
-          });
+            saveSent: !!(c.imap && c.saveSent), answered: c.answered, forwarded: c.forwarded,
+          }, c.at);
           const r = await api('mail/compose', { method: 'POST', body: JSON.stringify(body) });
           c.open = false;
           this.note([T('The message was sent.'), r.savedTo ? T('A copy is in {folder}.', { folder: this.mailFolderLabel(r.savedTo) }) : '', r.note || ''].filter(Boolean).join(' '));
-          if (this.mailRow && c.answered) this.mailRow.answered = true;
-          if (this.mailRow && c.forwarded) this.mailRow.forwarded = true;
+          if (c.row && c.answered) c.row.answered = true;
+          if (c.row && c.forwarded) c.row.forwarded = true;
         } catch (e) {
           this.fail(e);
         } finally {
@@ -17789,27 +18172,32 @@ return function render(_ctx, _cache) {
       mailFolderLabel(name) { const f = ((this.mailList && this.mailList.folders) || []).find((x) => x.name === name); return f ? f.label : name; },
       async mailAct(action, target = '') {
         const o = this.mailOpen;
-        if (!o) return;
-        const pop = this.mailList.kind !== 'imap';
+        const list = this.mailList;
+        const row = this.mailRow;
+        if (!o || !list) return;
+        const pop = list.kind !== 'imap';
         const trash = this.mailTrash();
-        if (action === 'delete' && (pop || !trash || trash === this.mailFolder)) {
+        if (action === 'delete' && (pop || !trash || trash === list.folder)) {
           if (!await this.askFor({ icon: '🗑️', title: T('Delete'), subject: o.subject || T('(no subject)'), input: false, danger: true,
             body: T('This message is removed from the server for good. It cannot be undone.'), confirm: T('Delete') })) return;
         }
-        const r = await this.guarded('mailact', () => api('mail/action', { method: 'POST', body: JSON.stringify(this.mailTarget({ action, folder: this.mailFolder, refs: [o.ref], target })) }));
+        const r = await this.guarded('mailact', () => api('mail/action', { method: 'POST', body: JSON.stringify(this.mailTarget({ action, folder: list.folder, refs: [o.ref], target }, list.at)) }));
         if (!r) return;
-        const row = this.mailRow;
         if (action === 'seen' || action === 'unseen') { if (row) row.seen = action === 'seen'; return; }
         if (action === 'flag' || action === 'unflag') { if (row) row.flagged = action === 'flag'; return; }
         // moved or deleted: it leaves this folder's list
-        this.mailList.messages = this.mailList.messages.filter((m) => m.ref !== o.ref);
-        this.mailList.total = Math.max(0, this.mailList.total - 1);
-        this.mailOpen = null;
+        const same = !!this.mailList && this.mailList.at === list.at && this.mailList.folder === list.folder;
+        if (same) {
+          this.mailList.messages = this.mailList.messages.filter((m) => m.ref !== o.ref);
+          this.mailList.total = Math.max(0, this.mailList.total - 1);
+          if (this.mailOpen && this.mailOpen.ref === o.ref) this.mailOpen = null;
+        }
         this.note(r.movedTo ? T('Moved to {folder}.', { folder: this.mailFolderLabel(r.movedTo) }) : T('Deleted.'));
-        if (pop) this.loadMail(0);
+        if (pop && same) this.loadMail(0);
       },
       async saveMailAttachment(a) {
-        const body = this.mailTarget({ folder: this.mailFolder, ref: this.mailOpen.ref, part: a.index, target: this.filesTarget || 'NetBase' });
+        const list = this.mailList;
+        const body = this.mailTarget({ folder: list.folder, ref: this.mailOpen.ref, part: a.index, target: this.filesTarget || 'NetBase' }, list.at);
         const r = await this.guarded('mailatt', () => api('mail/attachment', { method: 'POST', body: JSON.stringify(body) }));
         if (r) this.note(T('{name} saved to {folder}', { name: r.name || a.name, folder: r.path || (this.filesTarget || 'NetBase') }));
       },
@@ -17851,6 +18239,7 @@ return function render(_ctx, _cache) {
         if (this.acctMode === mode) return;
         this.acctMode = mode;
         this.mailAccountId = 0;
+        this.leaveMailbox();
         this.sendResult = null;
         this.mailboxResult = null;
       },
@@ -17876,18 +18265,46 @@ return function render(_ctx, _cache) {
        * The sudo password rides along only when the reader asked to act as
        * root, and only on this request; nothing here keeps a copy.
        */
-      fileTarget(extra) {
+      fileTarget(extra, at = this.filesAt()) {
         this.touchRoot();
-        const out = { id: this.filesConn, connection: this.filesConn ? {} : { ...this.adhoc }, ...extra };
-        if (this.asRoot && this.sudoOn) {
+        const out = { id: at.id, connection: { ...at.connection }, ...extra };
+        // Only to the server it was typed for.
+        if (this.asRoot && this.sudoOn && this.sudoAt && this.sameServer(this.sudoAt, at)) {
           out.sudoPassword = this.sudoPassword;
           out.sudoUser = String(this.sudoUser || 'root').trim();
         }
         // Which protocol the screen is set to. A connection saved as SSH can be
         // opened over SFTP or over SCP, and only SCP can act as root — without
         // this the server chose SFTP and "act as root" did nothing at all.
-        out.prefer = this.filesKind;
+        out.prefer = at.prefer;
         return out;
+      },
+      /** The server chosen in the form above: what Connect opens. */
+      filesHere() {
+        return { id: this.filesConn, connection: this.filesConn ? {} : { ...this.adhoc }, prefer: this.filesKind };
+      },
+      /**
+       * The server the folder on screen was read from.
+       *
+       * Everything done to what is listed goes there. The form can say something
+       * else by then, and a window or a job that was started here keeps the
+       * answer, so that connecting to another server does not redirect it.
+       */
+      filesAt() { return (this.filesData && this.filesData.at) || this.filesHere(); },
+      sameServer(a, b) { return JSON.stringify([a.id, a.connection, a.prefer]) === JSON.stringify([b.id, b.connection, b.prefer]); },
+      /** Close the folder on screen. An answer still on its way is not shown, and root on that server ends. */
+      leaveServer() {
+        this._browseTurn = (this._browseTurn || 0) + 1;
+        this.filesData = null;
+        this.remotePicked = {};
+        if (this.searchBox.open) this.closeSearch();
+        if (this.sudoOn) {
+          this.stopRootWatch();
+          this.sudoOn = false;
+          this.sudoPassword = '';
+          this.sudoFrom = '';
+          this.asRoot = false;
+        }
       },
       /** Open what was double-clicked: a folder walks into it. */
       openEntry(entry) {
@@ -18058,7 +18475,7 @@ return function render(_ctx, _cache) {
       },
       openSearch() {
         if (!this.filesData) return;
-        this.searchBox = { open: true, path: this.filesData.path, pattern: this.searchBox.pattern || '', busy: false, done: false, results: [], more: false, stop: null };
+        this.searchBox = { open: true, at: this.filesAt(), path: this.filesData.path, pattern: this.searchBox.pattern || '', busy: false, done: false, results: [], more: false, stop: null };
         this.$nextTick(() => { if (this.$refs.searchInput) this.$refs.searchInput.focus(); });
       },
       async runSearch() {
@@ -18067,7 +18484,7 @@ return function render(_ctx, _cache) {
         const controller = new AbortController();
         box.busy = true; box.done = false; box.results = []; box.more = false; box.stop = () => controller.abort();
         try {
-          const r = await this.runFileOp({ action: 'search', path: box.path, pattern: box.pattern.trim() }, controller.signal);
+          const r = await this.runFileOp({ action: 'search', path: box.path, pattern: box.pattern.trim() }, controller.signal, box.at);
           box.results = r.results || [];
           box.more = !!r.more;
           box.done = true;
@@ -18170,7 +18587,7 @@ return function render(_ctx, _cache) {
         const one = rows.length === 1 ? rows[0] : null;
         const perms = one ? String(one.permissions || '') : '';
         this.fileOp = {
-          open: true, kind, rows, paths: rows.map((r) => this.joinPath(here, r.name)),
+          open: true, kind, rows, at: this.filesAt(), paths: rows.map((r) => this.joinPath(here, r.name)),
           dest: here, ncDest: this.filesTarget || 'NetBase', where: 'server', format: 'zip',
           name: one ? one.name : 'archive',
           mode: /^[0-7]{3,4}$/.test(perms) ? perms.replace(/^0(?=[0-7]{3}$)/, '') : (one && one.directory ? '755' : '644'),
@@ -18189,7 +18606,7 @@ return function render(_ctx, _cache) {
         this.archInfo = null;
         this.fileOp.archLoading = true;
         try {
-          const r = await this.runFileOp({ action: 'archivers', paths: [] });
+          const r = await this.runFileOp({ action: 'archivers', paths: [] }, undefined, this.fileOp.at);
           this.archInfo = { key, formats: r.formats || null, shell: !!r.shell };
         } catch (e) {
           this.archInfo = { key, formats: null, shell: false };
@@ -18220,7 +18637,7 @@ return function render(_ctx, _cache) {
       openTextConv(side, rows) {
         const here = (this.filesData && this.filesData.path) || '/';
         this.textConv = {
-          open: true, side, rows, files: [], loading: true, from: 'auto', to: 'UTF-8', newline: 'keep', bom: 'keep', output: 'copy',
+          open: true, side, rows, at: this.filesAt(), files: [], loading: true, from: 'auto', to: 'UTF-8', newline: 'keep', bom: 'keep', output: 'copy',
           busy: false, progress: '', lost: [],
           paths: rows.map((r) => (side === 'remote' ? this.joinPath(here, r.name) : r.path)),
         };
@@ -18230,7 +18647,7 @@ return function render(_ctx, _cache) {
       async textConvCall(body) {
         if (this.textConv.side === 'local') return api('nc-files/op', { method: 'POST', body: JSON.stringify(body) });
         const progress = this.fileOp.progress;
-        try { return await this.runFileOp(body); } finally { this.textConv.progress = this.fileOp.progress; this.fileOp.progress = progress; }
+        try { return await this.runFileOp(body, undefined, this.textConv.at); } finally { this.textConv.progress = this.fileOp.progress; this.fileOp.progress = progress; }
       },
       async inspectTextConv() {
         const c = this.textConv;
@@ -18319,7 +18736,7 @@ return function render(_ctx, _cache) {
         f.busy = true;
         f.progress = '';
         try {
-          const r = await this.doFileOp(body);
+          const r = await this.doFileOp(body, f.at);
           if (r) f.open = false;
         } finally {
           f.busy = false;
@@ -18332,14 +18749,14 @@ return function render(_ctx, _cache) {
        * the reader chooses once, and the same work is sent again with that
        * choice. Whatever was skipped or refused is said, not swallowed.
        */
-      async doFileOp(body) {
+      async doFileOp(body, at = this.filesAt()) {
         let r;
         try {
-          r = await this.runFileOp(body);
+          r = await this.runFileOp(body, undefined, at);
           if (r.conflicts && r.conflicts.length) {
             const choice = await this.askClash(r.conflicts, ['overwrite', 'rename', 'skip']);
             if (!choice) return null;
-            r = await this.runFileOp({ ...body, onExists: choice });
+            r = await this.runFileOp({ ...body, onExists: choice }, undefined, at);
           }
         } catch (e) {
           this.fail(e);
@@ -18361,13 +18778,13 @@ return function render(_ctx, _cache) {
         return r;
       },
       /** The work, streamed: progress lines while it runs, then the outcome. */
-      async runFileOp(body, signal = undefined) {
+      async runFileOp(body, signal = undefined, at = this.filesAt()) {
         const res = await fetch(BASE + 'api/files/op', {
           signal,
           method: 'POST',
           headers: { 'Content-Type': 'application/json', requesttoken: TOKEN },
           credentials: 'same-origin',
-          body: JSON.stringify(this.fileTarget(body)),
+          body: JSON.stringify(this.fileTarget(body, at)),
         });
         if (!res.ok || !res.body) {
           let why = '';
@@ -18422,11 +18839,17 @@ return function render(_ctx, _cache) {
       },
       async newRemoteFile() {
         if (!this.filesData) return;
+        const at = this.filesAt();
+        const dir = this.filesData.path;
         const name = await this.askFor({ icon: '📄', title: T('New file'), label: T('Name for the new file'), confirm: T('Create') });
         if (!name) return;
-        await this.doFileOp({ action: 'newfile', paths: [this.joinPath(this.filesData.path, name)] });
+        await this.doFileOp({ action: 'newfile', paths: [this.joinPath(dir, name)] }, at);
       },
       async deleteMany(rows) {
+        // Settled before anything is asked or deleted: the reader may be in
+        // another folder, or on another server, long before the last one is gone.
+        const at = this.filesAt();
+        const dir = this.filesData.path;
         const says = [T('Delete {n} items from the server?', { n: rows.length })];
         if (rows.some((r) => r.directory)) says.push(T('Folders go with everything inside them.'));
         says.push(T('This cannot be undone.'));
@@ -18434,29 +18857,32 @@ return function render(_ctx, _cache) {
         const failed = [];
         for (const row of rows) {
           try {
-            await api('files/manage', { method: 'POST', body: JSON.stringify(this.fileTarget({ action: row.directory ? 'rmdir' : 'delete', path: this.joinPath(this.filesData.path, row.name) })) });
+            await api('files/manage', { method: 'POST', body: JSON.stringify(this.fileTarget({ action: row.directory ? 'rmdir' : 'delete', path: this.joinPath(dir, row.name) }, at)) });
           } catch (e) {
             failed.push(row.name + ': ' + String((e && e.message) || e));
           }
         }
         if (failed.length) this.note(failed.join(' / '));
-        this.remotePicked = {};
+        if (!this.filesData) return;
+        if (this.filesData.path === dir) this.remotePicked = {};
         this.browse(this.filesData.path);
       },
       async chownMany(action, rows) {
+        const at = this.filesAt();
+        const dir = this.filesData.path;
         const owner = action === 'chown';
         const who = await this.askFor({ icon: '👤', title: owner ? T('Change owner') : T('Change group'), subject: T('{n} chosen', { n: rows.length }), label: owner ? T('New owner') : T('New group') });
         if (!who) return;
         const failed = [];
         for (const row of rows) {
           try {
-            await api('files/manage', { method: 'POST', body: JSON.stringify(this.fileTarget({ action, path: this.joinPath(this.filesData.path, row.name), extra: who.trim() })) });
+            await api('files/manage', { method: 'POST', body: JSON.stringify(this.fileTarget({ action, path: this.joinPath(dir, row.name), extra: who.trim() }, at)) });
           } catch (e) {
             failed.push(row.name + ': ' + String((e && e.message) || e));
           }
         }
         if (failed.length) this.note(failed.join(' / '));
-        this.browse(this.filesData.path);
+        if (this.filesData) this.browse(this.filesData.path);
       },
       /** Take the password for this page, then show the folder again as root. */
       async useSudo() {
@@ -18464,6 +18890,7 @@ return function render(_ctx, _cache) {
         this.sudoUser = String(this.sudoUser).trim();
         this.sudoPassword = this.sudoDraft;
         this.sudoDraft = '';
+        this.sudoAt = this.filesAt();
         this.sudoOn = true;
         this.startRootWatch();
         // Acting as somebody starts in their home ("~": www-data's /var/www),
@@ -18592,7 +19019,7 @@ return function render(_ctx, _cache) {
         this.filesPick = '';
         this.adhocActive = false;
         this.filesConn = 0;
-        this.filesData = null;
+        this.leaveServer();
         this.transferNote = '';
       },
       /**
@@ -18618,7 +19045,7 @@ return function render(_ctx, _cache) {
         this.filesPick = '';
         this.filesConn = 0;
         this.adhocActive = false;
-        this.filesData = null;
+        this.leaveServer();
         this.adhocKindChanged(previous);
       },
       filesPicked() {
@@ -18629,7 +19056,7 @@ return function render(_ctx, _cache) {
           // wait for the button that says so.
           this.filesConn = Number(value.slice(1)) || 0;
           this.adhocActive = false;
-          this.filesData = null;
+          this.leaveServer();
           return;
         }
         if (value) {
@@ -18660,17 +19087,19 @@ return function render(_ctx, _cache) {
         this.browseLocal(this.filesTarget || '', true);
         if (this.filesSaved) {
           this.adhocActive = false;
-          return this.browse(this.adhoc.path || '');
+          return this.browse(this.adhoc.path || '', this.filesHere());
         }
         return this.quickConnect();
       },
       async quickConnect() {
         this.filesConn = 0;
         this.adhocActive = true;
-        await this.browse(this.adhoc.path || '');
+        // The folder on screen may be another server's, read with what the form said before.
+        if (this.filesData && !this.sameServer(this.filesData.at, this.filesHere())) this.leaveServer();
+        await this.browse(this.adhoc.path || '', this.filesHere());
         if (!this.filesData) this.adhocActive = false;
       },
-      disconnect() { this.stopRootWatch(); this.sudoOn = false; this.sudoFrom = ''; this.sudoPassword = ''; this.asRoot = false; this.adhocActive = false; this.filesConn = 0; this.filesPick = ''; this.filesData = null; this.transferNote = ''; },
+      disconnect() { this.stopRootWatch(); this.sudoOn = false; this.sudoFrom = ''; this.sudoPassword = ''; this.asRoot = false; this.adhocActive = false; this.filesConn = 0; this.filesPick = ''; this.leaveServer(); this.transferNote = ''; },
       /** Hand the one-off details to the editor so they can be named and kept. */
       saveAdhoc() {
         this.openConn(null, this.adhoc.kind);
@@ -18821,8 +19250,10 @@ return function render(_ctx, _cache) {
         if (!this.filesData) return;
         const rows = this.pickedRows(side);
         if (!rows.length) return;
+        const at = this.filesAt();
         for (const row of rows) {
           this.queue.push({
+            at,
             id: ++this.windowSeq,
             direction: side === 'local' ? 'up' : 'down',
             folder: !!row.directory,
@@ -18894,8 +19325,9 @@ return function render(_ctx, _cache) {
         if (job.direction === 'down' && job.folder) {
           const r = await api('files/download', {
             method: 'POST',
-            body: JSON.stringify(this.fileTarget({ path: job.remote, target: this.filesTarget, folder: true })),
+            body: JSON.stringify(this.fileTarget({ path: job.remote, target: job.local, folder: true }, job.at)),
           });
+          if (r.truncated || r.unread) job.note = this.zipShort(r);
           job.done = r.bytes || 0;
           job.total = r.bytes || 0;
           return;
@@ -18906,13 +19338,13 @@ return function render(_ctx, _cache) {
           direction: job.direction,
           remote: job.remote,
           local: job.local,
-          target: this.filesTarget,
+          target: job.direction === 'down' ? job.local : this.filesTarget,
           folder: job.folder,
           onExists: job.onExists || 'ask',
           keepTime: !!this.settings.filesKeepTime,
           // KB/s. Not "limit": Nextcloud itself holds a parameter of that name to 1–500.
           rate: Number(job.direction === 'up' ? this.settings.filesLimitUp : this.settings.filesLimitDown) || 0,
-        });
+        }, job.at);
         const res = await fetch(BASE + 'api/files/transfer', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', requesttoken: TOKEN },
@@ -18962,7 +19394,7 @@ return function render(_ctx, _cache) {
       /** Put failed or stopped transfers back in the queue, to go again from the start of the question. */
       retryJobs(jobs) {
         for (const j of jobs) {
-          this.queue.push({ ...j, id: ++this.windowSeq, state: 'waiting', done: 0, rate: 0, left: null, error: '', exists: null, onExists: '', skipped: false, resumedAt: 0 });
+          this.queue.push({ ...j, id: ++this.windowSeq, state: 'waiting', done: 0, rate: 0, left: null, error: '', note: '', exists: null, onExists: '', skipped: false, resumedAt: 0 });
         }
         this.queueDone = this.queueDone.filter((j) => !jobs.includes(j));
         this.runQueue();
@@ -18999,10 +19431,13 @@ return function render(_ctx, _cache) {
        */
       async openText(entry) {
         const path = this.joinPath(this.filesData.path, entry.name);
-        const r = await this.guarded('text', () => api('files/read', { method: 'POST', body: JSON.stringify(this.textQuery(path)) }));
+        const at = this.filesAt();
+        const r = await this.guarded('text', () => api('files/read', { method: 'POST', body: JSON.stringify(this.textQuery(path, at)) }));
         if (!r) return;
         const offset = (this.textWins.length % 6) * 26;
         this.textWins.push({
+          // Saved back to where it was read from, whatever is connected by then.
+          at, where: this.serverName(at),
           id: ++this.windowSeq, path: r.path, name: r.name, text: r.text, original: r.text,
           encoding: r.encoding, newline: r.newline, bytes: r.bytes, saving: false, note: '',
           z: ++this.windowTop,
@@ -19019,18 +19454,24 @@ return function render(_ctx, _cache) {
        * password and the sudo password are in here, and in the address they
        * ended up in the web server's log (review 2026-10-04, high 1).
        */
-      textQuery(path) {
-        return this.fileTarget({ path });
+      textQuery(path, at) {
+        return this.fileTarget({ path }, at);
+      },
+      serverName(at) {
+        const c = at.id ? this.connById(at.id) : at.connection;
+        return (c && (c.name || c.host)) || '';
       },
       textChanged(w) { return w.text !== w.original; },
       async saveText(w) {
         w.saving = true;
         w.note = '';
+        // What is typed while this is on its way is not saved by it.
+        const sent = w.text;
         try {
-          const body = this.fileTarget({ path: w.path, text: w.text, encoding: w.encoding, newline: w.newline });
+          const body = this.fileTarget({ path: w.path, text: sent, encoding: w.encoding, newline: w.newline }, w.at);
           delete body.folder;
           const r = await api('files/text', { method: 'POST', body: JSON.stringify(body) });
-          w.original = w.text;
+          w.original = sent;
           w.bytes = r.bytes;
           w.note = T('Saved · {size}', { size: this.fmtBytes(r.bytes) });
           if (this.filesData) this.browse(this.filesData.path);
@@ -19041,7 +19482,8 @@ return function render(_ctx, _cache) {
         }
       },
       async reloadText(w) {
-        const r = await this.guarded('text', () => api('files/read', { method: 'POST', body: JSON.stringify(this.textQuery(w.path)) }));
+        if (!await this.mayLoseText(w)) return;
+        const r = await this.guarded('text', () => api('files/read', { method: 'POST', body: JSON.stringify(this.textQuery(w.path, w.at)) }));
         if (!r) return;
         w.text = r.text;
         w.original = r.text;
@@ -19050,7 +19492,18 @@ return function render(_ctx, _cache) {
         w.bytes = r.bytes;
         w.note = '';
       },
-      closeText(w) { this.textWins = this.textWins.filter((x) => x !== w); },
+      async closeText(w) {
+        if (!await this.mayLoseText(w)) return;
+        this.textWins = this.textWins.filter((x) => x.id !== w.id);
+      },
+      /** Ask before text that was typed and not saved is given up. */
+      async mayLoseText(w) {
+        if (!this.textChanged(w)) return true;
+        return !!await this.askFor({
+          icon: '📄', title: T('Unsaved changes'), subject: w.name, input: false, danger: true, above: true,
+          body: T('What was typed since the last save will be lost.'), confirm: T('Discard the changes'),
+        });
+      },
       /**
        * What to ask the far end for one folder, whichever way it was reached.
        *
@@ -19058,17 +19511,21 @@ return function render(_ctx, _cache) {
        * listing to count what is inside, and must not disturb the view while
        * it asks.
        */
-      listQuery(path) {
+      listQuery(path, at = this.filesAt()) {
         // The body of a POST, as JSON, for the same reason as textQuery(): the
         // passwords in it must not go into the address (review 2026-10-04, high 1).
-        return this.fileTarget({ path: path || '' });
+        return this.fileTarget({ path: path || '' }, at);
       },
-      async browse(path) {
+      async browse(path, at = this.filesAt()) {
         if (!this.filesConn && !this.adhocActive) { this.filesData = null; return; }
         this.touchRoot();
-        const body = JSON.stringify(this.listQuery(path));
+        const turn = this._browseTurn = (this._browseTurn || 0) + 1;
+        const body = JSON.stringify(this.listQuery(path, at));
         const r = await this.guarded('browse', () => api('files/list', { method: 'POST', body }));
         if (!r) return null;
+        // Something else was opened, or the server left, since this was asked.
+        if (turn !== this._browseTurn) return r;
+        r.at = at;
         this.filesData = r;
         this.filesPath = r.path;
         if (this.syncBrowse && !this.syncing) await this.mirror('remote', r.path);
@@ -19095,9 +19552,12 @@ return function render(_ctx, _cache) {
         this.transferNote = T('{name} saved to {folder} ({size}, {n} files)', {
           name: r.name, folder: this.filesTarget || '/', size: this.fmtBytes(r.bytes), n: r.files,
         });
-        if (r.truncated) {
-          this.note(T('The folder was larger than one download allows, so only part of it was taken.'));
-        }
+        if (r.truncated || r.unread) this.note(this.zipShort(r));
+      },
+      /** What a folder fetched as one ZIP is without, in words. */
+      zipShort(r) {
+        return [r.truncated ? T('The folder was larger than one download allows, so only part of it was taken.') : '',
+          r.unread ? T('{n} files could not be read and are not in the ZIP file.', { n: r.unread }) : ''].filter(Boolean).join(' ');
       },
       /**
        * Ask for one line of text, or for a plain yes, and wait for the answer.
@@ -19106,6 +19566,7 @@ return function render(_ctx, _cache) {
        * Hands back what was typed, true for a bare yes, or null if cancelled.
        */
       askFor(options) {
+        if (this.askSettle) this.askClose(null);
         this.ask = {
           open: true, icon: '', title: '', subject: '', body: '', label: '',
           value: '', confirm: T('Save'), danger: false, input: true, ...options,
@@ -19129,7 +19590,9 @@ return function render(_ctx, _cache) {
         if (value) this.askClose(value);
       },
       async fileAction(action, entry) {
-        let path = entry ? this.joinPath(this.filesData.path, entry.name) : '';
+        const at = this.filesAt();
+        const dir = this.filesData.path;
+        let path = entry ? this.joinPath(dir, entry.name) : '';
         let extra = '';
         if (action === 'mkdir') {
           const name = await this.askFor({
@@ -19137,14 +19600,14 @@ return function render(_ctx, _cache) {
             label: T('Name for the new folder'), confirm: T('Create'),
           });
           if (!name) return;
-          path = this.joinPath(this.filesData.path, name);
+          path = this.joinPath(dir, name);
         } else if (action === 'rename') {
           const name = await this.askFor({
             icon: entry.directory ? '📁' : '📄', title: T('Rename'), subject: entry.name,
             label: T('New name'), value: entry.name,
           });
           if (!name || name === entry.name) return;
-          extra = this.joinPath(this.filesData.path, name);
+          extra = this.joinPath(dir, name);
         } else if (action === 'chmod') {
           // The far end reads this as octal, so it is asked for as octal, and
           // the box starts at what the file has now rather than at a guess.
@@ -19178,7 +19641,7 @@ return function render(_ctx, _cache) {
           // deleted rather than deleted blind.
           let inside = 0;
           if (action === 'rmdir') {
-            const held = await this.guarded('fileact', () => api('files/list', { method: 'POST', body: JSON.stringify(this.listQuery(path)) }));
+            const held = await this.guarded('fileact', () => api('files/list', { method: 'POST', body: JSON.stringify(this.listQuery(path, at)) }));
             if (!held) return;
             inside = (held.entries || []).length;
           }
@@ -19192,8 +19655,8 @@ return function render(_ctx, _cache) {
             return;
           }
         }
-        const r = await this.guarded('fileact', () => api('files/manage', { method: 'POST', body: JSON.stringify(this.fileTarget({ action, path, extra })) }));
-        if (r) this.browse(this.filesData.path);
+        const r = await this.guarded('fileact', () => api('files/manage', { method: 'POST', body: JSON.stringify(this.fileTarget({ action, path, extra }, at)) }));
+        if (r && this.filesData) this.browse(this.filesData.path);
       },
 
       // ---- SSH / Telnet / NTP ----
@@ -19240,12 +19703,12 @@ return function render(_ctx, _cache) {
       },
       /** The same chooser, walking the server's folders instead of Nextcloud's. */
       pickRemoteFolder(start, onPick) {
-        this.picker = { open: true, title: 'Choose a folder on the server', path: '', parent: null, entries: [], foldersOnly: true, onPick, remote: true };
+        this.picker = { open: true, title: 'Choose a folder on the server', path: '', parent: null, entries: [], foldersOnly: true, onPick, remote: true, at: this.fileOp.open && this.fileOp.at ? this.fileOp.at : this.filesAt() };
         this.pickerOpen(start || (this.filesData ? this.filesData.path : '') || '');
       },
       async pickerOpen(path) {
         if (this.picker.remote) {
-          const got = await this.guarded('picker', () => api('files/list', { method: 'POST', body: JSON.stringify(this.listQuery(path)) }));
+          const got = await this.guarded('picker', () => api('files/list', { method: 'POST', body: JSON.stringify(this.listQuery(path, this.picker.at)) }));
           if (!got) return;
           this.picker.path = got.path;
           this.picker.parent = got.parent || null;
@@ -19618,7 +20081,17 @@ return function render(_ctx, _cache) {
       },
       async tickCounters() {
         let now;
-        try { now = await api('bench/counters'); } catch (e) { this.toggleLive(); this.fail(e); return; }
+        const timer = this.liveTimer;
+        // A slow server is asked again only once it has answered.
+        if (!timer || this._ticking === timer) return;
+        this._ticking = timer;
+        try { now = await api('bench/counters'); } catch (e) {
+          // Stopped here, and only if it is still this run: it may have been
+          // switched off, or off and on again, in the meantime.
+          if (this.liveTimer && this.liveTimer === timer) { this.toggleLive(); this.fail(e); }
+          return;
+        } finally { if (this._ticking === timer) this._ticking = null; }
+        if (this.liveTimer !== timer) return;
         const names = Object.keys(now.interfaces).filter((n) => n !== 'lo');
         this.liveIfaces = names;
         if (!this.liveIface || !names.includes(this.liveIface)) {
@@ -20085,7 +20558,8 @@ return function render(_ctx, _cache) {
       selected(now, before) {
         if (now && before && now.id === before.id) return;
         this.openPort = ''; this.openScheme = 'http';
-        this.deep = { busy: '', percent: 0, note: '', pages: [] };
+        // A search still going belongs to its own device, which shows it again.
+        if (!this.deep.busy && !(now && now.id === this.deep.id)) this.deep = { id: 0, busy: '', percent: 0, note: '', pages: [] };
       },
       // The registry is bundled and the answer is local, so there is no reason
       // to make anyone press a button once the prefix is there.

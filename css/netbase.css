@@ -1118,6 +1118,15 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
 }
 .devwin-note.error { color: var(--color-error, #c0392b); }
 
+/* What the person should know about the page below (compatibility mode). */
+.devwin-warn {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 5px 8px; font-size: 12px; line-height: 1.5;
+  border-bottom: 1px solid var(--border);
+  background: #fff3cd; color: #5c4400;
+}
+.devwin-warn .btn.xs { flex: none; }
+
 /* A message about a window, shown inside it (see windowToast): the window sits
    above the app's banner, so a note there would be hidden behind it. Absolute
    within the window's own stacking context, so it floats over the page. */

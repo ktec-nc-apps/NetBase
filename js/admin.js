@@ -63,6 +63,46 @@
 	wolMethod.addEventListener('change', showWol);
 	showWol();
 
+	/** Settings sent to the server; a refused value comes back with its reason. */
+	function post(path, body) {
+		return fetch(BASE + path, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json', 'requesttoken': token() },
+			credentials: 'same-origin',
+			body: JSON.stringify(body),
+		}).then(function (response) {
+			if (!response.ok) {
+				// Say the reason, not just "Bad Request".
+				return response.json().catch(function () { return {}; }).then(function (body) {
+					throw new Error((body && body.error) || response.statusText);
+				});
+			}
+			return response.json();
+		});
+	}
+
+	/**
+	 * What Wake-on-LAN runs is stored by itself, once the password is
+	 * confirmed, and only when it was changed.
+	 */
+	var wolCommand = document.getElementById('nb-wol-command');
+	var wolSaved = wolMethod.value + '\n' + wolCommand.value;
+	function saveWake() {
+		var now = wolMethod.value + '\n' + wolCommand.value;
+		if (now === wolSaved) { return Promise.resolve(); }
+		return new Promise(function (done, refused) {
+			var box = window.OC && OC.PasswordConfirmation;
+			if (!box || !box.requiresPasswordConfirmation()) { done(); return; }
+			box.requirePasswordConfirmation(done, {}, function () {
+				refused(new Error(t('Confirm your password to change how Wake-on-LAN is sent.')));
+			});
+		}).then(function () {
+			return post('/api/settings/wake', { wake: { wolMethod: wolMethod.value, wolCommand: wolCommand.value } });
+		}).then(function () {
+			wolSaved = now;
+		});
+	}
+
 	document.getElementById('nb-save').addEventListener('click', function () {
 		var levels = {};
 		root.querySelectorAll('.nb-level').forEach(function (select) {
@@ -87,19 +127,8 @@
 			},
 		};
 		say(t('Saving…'));
-		fetch(BASE + '/api/settings', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json', 'requesttoken': token() },
-			credentials: 'same-origin',
-			body: JSON.stringify(body),
-		}).then(function (response) {
-			if (!response.ok) {
-				// A refused value comes back with its reason; say that, not just "Bad Request".
-				return response.json().catch(function () { return {}; }).then(function (body) {
-					throw new Error((body && body.error) || response.statusText);
-				});
-			}
-			return response.json();
+		saveWake().then(function () {
+			return post('/api/settings', body);
 		}).then(function () {
 			say(t('Settings saved'), 'ok');
 		}).catch(function (error) {

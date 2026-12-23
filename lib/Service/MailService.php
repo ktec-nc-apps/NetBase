@@ -361,16 +361,28 @@ class MailService {
 		}
 		$policy = null;
 		if (function_exists('curl_init')) {
-			$curl = curl_init('https://mta-sts.' . $domain . '/.well-known/mta-sts.txt');
+			$host = 'mta-sts.' . $domain;
+			try {
+				$addresses = $this->tools->reachAt($host);
+			} catch (\InvalidArgumentException $e) {
+				// It points at this server itself or beside it: nothing is asked there.
+				$addresses = [];
+			}
+			$body = false;
+			$status = 0;
+			$curl = curl_init('https://' . $host . '/.well-known/mta-sts.txt');
 			curl_setopt_array($curl, [
+				CURLOPT_RESOLVE => [$host . ':443:' . implode(',', array_map(static fn (string $ip): string => str_contains($ip, ':') ? '[' . $ip . ']' : $ip, $addresses))],
 				CURLOPT_RETURNTRANSFER => true,
 				CURLOPT_TIMEOUT => 8,
 				CURLOPT_CONNECTTIMEOUT => 5,
 				CURLOPT_FOLLOWLOCATION => false,
 				CURLOPT_USERAGENT => 'NetBase/1.0 (+Nextcloud)',
 			]);
-			$body = curl_exec($curl);
-			$status = (int)curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+			if ($addresses !== []) {
+				$body = curl_exec($curl);
+				$status = (int)curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+			}
 			curl_close($curl);
 			if (is_string($body) && $status === 200) {
 				$policy = mb_substr($body, 0, 4000);

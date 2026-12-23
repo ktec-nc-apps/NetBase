@@ -41,6 +41,11 @@ class ListenJob extends TimedJob {
 
 	protected function run($argument): void {
 		try {
+			$this->scans->endStanding();
+		} catch (\Throwable $e) {
+			$this->logger->warning('NetBase could not end the scans left behind', ['exception' => $e]);
+		}
+		try {
 			$heard = $this->scans->listen(self::LISTEN);
 		} catch (\Throwable $e) {
 			$this->logger->warning('NetBase could not listen for announcements', ['exception' => $e]);

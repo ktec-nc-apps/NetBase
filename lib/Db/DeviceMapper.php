@@ -158,6 +158,23 @@ class DeviceMapper extends QBMapper {
 		}
 	}
 
+	/**
+	 * Take back markOffline() for a scan that did not get to the end: these were
+	 * online before it, and it cannot say that they are not. When each was last
+	 * seen stays as it is.
+	 *
+	 * @param list<int> $ids
+	 */
+	public function markOnlineAgain(array $ids): void {
+		foreach (array_chunk($ids, 500) as $chunk) {
+			$qb = $this->db->getQueryBuilder();
+			$qb->update($this->getTableName())
+				->set('online', $qb->createNamedParameter(true, IQueryBuilder::PARAM_BOOL))
+				->where($qb->expr()->in('id', $qb->createNamedParameter($chunk, IQueryBuilder::PARAM_INT_ARRAY)));
+			$qb->executeStatement();
+		}
+	}
+
 	/** Mark every device as offline before a fresh sweep records what answers. */
 	public function markAllOffline(): void {
 		$qb = $this->db->getQueryBuilder();

@@ -62,6 +62,23 @@ class WakeService {
 	}
 
 	/**
+	 * Whether this would change what is run: the command, or whether one is.
+	 * That is as much as a command typed on the server, so it is stored only
+	 * after the password was confirmed (see ApiController::saveWake).
+	 *
+	 * @param array<string, mixed> $in
+	 */
+	public function changesCommand(array $in): bool {
+		$now = $this->settings();
+		return (isset($in['wolMethod']) && (string)$in['wolMethod'] !== $now['method'])
+			|| (isset($in['wolCommand']) && self::oneLine((string)$in['wolCommand']) !== $now['command']);
+	}
+
+	private static function oneLine(string $command): string {
+		return trim(str_replace(["\0", "\r", "\n"], ' ', $command));
+	}
+
+	/**
 	 * Store the administrator's choice. Anything malformed is refused rather
 	 * than quietly replaced, so a mistyped address is noticed when it is saved,
 	 * not when a machine fails to wake.
@@ -95,7 +112,7 @@ class WakeService {
 		}
 		if (isset($in['wolCommand'])) {
 			// One line: a script that needs more is a file, and its path is the command.
-			$command = trim(str_replace(["\0", "\r", "\n"], ' ', (string)$in['wolCommand']));
+			$command = self::oneLine((string)$in['wolCommand']);
 			if (mb_strlen($command) > 2000) {
 				throw new \InvalidArgumentException('That command is too long');
 			}
