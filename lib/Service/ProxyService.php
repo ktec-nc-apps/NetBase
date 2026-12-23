@@ -1586,6 +1586,35 @@ JS;
 		replace: function (u) { var t = fix(u); if (!looping(t)) { location.replace(t); } },
 		reload: function () { location.reload(); },
 	};
+	// A frame that starts out empty holds no page of ours, so no __nbLoc for a
+	// script beside it to assign to: a Buffalo switch (BSL-WS-G2116M) fills its
+	// port panel with panel_front.location = "panel_16.asp", which stopped there
+	// and left the panel blank. The page around the frame lends it one; the page
+	// that is loaded into it brings its own.
+	function lend() {
+		['frame', 'iframe'].forEach(function (tag) {
+			var all = document.getElementsByTagName(tag);
+			for (var i = 0; i < all.length; i++) {
+				try {
+					var win = all[i].contentWindow;
+					if (win && !win.__nbLoc && win.location.href === 'about:blank') { win.__nbLoc = locationOf(win); }
+				} catch (e) { /* not ours to touch */ }
+			}
+		});
+	}
+	function locationOf(win) {
+		return {
+			get href() { return win.location.href; },
+			set href(u) { win.location.href = fix(u); },
+			assign: function (u) { win.location.assign(fix(u)); },
+			replace: function (u) { win.location.replace(fix(u)); },
+			reload: function () { win.location.reload(); },
+		};
+	}
+	new MutationObserver(lend).observe(document, { childList: true, subtree: true });
+	document.addEventListener('DOMContentLoaded', lend);
+	// Some browsers give an empty frame a new window once it has "loaded".
+	document.addEventListener('load', lend, true);
 
 	// Writing top.location goes here, and only here. A framed page climbing out
 	// to become the whole window — the Buffalo login page's beParent() does
