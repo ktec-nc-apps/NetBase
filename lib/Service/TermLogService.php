@@ -40,6 +40,9 @@ class TermLogService {
 	/** The most of one step's output that is worth keeping, in bytes. */
 	private const MAX_SAID = 65536;
 
+	/** How much of the very end of the output is looked at for a prompt, in bytes. */
+	private const TAIL = 512;
+
 	/** The most of one typed line that is worth keeping, in bytes. */
 	private const MAX_TYPED = 4096;
 
@@ -130,8 +133,11 @@ class TermLogService {
 		$out = $dir . '/said';
 		// Past the cap the rest is dropped rather than buffered: a command that
 		// prints a hundred megabytes should not be able to fill the disk on its
-		// way to being truncated anyway.
+		// way to being truncated anyway. Its last words are still set aside,
+		// because they are what tells a prompt from a line of output.
 		if ((int)@filesize($out) > self::MAX_SAID) {
+			$last = $dir . '/last';
+			@file_put_contents($last, substr((string)@file_get_contents($last) . $chunk, -self::TAIL), LOCK_EX);
 			return;
 		}
 		@file_put_contents($out, $chunk, FILE_APPEND | LOCK_EX);
@@ -210,10 +216,13 @@ class TermLogService {
 		if ($handle === false) {
 			return '';
 		}
-		fseek($handle, max(0, $size - 512));
+		fseek($handle, max(0, $size - self::TAIL));
 		$tail = (string)stream_get_contents($handle);
 		fclose($handle);
-		return $this->clean($tail, 1024);
+		if ($size > self::MAX_SAID) {
+			$tail = substr($tail . (string)@file_get_contents(dirname($saidFile) . '/last'), -self::TAIL);
+		}
+		return $this->clean($tail, 2 * self::TAIL);
 	}
 
 	/**
@@ -227,7 +236,7 @@ class TermLogService {
 			return;
 		}
 		$this->flush($userId, $session, $dir, true);
-		foreach (['meta', 'typed', 'said', 'secret'] as $name) {
+		foreach (['meta', 'typed', 'said', 'last', 'secret'] as $name) {
 			@unlink($dir . '/' . $name);
 		}
 		@rmdir($dir);
@@ -299,6 +308,7 @@ class TermLogService {
 		}
 		$line = $this->take($dir . '/typed');
 		$said = $this->take($dir . '/said');
+		@unlink($dir . '/last');
 
 		if (!array_key_exists('pending', $meta)) {
 			// Nothing has been sent yet, so anything the terminal has said is

@@ -231,6 +231,11 @@ for ($i = 0; $i < 3; $i++) {
 }
 $got = $atPrompt("M\xfcnchen\r\n" . $prompt);
 $check('nor after text in another encoding', $got === $masked, $got);
+// More output than a step keeps, and then the question ("make && sudo make install").
+$got = $atPrompt(str_repeat("cc -c file.c\r\n", 8000) . $prompt);
+$check('nor after more output than is kept', $got === $masked, $got);
+$got = $atPrompt(str_repeat("cc -c file.c\r\n", 8000) . "done\r\n$ ");
+$check('while an ordinary line after as much output is', $got === 'command|S3cret', $got);
 
 echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 exit($fail === 0 ? 0 : 1);
