@@ -380,15 +380,22 @@ class DiagnoseService {
 		return count($p) === 6 ? implode(':', array_slice($p, 0, 3)) . ':**:**:**' : $mac;
 	}
 
-	/** A public address loses its last two numbers; private, container and link-local ones stay. */
+	/**
+	 * A public address loses its last two numbers, an IPv6 one all but the first
+	 * two (its provider's); private, container and link-local ones stay.
+	 */
 	public static function maskIp(string $ip): string {
 		[$addr, $suffix] = array_pad(explode('/', $ip, 2), 2, null);
-		if (!filter_var($addr, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)
-			|| !filter_var($addr, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+		if (!filter_var($addr, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
 			return $ip;
 		}
+		$rest = $suffix !== null ? '/' . $suffix : '';
+		if (str_contains($addr, ':')) {
+			$o = unpack('n2', (string)inet_pton($addr));
+			return sprintf('%x:%x:x:x:x:x:x:x', $o[1], $o[2]) . $rest;
+		}
 		$o = explode('.', $addr);
-		return $o[0] . '.' . $o[1] . '.x.x' . ($suffix !== null ? '/' . $suffix : '');
+		return $o[0] . '.' . $o[1] . '.x.x' . $rest;
 	}
 
 	/** NET_RAW (bit 13) and NET_ADMIN (bit 12) of the effective capabilities. */
