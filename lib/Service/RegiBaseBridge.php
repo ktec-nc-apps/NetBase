@@ -100,16 +100,43 @@ class RegiBaseBridge {
 	 * Plain text passes straight through, so a collection only partly locked
 	 * down still works. Ciphertext needs the key: without it, null is returned
 	 * rather than something that looks like a value.
+	 *
+	 * @param ?string $own the key of the collection it is from, where it has one.
+	 *                     The master key is tried after it: NetBase used to seal
+	 *                     with that one in such a collection as well.
 	 */
-	public function reveal(string $value): ?string {
+	public function reveal(string $value, ?string $own = null): ?string {
 		if (strncmp($value, self::ENC_PREFIX, strlen(self::ENC_PREFIX)) !== 0) {
 			return $value;
 		}
-		$key = $this->key();
-		if ($key === null) {
+		foreach (array_filter([$own, $this->key()]) as $key) {
+			$plain = $this->decryptWith($key, $value);
+			if ($plain !== null) {
+				return $plain;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * The key a collection's secrets are under, or null while the master key is
+	 * not held.
+	 *
+	 * That is the master key, until the owner shares the collection together with
+	 * its secrets: RegiBase then gives it a key of its own and keeps that one
+	 * wrapped with the master key.
+	 */
+	private function keyOf(string $userId, int $collectionId): ?string {
+		$master = $this->key();
+		if ($master === null) {
 			return null;
 		}
-		return $this->decryptWith($key, $value);
+		$wrapped = (string)(Server::get(\OCA\RegiBase\Service\RegiBaseService::class)->getCollection($userId, $collectionId)['key_wrap'] ?? '');
+		if ($wrapped === '') {
+			return $master;
+		}
+		$own = base64_decode((string)$this->decryptWith($master, $wrapped), true);
+		return is_string($own) && strlen($own) === 32 ? $own : null;
 	}
 
 	/** Whether a value would need the master password to be read. */
@@ -176,6 +203,7 @@ class RegiBaseBridge {
 		try {
 			$service = Server::get(\OCA\RegiBase\Service\RegiBaseService::class);
 			$rows = $service->listRecords($userId, $collectionId, null, null, false);
+			$own = $this->keyOf($userId, $collectionId);
 			$out = [];
 			foreach ($rows as $r) {
 				$values = [];
@@ -185,7 +213,7 @@ class RegiBaseBridge {
 						$values[(string)$key] = is_scalar($raw) ? (string)$raw : null;
 						continue;
 					}
-					$plain = $this->reveal($raw);
+					$plain = $this->reveal($raw, $own);
 					$values[(string)$key] = $plain;
 					// A value that is encrypted and could not be read: say which,
 					// so the interface can ask for the master password instead of
@@ -216,9 +244,11 @@ class RegiBaseBridge {
 	 * key — so a connection saved from NetBase opens in RegiBase and a record
 	 * edited in RegiBase opens here. Without the master password nothing can
 	 * be sealed, and null says so rather than storing something readable.
+	 *
+	 * @param ?string $key the key of the collection it goes into; the master key if not given
 	 */
-	public function seal(string $plain): ?string {
-		$key = $this->key();
+	public function seal(string $plain, ?string $key = null): ?string {
+		$key ??= $this->key();
 		if ($key === null) {
 			return null;
 		}
@@ -248,6 +278,7 @@ class RegiBaseBridge {
 				$secretKeys[$field['key']] = true;
 			}
 		}
+		$own = $this->keyOf($userId, $collectionId);
 		$data = [];
 		foreach ($values as $key => $value) {
 			$value = (string)$value;
@@ -255,7 +286,7 @@ class RegiBaseBridge {
 				$data[$key] = $value;
 				continue;
 			}
-			$sealed = $this->seal($value);
+			$sealed = $own !== null ? $this->seal($value, $own) : null;
 			if ($sealed === null) {
 				throw new \RuntimeException('The master password is needed before a password can be saved.');
 			}
