@@ -1038,6 +1038,7 @@ class ToolService {
 		}
 
 		$results = [];
+		$reached = false;
 		foreach ($versions as $name => $method) {
 			$context = stream_context_create(['ssl' => [
 				'verify_peer' => false, 'verify_peer_name' => false, 'SNI_enabled' => true,
@@ -1050,6 +1051,7 @@ class ToolService {
 			$supported = false;
 			$cipher = null;
 			if ($client !== false) {
+				$reached = true;
 				stream_set_timeout($client, (int)$timeout);
 				if (@stream_socket_enable_crypto($client, true, $method) === true) {
 					$supported = true;
@@ -1059,6 +1061,10 @@ class ToolService {
 				@fclose($client);
 			}
 			$results[$name] = ['supported' => $supported, 'cipher' => $cipher];
+		}
+		// A host that was never reached has refused no version of TLS.
+		if (!$reached) {
+			throw new \RuntimeException($this->l->t('Could not connect to %s — no response (refused, timed out, or TLS/DNS failed).', [$host]));
 		}
 
 		$findings = [];
