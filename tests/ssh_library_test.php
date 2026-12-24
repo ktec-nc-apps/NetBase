@@ -70,6 +70,13 @@ $serve = static function (string $host, string $more = '') use (&$port, $W, $sys
 	$port++;
 	file_put_contents("$W/sshd$port", "Port $port\nListenAddress 127.0.0.1\nHostKey $W/host_$host\nPidFile none\nUsePAM no\nStrictModes no\nPasswordAuthentication yes\nAuthorizedKeysFile $W/authorized\nSubsystem sftp internal-sftp\nMaxStartups 100\n$more\n");
 	$sys("/usr/sbin/sshd -f $W/sshd$port");
+	// It goes to the background before it listens; on a busy machine that takes a moment.
+	for ($i = 0; $i < 100 && !($there = @fsockopen('127.0.0.1', $port, $no, $why, 1)); $i++) {
+		usleep(50000);
+	}
+	if ($there) {
+		fclose($there);
+	}
 	return $port;
 };
 /** Sign in, run something, and take a file there and back. */
