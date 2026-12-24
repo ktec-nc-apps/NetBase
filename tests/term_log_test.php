@@ -16,6 +16,14 @@
  * Needs the Nextcloud autoloader for OCP\IConfig.
  * Run: php tests/term_log_test.php   (NC_ROOT=/var/www/nextcloud by default)
  */
+// A temporary folder of its own: the usual one holds the records of terminals
+// that are open in the NetBase of this machine, and sweep() clears old ones away.
+$own = '/tmp/netbase-termlog-test-' . getmypid();
+mkdir($own, 0700);
+putenv('TMPDIR=' . $own);
+if (sys_get_temp_dir() !== $own) { fwrite(STDERR, "no temporary folder of its own\n"); exit(2); }
+register_shutdown_function(static function () use ($own): void { exec('rm -rf ' . escapeshellarg($own)); });
+
 $nc = getenv('NC_ROOT') ?: '/var/www/nextcloud';
 require $nc . '/lib/composer/autoload.php';
 require __DIR__ . '/../lib/Service/TermLogService.php';
