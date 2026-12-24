@@ -355,7 +355,8 @@ class ProbeService {
 		$packet = chr(0x1b) . str_repeat("\0", 47);
 		$errno = 0;
 		$errstr = '';
-		$socket = @stream_socket_client('udp://' . $host . ':123', $errno, $errstr, $timeout);
+		$target = str_contains($host, ':') ? '[' . $host . ']' : $host;
+		$socket = @stream_socket_client('udp://' . $target . ':123', $errno, $errstr, $timeout);
 		if ($socket === false) {
 			return ['host' => $host, 'ok' => false, 'error' => $errstr ?: 'Could not reach the server'];
 		}
