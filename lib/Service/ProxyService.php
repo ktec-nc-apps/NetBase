@@ -1868,6 +1868,10 @@ JS;
 		var url;
 		try { url = new URL(href, location.href).href; } catch (e) { return false; }
 		if (url.split('#')[0] !== location.href.split('#')[0]) { return false; }
+		// A place on the page being shown: nothing is loaded for it, so it is no
+		// lap of a loop. An OKI printer's menu is made of them, and after its own
+		// start-up had used up the three, not one of them was gone to.
+		if (url.indexOf('#') >= 0) { return false; }
 		var now = Date.now(), seen = [];
 		try { seen = JSON.parse(sessionStorage.getItem(LOOP_KEY) || '[]'); } catch (e) { seen = []; }
 		seen = seen.filter(function (t) { return now - t < 10000; });
