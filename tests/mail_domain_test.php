@@ -13,6 +13,7 @@ namespace Psr\Log { if (!interface_exists(LoggerInterface::class)) { interface L
 namespace OCA\NetBase\Service {
 	/** The DNS: name and type to values, [] for a name that is not there, false for no answer. */
 	function dns_get_record(string $name, int $type = DNS_ANY): array|false {
+		$GLOBALS['asked'] = ($GLOBALS['asked'] ?? 0) + 1;
 		$values = $GLOBALS['dns'][$name][$type === DNS_TXT ? 'TXT' : 'A'] ?? ($GLOBALS['dns'][$name] ?? []);
 		if (!is_array($values) || !array_is_list($values)) {
 			return $values === false ? false : [];
@@ -103,6 +104,11 @@ namespace {
 	$check('every term that costs a lookup is counted: 4 here and 5 in the included record', $got[0] === 9, $got);
 	$got = $spf('v=spf1 include:a.example.net include:b.example.net -all', ['a.example.net' => 'v=spf1 a mx a:x.example mx:y.example -all', 'b.example.net' => 'v=spf1 a mx a:z.example mx:w.example a:v.example -all']);
 	$check('eleven of them are over the limit of ten', $got[0] === 11 && in_array('bad', $got[1], true), $got);
+	// A record is somebody else's text: however much it takes in, this server asks for a bounded part of it.
+	$many = 'v=spf1 ' . implode(' ', array_map(static fn (int $i): string => "include:n$i.example.net", range(1, 60))) . ' -all';
+	$asked = 0;
+	$got = $spf($many, array_fill_keys(array_map(static fn (int $i): string => "n$i.example.net", range(1, 60)), 'v=spf1 a -all'));
+	$check('a record with 60 includes is over the limit, and not all of them are asked for', $got[0] > 10 && in_array('bad', $got[1], true) && $asked < 20, [$got, $asked]);
 
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);

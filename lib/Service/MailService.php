@@ -240,6 +240,7 @@ class MailService {
 	 */
 	private function countSpfLookups(string $record, int $depth = 0): int {
 		$count = 0;
+		$followed = 0;
 		$ends = preg_match('/\s[+\-~?]?all(\s|$)/i', $record) === 1;
 		foreach (preg_split('/\s+/', trim($record)) ?: [] as $term) {
 			if (!preg_match('/^[+\-~?]?(?:(include|a|mx|ptr|exists)(?:[:\/](.*))?|(redirect)=(.*))$/i', $term, $m)) {
@@ -250,7 +251,7 @@ class MailService {
 			}
 			$count++;
 			$other = isset($m[3]) ? $m[4] : (strcasecmp($m[1], 'include') === 0 ? ($m[2] ?? '') : '');
-			if ($other !== '' && $depth < 3) {
+			if ($other !== '' && $depth < 3 && ++$followed <= 12) {
 				$count += $this->countSpfLookups($this->spfRecord($other), $depth + 1);
 			}
 		}
