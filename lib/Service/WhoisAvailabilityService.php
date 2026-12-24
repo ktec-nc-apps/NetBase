@@ -155,6 +155,13 @@ class WhoisAvailabilityService {
 			} elseif (preg_match('/(429|403|rate limit|refus|limiting|too many|query limit|time budget)/i', (string)$a['note']) === 1) {
 				$out[$tld]['note'] = 'could not check — ' . $a['note'];
 				$out[$tld]['why'] = 'limited';
+			} elseif (!is_array($ns = @dns_get_record($a['fqdn'], DNS_NS))) {
+				// The first look at the name servers may have run out of time, or
+				// not taken place at all (no `dig` here). Without an answer nothing
+				// is known, and the reason noted above stands.
+				continue;
+			} elseif ($ns !== []) {
+				$out[$tld] = ['tld' => $tld, 'fqdn' => $a['fqdn'], 'mark' => '×', 'via' => 'DNS', 'note' => 'NS delegation (' . $a['note'] . ')', 'why' => 'taken-dns'];
 			} else {
 				$out[$tld]['mark'] = '△';
 				$out[$tld]['note'] = 'registry unreachable (' . $a['note'] . '); no DNS delegation';
