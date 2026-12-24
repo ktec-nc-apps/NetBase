@@ -36,6 +36,9 @@ class RegiBaseBridge {
 	/** Where the derived key lives: the session, and nowhere else. */
 	private const SESSION_KEY = 'netbase_regibase_key';
 
+	/** Whose key that is, to tell when it has been changed since. */
+	private const SESSION_USER = 'netbase_regibase_user';
+
 	/** RegiBase's own check value, encrypted with the right key. */
 	private const VERIFIER_PLAINTEXT = 'regibase-ok';
 
@@ -67,8 +70,7 @@ class RegiBaseBridge {
 
 	/** Whether the master password has been given in this browser session. */
 	public function unlocked(): bool {
-		return is_string($this->session->get(self::SESSION_KEY))
-			&& $this->session->get(self::SESSION_KEY) !== '';
+		return $this->key() !== null;
 	}
 
 	/**
@@ -86,12 +88,14 @@ class RegiBaseBridge {
 			return false;
 		}
 		$this->session->set(self::SESSION_KEY, base64_encode($key));
+		$this->session->set(self::SESSION_USER, $userId);
 		return true;
 	}
 
 	/** Forget the key now, without waiting for the session to end. */
 	public function lock(): void {
 		$this->session->remove(self::SESSION_KEY);
+		$this->session->remove(self::SESSION_USER);
 	}
 
 	/**
@@ -495,14 +499,30 @@ class RegiBaseBridge {
 		return ctype_digit($stored) && (int)$stored >= 100000 && (int)$stored <= 10000000 ? (int)$stored : 250000;
 	}
 
-	/** The key held for this session, or null when none has been given. */
+	/**
+	 * The key held for this session, or null when none has been given.
+	 *
+	 * A master key changed in RegiBase after it was given here is no longer one:
+	 * what is stored has been put under the new key, and a password sealed with
+	 * the old one could never be opened again.
+	 */
 	private function key(): ?string {
 		$held = $this->session->get(self::SESSION_KEY);
 		if (!is_string($held) || $held === '') {
 			return null;
 		}
 		$raw = base64_decode($held, true);
-		return ($raw === false || $raw === '') ? null : $raw;
+		if ($raw === false || $raw === '') {
+			return null;
+		}
+		$user = $this->session->get(self::SESSION_USER);
+		if (is_string($user) && $user !== '') {
+			$verifier = $this->config->getUserValue($user, self::APP, 'enc_verifier', '');
+			if ($this->decryptWith($raw, $verifier) !== self::VERIFIER_PLAINTEXT) {
+				return null;
+			}
+		}
+		return $raw;
 	}
 
 	/** RegiBase's own format: rbenc1:<base64 iv>:<base64 ciphertext+tag>. */

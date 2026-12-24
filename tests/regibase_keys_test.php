@@ -5,6 +5,8 @@
  * - RegiBase gives a collection a key of its own the first time it is shared with
  *   its secrets. The owner's page opens it with the master key (key_wrap) and
  *   reads and writes the secrets with it, not with the master key.
+ * - A master key can be changed while somebody is signed in. What was sealed with
+ *   the old one after that opened nowhere again.
  *
  * RegiBase is played here: its service, and what its page does with a value.
  *
@@ -101,6 +103,20 @@ namespace {
 	// Until now such a password was put under the master key. NetBase could use it, and still has to.
 	$regibase->rows = [1 => ['id' => 1, 'data' => ['host' => 'a.example', 'pw' => $encrypt($master, 'four')]]];
 	$check('one saved by an earlier version can still be used', $bridge->records('u', 1)[0]['values']['pw'] === 'four');
+
+	// ---- the master key is changed while the session goes on
+	$regibase->collection['key_wrap'] = null;
+	$check('the key is held', $bridge->unlocked());
+	$new = $setKey($config, 'second');
+	$regibase->rows = [1 => ['id' => 1, 'data' => ['host' => 'a.example', 'pw' => $encrypt($new, 'five')]]];
+	$check('a key that has been changed since is no longer held', !$bridge->unlocked());
+	try {
+		$bridge->saveRecord('u', 1, ['host' => 'a.example', 'pw' => 'six'], 1);
+	} catch (\RuntimeException $e) {
+	}
+	$check('nothing is sealed with it', $decrypt($new, $regibase->rows[1]['data']['pw']) === 'five');
+	$bridge->unlock('u', 'second');
+	$check('with the new one everything is there again', $bridge->records('u', 1)[0]['values']['pw'] === 'five');
 
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);
