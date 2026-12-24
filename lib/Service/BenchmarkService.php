@@ -466,7 +466,12 @@ class BenchmarkService {
 			$this->cloudflareStream($megabytes, $upload, $emit);
 			return;
 		}
-		$this->mlabStream($megabytes, $upload, $emit, $this->mlab->nearest($servers));
+		// The locate service may answer and the measurement server not: a
+		// firewall that lets HTTPS out and stops a WebSocket. Left to choose,
+		// NetBase then goes on to the other one ('start' begins the page anew).
+		if (!$this->mlabStream($megabytes, $upload, $emit, $this->mlab->nearest($servers), $via === self::VIA_AUTO)) {
+			$this->cloudflareStream($megabytes, $upload, $emit);
+		}
 	}
 
 	/** The same measurement, reported once at the end. */
@@ -481,7 +486,7 @@ class BenchmarkService {
 			$this->mlabStream($megabytes, $upload, function (array $sample) use (&$out): bool {
 				if (($sample['phase'] ?? '') === 'done') { $out = $sample; }
 				return true;
-			}, $this->mlab->nearest($servers));
+			}, $this->mlab->nearest($servers), $via === self::VIA_AUTO);
 			if ($out !== null) {
 				return $out;
 			}
@@ -524,14 +529,16 @@ class BenchmarkService {
 	 *
 	 * @param array<string, mixed> $server
 	 * @param callable(array): bool $emit
+	 * @param bool $giveWay stop when the download brings nothing, for the caller to measure elsewhere
+	 * @return bool false when it stopped for that reason
 	 */
-	private function mlabStream(int $megabytes, bool $upload, callable $emit, array $server): void {
+	private function mlabStream(int $megabytes, bool $upload, callable $emit, array $server, bool $giveWay = false): bool {
 		$megabytes = max(1, min(500, $megabytes));
 		$cap = $megabytes * 1000000;
 		$where = trim(((string)($server['city'] ?? '')) . ' ' . ((string)($server['country'] ?? '')));
 
 		if (!$emit(['phase' => 'start', 'megabytes' => $megabytes, 'upload' => $upload, 'server' => $where])) {
-			return;
+			return true;
 		}
 		// The first reading anybody sees. It is timed against the very machine
 		// about to be measured: connecting to somewhere else would report that
@@ -552,7 +559,7 @@ class BenchmarkService {
 			$latency = $this->httpLatency('https://speed.cloudflare.com/__down?bytes=1000');
 		}
 		if (!$emit(['phase' => 'latency', 'latency' => $latency])) {
-			return;
+			return true;
 		}
 
 		$live = true;
@@ -566,13 +573,16 @@ class BenchmarkService {
 			return $live;
 		});
 		if (!$live) {
-			return;
+			return true;
 		}
 		$downResult = ($down['error'] ?? null) === null
 			? ['bytes' => $down['bytes'], 'seconds' => $down['seconds'], 'mbps' => $down['mbps']]
 			: null;
+		if ($downResult === null && $giveWay) {
+			return false;
+		}
 		if (!$emit(['phase' => 'downDone', 'download' => $downResult, 'error' => $down['error'] ?? null])) {
-			return;
+			return true;
 		}
 
 		$upResult = null;
@@ -589,7 +599,7 @@ class BenchmarkService {
 				return $live;
 			});
 			if (!$live) {
-				return;
+				return true;
 			}
 			$upError = $up['error'] ?? null;
 			$upResult = $upError === null ? ['bytes' => $up['bytes'], 'seconds' => $up['seconds'], 'mbps' => $up['mbps']] : null;
@@ -611,6 +621,7 @@ class BenchmarkService {
 			'remote' => $this->mlab->remoteView($down['remote'] ?? null),
 			'remoteUpload' => $upRemote,
 		]);
+		return true;
 	}
 
 	/** Connect latency and jitter, from a handful of small requests. */

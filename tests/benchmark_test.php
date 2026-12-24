@@ -15,6 +15,11 @@ namespace OCP {
 }
 
 namespace OCA\NetBase\Service {
+	/** Nothing but this machine is asked for anything. */
+	function curl_init(string $url) {
+		return \curl_init(parse_url($url, PHP_URL_HOST) === '127.0.0.1' ? $url : 'http://127.0.0.1:1/');
+	}
+
 	/** A slow name server, on request: it delays the lookup and everything counted from the start after it (CURLINFO_CONNECT_TIME(3)). */
 	function curl_getinfo($curl, ?int $option = null) {
 		$value = $option === null ? \curl_getinfo($curl) : \curl_getinfo($curl, $option);
@@ -24,6 +29,7 @@ namespace OCA\NetBase\Service {
 
 namespace {
 	use OCA\NetBase\Service\BenchmarkService;
+	use OCA\NetBase\Service\MlabService;
 	use OCA\NetBase\Service\ToolService;
 
 	foreach (['ToolService', 'MlabService', 'L10nService', 'BenchmarkService'] as $c) { require __DIR__ . "/../lib/Service/$c.php"; }
@@ -31,6 +37,16 @@ namespace {
 	class Settings implements \OCP\IConfig {
 		public array $app = [];
 		public function getAppValue($a, $k, $d = '') { return $this->app[$k] ?? $d; }
+	}
+
+	/** M-Lab behind a firewall: the list of servers comes, the measurement itself does not get through. */
+	class Blocked extends MlabService {
+		public function __construct() {}
+		public function available(): bool { return true; }
+		public function servers(): array { return [['machine' => 'mlab.example', 'city' => 'Tokyo', 'country' => 'JP', 'download' => 'wss://127.0.0.1:1/down', 'upload' => 'wss://127.0.0.1:1/up']]; }
+		public function measure(string $direction, array $server, float $seconds, int $maxBytes, callable $emit): array {
+			return ['bytes' => 0, 'seconds' => 0.0, 'mbps' => 0.0, 'server' => $server, 'remote' => null, 'error' => 'Could not reach the measurement server: no answer'];
+		}
 	}
 
 	$fail = 0;
@@ -87,6 +103,19 @@ ROUTER);
 	$check('the live speed test comes to its end', ($last['phase'] ?? '') === 'done', $error . json_encode($last));
 	$check('it has fetched what it was asked to', ($last['download']['bytes'] ?? 0) === 2000000, json_encode($last));
 	$check('it has sent as much', ($last['upload']['bytes'] ?? 0) === 2000000, json_encode($last));
+
+	(new ReflectionProperty(BenchmarkService::class, 'mlab'))->setValue($bench, new Blocked());
+	$run = static function (string $via) use ($bench): array {
+		$out = [];
+		$bench->speedTestStream(2, true, static function (array $s) use (&$out): bool { $out[] = $s; return true; }, $via);
+		return $out;
+	};
+	$r = $run('auto');
+	$check('a blocked M-Lab leaves the other one to measure', end($r)['phase'] === 'done' && (end($r)['download']['bytes'] ?? 0) === 2000000 && end($r)['downloadError'] === null, json_encode(end($r)));
+	$r = $run('mlab');
+	$check('unless M-Lab was asked for by name', end($r)['phase'] === 'done' && end($r)['download'] === null && str_contains((string)end($r)['downloadError'], 'Could not reach'), json_encode(end($r)));
+	$r = $bench->speedTest(2, true, 'auto');
+	$check('the same when the result is asked for in one', ($r['download']['bytes'] ?? 0) === 2000000, json_encode($r));
 
 	$latency = new ReflectionMethod(BenchmarkService::class, 'httpLatency');
 	$slowLookup = 0.2;
