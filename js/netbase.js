@@ -979,7 +979,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                     <td>{{ r.label }} <span class="dim mono tiny">{{ r.server }}</span></td>
                     <td class="mono">{{ r.ms }} ms</td>
                     <td class="mono">{{ r.status }}</td>
-                    <td class="mono wrap tiny">{{ r.values.join(', ') || '—' }} <span class="pill" :class="r.agrees ? 'ok' : 'warn'">{{ r.agrees ? t('same') : t('differs') }}</span></td>
+                    <td class="mono wrap tiny">{{ r.values.join(', ') || '—' }} <span class="pill" v-if="r.agrees !== null" :class="r.agrees ? 'ok' : 'warn'">{{ r.agrees ? t('same') : t('differs') }}</span></td>
                   </tr>
                 </tbody>
               </table>
