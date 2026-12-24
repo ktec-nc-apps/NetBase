@@ -2416,7 +2416,7 @@ class TransferService {
 					throw new \RuntimeException($this->l->t('Could not read %s', [$name]));
 				}
 				$plain = $work . '/out';
-				if (!@copy(($format === 'gz' ? 'compress.zlib://' : 'compress.bzip2://') . $packed, $plain)) {
+				if (!$this->unpackHere($packed, $format, $plain)) {
 					throw new \RuntimeException($this->l->t('%s could not be opened: it is damaged, or not what its name says.', [$name]));
 				}
 				$left = $this->sendOver($session, $plain, $target, $there);
@@ -2560,8 +2560,7 @@ class TransferService {
 	 * file is damaged, or not a tar archive at all.
 	 */
 	private function untar(string $packed, string $format, string $into, callable $room): void {
-		$wrapper = ['tgz' => 'compress.zlib://', 'tbz2' => 'compress.bzip2://'][$format] ?? '';
-		$in = @fopen($wrapper . $packed, 'rb');
+		$in = self::openPacked($packed, $format);
 		if (!is_resource($in)) {
 			throw new \RuntimeException($this->l->t('%s could not be opened: it is damaged, or not what its name says.', [basename($packed)]));
 		}
@@ -2590,6 +2589,9 @@ class TransferService {
 		try {
 			while (true) {
 				$h = $read($in, 512);
+				if ($h === '' && !self::wholePacked($packed, $format)) {
+					throw $damaged();
+				}
 				if (trim($h, "\0") === '') {
 					break;
 				}
@@ -2662,6 +2664,78 @@ class TransferService {
 		} finally {
 			fclose($in);
 		}
+	}
+
+	/**
+	 * A local file, read as what is packed in it.
+	 *
+	 * @return resource|false
+	 */
+	private static function openPacked(string $packed, string $format) {
+		$gzip = in_array($format, ['tgz', 'gz'], true);
+		$in = @fopen(($gzip ? 'compress.zlib://' : '') . $packed, 'rb');
+		if (is_resource($in) && in_array($format, ['tbz2', 'bz2'], true)) {
+			// Not compress.bzip2://, which ends after the first of the streams
+			// that pbzip2 writes one after another.
+			stream_filter_append($in, 'bzip2.decompress', STREAM_FILTER_READ, ['concatenated' => true]);
+		}
+		return $in;
+	}
+
+	/** Unpack a .gz or .bz2 into a local file; false when it is damaged or was cut short. */
+	private function unpackHere(string $packed, string $format, string $plain): bool {
+		$in = self::openPacked($packed, $format);
+		$out = @fopen($plain, 'wb');
+		if (!is_resource($in) || !is_resource($out)) {
+			return false;
+		}
+		$copied = @stream_copy_to_stream($in, $out);
+		fclose($in);
+		return fclose($out) && $copied !== false && self::wholePacked($packed, $format);
+	}
+
+	/**
+	 * Whether a compressed file goes on to its own end. Read through PHP's
+	 * streams, one that was cut just stops there, as if that were all of it.
+	 */
+	private static function wholePacked(string $packed, string $format): bool {
+		if (in_array($format, ['tgz', 'gz'], true)) {
+			$z = inflate_init(ZLIB_ENCODING_GZIP);
+			$in = fopen($packed, 'rb');
+			while (($chunk = (string)fread($in, 65536)) !== '') {
+				if (@inflate_add($z, $chunk) === false) {
+					break;
+				}
+			}
+			fclose($in);
+			return inflate_get_status($z) === ZLIB_STREAM_END;
+		}
+		if (in_array($format, ['tbz2', 'bz2'], true)) {
+			$in = self::openPacked($packed, $format);
+			$damaged = false;
+			set_error_handler(static function () use (&$damaged): bool {
+				return $damaged = true;
+			});
+			while (!$damaged && !feof($in)) {
+				fread($in, 262144);
+			}
+			restore_error_handler();
+			fclose($in);
+			if ($damaged) {
+				return false;
+			}
+			// A stream ends with the 48 bits 17 72 45 38 50 90, a checksum of
+			// 32, and up to 7 more to fill the byte.
+			$in = fopen($packed, 'rb');
+			fseek($in, -11, SEEK_END);
+			$bits = '';
+			foreach (str_split((string)fread($in, 11)) as $byte) {
+				$bits .= sprintf('%08b', ord($byte));
+			}
+			fclose($in);
+			return preg_match('/' . sprintf('%048b', 0x177245385090) . '[01]{32}0{0,7}$/', $bits) === 1;
+		}
+		return true;
 	}
 
 	/** A name inside an archive as a safe relative path, or null if it is not one. */

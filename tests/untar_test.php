@@ -39,6 +39,7 @@ $x->invoke($ts, "$base/in/g.tar", 'tar', "$base/y");
 ok(file_exists("$base/y/" . str_repeat('g', 120) . '.txt'), 'a GNU long name');
 @mkdir("$base/z"); file_put_contents("$base/in/b.tar", str_repeat('not a tar at all', 64));
 try { $x->invoke($ts, "$base/in/b.tar", 'tar', "$base/z"); ok(false, 'a damaged tar should stop'); } catch (RuntimeException $e) { ok(str_contains($e->getMessage(), 'damaged'), 'a file that is not a tar stops with a reason'); }
+$bz2 = function_exists('bzcompress'); // some builds of PHP have no bzip2, and then none is offered
 // A download that broke off: wherever it was cut, the files after the cut are missing.
 $tar = ''; foreach (['a', 'b', 'c'] as $n) { $h = str_pad("$n.txt", 100, "\0") . "0000644\0" . "0000000\0" . "0000000\0" . "00000000144\0" . "00000000000\0" . '        0' . str_repeat("\0", 355);
     $tar .= substr_replace($h, sprintf('%06o', array_sum(array_map('ord', str_split($h)))) . "\0 ", 148, 8) . str_pad(str_repeat($n, 100), 512, "\0"); }
@@ -47,8 +48,33 @@ foreach (['in the next header' => 1124, 'in the padding after a file' => 900, 'i
     @mkdir("$base/c$cut");
     try { $x->invoke($ts, "$base/in/cut.tgz", 'tgz', "$base/c$cut"); ok(false, "cut $where: should stop"); } catch (RuntimeException $e) { ok(str_contains($e->getMessage(), 'damaged'), "cut $where: stops with a reason"); }
 }
-@mkdir("$base/w"); file_put_contents("$base/in/w.tar", $tar);
-$x->invoke($ts, "$base/in/w.tar", 'tar', "$base/w");
-ok(file_get_contents("$base/w/c.txt") === str_repeat('c', 100), 'a whole one without the closing zero blocks is read, as GNU tar does');
+foreach (['tgz' => gzencode($tar, 0)] + ($bz2 ? ['tbz2' => bzcompress($tar)] : []) as $format => $packed) { // cut so that what can still be unpacked ends between two files
+    file_put_contents("$base/in/cut.$format", $format === 'tgz' ? substr($packed, 0, 10 + 5 + 2048) : substr($packed, 0, -20));
+    @mkdir("$base/c$format");
+    try { $x->invoke($ts, "$base/in/cut.$format", $format, "$base/c$format"); ok(false, "$format cut between two files: should stop"); } catch (RuntimeException $e) { ok(str_contains($e->getMessage(), 'damaged'), "$format cut between two files: stops with a reason"); }
+}
+foreach (['tar' => $tar, 'tgz' => gzencode($tar)] + ($bz2 ? ['tbz2' => bzcompress($tar)] : []) as $format => $packed) {
+    @mkdir("$base/w$format"); file_put_contents("$base/in/w.$format", $packed);
+    $x->invoke($ts, "$base/in/w.$format", $format, "$base/w$format");
+    ok(file_get_contents("$base/w$format/c.txt") === str_repeat('c', 100), "a whole $format without the closing zero blocks is read, as GNU tar does");
+}
+// pbzip2 writes a file as many bzip2 streams, one after another: all of them are the file.
+if ($bz2) {
+    file_put_contents("$base/in/p.tbz2", bzcompress(substr($tar, 0, 1024)) . bzcompress(substr($tar, 1024) . str_repeat("\0", 1024)));
+    @mkdir("$base/p");
+    $x->invoke($ts, "$base/in/p.tbz2", 'tbz2', "$base/p");
+    ok(is_file("$base/p/a.txt") && is_file("$base/p/c.txt"), 'a tar.bz2 in several streams (pbzip2) is read to its end');
+}
+$one = new ReflectionMethod(TransferService::class, 'unpackHere');
+$text = str_repeat("0123456789abcdef", 90000) . random_bytes(1500000);
+foreach (['gz' => 'gzencode'] + ($bz2 ? ['bz2' => 'bzcompress'] : []) as $format => $pack) {
+    $single = $pack($text);
+    $two = $single . $pack('more');
+    $try = static function (string $packed) use ($one, $ts, $base, $format): ?string { file_put_contents("$base/in/one", $packed); @unlink("$base/out"); return $one->invoke($ts, "$base/in/one", $format, "$base/out") ? file_get_contents("$base/out") : null; };
+    ok($try($single) === $text, "$format: a file comes out as it was");
+    ok($try($two) === $text . 'more', "$format: one in several parts comes out whole");
+    ok($try(substr($single, 0, -20)) === null && $try($single . substr($single, 0, -20)) === null && $try(substr($single, 0, 900000)) === null, "$format: one that was cut short is refused");
+    ok($try(substr_replace($single, 'XXXXXXXX', 900000, 8)) === null, "$format: a damaged one is refused");
+}
 exec('rm -rf ' . escapeshellarg($base));
 echo $fail ? "$fail FAILED\n" : "ALL OK\n";
