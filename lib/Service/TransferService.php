@@ -2700,15 +2700,30 @@ class TransferService {
 	 */
 	private static function wholePacked(string $packed, string $format): bool {
 		if (in_array($format, ['tgz', 'gz'], true)) {
-			$z = inflate_init(ZLIB_ENCODING_GZIP);
+			// One part after another (bgzip writes many), each to its own end.
 			$in = fopen($packed, 'rb');
-			while (($chunk = (string)fread($in, 65536)) !== '') {
-				if (@inflate_add($z, $chunk) === false) {
-					break;
+			$rest = '';
+			do {
+				$z = inflate_init(ZLIB_ENCODING_GZIP);
+				$before = 0;
+				do {
+					$rest = $rest !== '' ? $rest : (string)fread($in, 65536);
+					if ($rest === '' || @inflate_add($z, $rest) === false) {
+						fclose($in);
+						return false;
+					}
+					$ended = inflate_get_status($z) === ZLIB_STREAM_END;
+					$used = $ended ? inflate_get_read_len($z) - $before : strlen($rest);
+					$before += $used;
+					$rest = substr($rest, $used);
+				} while (!$ended);
+				if (strlen($rest) < 2) {
+					$rest .= (string)fread($in, 65536);
 				}
-			}
+				// Anything but another part is passed over, as gzip does.
+			} while (str_starts_with($rest, "\x1f\x8b"));
 			fclose($in);
-			return inflate_get_status($z) === ZLIB_STREAM_END;
+			return true;
 		}
 		if (in_array($format, ['tbz2', 'bz2'], true)) {
 			$in = self::openPacked($packed, $format);

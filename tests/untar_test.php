@@ -73,8 +73,14 @@ foreach (['gz' => 'gzencode'] + ($bz2 ? ['bz2' => 'bzcompress'] : []) as $format
     $try = static function (string $packed) use ($one, $ts, $base, $format): ?string { file_put_contents("$base/in/one", $packed); @unlink("$base/out"); return $one->invoke($ts, "$base/in/one", $format, "$base/out") ? file_get_contents("$base/out") : null; };
     ok($try($single) === $text, "$format: a file comes out as it was");
     ok($try($two) === $text . 'more', "$format: one in several parts comes out whole");
+    ok($try($single . $two) === $text . $text . 'more', "$format: also when each part is long (bgzip, or files put one after another)");
+    ok($try($single . $two . substr($single, 0, -20)) === null, "$format: and one whose last part was cut short is refused");
     ok($try(substr($single, 0, -20)) === null && $try($single . substr($single, 0, -20)) === null && $try(substr($single, 0, 900000)) === null, "$format: one that was cut short is refused");
     ok($try(substr_replace($single, 'XXXXXXXX', 900000, 8)) === null, "$format: a damaged one is refused");
 }
+file_put_contents("$base/in/one", 'not a gzip file at all');
+ok($one->invoke($ts, "$base/in/one", 'gz', "$base/out") === false, 'a file that is no gzip at all is refused');
+file_put_contents("$base/in/one", gzencode($text) . str_repeat("\0", 70000));
+ok($one->invoke($ts, "$base/in/one", 'gz', "$base/out") && file_get_contents("$base/out") === $text, 'gz: zeros filling up the last block of a tape are no damage');
 exec('rm -rf ' . escapeshellarg($base));
 echo $fail ? "$fail FAILED\n" : "ALL OK\n";
