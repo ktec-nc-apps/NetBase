@@ -1205,7 +1205,7 @@ class ToolService {
 			$total += $end - $start + 1;
 			while ($start <= $end) {
 				// The biggest block that both starts here and fits.
-				$maxSize = $start === 0 ? 32 : 0;
+				$maxSize = 0;
 				while (($start % (2 ** ($maxSize + 1))) === 0 && (2 ** ($maxSize + 1)) <= ($end - $start + 1)) {
 					$maxSize++;
 				}
