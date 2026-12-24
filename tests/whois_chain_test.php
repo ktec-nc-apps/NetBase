@@ -88,6 +88,15 @@ namespace {
 		'whois.arin.net' => "NetRange:       192.0.2.0 - 192.0.2.255\nCIDR:           192.0.2.0/24\nNetName:        TEST-NET-1\nOrgName:        Example Hosting\nCountry:        US\n\nReferralServer:  rwhois://rwhois.example.net:4321\n"]);
 	$check('an address whose holder runs an rwhois server', ($r['fields']['range'] ?? '') === '192.0.2.0 - 192.0.2.255' && ($r['fields']['name'] ?? '') === 'TEST-NET-1', $r);
 
+	// The RIPE Database answers in Latin-1 on port 43
+	// (https://docs.db.ripe.net/RIPE-Database-Structure/Character-Encoding/).
+	$ripe = static fn (string $org): string => "inetnum:        198.51.100.0 - 198.51.100.255\nnetname:        TEST-NET-2\norg-name:       $org\ncountry:        DE\n";
+	$iana = "refer:        whois.ripe.net\n";
+	$r = $ask('198.51.100.1', ['whois.iana.org' => $iana, 'whois.ripe.net' => $ripe("Stadtwerke M\xfcnchen")]);
+	$check('Latin-1 is read as Latin-1', ($r['fields']['org'] ?? '') === 'Stadtwerke München' && str_contains(end($r['chain'])['response'], 'München'), $r);
+	$r = $ask('198.51.100.1', ['whois.iana.org' => $iana, 'whois.ripe.net' => $ripe('株式会社例')]);
+	$check('and UTF-8 as UTF-8', ($r['fields']['org'] ?? '') === '株式会社例', $r);
+
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);
 }

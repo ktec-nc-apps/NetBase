@@ -279,6 +279,11 @@ class ToolService {
 			$out .= $chunk;
 		}
 		fclose($fp);
+		// WHOIS has no way to say what encoding it answers in (RFC 3912 4).
+		// Most servers use UTF-8; the RIPE Database uses Latin-1 on this port.
+		if (!mb_check_encoding($out, 'UTF-8')) {
+			$out = (string)mb_convert_encoding($out, 'UTF-8', 'ISO-8859-1');
+		}
 		return trim($out);
 	}
 
