@@ -39,6 +39,10 @@ final class MimeMessage {
 
 	/** @return array{headers: array<string, list<string>>, body: string} */
 	public static function split(string $raw): array {
+		// The empty line comes first: there is no header, all of it is the body.
+		if (preg_match('/\A\r?\n/', $raw, $m)) {
+			return ['headers' => [], 'body' => (string)substr($raw, strlen($m[0]))];
+		}
 		$crlf = strpos($raw, "\r\n\r\n");
 		$lf = strpos($raw, "\n\n");
 		if ($crlf === false && $lf === false) {
