@@ -266,7 +266,9 @@ class TermLogService {
 	 */
 	public function read(string $userId, string $session): array {
 		$out = [];
-		foreach ($this->mapper->steps($userId, $session) as $entity) {
+		// Every step that may be kept: with fewer, a long session would be shown
+		// without its end, as the steps come oldest first.
+		foreach ($this->mapper->steps($userId, $session, self::MAX_STEPS) as $entity) {
 			$out[] = $entity->jsonSerialize();
 		}
 		return $out;

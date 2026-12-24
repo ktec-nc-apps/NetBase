@@ -143,6 +143,9 @@ $mapper = new class extends \OCA\NetBase\Db\TermLogMapper {
 		$this->rows[] = $entity;
 		return $entity;
 	}
+	public function steps(string $userId, string $session, int $limit = 5000): array {
+		return array_slice($this->rows, 0, $limit);
+	}
 	public function trim(string $userId, string $session, int $keep): int {
 		$drop = count($this->rows) - $keep;
 		if ($drop > 0) { $this->rows = array_slice($this->rows, $drop); }
@@ -284,6 +287,16 @@ $check('what a crashed terminal left is cleared away', !is_dir($left));
 $check('a terminal open for two days and in use is left alone', is_file($used . '/meta'));
 foreach (['meta', 'said'] as $name) { @unlink($used . '/' . $name); }
 @rmdir($used);
+
+// As many steps as may be kept can be read back, the newest included.
+$mapper->rows = [];
+for ($i = 1; $i <= 10000; $i++) {
+	$row = new \OCA\NetBase\Db\TermLogEntity();
+	$row->setStep($i);
+	$mapper->rows[] = $row;
+}
+$steps = $log->read($uid, $sess);
+$check('a session of ten thousand steps is shown to its end', end($steps)['step'] === 10000, (string)end($steps)['step']);
 
 echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 exit($fail === 0 ? 0 : 1);
