@@ -236,6 +236,33 @@ $got = $atPrompt(str_repeat("cc -c file.c\r\n", 8000) . $prompt);
 $check('nor after more output than is kept', $got === $masked, $got);
 $got = $atPrompt(str_repeat("cc -c file.c\r\n", 8000) . "done\r\n$ ");
 $check('while an ordinary line after as much output is', $got === 'command|S3cret', $got);
+// The prompts as sudo 1.9.17 and Linux-PAM 1.7.0 print them, copied from the
+// translations in Debian's packages: a server set to another language asks in it.
+foreach ([
+	'ja' => ['[sudo] taro のパスワード:', '現在のパスワード: '],
+	'zh_CN' => ['[sudo] taro 的密码：', '重新输入新的密码： '],
+	'zh_TW' => ['[sudo] taro 的密碼：'],
+	'es' => ['[sudo] contraseña para taro: ', 'Contraseña actual: '],
+	'fr' => ["[sudo] Mot de passe de taro\u{a0}: ", 'Mot de passe : '],
+	'de' => ['[sudo] Passwort für taro: ', 'Geben Sie das aktuelle Passwort ein: '],
+	'ru' => ['[sudo] пароль для taro: ', 'Повторите ввод нового пароля: '],
+	'uk' => ['[sudo] пароль до taro: ', 'Пароль: '],
+	'pt' => ['[sudo] senha para taro: ', 'Palavra-passe: '],
+	'ar' => ['كلمة السر: ', 'كلمة سر الجديدة: '],
+	'hi' => ['शब्दकूट: ', 'नया password: '],
+	'ko' => ['[sudo] taro 암호: ', '현재 비밀번호: '],
+	'it' => ['[sudo] password di taro: '],
+	'tr' => ['Parola: ', 'Yeni parolayı tekrar girin: '],
+	'id' => ['[sudo] kata sandi untuk taro: ', 'Kata Sandi: '],
+	'vi' => ['[sudo] mật khẩu dành cho taro: ', 'Mật khẩu : '],
+	'pl' => ['[sudo] hasło użytkownika taro: ', 'Obecne hasło: '],
+	'cs' => ['[sudo] heslo pro taro: ', 'Heslo: '],
+] as $lang => $prompts) {
+	foreach ($prompts as $p) {
+		$got = $atPrompt($p);
+		$check("nor at a prompt in $lang: $p", $got === $masked, $got);
+	}
+}
 
 echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 exit($fail === 0 ? 0 : 1);

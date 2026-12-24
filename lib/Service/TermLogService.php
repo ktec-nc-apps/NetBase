@@ -55,6 +55,11 @@ class TermLogService {
 	/** Days, ceiling. */
 	private const MAX_DAYS = 3650;
 
+	/** The words a prompt for a password is known by (see asksForSecret()). */
+	private const SECRET_WORDS = 'password|passphrase|passcode|pin code|パスワード|暗証番号'
+		. '|密码|密碼|contraseña|mot de passe|passwort|парол[ья]|palavra-passe|senha|كلمة (?:ال)?سر|शब्दकूट'
+		. '|비밀번호|암호|parola|kata sandi|mật khẩu|hasło|heslo';
+
 	/** What stands in for a line typed at a password prompt. */
 	public const MASKED = '••••••••';
 
@@ -192,13 +197,16 @@ class TermLogService {
 
 	/**
 	 * Whether the terminal's latest words are a request for a password: the
-	 * prompts of sudo, su, ssh, passwd and their kin all end in "password"
-	 * (or "passphrase") followed by a colon, in English or in Japanese.
+	 * prompts of sudo, su, ssh, passwd and their kin all have "password" (or
+	 * "passphrase") in them and end in a colon. The words are those that sudo
+	 * and Linux-PAM use in the languages NetBase comes in, as a server set to
+	 * one of them asks in that language (Thai and Persian have no translation
+	 * there, so those servers ask in English).
 	 */
 	private function asksForSecret(string $saidFile): bool {
 		$tail = $this->tailOf($saidFile);
 		return $tail !== ''
-			&& preg_match('/(password|passphrase|passcode|pin code|パスワード|暗証番号)[^\r\n]{0,80}[:：]\s*$/iu', $tail) === 1;
+			&& preg_match('/(' . self::SECRET_WORDS . ')[^\r\n]{0,80}[:：]\s*$/iu', $tail) === 1;
 	}
 
 	/** Whether the terminal's latest words look like a shell prompt waiting for a command. */
