@@ -264,5 +264,26 @@ foreach ([
 	}
 }
 
+// ---------------------------------------------------------------------------
+// Opening a terminal clears away what a crashed one left more than a day ago,
+// and leaves one that has been open for longer than that and is still in use.
+
+$left = $call('dir', $uid, str_repeat('0', 16), true);
+$used = $call('dir', $uid, str_repeat('1', 16), true);
+foreach ([$left, $used] as $d) {
+	file_put_contents($d . '/meta', '{}');
+	touch($d . '/meta', time() - 2 * 86400);
+	touch($d, time() - 2 * 86400);
+}
+file_put_contents($used . '/said', 'still going');
+touch($used, time() - 2 * 86400);
+clearstatcache();
+$call('sweep', dirname($used));
+clearstatcache();
+$check('what a crashed terminal left is cleared away', !is_dir($left));
+$check('a terminal open for two days and in use is left alone', is_file($used . '/meta'));
+foreach (['meta', 'said'] as $name) { @unlink($used . '/' . $name); }
+@rmdir($used);
+
 echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 exit($fail === 0 ? 0 : 1);

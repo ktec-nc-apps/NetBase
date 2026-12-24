@@ -452,7 +452,13 @@ class TermLogService {
 		return $dir;
 	}
 
-	/** Clear away anything a crashed request left behind. */
+	/**
+	 * Clear away anything a crashed request left behind.
+	 *
+	 * Told by when something was last written in it, not by the directory's own
+	 * time: that one moves when a file comes or goes, and a terminal kept open
+	 * and in use only writes to files it already has.
+	 */
 	private function sweep(string $base): void {
 		$old = time() - 86400;
 		foreach ((array)@scandir($base) as $name) {
@@ -460,11 +466,17 @@ class TermLogService {
 				continue;
 			}
 			$dir = $base . '/' . $name;
-			if (is_dir($dir) && (int)@filemtime($dir) < $old) {
-				foreach ((array)@scandir($dir) as $file) {
-					if ($file !== '.' && $file !== '..') {
-						@unlink($dir . '/' . $file);
-					}
+			if (!is_dir($dir)) {
+				continue;
+			}
+			$files = array_diff((array)@scandir($dir), ['.', '..']);
+			$written = (int)@filemtime($dir);
+			foreach ($files as $file) {
+				$written = max($written, (int)@filemtime($dir . '/' . $file));
+			}
+			if ($written < $old) {
+				foreach ($files as $file) {
+					@unlink($dir . '/' . $file);
 				}
 				@rmdir($dir);
 			}
