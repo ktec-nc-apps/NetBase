@@ -2346,8 +2346,8 @@ class ScanService {
 		// one tells a printer from a camera without slowing the sweep, the long
 		// one explains the device the short list does not, and the whole range
 		// is there for the interface a maker hid on port 30443.
-		$depth = in_array($options['portScan'] ?? 'common', ['common', 'detailed', 'wellKnown', 'high', 'all'], true)
-			? (string)$options['portScan']
+		$depth = in_array($options['portScan'] ?? null, ['common', 'detailed', 'wellKnown', 'high', 'all'], true)
+			? $options['portScan']
 			: 'common';
 		$default = match ($depth) {
 			'all', 'wellKnown', 'high' => [],
