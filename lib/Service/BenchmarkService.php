@@ -320,7 +320,8 @@ class BenchmarkService {
 				// Sending is one call with the whole body, so there is no write
 				// callback to count it; this is where the far end reports back.
 				CURLOPT_NOPROGRESS => false,
-				CURLOPT_XFERINFOFUNCTION => function ($handle, $downTotal, $downNow, $upTotal, $upNow) use (&$alive, &$lastSent, $upStarted, $emit): int {
+				// PHP 8.1 knows it only by its older name.
+				(defined('CURLOPT_XFERINFOFUNCTION') ? CURLOPT_XFERINFOFUNCTION : CURLOPT_PROGRESSFUNCTION) => function ($handle, $downTotal, $downNow, $upTotal, $upNow) use (&$alive, &$lastSent, $upStarted, $emit): int {
 					$now = microtime(true);
 					if ($upNow > 0 && $now - $lastSent >= 0.1) {
 						$lastSent = $now;
