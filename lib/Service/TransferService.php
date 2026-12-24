@@ -2577,11 +2577,11 @@ class TransferService {
 			}
 			return $out;
 		};
-		$skip = static function ($in, int $n) use ($read): void {
+		$skip = static function ($in, int $n) use ($read, $damaged): void {
 			while ($n > 0) {
 				$got = strlen($read($in, min($n, 262144)));
 				if ($got === 0) {
-					return;
+					throw $damaged();
 				}
 				$n -= $got;
 			}
@@ -2590,8 +2590,12 @@ class TransferService {
 		try {
 			while (true) {
 				$h = $read($in, 512);
-				if (strlen($h) < 512 || trim($h, "\0") === '') {
+				if (trim($h, "\0") === '') {
 					break;
+				}
+				// Broken off in the middle: what came after it is missing.
+				if (strlen($h) < 512) {
+					throw $damaged();
 				}
 				$sum = 0;
 				for ($i = 0; $i < 512; $i++) {

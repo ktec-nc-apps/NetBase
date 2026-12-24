@@ -39,5 +39,16 @@ $x->invoke($ts, "$base/in/g.tar", 'tar', "$base/y");
 ok(file_exists("$base/y/" . str_repeat('g', 120) . '.txt'), 'a GNU long name');
 @mkdir("$base/z"); file_put_contents("$base/in/b.tar", str_repeat('not a tar at all', 64));
 try { $x->invoke($ts, "$base/in/b.tar", 'tar', "$base/z"); ok(false, 'a damaged tar should stop'); } catch (RuntimeException $e) { ok(str_contains($e->getMessage(), 'damaged'), 'a file that is not a tar stops with a reason'); }
+// A download that broke off: wherever it was cut, the files after the cut are missing.
+$tar = ''; foreach (['a', 'b', 'c'] as $n) { $h = str_pad("$n.txt", 100, "\0") . "0000644\0" . "0000000\0" . "0000000\0" . "00000000144\0" . "00000000000\0" . '        0' . str_repeat("\0", 355);
+    $tar .= substr_replace($h, sprintf('%06o', array_sum(array_map('ord', str_split($h)))) . "\0 ", 148, 8) . str_pad(str_repeat($n, 100), 512, "\0"); }
+foreach (['in the next header' => 1124, 'in the padding after a file' => 900, 'in a file' => 550] as $where => $cut) {
+    file_put_contents("$base/in/cut.tgz", gzencode(substr($tar, 0, $cut)));
+    @mkdir("$base/c$cut");
+    try { $x->invoke($ts, "$base/in/cut.tgz", 'tgz', "$base/c$cut"); ok(false, "cut $where: should stop"); } catch (RuntimeException $e) { ok(str_contains($e->getMessage(), 'damaged'), "cut $where: stops with a reason"); }
+}
+@mkdir("$base/w"); file_put_contents("$base/in/w.tar", $tar);
+$x->invoke($ts, "$base/in/w.tar", 'tar', "$base/w");
+ok(file_get_contents("$base/w/c.txt") === str_repeat('c', 100), 'a whole one without the closing zero blocks is read, as GNU tar does');
 exec('rm -rf ' . escapeshellarg($base));
 echo $fail ? "$fail FAILED\n" : "ALL OK\n";
