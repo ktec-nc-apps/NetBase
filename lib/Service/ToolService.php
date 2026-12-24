@@ -782,6 +782,47 @@ class ToolService {
 		];
 	}
 
+	/**
+	 * The address a reference on a page means (RFC 3986 5.2), without its
+	 * fragment, which is never sent.
+	 */
+	private static function resolveUrl(string $base, string $ref): string {
+		$ref = explode('#', trim($ref), 2)[0];
+		if (preg_match('#^[a-z][a-z0-9+.-]*:#i', $ref) === 1) {
+			return $ref;
+		}
+		$b = parse_url($base) ?: [];
+		$scheme = $b['scheme'] ?? 'https';
+		if (str_starts_with($ref, '//')) {
+			return $scheme . ':' . $ref;
+		}
+		$root = $scheme . '://' . ($b['host'] ?? '') . (isset($b['port']) ? ':' . $b['port'] : '');
+		$from = $b['path'] ?? '/';
+		[$path, $query] = array_pad(explode('?', $ref, 2), 2, null);
+		if ($path === '') {
+			$query ??= $b['query'] ?? null;
+			return $root . $from . ($query !== null ? '?' . $query : '');
+		}
+		if ($path[0] !== '/') {
+			$path = substr($from, 0, (int)strrpos($from, '/')) . '/' . $path;
+		}
+		// Dots out (5.2.4): "." is here, ".." one up, never above the top.
+		$out = [];
+		$parts = explode('/', substr($path, 1));
+		$last = end($parts);
+		foreach ($parts as $part) {
+			if ($part === '..') {
+				array_pop($out);
+			} elseif ($part !== '.') {
+				$out[] = $part;
+			}
+		}
+		if ($last === '.' || $last === '..') {
+			$out[] = '';
+		}
+		return $root . '/' . implode('/', $out) . ($query !== null ? '?' . $query : '');
+	}
+
 	/** Follow an HTTP(S) URL and report every hop plus the final headers. */
 	public function http(string $url, int $maxRedirects = 5): array {
 		if (!preg_match('#^https?://#i', $url)) {
@@ -826,10 +867,10 @@ class ToolService {
 			}
 			$chain[] = ['url' => $current, 'status' => $status, 'ms' => $ms, 'server' => $headers['server'] ?? ''];
 			if ($status >= 300 && $status < 400 && !empty($headers['location'])) {
-				$next = $headers['location'];
+				$next = self::resolveUrl($current, $headers['location']);
 				if (!preg_match('#^https?://#i', $next)) {
-					$base = parse_url($current);
-					$next = ($base['scheme'] ?? 'https') . '://' . ($base['host'] ?? '') . (str_starts_with($next, '/') ? '' : '/') . $next;
+					// An address of another kind (an app's own, mail) is where the following ends.
+					break;
 				}
 				// A redirect target is validated too, so a page cannot bounce the
 				// fetch onto a loopback or internal address (SSRF).
