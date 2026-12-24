@@ -855,8 +855,13 @@ class ToolService {
 		if (!str_contains($input, '/')) {
 			$input .= filter_var($input, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) ? '/64' : '/24';
 		}
-		[$address, $bits] = explode('/', $input, 2);
-		$bits = (int)$bits;
+		[$address, $bits] = array_map('trim', explode('/', $input, 2));
+		if (filter_var($bits, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) && filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+			$bits = self::maskBits($bits);
+		}
+		// Anything that is not a number is refused as one out of range is; read
+		// as a number it would be 0, and 0 is every address there is.
+		$bits = preg_match('/^\d{1,3}$/', (string)$bits) === 1 ? (int)$bits : -1;
 
 		if (filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
 			if ($bits < 0 || $bits > 32) {
@@ -909,6 +914,12 @@ class ToolService {
 		}
 
 		throw new \InvalidArgumentException('Not an IP address');
+	}
+
+	/** The prefix length a mask such as 255.255.255.0 stands for, or -1 when its ones do not all come first. */
+	private static function maskBits(string $mask): int {
+		$ones = rtrim(sprintf('%032b', ip2long($mask)), '0');
+		return str_contains($ones, '0') ? -1 : strlen($ones);
 	}
 
 	/** Wake-on-LAN magic packet. */
