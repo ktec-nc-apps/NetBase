@@ -122,7 +122,7 @@ class FontService {
 			return [];
 		}
 		$out = [];
-		foreach (preg_split('/\R/', (string)$result['stdout']) ?: [] as $line) {
+		foreach (preg_split('/\r\n|\r|\n/', (string)$result['stdout']) ?: [] as $line) {
 			$parts = explode("\t", $line);
 			if (count($parts) < 2) {
 				continue;

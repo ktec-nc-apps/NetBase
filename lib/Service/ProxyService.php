@@ -886,7 +886,7 @@ class ProxyService {
 			return [];
 		}
 		self::touchState($file);
-		$lines = preg_split('/\R/', (string)file_get_contents($file)) ?: [];
+		$lines = preg_split('/\r\n|\r|\n/', (string)file_get_contents($file)) ?: [];
 		return array_values(array_filter($lines, static fn (string $line) => trim($line) !== ''));
 	}
 
@@ -898,7 +898,7 @@ class ProxyService {
 		$file = $this->cookieFile($userId, $base);
 		self::changeState($file, static function (string $kept) use ($cookies): string {
 			$known = [];
-			foreach (preg_split('/\R/', $kept) ?: [] as $line) {
+			foreach (preg_split('/\r\n|\r|\n/', $kept) ?: [] as $line) {
 				$key = self::cookieKey($line);
 				if ($key !== '') {
 					$known[$key] = $line;

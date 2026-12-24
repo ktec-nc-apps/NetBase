@@ -498,7 +498,7 @@ class WhoisAvailabilityService {
 				fclose($pipes[1]);
 				proc_close($proc);
 				$has = [];
-				foreach (preg_split('/\R/', (string)$outp) as $line) {
+				foreach (preg_split('/\r\n|\r|\n/', (string)$outp) as $line) {
 					if (preg_match('/^([a-z0-9.-]+)\.\s+\d+\s+IN\s+NS\s+/i', $line, $m)) { $has[strtolower($m[1])] = true; }
 				}
 				return $has;

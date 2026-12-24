@@ -88,6 +88,19 @@ $numeric = implode("\n", [
 $list = $listOf($numeric);
 $check('the entries are found', count($list) === 3, (string)count($list));
 $check('. and .. are left out', !isset($list['.']) && !isset($list['..']));
+
+// 内 共 全 先 入 公 光 have the byte 0x85 in them, which \R takes for a line break when the
+// pattern has no "u": such a file was listed under the first bytes of its name.
+$names = ['社内共有', '全員の予定.xlsx', '入金 先月.csv', '公開', '光.txt', 'à la carte Å.txt'];
+$kanji = $listOf("total 8\ndrwxr-xr-x 2 root root 4096 1789315262 .\n" . implode("\n", array_map(
+    static fn (string $n): string => "-rw-r--r-- 1 root root 42 1789315262 $n", $names)) . "\n");
+$check('Japanese names are listed whole', array_map('strval', array_keys($kanji)) === $names, json_encode(array_keys($kanji), JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE));
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(__DIR__ . '/../lib', FilesystemIterator::SKIP_DOTS)) as $file) {
+    if ($file->getExtension() === 'php' && !str_contains($file->getPathname(), '/Vendor/')
+        && preg_match_all("~'/\\\\R/'~", (string)file_get_contents($file->getPathname())) > 0) {
+        $check($file->getFilename() . ' cuts text into lines without cutting characters', false, 'has /\\R/ without "u"');
+    }
+}
 $check('a plain file is a file', ($list['a.txt']['type'] ?? 0) === 1);
 $check('its size survives', ($list['a.txt']['size'] ?? 0) === 12000, (string)($list['a.txt']['size'] ?? 0));
 $check('its permissions survive', ($list['a.txt']['permissions'] ?? 0) === 0100640, sprintf('%06o', $list['a.txt']['permissions'] ?? 0));

@@ -213,7 +213,7 @@ class ApiController extends Controller {
 			$env['LANG'] = $lang;
 			$env['LC_ALL'] = $lang;
 		}
-		foreach (preg_split('/\R/', $this->config->getUserValue($uid, 'netbase', 'shell_env', '')) ?: [] as $line) {
+		foreach (preg_split('/\r\n|\r|\n/', $this->config->getUserValue($uid, 'netbase', 'shell_env', '')) ?: [] as $line) {
 			$line = trim($line);
 			if ($line === '' || !str_contains($line, '=')) {
 				continue;
@@ -248,7 +248,7 @@ class ApiController extends Controller {
 		$type = $this->config->getUserValue($uid, 'netbase', 'term_type', 'xterm-256color');
 		$encoding = $this->config->getUserValue($uid, 'netbase', 'term_encoding', 'utf-8');
 		$env = [];
-		foreach (preg_split('/\R/', $this->config->getUserValue($uid, 'netbase', 'term_env', '')) ?: [] as $line) {
+		foreach (preg_split('/\r\n|\r|\n/', $this->config->getUserValue($uid, 'netbase', 'term_env', '')) ?: [] as $line) {
 			[$name, $value] = array_pad(explode('=', trim($line), 2), 2, null);
 			$name = trim((string)$name);
 			if ($value === null || preg_match('/^[A-Za-z_][A-Za-z0-9_]{0,63}$/', $name) !== 1) {
@@ -284,7 +284,7 @@ class ApiController extends Controller {
 			return [];
 		}
 		$found = [];
-		foreach (preg_split('/\R/', (string)$result['stdout']) ?: [] as $name) {
+		foreach (preg_split('/\r\n|\r|\n/', (string)$result['stdout']) ?: [] as $name) {
 			$name = trim($name);
 			if ($name !== '' && preg_match('/utf-?8$/i', $name) === 1 && !in_array($name, $found, true)) {
 				$found[] = $name;
@@ -2096,7 +2096,7 @@ class ApiController extends Controller {
 		// so it can be edited back, and read line by line when a shell starts.
 		if (isset($settings['shellEnv']) && $this->permissions->isAdmin()) {
 			$lines = [];
-			foreach (preg_split('/\R/', (string)$settings['shellEnv']) ?: [] as $line) {
+			foreach (preg_split('/\r\n|\r|\n/', (string)$settings['shellEnv']) ?: [] as $line) {
 				$line = trim(str_replace("\0", '', $line));
 				if ($line !== '') {
 					$lines[] = mb_substr($line, 0, 512);
@@ -2108,7 +2108,7 @@ class ApiController extends Controller {
 		// written so they can be edited back.
 		if (isset($settings['termEnv'])) {
 			$lines = [];
-			foreach (preg_split('/\R/', (string)$settings['termEnv']) ?: [] as $line) {
+			foreach (preg_split('/\r\n|\r|\n/', (string)$settings['termEnv']) ?: [] as $line) {
 				$line = trim(str_replace("\0", '', $line));
 				if ($line !== '') {
 					$lines[] = mb_substr($line, 0, 512);

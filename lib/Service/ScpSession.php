@@ -178,7 +178,7 @@ class ScpSession {
 		}
 		$entries = [];
 		$opened = false;
-		foreach (preg_split('/\R/', $out) ?: [] as $line) {
+		foreach (preg_split('/\r\n|\r|\n/', $out) ?: [] as $line) {
 			// mode, links, owner, group, size, stamp, name.
 			//
 			// The name is everything after the stamp, and a file may well be
