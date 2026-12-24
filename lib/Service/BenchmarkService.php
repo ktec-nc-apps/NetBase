@@ -628,7 +628,9 @@ class BenchmarkService {
 				CURLOPT_REDIR_PROTOCOLS => self::HTTP_ONLY,
 			]);
 			if (curl_exec($curl) !== false) {
-				$times[] = (float)curl_getinfo($curl, CURLINFO_CONNECT_TIME) * 1000;
+				// Both are counted from the start, so the name lookup, which is
+				// not the line's doing, is in the first and has to come out.
+				$times[] = max(0.0, (float)curl_getinfo($curl, CURLINFO_CONNECT_TIME) - (float)curl_getinfo($curl, CURLINFO_NAMELOOKUP_TIME)) * 1000;
 			}
 			curl_close($curl);
 		}

@@ -14,6 +14,14 @@ namespace OCP {
 	if (!interface_exists(IConfig::class)) { interface IConfig {} }
 }
 
+namespace OCA\NetBase\Service {
+	/** A slow name server, on request: it delays the lookup and everything counted from the start after it (CURLINFO_CONNECT_TIME(3)). */
+	function curl_getinfo($curl, ?int $option = null) {
+		$value = $option === null ? \curl_getinfo($curl) : \curl_getinfo($curl, $option);
+		return in_array($option, [CURLINFO_CONNECT_TIME, CURLINFO_NAMELOOKUP_TIME], true) ? $value + ($GLOBALS['slowLookup'] ?? 0.0) : $value;
+	}
+}
+
 namespace {
 	use OCA\NetBase\Service\BenchmarkService;
 	use OCA\NetBase\Service\ToolService;
@@ -79,6 +87,12 @@ ROUTER);
 	$check('the live speed test comes to its end', ($last['phase'] ?? '') === 'done', $error . json_encode($last));
 	$check('it has fetched what it was asked to', ($last['download']['bytes'] ?? 0) === 2000000, json_encode($last));
 	$check('it has sent as much', ($last['upload']['bytes'] ?? 0) === 2000000, json_encode($last));
+
+	$latency = new ReflectionMethod(BenchmarkService::class, 'httpLatency');
+	$slowLookup = 0.2;
+	$r = $latency->invoke($bench, "$base/up");
+	$check('the latency is the line, not the name server', $r !== null && $r['max'] < 100, json_encode($r));
+	$slowLookup = 0.0;
 
 	// ------------------------------------------------- where the time goes
 
