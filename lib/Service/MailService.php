@@ -312,7 +312,9 @@ class MailService {
 		}
 		$found = [];
 		foreach (array_keys($selectors) as $selector) {
-			$value = $this->txtStartingWith($selector . '._domainkey.' . $domain, 'v=DKIM1', true);
+			// "v=DKIM1" may be left out (RFC 6376 3.6.1); without it, what makes a
+			// record a key is "p=".
+			$value = $this->txtMatching($selector . '._domainkey.' . $domain, '/^(v\s*=\s*DKIM1\b|(?!v\s*=)(.*;)?\s*p\s*=)/is');
 			if ($value === null) {
 				continue;
 			}
@@ -409,11 +411,15 @@ class MailService {
 		return implode('', $record['entries'] ?? []);
 	}
 
-	private function txtStartingWith(string $name, string $prefix, bool $quiet = false): ?string {
+	private function txtStartingWith(string $name, string $prefix): ?string {
+		return $this->txtMatching($name, '/^' . preg_quote($prefix, '/') . '/i');
+	}
+
+	private function txtMatching(string $name, string $pattern): ?string {
 		$records = @dns_get_record($name, DNS_TXT);
 		foreach (is_array($records) ? $records : [] as $record) {
 			$value = $this->txtValue($record);
-			if (stripos($value, $prefix) === 0) {
+			if (preg_match($pattern, $value)) {
 				return $value;
 			}
 		}

@@ -64,6 +64,21 @@ namespace {
 	$check('an address outside 127.0.0.0/8 is not a listing', $got['dnsbl.sorbs.net'] === 'no answer', $got);
 	$check('a list that names every address says nothing about this one', $got['dnsbl-1.uceprotect.net'] === 'no answer', $got);
 
+	// ---- DKIM: "v=" may be left out (RFC 6376 3.6.1)
+
+	$key = openssl_pkey_get_details(openssl_pkey_new(['private_key_bits' => 2048]))['key'];
+	$p = preg_replace('/-----[^-]+-----|\s/', '', $key);
+	$dns = [
+		's1._domainkey.example.com' => ['TXT' => ["k=rsa; p=$p"]],
+		's2._domainkey.example.com' => ['TXT' => ["v=DKIM1; k=rsa; p=$p"]],
+		'k1._domainkey.example.com' => ['TXT' => ["v=DKIM2; p=$p"]], // another version is to be left alone
+		'mail._domainkey.example.com' => ['TXT' => ['v=spf1 -all']], //    a wildcard record
+	];
+	$findings = [];
+	$got = (new ReflectionMethod(MailService::class, 'dkim'))->invokeArgs($mail, ['example.com', [], &$findings]);
+	$got = array_column($got, 'bits', 'selector');
+	$check('a DKIM key without "v=DKIM1" is found', $got === ['s1' => 2048, 's2' => 2048], $got);
+
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);
 }
