@@ -240,10 +240,15 @@ class ProxyController extends Controller {
 		$policy = $this->policy();
 		$response->setContentSecurityPolicy($policy);
 		$response->cacheFor(0);
+		// Nextcloud's policy allows no <base> at all, and has no setting for it. A
+		// device's page that has one means it (ProxyService::rewriteHtml()), and
+		// may use it as far as the windows' own addresses go.
+		$said = str_replace("base-uri 'none'", 'base-uri ' . $this->here(), rtrim($policy->buildPolicy(), ';'));
 		if ($compat) {
+			$response->addHeader('Content-Security-Policy', $said);
 			return $response;
 		}
-		$response->addHeader('Content-Security-Policy', rtrim($policy->buildPolicy(), ';') . ';' . self::SANDBOX);
+		$response->addHeader('Content-Security-Policy', $said . ';' . self::SANDBOX);
 		return $this->cors($response);
 	}
 
@@ -467,6 +472,14 @@ class ProxyController extends Controller {
 	 * this builds the whole thing — permissive towards the page, but still
 	 * nailed to this origin, which is only ever the proxy itself.
 	 */
+	/** Where the windows' addresses begin. */
+	private function here(): string {
+		// Taken from the route: on a server without pretty addresses it has
+		// "/index.php" in it, and a policy without that blocked every file.
+		$route = rtrim($this->urls->linkToRoute('netbase.proxy.open', ['token' => 'T', 'path' => '']), '/');
+		return $this->urls->getAbsoluteURL(substr($route, 0, (int)strrpos($route, '/')) . '/');
+	}
+
 	/**
 	 * The device's page has to be allowed to be itself — and nothing else.
 	 *
@@ -478,10 +491,7 @@ class ProxyController extends Controller {
 	 * call a Nextcloud endpoint.
 	 */
 	private function policy(): EmptyContentSecurityPolicy {
-		// Taken from the route: on a server without pretty addresses it has
-		// "/index.php" in it, and a policy without that blocked every file.
-		$route = rtrim($this->urls->linkToRoute('netbase.proxy.open', ['token' => 'T', 'path' => '']), '/');
-		$here = $this->urls->getAbsoluteURL(substr($route, 0, (int)strrpos($route, '/')) . '/');
+		$here = $this->here();
 		$policy = new EmptyContentSecurityPolicy();
 		$policy->allowInlineStyle(true);
 		$policy->addAllowedScriptDomain($here);

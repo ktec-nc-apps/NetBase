@@ -51,8 +51,8 @@ $js = function (string $name) use ($src): string {
 	}
 	return substr($src, $pos, $i - $pos + 1);
 };
-$harness = 'var P = "/apps/netbase/proxy/TOK"; var PROXY_ROOT = "/apps/netbase/proxy/";'
-	. 'var location = { origin: "https://nc.example", host: "nc.example" }; var window = { __nbPath: function () { return PATH; } }; var PATH = "/rtknas4.40/";'
+$harness = 'var BASE = "https://nc.example/apps/netbase/proxy/TOK/rtknas4.40/"; var P = "/apps/netbase/proxy/TOK"; var PROXY_ROOT = "/apps/netbase/proxy/";'
+	. 'var location = { origin: "https://nc.example", host: "nc.example" }; var window = { __nbPath: function () { return PATH; } }; var document = { baseURI: BASE }; var PATH = "/rtknas4.40/";'
 	. $js('fixCss') . "\n" . $js('fix') . "\n" . $js('fixMarkup') . "\n"
 	. 'var out = {};'
 	. 'out.already = fixMarkup("<script src=\'/apps/netbase/proxy/TOK/index.js?_dc=1\'></scr" + "ipt>");'
@@ -60,7 +60,8 @@ $harness = 'var P = "/apps/netbase/proxy/TOK"; var PROXY_ROOT = "/apps/netbase/p
 	. 'out.twice = fixMarkup(fixMarkup("<img src=\'/img/a.png\'><a href=\'/b.html\'>"));'
 	. 'out.once = fixMarkup("<img src=\'/img/a.png\'>");'
 	. 'out.other = fixMarkup("<script src=\'/apps/netbase/proxy/OTHER/x.js\'></scr" + "ipt>");'
-	. 'PATH = "/a/b/"; out.dirclimb = fix("../x.js");'
+	. 'PATH = "/a/b/"; document.baseURI = "https://nc.example/apps/netbase/proxy/TOK/a/b/"; out.dirclimb = fix("../x.js");'
+	. 'PATH = "/"; document.baseURI = "https://nc.example/apps/netbase/proxy/TOK/login/ui/?v=../9"; out.based = fix("../x.js");'
 	. 'console.log(JSON.stringify(out));';
 $file = tempnam(sys_get_temp_dir(), 'nbjs') . '.js';
 file_put_contents($file, $harness);
@@ -73,6 +74,7 @@ $ok($o['twice'] === "<img src='/apps/netbase/proxy/TOK/img/a.png'><a href='/apps
 $ok($o['once'] === "<img src='/apps/netbase/proxy/TOK/img/a.png'>", 'an absolute path gets the prefix');
 $ok($o['other'] === "<script src='/apps/netbase/proxy/OTHER/x.js'></script>", 'another ticket\'s address is not prefixed either');
 $ok($o['dirclimb'] === '/apps/netbase/proxy/TOK/a/x.js', 'browser: ../x.js from /a/b/ is /a/x.js (got ' . $o['dirclimb'] . ')');
+$ok($o['based'] === '/apps/netbase/proxy/TOK/login/x.js', 'browser: a climb starts where the page\'s <base> says (got ' . $o['based'] . ')');
 // A compressed body is unpacked before it is passed on without its Content-Encoding (a Check Point
 // appliance's init.js.gz reached the browser packed: "SyntaxError: Invalid or unexpected token").
 $ok(preg_match("/CURLOPT_ENCODING\s*=>\s*''/", $src) === 1 && str_contains($src, "'content-encoding'"), 'the proxy unpacks what it drops the Content-Encoding of');
