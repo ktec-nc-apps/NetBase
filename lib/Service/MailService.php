@@ -1715,7 +1715,7 @@ class MailService {
 		$untagged = [];
 		$budget = self::READ_MAX + 4194304;
 		while (true) {
-			$line = @fgets($stream, 65536);
+			$line = $this->readLine($stream);
 			if ($line === false) {
 				$meta = stream_get_meta_data($stream);
 				throw new \RuntimeException(!empty($meta['timed_out']) ? 'The server did not answer in time' : 'The server closed the connection');
@@ -1733,7 +1733,7 @@ class MailService {
 				$budget -= $n;
 				$literals[] = $this->readExactly($stream, $n);
 				$text = substr($text, 0, -strlen($m[0])) . "\0";
-				$more = @fgets($stream, 65536);
+				$more = $this->readLine($stream);
 				if ($more === false) {
 					throw new \RuntimeException('The server closed the connection');
 				}
@@ -1741,6 +1741,28 @@ class MailService {
 			}
 			$untagged[] = [$text, $literals];
 		}
+	}
+
+	/**
+	 * One line, however long it is: the answer to a search is a single line with
+	 * the number of every message found, and mail holds lines of any length.
+	 *
+	 * @param resource $stream
+	 * @return string|false false when the connection ends before the line does
+	 */
+	private function readLine($stream): string|false {
+		$line = '';
+		do {
+			$piece = @fgets($stream, 65536);
+			if ($piece === false) {
+				return false;
+			}
+			$line .= $piece;
+			if (strlen($line) > self::READ_MAX + 4194304) {
+				throw new \RuntimeException('The server sent more than this tool will read');
+			}
+		} while (!str_ends_with($piece, "\n"));
+		return $line;
 	}
 
 	/** @param resource $stream */
@@ -1809,7 +1831,7 @@ class MailService {
 		$out = [];
 		$size = 0;
 		while (true) {
-			$line = @fgets($stream, 65536);
+			$line = $this->readLine($stream);
 			if ($line === false) {
 				throw new \RuntimeException('The server stopped in the middle of a message');
 			}

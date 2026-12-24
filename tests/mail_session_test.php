@@ -131,6 +131,35 @@ namespace {
 	$r = $mail->login(new EndpointEntity('imap', $imap, 'user'));
 	$check('a refusal still is one', !$r['ok'] && str_contains((string)$r['error'], 'wrong password'), $r);
 
+	// ---- lines longer than 64 KB
+
+	// 20,000 messages match: their numbers come as one line of 128 KB.
+	$uids = range(100001, 120000);
+	$row = static fn (int $uid): string => "* 1 FETCH (UID $uid FLAGS () RFC822.SIZE 10 INTERNALDATE \"01-Dec-2026 09:00:00 +0900\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE)] {" . strlen("Subject: m$uid\r\n\r\n") . "}\r\nSubject: m$uid\r\n\r\n)\r\n";
+	$imap = $serve('* OK ready', [
+		['LOGIN', 'a3 OK done'],
+		['LIST', "* LIST () \"/\" INBOX\r\nr1 OK done"],
+		['EXAMINE', "* 20000 EXISTS\r\nr2 OK done"],
+		['CAPABILITY', "* CAPABILITY IMAP4rev1\r\nc1 OK done"],
+		['UID SEARCH', '* SEARCH ' . implode(' ', $uids) . "\r\nq1 OK done"],
+		['UID FETCH 120000,119999 ', $row(120000) . $row(119999) . 'r3 OK done'],
+		['UID FETCH', 'r3 OK done'],
+		['LOGOUT', "* BYE\r\nr9 OK done"],
+	]);
+	$r = $mail->messages(new EndpointEntity('imap', $imap, 'user'), 'INBOX', 0, 2, 20.0, 'invoice');
+	$check('a search that finds 20,000 messages finds them all', $r['total'] === 20000, $r['total']);
+	$check('and lists the newest', array_column($r['messages'], 'ref') === ['uid:120000', 'uid:119999'] || array_column($r['messages'], 'ref') === ['uid:119999', 'uid:120000'], $r['messages']);
+
+	$long = '<p>' . str_repeat('0123456789', 13107) . '</p>';
+	$pop = $serve('+OK ready', [
+		['^USER|^PASS|^QUIT', '+OK'],
+		['^UIDL', "+OK\r\n1 abc\r\n."],
+		['^LIST', "+OK\r\n1 131100\r\n."],
+		['^TOP', "+OK\r\nSubject: long\r\nContent-Type: text/html; charset=UTF-8\r\n\r\n$long\r\nthe end\r\n."],
+	]);
+	$r = $mail->message(new EndpointEntity('pop3', $pop, 'user'), '', 'pop:1:abc');
+	$check('a long line in a message read over POP3 is not broken up', str_contains((string)$r['html'], $long) && str_contains((string)$r['html'], 'the end'), strlen((string)$r['html']));
+
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);
 }
