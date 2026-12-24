@@ -39,6 +39,10 @@ final class MimeMessage {
 
 	/** @return array{headers: array<string, list<string>>, body: string} */
 	public static function split(string $raw): array {
+		// The empty line comes first: there is no header, all of it is the body.
+		if (preg_match('/\A\r?\n/', $raw, $m)) {
+			return ['headers' => [], 'body' => (string)substr($raw, strlen($m[0]))];
+		}
 		$crlf = strpos($raw, "\r\n\r\n");
 		$lf = strpos($raw, "\n\n");
 		if ($crlf === false && $lf === false) {
@@ -289,19 +293,14 @@ final class MimeMessage {
 
 	/** @return list<string> the parts between the boundaries, without the boundary lines */
 	private static function splitMultipart(string $body, string $boundary): array {
-		$marker = '--' . $boundary;
-		$end = strpos($body, $marker . '--');
-		if ($end !== false) {
-			$body = substr($body, 0, $end);
+		// The line break before a boundary belongs to the boundary.
+		$marker = '(?:^|\r?\n)' . preg_quote('--' . $boundary, '/');
+		if (preg_match('/' . $marker . '--/', $body, $m, PREG_OFFSET_CAPTURE)) {
+			$body = substr($body, 0, $m[0][1]);
 		}
-		$pieces = preg_split('/(?:^|\r?\n)' . preg_quote($marker, '/') . '[ \t]*\r?\n/', $body) ?: [];
+		$pieces = preg_split('/' . $marker . '[ \t]*\r?\n/', $body) ?: [];
 		array_shift($pieces);
-		$parts = [];
-		foreach ($pieces as $piece) {
-			// The line break before the next boundary belongs to the boundary.
-			$parts[] = (string)preg_replace('/\r?\n\z/', '', $piece);
-		}
-		return $parts;
+		return array_values($pieces);
 	}
 
 	private static function decodeBody(string $body, string $encoding): string {

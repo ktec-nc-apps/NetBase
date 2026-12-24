@@ -202,41 +202,27 @@ class MailService {
 		}
 		$value = $records[0];
 		$terms = preg_split('/\s+/', trim($value)) ?: [];
-		$lookups = 0;
-		$all = null;
 		$includes = [];
 		foreach ($terms as $term) {
 			$bare = ltrim($term, '+-~?');
-			if (preg_match('/^(include|a|mx|ptr|exists|redirect)([:=]|$)/i', $bare, $m)) {
-				$lookups++;
-				if (strcasecmp($m[1], 'include') === 0) {
-					$includes[] = substr($bare, 8);
-				}
-				if (strcasecmp($m[1], 'ptr') === 0) {
-					$findings[] = $this->finding('warn', 'SPF', $this->l->t('The record uses "ptr", which is deprecated and slow. Replace it with a/mx/ip4.'));
-				}
+			if (stripos($bare, 'include:') === 0) {
+				$includes[] = substr($bare, 8);
 			}
-			if (preg_match('/^[+\-~?]?all$/i', $term)) {
-				$all = $term;
+			if (preg_match('/^ptr(:|$)/i', $bare)) {
+				$findings[] = $this->finding('warn', 'SPF', $this->l->t('The record uses "ptr", which is deprecated and slow. Replace it with a/mx/ip4.'));
 			}
 		}
+		$all = $this->spfAll($value);
 		if ($all === null) {
 			$findings[] = $this->finding('warn', 'SPF', $this->l->t('The record has no "all" term, so nothing is stated about servers you did not list.'));
-		} elseif (str_starts_with($all, '+')) {
+		} elseif (preg_match('/^\+?all$/i', $all)) {
 			$findings[] = $this->finding('bad', 'SPF', $this->l->t('"+all" allows the whole internet to send as this domain. Use "-all" or "~all".'));
 		} elseif (stripos($all, '?all') === 0) {
 			$findings[] = $this->finding('warn', 'SPF', $this->l->t('"?all" states no policy at all. "-all" or "~all" is what receivers act on.'));
 		}
 		// The published limit is ten DNS-lookup terms; nested includes count too,
 		// so a record already near the line breaks the moment a provider grows.
-		$nested = $lookups;
-		foreach (array_slice($includes, 0, 12) as $include) {
-			// The include's own DNS lookup is already in $lookups (counted when the
-			// term was seen), and countSpfLookups() also counts that fetch as its
-			// first lookup — so add only the FURTHER lookups it pulls in, or a
-			// working record with a few includes reads as over the limit.
-			$nested += max(0, $this->countSpfLookups($include, 1) - 1);
-		}
+		$nested = $this->countSpfLookups($value);
 		if ($nested > 10) {
 			$findings[] = $this->finding('bad', 'SPF', $this->l->t('About %d DNS lookups, over the limit of 10. Receivers return permerror and SPF stops working.', [$nested]));
 		} elseif ($nested >= 8) {
@@ -247,24 +233,42 @@ class MailService {
 		return ['record' => $value, 'terms' => $terms, 'lookups' => $nested, 'all' => $all, 'includes' => $includes, 'duplicates' => count($records)];
 	}
 
-	private function countSpfLookups(string $domain, int $depth): int {
-		if ($depth > 3 || $domain === '') {
-			return 1;
-		}
-		$count = 1;
-		foreach (@dns_get_record($domain, DNS_TXT) ?: [] as $record) {
-			$value = $this->txtValue($record);
-			if (stripos($value, 'v=spf1') !== 0) {
+	/**
+	 * The DNS lookups a record costs, those of the records it takes in with it
+	 * (RFC 7208 4.6.4): include, a, mx, ptr and exists, with or without a name or
+	 * a prefix length, and redirect — which counts for nothing next to "all" (6.1).
+	 */
+	private function countSpfLookups(string $record, int $depth = 0): int {
+		$count = 0;
+		$followed = 0;
+		$ends = preg_match('/\s[+\-~?]?all(\s|$)/i', $record) === 1;
+		foreach (preg_split('/\s+/', trim($record)) ?: [] as $term) {
+			if (!preg_match('/^[+\-~?]?(?:(include|a|mx|ptr|exists)(?:[:\/](.*))?|(redirect)=(.*))$/i', $term, $m)) {
 				continue;
 			}
-			foreach (preg_split('/\s+/', trim($value)) ?: [] as $term) {
-				$bare = ltrim($term, '+-~?');
-				if (preg_match('/^(include|a|mx|ptr|exists|redirect)([:=])(.+)$/i', $bare, $m)) {
-					$count += strcasecmp($m[1], 'include') === 0 ? $this->countSpfLookups($m[3], $depth + 1) : 1;
-				}
+			if (isset($m[3]) && $ends) {
+				continue;
+			}
+			$count++;
+			$other = isset($m[3]) ? $m[4] : (strcasecmp($m[1], 'include') === 0 ? ($m[2] ?? '') : '');
+			if ($other !== '' && $depth < 3 && ++$followed <= 12) {
+				$count += $this->countSpfLookups($this->spfRecord($other), $depth + 1);
 			}
 		}
 		return $count;
+	}
+
+	/** What a record says of the servers it does not name: its "all", or that of the record it redirects to. */
+	private function spfAll(string $record, int $hops = 0): ?string {
+		if (preg_match('/\s([+\-~?]?all)(\s|$)/i', $record, $m)) {
+			return $m[1];
+		}
+		return $hops < 5 && preg_match('/\sredirect=(\S+)/i', $record, $m) ? $this->spfAll($this->spfRecord($m[1]), $hops + 1) : null;
+	}
+
+	/** The SPF record of a name, or an empty string. */
+	private function spfRecord(string $domain): string {
+		return (string)$this->txtMatching($domain, '/^v=spf1(\s|$)/i');
 	}
 
 	/** @param array<int, array<string, mixed>> $findings */
@@ -312,7 +316,9 @@ class MailService {
 		}
 		$found = [];
 		foreach (array_keys($selectors) as $selector) {
-			$value = $this->txtStartingWith($selector . '._domainkey.' . $domain, 'v=DKIM1', true);
+			// "v=DKIM1" may be left out (RFC 6376 3.6.1); without it, what makes a
+			// record a key is "p=".
+			$value = $this->txtMatching($selector . '._domainkey.' . $domain, '/^(v\s*=\s*DKIM1\b|(?!v\s*=)(.*;)?\s*p\s*=)/is');
 			if ($value === null) {
 				continue;
 			}
@@ -409,11 +415,15 @@ class MailService {
 		return implode('', $record['entries'] ?? []);
 	}
 
-	private function txtStartingWith(string $name, string $prefix, bool $quiet = false): ?string {
+	private function txtStartingWith(string $name, string $prefix): ?string {
+		return $this->txtMatching($name, '/^' . preg_quote($prefix, '/') . '/i');
+	}
+
+	private function txtMatching(string $name, string $pattern): ?string {
 		$records = @dns_get_record($name, DNS_TXT);
 		foreach (is_array($records) ? $records : [] as $record) {
 			$value = $this->txtValue($record);
-			if (stripos($value, $prefix) === 0) {
+			if (preg_match($pattern, $value)) {
 				return $value;
 			}
 		}
@@ -542,16 +552,29 @@ class MailService {
 		}
 		$reversed = implode('.', array_reverse(explode('.', $ip)));
 		$out = [];
-		foreach (self::BLOCKLISTS as $zone => $name) {
-			$answers = @dns_get_record($reversed . '.' . $zone, DNS_A);
-			$codes = [];
-			foreach (is_array($answers) ? $answers : [] as $answer) {
-				$codes[] = (string)($answer['ip'] ?? '');
+		// The codes a list answers with, or null where it gives no usable answer.
+		// 127.255.255.x means "your query was refused" (usually a public
+		// resolver), not "listed" — reporting that as a hit would be a lie. An
+		// address outside 127.0.0.0/8 is not from a list at all (RFC 5782 2.3).
+		$ask = static function (string $what): ?array {
+			$answers = @dns_get_record($what, DNS_A);
+			if (!is_array($answers)) {
+				return null;
 			}
-			// 127.255.255.x means "your query was refused" (usually a public
-			// resolver), not "listed" — reporting that as a hit would be a lie.
-			$refused = $codes !== [] && preg_grep('/^127\.255\.255\./', $codes) !== [];
-			$listed = $codes !== [] && !$refused;
+			$codes = array_map(static fn (array $a): string => (string)($a['ip'] ?? ''), $answers);
+			return preg_grep('/^127\.(?!255\.255\.)/', $codes, PREG_GREP_INVERT) === [] ? $codes : null;
+		};
+		foreach (self::BLOCKLISTS as $zone => $name) {
+			$codes = $ask($reversed . '.' . $zone);
+			// Every list names 127.0.0.2 so that it can be tried, and never
+			// 127.0.0.1 (RFC 5782 5). Some hide themselves from public resolvers
+			// by saying that nothing is there, and one that has closed down may
+			// name every address or none: neither has told anything about this one.
+			$listed = $codes !== null && $codes !== [];
+			$refused = $codes === null
+				|| ($listed ? (bool)$ask('1.0.0.127.' . $zone) : !$ask('2.0.0.127.' . $zone));
+			$listed = $listed && !$refused;
+			$codes ??= [];
 			$reason = null;
 			if ($listed) {
 				$txt = @dns_get_record($reversed . '.' . $zone, DNS_TXT);
@@ -629,13 +652,13 @@ class MailService {
 				$result['auth'] = array_values(array_filter($caps, static fn ($c) => str_starts_with($c, 'AUTH=')));
 				$this->command($stream, 'a9 LOGOUT', $protocol, $transcript);
 			} else {
-				$reply = $this->command($stream, 'CAPA', $protocol, $transcript, false, true);
+				$reply = $this->command($stream, 'CAPA', $protocol, $transcript, null, true);
 				$caps = array_values(array_filter(array_map('trim', explode("\n", $reply)), static fn ($l) => $l !== '' && $l !== '.' && !str_starts_with($l, '+OK') && !str_starts_with($l, '-ERR')));
 				$result['starttls'] = in_array('STLS', $caps, true);
 				if ($mode === 'starttls' && $result['starttls']) {
 					$this->command($stream, 'STLS', $protocol, $transcript);
 					$result['tls'] = $this->enableCrypto($stream, $host);
-					$reply = $this->command($stream, 'CAPA', $protocol, $transcript, false, true);
+					$reply = $this->command($stream, 'CAPA', $protocol, $transcript, null, true);
 					$caps = array_values(array_filter(array_map('trim', explode("\n", $reply)), static fn ($l) => $l !== '' && $l !== '.' && !str_starts_with($l, '+OK')));
 				}
 				$result['capabilities'] = $caps;
@@ -668,9 +691,9 @@ class MailService {
 		if ($tls === null) {
 			$findings[] = $this->finding('bad', 'Encryption', $this->l->t('The session stayed in plain text. Passwords and mail would cross the network readable.'));
 		} else {
-			if (!empty($tls['expiresIn']) && $tls['expiresIn'] < 14) {
+			if (isset($tls['expiresIn']) && $tls['expiresIn'] < 14) {
 				$findings[] = $this->finding('bad', 'Certificate', $this->l->t('The certificate expires in %d days.', [$tls['expiresIn']]));
-			} elseif (!empty($tls['expiresIn']) && $tls['expiresIn'] < 30) {
+			} elseif (isset($tls['expiresIn']) && $tls['expiresIn'] < 30) {
 				$findings[] = $this->finding('warn', 'Certificate', $this->l->t('The certificate expires in %d days.', [$tls['expiresIn']]));
 			}
 			if (isset($tls['nameMatches']) && $tls['nameMatches'] === false) {
@@ -780,7 +803,7 @@ class MailService {
 				if ($mode === 'starttls' && $tlsInfo === null) {
 					throw new \RuntimeException('STARTTLS was not established, so the password would be sent in the clear — stopped. Use TLS, or a port that offers STARTTLS.');
 				}
-				$reply = $this->command($stream, 'a3 LOGIN ' . $this->imapQuote($user) . ' ' . $this->imapQuote($pass), 'imap', $transcript, true);
+				$reply = $this->command($stream, 'a3 LOGIN ' . $this->imapQuote($user) . ' ' . $this->imapQuote($pass), 'imap', $transcript, 'a3 LOGIN ' . $this->imapQuote($user) . ' ********');
 				if (!preg_match('/^a3 OK/mi', $reply)) {
 					throw new WordedRuntimeException('Sign-in refused: %s', [trim(strtok($reply, "\n"))]);
 				}
@@ -803,7 +826,7 @@ class MailService {
 				$this->command($stream, 'a9 LOGOUT', 'imap', $transcript);
 			} else {
 				if ($mode === 'starttls') {
-					$reply = $this->command($stream, 'CAPA', 'pop3', $transcript, false, true);
+					$reply = $this->command($stream, 'CAPA', 'pop3', $transcript, null, true);
 					if (str_contains($reply, 'STLS')) {
 						$this->command($stream, 'STLS', 'pop3', $transcript);
 						$tlsInfo = $this->enableCrypto($stream, $host);
@@ -813,7 +836,7 @@ class MailService {
 					throw new \RuntimeException('STARTTLS was not established, so the password would be sent in the clear — stopped. Use TLS, or a port that offers STARTTLS.');
 				}
 				$reply = $this->command($stream, 'USER ' . $user, 'pop3', $transcript);
-				$reply = $this->command($stream, 'PASS ' . $pass, 'pop3', $transcript, true);
+				$reply = $this->command($stream, 'PASS ' . $pass, 'pop3', $transcript, 'PASS ********');
 				if (!str_starts_with(trim($reply), '+OK')) {
 					throw new WordedRuntimeException('Sign-in refused: %s', [trim($reply)]);
 				}
@@ -1135,7 +1158,13 @@ class MailService {
 			return '<' . $a['address'] . '>';
 		}
 		if (preg_match('/[^\x20-\x7E]/', $name)) {
-			$name = mb_encode_mimeheader($name, 'UTF-8', 'B', "\r\n");
+			// All of it: a comma or a bracket among the plain words, left as it is,
+			// would be read as part of the address list. Eleven characters are at
+			// most 44 bytes, which keeps an encoded word under 75 (RFC 2047 2).
+			$name = implode(self::CRLF . ' ', array_map(
+				static fn (string $piece): string => '=?UTF-8?B?' . base64_encode($piece) . '?=',
+				mb_str_split($name, 11, 'UTF-8'),
+			));
 		} elseif (preg_match('/[(),.:;<>@\[\]"\\\\]/', $name)) {
 			$name = '"' . addcslashes($name, '"\\') . '"';
 		}
@@ -1611,13 +1640,13 @@ class MailService {
 				if ($mode === 'starttls' && $tlsInfo === null) {
 					throw new \RuntimeException('STARTTLS was not established, so the password would be sent in the clear — stopped. Use TLS, or a port that offers STARTTLS.');
 				}
-				$reply = $this->command($stream, 'a3 LOGIN ' . $this->imapQuote($user) . ' ' . $this->imapQuote($pass), 'imap', $transcript, true);
+				$reply = $this->command($stream, 'a3 LOGIN ' . $this->imapQuote($user) . ' ' . $this->imapQuote($pass), 'imap', $transcript, 'a3 LOGIN ' . $this->imapQuote($user) . ' ********');
 				if (!preg_match('/^a3 OK/mi', $reply)) {
 					throw new WordedRuntimeException('Sign-in refused: %s', [trim((string)strtok($reply, "\n"))]);
 				}
 			} else {
 				if ($mode === 'starttls') {
-					$reply = $this->command($stream, 'CAPA', 'pop3', $transcript, false, true);
+					$reply = $this->command($stream, 'CAPA', 'pop3', $transcript, null, true);
 					if (str_contains($reply, 'STLS')) {
 						$this->command($stream, 'STLS', 'pop3', $transcript);
 						$tlsInfo = $this->enableCrypto($stream, $host);
@@ -1627,7 +1656,7 @@ class MailService {
 					throw new \RuntimeException('STARTTLS was not established, so the password would be sent in the clear — stopped. Use TLS, or a port that offers STARTTLS.');
 				}
 				$this->command($stream, 'USER ' . $user, 'pop3', $transcript);
-				$reply = $this->command($stream, 'PASS ' . $pass, 'pop3', $transcript, true);
+				$reply = $this->command($stream, 'PASS ' . $pass, 'pop3', $transcript, 'PASS ********');
 				if (!str_starts_with(trim($reply), '+OK')) {
 					throw new WordedRuntimeException('Sign-in refused: %s', [trim($reply)]);
 				}
@@ -1715,7 +1744,7 @@ class MailService {
 		$untagged = [];
 		$budget = self::READ_MAX + 4194304;
 		while (true) {
-			$line = @fgets($stream, 65536);
+			$line = $this->readLine($stream);
 			if ($line === false) {
 				$meta = stream_get_meta_data($stream);
 				throw new \RuntimeException(!empty($meta['timed_out']) ? 'The server did not answer in time' : 'The server closed the connection');
@@ -1733,7 +1762,7 @@ class MailService {
 				$budget -= $n;
 				$literals[] = $this->readExactly($stream, $n);
 				$text = substr($text, 0, -strlen($m[0])) . "\0";
-				$more = @fgets($stream, 65536);
+				$more = $this->readLine($stream);
 				if ($more === false) {
 					throw new \RuntimeException('The server closed the connection');
 				}
@@ -1741,6 +1770,28 @@ class MailService {
 			}
 			$untagged[] = [$text, $literals];
 		}
+	}
+
+	/**
+	 * One line, however long it is: the answer to a search is a single line with
+	 * the number of every message found, and mail holds lines of any length.
+	 *
+	 * @param resource $stream
+	 * @return string|false false when the connection ends before the line does
+	 */
+	private function readLine($stream): string|false {
+		$line = '';
+		do {
+			$piece = @fgets($stream, 65536);
+			if ($piece === false) {
+				return false;
+			}
+			$line .= $piece;
+			if (strlen($line) > self::READ_MAX + 4194304) {
+				throw new \RuntimeException('The server sent more than this tool will read');
+			}
+		} while (!str_ends_with($piece, "\n"));
+		return $line;
 	}
 
 	/** @param resource $stream */
@@ -1809,7 +1860,7 @@ class MailService {
 		$out = [];
 		$size = 0;
 		while (true) {
-			$line = @fgets($stream, 65536);
+			$line = $this->readLine($stream);
 			if ($line === false) {
 				throw new \RuntimeException('The server stopped in the middle of a message');
 			}
@@ -1998,15 +2049,18 @@ class MailService {
 		return false;
 	}
 
-	/** @param array<int, string> $transcript */
-	private function command($stream, string $line, string $protocol, array &$transcript, bool $secret = false, bool $multiline = false): string {
-		$transcript[] = '> ' . ($secret ? preg_replace('/\s+\S+$/', ' ********', $line) : $line);
+	/**
+	 * @param array<int, string> $transcript
+	 * @param ?string $shown what the transcript says in place of a line with a secret in it
+	 */
+	private function command($stream, string $line, string $protocol, array &$transcript, ?string $shown = null, bool $multiline = false): string {
+		$transcript[] = '> ' . ($shown ?? $line);
 		@fwrite($stream, $line . self::CRLF);
-		return $this->readReply($stream, $protocol, $transcript, $multiline);
+		return $this->readReply($stream, $protocol, $transcript, $multiline, false);
 	}
 
 	/** @param array<int, string> $transcript */
-	private function readReply($stream, string $protocol, array &$transcript, bool $multiline = false): string {
+	private function readReply($stream, string $protocol, array &$transcript, bool $multiline = false, bool $greeting = true): string {
 		$lines = [];
 		while (true) {
 			$line = @fgets($stream, 8192);
@@ -2024,7 +2078,9 @@ class MailService {
 				if (preg_match('/^(a\d+|\*) (OK|NO|BAD)/i', $trimmed) && !str_starts_with($trimmed, '* ')) {
 					break;
 				}
-				if (preg_match('/^\* (OK|BYE|PREAUTH)/i', $trimmed) && count($lines) === 1) {
+				// The greeting is one untagged line. In front of the answer to a
+				// command such a line is a notice, and the answer is still to come.
+				if ($greeting && preg_match('/^\* (OK|BYE|PREAUTH)/i', $trimmed)) {
 					break;
 				}
 			} else {
@@ -2095,14 +2151,14 @@ class MailService {
 		}
 		if (in_array('PLAIN', $offered, true)) {
 			$token = base64_encode("\0" . $user . "\0" . $pass);
-			$reply = $this->command($stream, 'AUTH PLAIN ' . $token, 'smtp', $transcript, true);
+			$reply = $this->command($stream, 'AUTH PLAIN ' . $token, 'smtp', $transcript, 'AUTH PLAIN ********');
 			$this->expect($reply, '2', 'Authentication failed');
 			return;
 		}
 		if (in_array('LOGIN', $offered, true)) {
 			$this->expect($this->command($stream, 'AUTH LOGIN', 'smtp', $transcript), '3', 'Authentication failed');
-			$this->expect($this->command($stream, base64_encode($user), 'smtp', $transcript, true), '3', 'Authentication failed');
-			$this->expect($this->command($stream, base64_encode($pass), 'smtp', $transcript, true), '2', 'Authentication failed');
+			$this->expect($this->command($stream, base64_encode($user), 'smtp', $transcript, '********'), '3', 'Authentication failed');
+			$this->expect($this->command($stream, base64_encode($pass), 'smtp', $transcript, '********'), '2', 'Authentication failed');
 			return;
 		}
 		throw new WordedRuntimeException('Only %s offered; NetBase can use PLAIN or LOGIN', [implode(', ', $offered)]);

@@ -53,13 +53,13 @@ class TermLogMapper extends QBMapper {
 	 *
 	 * @return TermLogEntity[]
 	 */
-	public function steps(string $userId, string $session): array {
+	public function steps(string $userId, string $session, int $limit): array {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')->from($this->getTableName())
 			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($userId, IQueryBuilder::PARAM_STR)))
 			->andWhere($qb->expr()->eq('term_session', $qb->createNamedParameter($session, IQueryBuilder::PARAM_STR)))
 			->orderBy('step', 'ASC')
-			->setMaxResults(5000);
+			->setMaxResults($limit);
 		return $this->findEntities($qb);
 	}
 

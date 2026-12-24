@@ -45,6 +45,8 @@ $check('private address stays', D::maskIp('192.168.88.10') === '192.168.88.10');
 $check('container address stays', D::maskIp('172.19.0.0/16') === '172.19.0.0/16');
 $check('public address is hidden', D::maskIp('203.0.114.7') === '203.0.x.x', D::maskIp('203.0.114.7'));
 $check('public network keeps its length', D::maskIp('8.8.4.0/24') === '8.8.x.x/24', D::maskIp('8.8.4.0/24'));
+$check('public IPv6 address is hidden', D::maskIp('2001:4860:4860::8888') === '2001:4860:x:x:x:x:x:x', D::maskIp('2001:4860:4860::8888'));
+$check('IPv6 addresses of the local network stay', array_map([D::class, 'maskIp'], ['fd00::53', 'fe80::1', '::1']) === ['fd00::53', 'fe80::1', '::1']);
 
 $check('NET_RAW only', D::capabilities("CapEff:\t0000000000002000\n") === ['net_admin' => false, 'net_raw' => true]);
 $check('no capabilities (www-data)', D::capabilities("CapEff:\t0000000000000000\n") === ['net_admin' => false, 'net_raw' => false]);

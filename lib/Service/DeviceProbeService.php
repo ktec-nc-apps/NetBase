@@ -110,13 +110,17 @@ class DeviceProbeService {
 		}
 		$out = [];
 		foreach (array_slice($ports, 0, 200) as $port) {
+			$page = null;
 			foreach ($this->schemesFor($port) as $scheme) {
-				$page = $this->fetchHead($scheme, $ip, $port, $timeout);
-				if ($page === null) {
-					continue;
+				$page = $this->fetchHead($scheme, $ip, $port, $timeout) ?? $page;
+				// One answer per port is enough — except a 400 to plain http, which
+				// is how a port that speaks https turns down a caller who does not.
+				if ($page !== null && !($scheme === 'http' && $page['status'] === 400)) {
+					break;
 				}
+			}
+			if ($page !== null) {
 				$out[] = ['port' => $port] + $page;
-				break;                       // one answer per port is enough
 			}
 		}
 		return $out;
@@ -184,16 +188,19 @@ class DeviceProbeService {
 		return [
 			'scheme' => $scheme,
 			'status' => $status,
-			'title' => $this->titleOf(is_string($body) ? $body : ''),
+			'title' => $this->titleOf(is_string($body) ? $body : '', (string)($headers['content-type'] ?? '')),
 			'server' => mb_substr((string)($headers['server'] ?? ''), 0, 80),
 		];
 	}
 
-	private function titleOf(string $body): string {
+	private function titleOf(string $body, string $type): string {
 		if (preg_match('#<title[^>]*>(.*?)</title>#is', $body, $m) !== 1) {
 			return '';
 		}
-		$title = html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+		// Older devices write Shift_JIS or EUC-JP, named in the header, in the page or nowhere.
+		$charset = preg_match('/charset\s*=\s*["\']?([\w-]+)/i', $type . ' ' . $body, $c) === 1 ? $c[1] : '';
+		$title = MimeMessage::toUtf8($m[1], mb_check_encoding($m[1], 'UTF-8') ? 'UTF-8' : $charset);
+		$title = html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 		$title = trim(preg_replace('/\s+/u', ' ', $title) ?? '');
 		return mb_substr($title, 0, 120);
 	}
@@ -212,7 +219,12 @@ class DeviceProbeService {
 		}
 		if ($ports !== null) {
 			sort($ports);
-			$device->setPorts(mb_substr(implode(',', $ports), 0, 512));
+			$list = implode(',', $ports);
+			if (strlen($list) > 512) {
+				// Cut between two numbers: "8080" cut to "80" is another port.
+				$list = substr($list, 0, (int)strrpos(substr($list, 0, 513), ','));
+			}
+			$device->setPorts($list);
 		}
 		if ($web !== null) {
 			$extra = json_decode((string)$device->getExtra(), true);

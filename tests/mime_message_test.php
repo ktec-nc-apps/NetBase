@@ -56,6 +56,21 @@ $check(str_starts_with((string)$m['text'], '新製品のご案内です。'), 't
 $m = $read('4');
 $check($subject($m) === '生の見出し', 'a raw Shift_JIS header with no encoding');
 
+// A part may begin with the empty line right away: it has no header of its own
+// and is plain text (RFC 2046 5.1). Servers send bounces so.
+$m = MimeMessage::parse("Content-Type: multipart/report; boundary=b\r\n\r\n--b\r\n\r\nCould not be delivered.\r\n\r\nReason: 550\r\n--b\r\nContent-Type: message/delivery-status\r\n\r\nReporting-MTA: dns; z\r\n--b--\r\n");
+$check($m['text'] === "Could not be delivered.\r\n\r\nReason: 550", 'a part without a header keeps its first paragraph');
+
+// Only the line break in front of a boundary belongs to the boundary (RFC 2046
+// 5.1.1); the one that ends the last line of a file is the file's.
+$raw = "Content-Type: multipart/mixed; boundary=b\r\n\r\n";
+foreach (['a' => "one\r\ntwo\r\n", 'b' => 'three', 'c' => "four\r\n"] as $name => $data) {
+	$raw .= "--b\r\nContent-Disposition: attachment; filename=$name.txt\r\n\r\n$data\r\n";
+	$files[] = $data;
+}
+$got = array_map(static fn (int $i): ?string => MimeMessage::parse($raw . "--b--\r\n", $i)['wanted']['data'] ?? null, [1, 2, 3]);
+$check($got === $files, 'an attached text file comes out byte for byte ' . json_encode($got));
+
 // MailService::mailDate, without the rest of the service
 require __DIR__ . '/../lib/Service/MailService.php';
 $svc = (new ReflectionClass(OCA\NetBase\Service\MailService::class))->newInstanceWithoutConstructor();

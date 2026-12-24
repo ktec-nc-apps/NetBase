@@ -164,14 +164,14 @@ class FontService {
 			// turned the whole settings screen into a 500. A font nobody can
 			// read is not worth a broken screen: the folder is skipped instead.
 			try {
-				$walk = new \RecursiveIteratorIterator(
-					new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-					\RecursiveIteratorIterator::LEAVES_ONLY,
-				);
 				// The same refusal can come from a folder deeper in, one item at
 				// a time, so the walk itself is guarded too rather than only its
 				// opening.
-				$walk->setFlags(\RecursiveIteratorIterator::CATCH_GET_CHILD);
+				$walk = new \RecursiveIteratorIterator(
+					new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
+					\RecursiveIteratorIterator::LEAVES_ONLY,
+					\RecursiveIteratorIterator::CATCH_GET_CHILD,
+				);
 				foreach ($walk as $item) {
 					if (count($out) >= self::LIMIT * 4) {
 						break 2;

@@ -36,6 +36,9 @@ class RegiBaseBridge {
 	/** Where the derived key lives: the session, and nowhere else. */
 	private const SESSION_KEY = 'netbase_regibase_key';
 
+	/** Whose key that is, to tell when it has been changed since. */
+	private const SESSION_USER = 'netbase_regibase_user';
+
 	/** RegiBase's own check value, encrypted with the right key. */
 	private const VERIFIER_PLAINTEXT = 'regibase-ok';
 
@@ -67,8 +70,7 @@ class RegiBaseBridge {
 
 	/** Whether the master password has been given in this browser session. */
 	public function unlocked(): bool {
-		return is_string($this->session->get(self::SESSION_KEY))
-			&& $this->session->get(self::SESSION_KEY) !== '';
+		return $this->key() !== null;
 	}
 
 	/**
@@ -86,12 +88,14 @@ class RegiBaseBridge {
 			return false;
 		}
 		$this->session->set(self::SESSION_KEY, base64_encode($key));
+		$this->session->set(self::SESSION_USER, $userId);
 		return true;
 	}
 
 	/** Forget the key now, without waiting for the session to end. */
 	public function lock(): void {
 		$this->session->remove(self::SESSION_KEY);
+		$this->session->remove(self::SESSION_USER);
 	}
 
 	/**
@@ -100,16 +104,43 @@ class RegiBaseBridge {
 	 * Plain text passes straight through, so a collection only partly locked
 	 * down still works. Ciphertext needs the key: without it, null is returned
 	 * rather than something that looks like a value.
+	 *
+	 * @param ?string $own the key of the collection it is from, where it has one.
+	 *                     The master key is tried after it: NetBase used to seal
+	 *                     with that one in such a collection as well.
 	 */
-	public function reveal(string $value): ?string {
+	public function reveal(string $value, ?string $own = null): ?string {
 		if (strncmp($value, self::ENC_PREFIX, strlen(self::ENC_PREFIX)) !== 0) {
 			return $value;
 		}
-		$key = $this->key();
-		if ($key === null) {
+		foreach (array_filter([$own, $this->key()]) as $key) {
+			$plain = $this->decryptWith($key, $value);
+			if ($plain !== null) {
+				return $plain;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * The key a collection's secrets are under, or null while the master key is
+	 * not held.
+	 *
+	 * That is the master key, until the owner shares the collection together with
+	 * its secrets: RegiBase then gives it a key of its own and keeps that one
+	 * wrapped with the master key.
+	 */
+	private function keyOf(string $userId, int $collectionId): ?string {
+		$master = $this->key();
+		if ($master === null) {
 			return null;
 		}
-		return $this->decryptWith($key, $value);
+		$wrapped = (string)(Server::get(\OCA\RegiBase\Service\RegiBaseService::class)->getCollection($userId, $collectionId)['key_wrap'] ?? '');
+		if ($wrapped === '') {
+			return $master;
+		}
+		$own = base64_decode((string)$this->decryptWith($master, $wrapped), true);
+		return is_string($own) && strlen($own) === 32 ? $own : null;
 	}
 
 	/** Whether a value would need the master password to be read. */
@@ -176,6 +207,7 @@ class RegiBaseBridge {
 		try {
 			$service = Server::get(\OCA\RegiBase\Service\RegiBaseService::class);
 			$rows = $service->listRecords($userId, $collectionId, null, null, false);
+			$own = $this->keyOf($userId, $collectionId);
 			$out = [];
 			foreach ($rows as $r) {
 				$values = [];
@@ -185,7 +217,7 @@ class RegiBaseBridge {
 						$values[(string)$key] = is_scalar($raw) ? (string)$raw : null;
 						continue;
 					}
-					$plain = $this->reveal($raw);
+					$plain = $this->reveal($raw, $own);
 					$values[(string)$key] = $plain;
 					// A value that is encrypted and could not be read: say which,
 					// so the interface can ask for the master password instead of
@@ -216,9 +248,11 @@ class RegiBaseBridge {
 	 * key — so a connection saved from NetBase opens in RegiBase and a record
 	 * edited in RegiBase opens here. Without the master password nothing can
 	 * be sealed, and null says so rather than storing something readable.
+	 *
+	 * @param ?string $key the key of the collection it goes into; the master key if not given
 	 */
-	public function seal(string $plain): ?string {
-		$key = $this->key();
+	public function seal(string $plain, ?string $key = null): ?string {
+		$key ??= $this->key();
 		if ($key === null) {
 			return null;
 		}
@@ -248,6 +282,7 @@ class RegiBaseBridge {
 				$secretKeys[$field['key']] = true;
 			}
 		}
+		$own = $this->keyOf($userId, $collectionId);
 		$data = [];
 		foreach ($values as $key => $value) {
 			$value = (string)$value;
@@ -255,7 +290,7 @@ class RegiBaseBridge {
 				$data[$key] = $value;
 				continue;
 			}
-			$sealed = $this->seal($value);
+			$sealed = $own !== null ? $this->seal($value, $own) : null;
 			if ($sealed === null) {
 				throw new \RuntimeException('The master password is needed before a password can be saved.');
 			}
@@ -277,20 +312,18 @@ class RegiBaseBridge {
 	 *
 	 * Used when a form is saved: the fields it did not show have to be carried
 	 * over untouched, and untouched means the ciphertext exactly as it stands.
+	 * A record that cannot be read is an error, not an empty one: what is saved
+	 * replaces all of it, and the password would be gone.
 	 *
 	 * @return array<string, string>
 	 */
 	public function rawValues(string $userId, int $recordId): array {
-		try {
-			$record = Server::get(\OCA\RegiBase\Service\RegiBaseService::class)->getRecord($userId, $recordId);
-			$out = [];
-			foreach ((array)($record['data'] ?? []) as $key => $value) {
-				$out[(string)$key] = is_scalar($value) ? (string)$value : '';
-			}
-			return $out;
-		} catch (\Throwable $e) {
-			return [];
+		$record = Server::get(\OCA\RegiBase\Service\RegiBaseService::class)->getRecord($userId, $recordId);
+		$out = [];
+		foreach ((array)($record['data'] ?? []) as $key => $value) {
+			$out[(string)$key] = is_scalar($value) ? (string)$value : '';
 		}
+		return $out;
 	}
 
 	/**
@@ -464,14 +497,30 @@ class RegiBaseBridge {
 		return ctype_digit($stored) && (int)$stored >= 100000 && (int)$stored <= 10000000 ? (int)$stored : 250000;
 	}
 
-	/** The key held for this session, or null when none has been given. */
+	/**
+	 * The key held for this session, or null when none has been given.
+	 *
+	 * A master key changed in RegiBase after it was given here is no longer one:
+	 * what is stored has been put under the new key, and a password sealed with
+	 * the old one could never be opened again.
+	 */
 	private function key(): ?string {
 		$held = $this->session->get(self::SESSION_KEY);
 		if (!is_string($held) || $held === '') {
 			return null;
 		}
 		$raw = base64_decode($held, true);
-		return ($raw === false || $raw === '') ? null : $raw;
+		if ($raw === false || $raw === '') {
+			return null;
+		}
+		$user = $this->session->get(self::SESSION_USER);
+		if (is_string($user) && $user !== '') {
+			$verifier = $this->config->getUserValue($user, self::APP, 'enc_verifier', '');
+			if ($this->decryptWith($raw, $verifier) !== self::VERIFIER_PLAINTEXT) {
+				return null;
+			}
+		}
+		return $raw;
 	}
 
 	/** RegiBase's own format: rbenc1:<base64 iv>:<base64 ciphertext+tag>. */

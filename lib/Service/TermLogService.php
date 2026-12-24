@@ -40,6 +40,9 @@ class TermLogService {
 	/** The most of one step's output that is worth keeping, in bytes. */
 	private const MAX_SAID = 65536;
 
+	/** How much of the very end of the output is looked at for a prompt, in bytes. */
+	private const TAIL = 512;
+
 	/** The most of one typed line that is worth keeping, in bytes. */
 	private const MAX_TYPED = 4096;
 
@@ -51,6 +54,11 @@ class TermLogService {
 
 	/** Days, ceiling. */
 	private const MAX_DAYS = 3650;
+
+	/** The words a prompt for a password is known by (see asksForSecret()). */
+	private const SECRET_WORDS = 'password|passphrase|passcode|pin code|パスワード|暗証番号'
+		. '|密码|密碼|contraseña|mot de passe|passwort|парол[ья]|palavra-passe|senha|كلمة (?:ال)?سر|शब्दकूट'
+		. '|비밀번호|암호|parola|kata sandi|mật khẩu|hasło|heslo';
 
 	/** What stands in for a line typed at a password prompt. */
 	public const MASKED = '••••••••';
@@ -130,8 +138,11 @@ class TermLogService {
 		$out = $dir . '/said';
 		// Past the cap the rest is dropped rather than buffered: a command that
 		// prints a hundred megabytes should not be able to fill the disk on its
-		// way to being truncated anyway.
+		// way to being truncated anyway. Its last words are still set aside,
+		// because they are what tells a prompt from a line of output.
 		if ((int)@filesize($out) > self::MAX_SAID) {
+			$last = $dir . '/last';
+			@file_put_contents($last, substr((string)@file_get_contents($last) . $chunk, -self::TAIL), LOCK_EX);
 			return;
 		}
 		@file_put_contents($out, $chunk, FILE_APPEND | LOCK_EX);
@@ -186,13 +197,16 @@ class TermLogService {
 
 	/**
 	 * Whether the terminal's latest words are a request for a password: the
-	 * prompts of sudo, su, ssh, passwd and their kin all end in "password"
-	 * (or "passphrase") followed by a colon, in English or in Japanese.
+	 * prompts of sudo, su, ssh, passwd and their kin all have "password" (or
+	 * "passphrase") in them and end in a colon. The words are those that sudo
+	 * and Linux-PAM use in the languages NetBase comes in, as a server set to
+	 * one of them asks in that language (Thai and Persian have no translation
+	 * there, so those servers ask in English).
 	 */
 	private function asksForSecret(string $saidFile): bool {
 		$tail = $this->tailOf($saidFile);
 		return $tail !== ''
-			&& preg_match('/(password|passphrase|passcode|pin code|パスワード|暗証番号)[^\r\n]{0,80}[:：]\s*$/iu', $tail) === 1;
+			&& preg_match('/(' . self::SECRET_WORDS . ')[^\r\n]{0,80}[:：]\s*$/iu', $tail) === 1;
 	}
 
 	/** Whether the terminal's latest words look like a shell prompt waiting for a command. */
@@ -210,10 +224,13 @@ class TermLogService {
 		if ($handle === false) {
 			return '';
 		}
-		fseek($handle, max(0, $size - 512));
+		fseek($handle, max(0, $size - self::TAIL));
 		$tail = (string)stream_get_contents($handle);
 		fclose($handle);
-		return $this->clean($tail, 1024);
+		if ($size > self::MAX_SAID) {
+			$tail = substr($tail . (string)@file_get_contents(dirname($saidFile) . '/last'), -self::TAIL);
+		}
+		return $this->clean($tail, 2 * self::TAIL);
 	}
 
 	/**
@@ -227,7 +244,7 @@ class TermLogService {
 			return;
 		}
 		$this->flush($userId, $session, $dir, true);
-		foreach (['meta', 'typed', 'said', 'secret'] as $name) {
+		foreach (['meta', 'typed', 'said', 'last', 'secret'] as $name) {
 			@unlink($dir . '/' . $name);
 		}
 		@rmdir($dir);
@@ -249,7 +266,9 @@ class TermLogService {
 	 */
 	public function read(string $userId, string $session): array {
 		$out = [];
-		foreach ($this->mapper->steps($userId, $session) as $entity) {
+		// Every step that may be kept: with fewer, a long session would be shown
+		// without its end, as the steps come oldest first.
+		foreach ($this->mapper->steps($userId, $session, self::MAX_STEPS) as $entity) {
 			$out[] = $entity->jsonSerialize();
 		}
 		return $out;
@@ -299,6 +318,7 @@ class TermLogService {
 		}
 		$line = $this->take($dir . '/typed');
 		$said = $this->take($dir . '/said');
+		@unlink($dir . '/last');
 
 		if (!array_key_exists('pending', $meta)) {
 			// Nothing has been sent yet, so anything the terminal has said is
@@ -385,6 +405,11 @@ class TermLogService {
 	 * through it — move the cursor here, paint this red, retitle the window.
 	 * Read back months later those are noise, so the colours and the cursor
 	 * moves come out and the words stay.
+	 *
+	 * What comes back is always whole UTF-8. A program may print bytes that are
+	 * not (a Latin-1 file, a binary), and a cut made by counting bytes can fall
+	 * inside a character; the database refuses such a row, or the page asking
+	 * for the session is refused the whole of it.
 	 */
 	private function clean(string $raw, int $limit): string {
 		$raw = str_replace("\0", '', $raw);
@@ -394,11 +419,12 @@ class TermLogService {
 		$raw = (string)preg_replace('/\x1b[@-_]/', '', $raw);
 		$raw = str_replace("\r\n", "\n", $raw);
 		$raw = str_replace("\r", "\n", $raw);
+		$raw = mb_scrub($raw, 'UTF-8');
 		if (strlen($raw) > $limit) {
 			// The beginning and the end are what say what happened; the middle
 			// of a long listing is the part nobody reads.
-			$head = substr($raw, 0, (int)($limit * 0.6));
-			$tail = substr($raw, -(int)($limit * 0.3));
+			$head = mb_strcut($raw, 0, (int)($limit * 0.6), 'UTF-8');
+			$tail = mb_strcut($raw, strlen($raw) - (int)($limit * 0.3), null, 'UTF-8');
 			$raw = $head . "\n…\n" . $tail;
 		}
 		return $raw;
@@ -428,7 +454,13 @@ class TermLogService {
 		return $dir;
 	}
 
-	/** Clear away anything a crashed request left behind. */
+	/**
+	 * Clear away anything a crashed request left behind.
+	 *
+	 * Told by when something was last written in it, not by the directory's own
+	 * time: that one moves when a file comes or goes, and a terminal kept open
+	 * and in use only writes to files it already has.
+	 */
 	private function sweep(string $base): void {
 		$old = time() - 86400;
 		foreach ((array)@scandir($base) as $name) {
@@ -436,11 +468,17 @@ class TermLogService {
 				continue;
 			}
 			$dir = $base . '/' . $name;
-			if (is_dir($dir) && (int)@filemtime($dir) < $old) {
-				foreach ((array)@scandir($dir) as $file) {
-					if ($file !== '.' && $file !== '..') {
-						@unlink($dir . '/' . $file);
-					}
+			if (!is_dir($dir)) {
+				continue;
+			}
+			$files = array_diff((array)@scandir($dir), ['.', '..']);
+			$written = (int)@filemtime($dir);
+			foreach ($files as $file) {
+				$written = max($written, (int)@filemtime($dir . '/' . $file));
+			}
+			if ($written < $old) {
+				foreach ($files as $file) {
+					@unlink($dir . '/' . $file);
 				}
 				@rmdir($dir);
 			}

@@ -189,7 +189,17 @@ class ToolService {
 				break;
 			}
 			$seen[$server] = true;
-			$response = $this->whoisAsk($server, $query, $isIp);
+			try {
+				$response = $this->whoisAsk($server, $query, $isIp);
+			} catch (\InvalidArgumentException $e) {
+				// The name came out of the answer before this one, and it is no
+				// host to ask (a web address, a server NetBase does not go to).
+				// What has been learnt so far stands.
+				if ($chain === []) {
+					throw $e;
+				}
+				break;
+			}
 			$chain[] = ['server' => $server, 'response' => $response];
 			$next = $this->whoisReferral($response);
 			if ($next === null || $next === $server) {
@@ -198,8 +208,18 @@ class ToolService {
 			$server = $next;
 		}
 
+		// The last server has the last word. When it is down, does not know the
+		// name or speaks something else (rwhois), the one that named it is still
+		// right. IANA's own answer is about the ending or the whole /8, so it
+		// counts only when it is the only one.
 		$body = end($chain)['response'] ?? '';
-		$fields = $isIp ? $this->parseIpWhois($body) : $this->parseDomainWhois($body);
+		$fields = [];
+		foreach (array_reverse(count($chain) > 1 ? array_slice($chain, 1) : $chain) as $hop) {
+			$fields = $isIp ? $this->parseIpWhois($hop['response']) : $this->parseDomainWhois($hop['response']);
+			if ($fields !== []) {
+				break;
+			}
+		}
 		return [
 			'query' => $query,
 			'kind' => $isIp ? 'ip' : 'domain',
@@ -259,6 +279,11 @@ class ToolService {
 			$out .= $chunk;
 		}
 		fclose($fp);
+		// WHOIS has no way to say what encoding it answers in (RFC 3912 4).
+		// Most servers use UTF-8; the RIPE Database uses Latin-1 on this port.
+		if (!mb_check_encoding($out, 'UTF-8')) {
+			$out = (string)mb_convert_encoding($out, 'UTF-8', 'ISO-8859-1');
+		}
 		return trim($out);
 	}
 
@@ -757,6 +782,47 @@ class ToolService {
 		];
 	}
 
+	/**
+	 * The address a reference on a page means (RFC 3986 5.2), without its
+	 * fragment, which is never sent.
+	 */
+	private static function resolveUrl(string $base, string $ref): string {
+		$ref = explode('#', trim($ref), 2)[0];
+		if (preg_match('#^[a-z][a-z0-9+.-]*:#i', $ref) === 1) {
+			return $ref;
+		}
+		$b = parse_url($base) ?: [];
+		$scheme = $b['scheme'] ?? 'https';
+		if (str_starts_with($ref, '//')) {
+			return $scheme . ':' . $ref;
+		}
+		$root = $scheme . '://' . ($b['host'] ?? '') . (isset($b['port']) ? ':' . $b['port'] : '');
+		$from = $b['path'] ?? '/';
+		[$path, $query] = array_pad(explode('?', $ref, 2), 2, null);
+		if ($path === '') {
+			$query ??= $b['query'] ?? null;
+			return $root . $from . ($query !== null ? '?' . $query : '');
+		}
+		if ($path[0] !== '/') {
+			$path = substr($from, 0, (int)strrpos($from, '/')) . '/' . $path;
+		}
+		// Dots out (5.2.4): "." is here, ".." one up, never above the top.
+		$out = [];
+		$parts = explode('/', substr($path, 1));
+		$last = end($parts);
+		foreach ($parts as $part) {
+			if ($part === '..') {
+				array_pop($out);
+			} elseif ($part !== '.') {
+				$out[] = $part;
+			}
+		}
+		if ($last === '.' || $last === '..') {
+			$out[] = '';
+		}
+		return $root . '/' . implode('/', $out) . ($query !== null ? '?' . $query : '');
+	}
+
 	/** Follow an HTTP(S) URL and report every hop plus the final headers. */
 	public function http(string $url, int $maxRedirects = 5): array {
 		if (!preg_match('#^https?://#i', $url)) {
@@ -801,10 +867,10 @@ class ToolService {
 			}
 			$chain[] = ['url' => $current, 'status' => $status, 'ms' => $ms, 'server' => $headers['server'] ?? ''];
 			if ($status >= 300 && $status < 400 && !empty($headers['location'])) {
-				$next = $headers['location'];
+				$next = self::resolveUrl($current, $headers['location']);
 				if (!preg_match('#^https?://#i', $next)) {
-					$base = parse_url($current);
-					$next = ($base['scheme'] ?? 'https') . '://' . ($base['host'] ?? '') . (str_starts_with($next, '/') ? '' : '/') . $next;
+					// An address of another kind (an app's own, mail) is where the following ends.
+					break;
 				}
 				// A redirect target is validated too, so a page cannot bounce the
 				// fetch onto a loopback or internal address (SSRF).
@@ -830,8 +896,13 @@ class ToolService {
 		if (!str_contains($input, '/')) {
 			$input .= filter_var($input, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) ? '/64' : '/24';
 		}
-		[$address, $bits] = explode('/', $input, 2);
-		$bits = (int)$bits;
+		[$address, $bits] = array_map('trim', explode('/', $input, 2));
+		if (filter_var($bits, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) && filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+			$bits = self::maskBits($bits);
+		}
+		// Anything that is not a number is refused as one out of range is; read
+		// as a number it would be 0, and 0 is every address there is.
+		$bits = preg_match('/^\d{1,3}$/', (string)$bits) === 1 ? (int)$bits : -1;
 
 		if (filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
 			if ($bits < 0 || $bits > 32) {
@@ -884,6 +955,12 @@ class ToolService {
 		}
 
 		throw new \InvalidArgumentException('Not an IP address');
+	}
+
+	/** The prefix length a mask such as 255.255.255.0 stands for, or -1 when its ones do not all come first. */
+	private static function maskBits(string $mask): int {
+		$ones = rtrim(sprintf('%032b', ip2long($mask)), '0');
+		return str_contains($ones, '0') ? -1 : strlen($ones);
 	}
 
 	/** Wake-on-LAN magic packet. */
@@ -961,6 +1038,7 @@ class ToolService {
 		}
 
 		$results = [];
+		$reached = false;
 		foreach ($versions as $name => $method) {
 			$context = stream_context_create(['ssl' => [
 				'verify_peer' => false, 'verify_peer_name' => false, 'SNI_enabled' => true,
@@ -973,6 +1051,7 @@ class ToolService {
 			$supported = false;
 			$cipher = null;
 			if ($client !== false) {
+				$reached = true;
 				stream_set_timeout($client, (int)$timeout);
 				if (@stream_socket_enable_crypto($client, true, $method) === true) {
 					$supported = true;
@@ -982,6 +1061,10 @@ class ToolService {
 				@fclose($client);
 			}
 			$results[$name] = ['supported' => $supported, 'cipher' => $cipher];
+		}
+		// A host that was never reached has refused no version of TLS.
+		if (!$reached) {
+			throw new \RuntimeException($this->l->t('Could not connect to %s — no response (refused, timed out, or TLS/DNS failed).', [$host]));
 		}
 
 		$findings = [];
@@ -1180,7 +1263,7 @@ class ToolService {
 			$total += $end - $start + 1;
 			while ($start <= $end) {
 				// The biggest block that both starts here and fits.
-				$maxSize = $start === 0 ? 32 : 0;
+				$maxSize = 0;
 				while (($start % (2 ** ($maxSize + 1))) === 0 && (2 ** ($maxSize + 1)) <= ($end - $start + 1)) {
 					$maxSize++;
 				}

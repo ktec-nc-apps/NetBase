@@ -103,13 +103,22 @@ class DnsService {
 
 		$rows = [];
 		$signatures = [];
+		$findings = [];
 		foreach ($targets as $address => $label) {
 			$started = microtime(true);
 			$answer = $this->ask($address, $name, self::TYPES[$type], false, 3.0);
 			$values = array_map(static fn (array $r) => $r['value'], $answer['answers']);
 			sort($values);
 			$signature = implode(' | ', $values);
-			$signatures[$signature] = ($signatures[$signature] ?? 0) + 1;
+			// Silence, a refusal and a failure are not another answer: there is
+			// nothing to compare, so they are told on their own.
+			$answered = in_array($answer['status'], ['NOERROR', 'NXDOMAIN'], true);
+			if ($answered) {
+				$signatures[$signature] = ($signatures[$signature] ?? 0) + 1;
+			} else {
+				$findings[] = $this->finding('warn', 'DNS', $label . ' — '
+					. ($answer['status'] === 'NOANSWER' ? $this->l->t('The server did not answer.') : $answer['status']));
+			}
 			$rows[] = [
 				'server' => $address,
 				'label' => $label,
@@ -117,23 +126,29 @@ class DnsService {
 				'status' => $answer['status'],
 				'values' => $values,
 				'signature' => $signature,
+				'answered' => $answered,
 				'ttl' => $answer['answers'][0]['ttl'] ?? null,
 			];
 		}
 		arsort($signatures);
 		$majority = array_key_first($signatures);
 		foreach ($rows as &$row) {
-			$row['agrees'] = $row['signature'] === $majority;
+			// null: it gave no answer that could be the same or another.
+			$row['agrees'] = $row['answered'] ? $row['signature'] === (string)$majority : null;
+			unset($row['answered']);
 		}
 		unset($row);
+		if (count($signatures) > 1) {
+			array_unshift($findings, $this->finding('warn', 'DNS', $this->l->t('The resolvers do not agree — %d different answers. A recent change may still be propagating, or one server is stale.', [count($signatures)])));
+		} elseif ($findings === []) {
+			$findings[] = $this->finding('ok', 'DNS', $this->l->t('Every resolver asked returned the same answer.'));
+		}
 
 		return [
 			'name' => $name, 'type' => $type, 'rows' => $rows,
 			'consistent' => count($signatures) <= 1,
 			'variants' => count($signatures),
-			'findings' => [count($signatures) <= 1
-				? $this->finding('ok', 'DNS', $this->l->t('Every resolver asked returned the same answer.'))
-				: $this->finding('warn', 'DNS', $this->l->t('The resolvers do not agree — %d different answers. A recent change may still be propagating, or one server is stale.', [count($signatures)]))],
+			'findings' => $findings,
 		];
 	}
 
@@ -232,7 +247,11 @@ class DnsService {
 			}
 		}
 		if ($findings === []) {
-			$findings[] = $this->finding('ok', 'Zone transfer', $this->l->t('No name server allowed a zone transfer, which is correct.'));
+			// null: that server could not be asked, which says nothing about it.
+			$asked = array_filter(array_column($results, 'allowed'), static fn ($v) => $v !== null);
+			$findings[] = $asked !== []
+				? $this->finding('ok', 'Zone transfer', $this->l->t('No name server allowed a zone transfer, which is correct.'))
+				: $this->finding('warn', 'Zone transfer', $this->l->t('The server did not answer.'));
 		}
 		return ['zone' => $zone, 'results' => $results, 'findings' => $findings];
 	}
@@ -273,6 +292,11 @@ class DnsService {
 			$parsed = $this->parse($message);
 			if ($parsed['status'] !== 'NOERROR') {
 				$error = $parsed['status'];
+				break;
+			}
+			// A zone starts with its SOA. "No error" with nothing in it, or with
+			// something else, is not a transfer (RFC 5936 2.2).
+			if (!$allowed && ($parsed['answers'][0]['type'] ?? '') !== 'SOA') {
 				break;
 			}
 			$allowed = true;

@@ -16,6 +16,14 @@
  * Needs the Nextcloud autoloader for OCP\IConfig.
  * Run: php tests/term_log_test.php   (NC_ROOT=/var/www/nextcloud by default)
  */
+// A temporary folder of its own: the usual one holds the records of terminals
+// that are open in the NetBase of this machine, and sweep() clears old ones away.
+$own = '/tmp/netbase-termlog-test-' . getmypid();
+mkdir($own, 0700);
+putenv('TMPDIR=' . $own);
+if (sys_get_temp_dir() !== $own) { fwrite(STDERR, "no temporary folder of its own\n"); exit(2); }
+register_shutdown_function(static function () use ($own): void { exec('rm -rf ' . escapeshellarg($own)); });
+
 $nc = getenv('NC_ROOT') ?: '/var/www/nextcloud';
 require $nc . '/lib/composer/autoload.php';
 require __DIR__ . '/../lib/Service/TermLogService.php';
@@ -143,6 +151,9 @@ $mapper = new class extends \OCA\NetBase\Db\TermLogMapper {
 		$this->rows[] = $entity;
 		return $entity;
 	}
+	public function steps(string $userId, string $session, int $limit = 5000): array {
+		return array_slice($this->rows, 0, $limit);
+	}
 	public function trim(string $userId, string $session, int $keep): int {
 		$drop = count($this->rows) - $keep;
 		if ($drop > 0) { $this->rows = array_slice($this->rows, $drop); }
@@ -188,6 +199,112 @@ $log->begin($uid, $sess2, 'shell', 'test');
 foreach (str_split('rm -rf /tmp/x') as $ch) { $log->typed($uid, $sess2, $ch); }
 $log->finish($uid, $sess2);
 $check('an unsent line is still kept', count($mapper->rows) === 1 && str_contains((string)$mapper->rows[0]->getTyped(), 'rm -rf'), (string)count($mapper->rows));
+
+// ---------------------------------------------------------------------------
+// Output that is not whole UTF-8: a character of several bytes where the text
+// is cut, or a program that prints another encoding. The row has to be text the
+// database takes and the page can be sent (JSON is UTF-8, RFC 8259 8.1).
+
+$check('a long step in Japanese is cut between characters', mb_check_encoding($call('clean', str_repeat('あ', 30000), 65536), 'UTF-8'));
+$check('bytes of another encoding do not spoil the step', mb_check_encoding($call('clean', "M\xfcnchen\n", 65536), 'UTF-8'));
+
+$mapper->rows = [];
+$sess3 = str_repeat('beaded', 4);
+$log->begin($uid, $sess3, 'shell', 'test');
+$log->typed($uid, $sess3, "cat latin1.txt\r");
+$log->said($uid, $sess3, "M\xfcnchen\r\n" . str_repeat('漢', 30000) . "\r\n$ ");
+$log->finish($uid, $sess3);
+$json = json_encode(array_map(static fn ($r) => $r->jsonSerialize(), $mapper->rows));
+$check('such a session can still be sent to the page', $json !== false && str_contains((string)json_decode($json, true)[0]['said'], 'nchen'), json_last_error_msg());
+
+/** Type a line at a prompt that ends $before, and give back what the log kept of it. */
+$atPrompt = static function (string $before, string $typed = 'S3cret') use ($log, $mapper, $uid): string {
+	static $n = 0;
+	$mapper->rows = [];
+	$sess = hash('md5', 'prompt' . $n++);
+	$log->begin($uid, $sess, 'shell', 'test');
+	$log->said($uid, $sess, '$ ');
+	$log->typed($uid, $sess, "command\r");
+	foreach (str_split($before, 8192) as $piece) { $log->said($uid, $sess, $piece); }
+	foreach (str_split($typed) as $ch) { $log->typed($uid, $sess, $ch); }
+	$log->typed($uid, $sess, "\r");
+	$log->said($uid, $sess, "\r\n$ ");
+	$log->finish($uid, $sess);
+	return implode('|', array_map(static fn ($r) => trim((string)$r->getTyped()), $mapper->rows));
+};
+$masked = 'command|' . TermLogService::MASKED;
+$prompt = '[sudo] password for taro: ';
+$check('an ordinary line is kept', $atPrompt("done\r\n$ ") === 'command|S3cret', $atPrompt("done\r\n$ "));
+$check('a line at a password prompt is not', $atPrompt($prompt) === $masked, $atPrompt($prompt));
+for ($i = 0; $i < 3; $i++) {
+	$got = $atPrompt(str_repeat('あ', 300) . str_repeat('x', $i) . "\r\n" . $prompt);
+	$check("nor after a page of Japanese ($i)", $got === $masked, $got);
+}
+$got = $atPrompt("M\xfcnchen\r\n" . $prompt);
+$check('nor after text in another encoding', $got === $masked, $got);
+// More output than a step keeps, and then the question ("make && sudo make install").
+$got = $atPrompt(str_repeat("cc -c file.c\r\n", 8000) . $prompt);
+$check('nor after more output than is kept', $got === $masked, $got);
+$got = $atPrompt(str_repeat("cc -c file.c\r\n", 8000) . "done\r\n$ ");
+$check('while an ordinary line after as much output is', $got === 'command|S3cret', $got);
+// The prompts as sudo 1.9.17 and Linux-PAM 1.7.0 print them, copied from the
+// translations in Debian's packages: a server set to another language asks in it.
+foreach ([
+	'ja' => ['[sudo] taro のパスワード:', '現在のパスワード: '],
+	'zh_CN' => ['[sudo] taro 的密码：', '重新输入新的密码： '],
+	'zh_TW' => ['[sudo] taro 的密碼：'],
+	'es' => ['[sudo] contraseña para taro: ', 'Contraseña actual: '],
+	'fr' => ["[sudo] Mot de passe de taro\u{a0}: ", 'Mot de passe : '],
+	'de' => ['[sudo] Passwort für taro: ', 'Geben Sie das aktuelle Passwort ein: '],
+	'ru' => ['[sudo] пароль для taro: ', 'Повторите ввод нового пароля: '],
+	'uk' => ['[sudo] пароль до taro: ', 'Пароль: '],
+	'pt' => ['[sudo] senha para taro: ', 'Palavra-passe: '],
+	'ar' => ['كلمة السر: ', 'كلمة سر الجديدة: '],
+	'hi' => ['शब्दकूट: ', 'नया password: '],
+	'ko' => ['[sudo] taro 암호: ', '현재 비밀번호: '],
+	'it' => ['[sudo] password di taro: '],
+	'tr' => ['Parola: ', 'Yeni parolayı tekrar girin: '],
+	'id' => ['[sudo] kata sandi untuk taro: ', 'Kata Sandi: '],
+	'vi' => ['[sudo] mật khẩu dành cho taro: ', 'Mật khẩu : '],
+	'pl' => ['[sudo] hasło użytkownika taro: ', 'Obecne hasło: '],
+	'cs' => ['[sudo] heslo pro taro: ', 'Heslo: '],
+] as $lang => $prompts) {
+	foreach ($prompts as $p) {
+		$got = $atPrompt($p);
+		$check("nor at a prompt in $lang: $p", $got === $masked, $got);
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Opening a terminal clears away what a crashed one left more than a day ago,
+// and leaves one that has been open for longer than that and is still in use.
+
+$left = $call('dir', $uid, str_repeat('0', 16), true);
+$used = $call('dir', $uid, str_repeat('1', 16), true);
+foreach ([$left, $used] as $d) {
+	file_put_contents($d . '/meta', '{}');
+	touch($d . '/meta', time() - 2 * 86400);
+	touch($d, time() - 2 * 86400);
+}
+file_put_contents($used . '/said', 'still going');
+touch($used, time() - 2 * 86400);
+clearstatcache();
+$call('sweep', dirname($used));
+clearstatcache();
+$check('what a crashed terminal left is cleared away', !is_dir($left));
+$check('a terminal open for two days and in use is left alone', is_file($used . '/meta'));
+foreach (['meta', 'said'] as $name) { @unlink($used . '/' . $name); }
+@rmdir($used);
+
+// As many steps as may be kept can be read back, the newest included.
+$mapper->rows = [];
+for ($i = 1; $i <= 10000; $i++) {
+	$row = new \OCA\NetBase\Db\TermLogEntity();
+	$row->setStep($i);
+	$mapper->rows[] = $row;
+}
+$steps = $log->read($uid, $sess);
+$check('a session of ten thousand steps is shown to its end', end($steps)['step'] === 10000, (string)end($steps)['step']);
 
 echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 exit($fail === 0 ? 0 : 1);

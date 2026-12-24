@@ -979,7 +979,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                     <td>{{ r.label }} <span class="dim mono tiny">{{ r.server }}</span></td>
                     <td class="mono">{{ r.ms }} ms</td>
                     <td class="mono">{{ r.status }}</td>
-                    <td class="mono wrap tiny">{{ r.values.join(', ') || '—' }} <span class="pill" :class="r.agrees ? 'ok' : 'warn'">{{ r.agrees ? t('same') : t('differs') }}</span></td>
+                    <td class="mono wrap tiny">{{ r.values.join(', ') || '—' }} <span class="pill" v-if="r.agrees !== null" :class="r.agrees ? 'ok' : 'warn'">{{ r.agrees ? t('same') : t('differs') }}</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -1022,7 +1022,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                 <tbody>
                   <tr v-for="(r,i) in axfrResult.results" :key="i">
                     <td class="mono">{{ r.server }} <span class="dim tiny">{{ r.address }}</span></td>
-                    <td><span class="pill" :class="r.allowed ? 'bad' : 'ok'">{{ r.allowed ? t('transfer allowed') : t('refused') }}</span> <span class="dim tiny">{{ r.error || '' }}</span></td>
+                    <td><span class="pill" v-if="r.allowed !== null" :class="r.allowed ? 'bad' : 'ok'">{{ r.allowed ? t('transfer allowed') : t('refused') }}</span> <span class="dim tiny">{{ r.error || '' }}</span></td>
                     <td class="mono">{{ r.records || '' }}</td>
                   </tr>
                 </tbody>
@@ -9935,6 +9935,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         const decoder = new TextDecoder();
         let rest = '';
         let failure = '';
+        let answered = false;
         for (;;) {
           const { done, value } = await reader.read();
           if (done) break;
@@ -9953,8 +9954,9 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
               job.rate = said.bytesPerSecond || 0;
               job.left = said.secondsLeft;
             }
-            if (said.stage === 'exists') job.exists = said;
+            if (said.stage === 'exists') { answered = true; job.exists = said; }
             if (said.stage === 'done') {
+              answered = true;
               job.done = (said.bytes || 0) + (said.resumedAt || 0) || job.done;
               job.total = job.total || job.done;
               job.skipped = !!said.skipped;
@@ -9963,6 +9965,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           }
         }
         if (failure) throw new Error(failure);
+        // Cut off in the middle, by a time limit there for one: not done.
+        if (!answered) throw new Error(T('The server did not answer.'));
       },
       stopQueue() {
         if (this.queueStop) this.queueStop();

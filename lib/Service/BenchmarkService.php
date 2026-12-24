@@ -162,7 +162,7 @@ class BenchmarkService {
 		];
 	}
 
-	/** One A-record query, timed. Returns milliseconds, or null on timeout. */
+	/** One A-record query, timed. Returns milliseconds, or null when it was not answered. */
 	private function timeDnsQuery(string $resolver, string $domain, float $timeout = 2.0): ?float {
 		$id = random_bytes(2);
 		$qname = '';
@@ -186,6 +186,12 @@ class BenchmarkService {
 
 		// A reply that is not ours (or no reply at all) is not a measurement.
 		if (!is_string($answer) || strlen($answer) < 4 || substr($answer, 0, 2) !== $id) {
+			return null;
+		}
+		// Nor is one that carries no answer: a resolver that refuses, or that
+		// cannot look the name up, says so at once. The name's address (0,
+		// NOERROR) and "there is no such name" (3, NXDOMAIN) are answers.
+		if (!in_array(ord($answer[3]) & 0x0f, [0, 3], true)) {
 			return null;
 		}
 		return $elapsed;
@@ -320,7 +326,8 @@ class BenchmarkService {
 				// Sending is one call with the whole body, so there is no write
 				// callback to count it; this is where the far end reports back.
 				CURLOPT_NOPROGRESS => false,
-				CURLOPT_XFERINFOFUNCTION => function ($handle, $downTotal, $downNow, $upTotal, $upNow) use (&$alive, &$lastSent, $upStarted, $emit): int {
+				// PHP 8.1 knows it only by its older name.
+				(defined('CURLOPT_XFERINFOFUNCTION') ? CURLOPT_XFERINFOFUNCTION : CURLOPT_PROGRESSFUNCTION) => function ($handle, $downTotal, $downNow, $upTotal, $upNow) use (&$alive, &$lastSent, $upStarted, $emit): int {
 					$now = microtime(true);
 					if ($upNow > 0 && $now - $lastSent >= 0.1) {
 						$lastSent = $now;
@@ -459,7 +466,12 @@ class BenchmarkService {
 			$this->cloudflareStream($megabytes, $upload, $emit);
 			return;
 		}
-		$this->mlabStream($megabytes, $upload, $emit, $this->mlab->nearest($servers));
+		// The locate service may answer and the measurement server not: a
+		// firewall that lets HTTPS out and stops a WebSocket. Left to choose,
+		// NetBase then goes on to the other one ('start' begins the page anew).
+		if (!$this->mlabStream($megabytes, $upload, $emit, $this->mlab->nearest($servers), $via === self::VIA_AUTO)) {
+			$this->cloudflareStream($megabytes, $upload, $emit);
+		}
 	}
 
 	/** The same measurement, reported once at the end. */
@@ -474,7 +486,7 @@ class BenchmarkService {
 			$this->mlabStream($megabytes, $upload, function (array $sample) use (&$out): bool {
 				if (($sample['phase'] ?? '') === 'done') { $out = $sample; }
 				return true;
-			}, $this->mlab->nearest($servers));
+			}, $this->mlab->nearest($servers), $via === self::VIA_AUTO);
 			if ($out !== null) {
 				return $out;
 			}
@@ -517,14 +529,16 @@ class BenchmarkService {
 	 *
 	 * @param array<string, mixed> $server
 	 * @param callable(array): bool $emit
+	 * @param bool $giveWay stop when the download brings nothing, for the caller to measure elsewhere
+	 * @return bool false when it stopped for that reason
 	 */
-	private function mlabStream(int $megabytes, bool $upload, callable $emit, array $server): void {
+	private function mlabStream(int $megabytes, bool $upload, callable $emit, array $server, bool $giveWay = false): bool {
 		$megabytes = max(1, min(500, $megabytes));
 		$cap = $megabytes * 1000000;
 		$where = trim(((string)($server['city'] ?? '')) . ' ' . ((string)($server['country'] ?? '')));
 
 		if (!$emit(['phase' => 'start', 'megabytes' => $megabytes, 'upload' => $upload, 'server' => $where])) {
-			return;
+			return true;
 		}
 		// The first reading anybody sees. It is timed against the very machine
 		// about to be measured: connecting to somewhere else would report that
@@ -545,7 +559,7 @@ class BenchmarkService {
 			$latency = $this->httpLatency('https://speed.cloudflare.com/__down?bytes=1000');
 		}
 		if (!$emit(['phase' => 'latency', 'latency' => $latency])) {
-			return;
+			return true;
 		}
 
 		$live = true;
@@ -559,13 +573,16 @@ class BenchmarkService {
 			return $live;
 		});
 		if (!$live) {
-			return;
+			return true;
 		}
 		$downResult = ($down['error'] ?? null) === null
 			? ['bytes' => $down['bytes'], 'seconds' => $down['seconds'], 'mbps' => $down['mbps']]
 			: null;
+		if ($downResult === null && $giveWay) {
+			return false;
+		}
 		if (!$emit(['phase' => 'downDone', 'download' => $downResult, 'error' => $down['error'] ?? null])) {
-			return;
+			return true;
 		}
 
 		$upResult = null;
@@ -582,7 +599,7 @@ class BenchmarkService {
 				return $live;
 			});
 			if (!$live) {
-				return;
+				return true;
 			}
 			$upError = $up['error'] ?? null;
 			$upResult = $upError === null ? ['bytes' => $up['bytes'], 'seconds' => $up['seconds'], 'mbps' => $up['mbps']] : null;
@@ -604,6 +621,7 @@ class BenchmarkService {
 			'remote' => $this->mlab->remoteView($down['remote'] ?? null),
 			'remoteUpload' => $upRemote,
 		]);
+		return true;
 	}
 
 	/** Connect latency and jitter, from a handful of small requests. */
@@ -621,7 +639,9 @@ class BenchmarkService {
 				CURLOPT_REDIR_PROTOCOLS => self::HTTP_ONLY,
 			]);
 			if (curl_exec($curl) !== false) {
-				$times[] = (float)curl_getinfo($curl, CURLINFO_CONNECT_TIME) * 1000;
+				// Both are counted from the start, so the name lookup, which is
+				// not the line's doing, is in the first and has to come out.
+				$times[] = max(0.0, (float)curl_getinfo($curl, CURLINFO_CONNECT_TIME) - (float)curl_getinfo($curl, CURLINFO_NAMELOOKUP_TIME)) * 1000;
 			}
 			curl_close($curl);
 		}
@@ -658,7 +678,9 @@ class BenchmarkService {
 		// reports a TLS handshake of zero, which would read as "no TLS".
 		$curl = curl_init($url);
 		curl_setopt_array($curl, [
-			CURLOPT_RETURNTRANSFER => true,
+			// Only the times are wanted: what arrives is let go as it comes, so
+			// the address of a large file does not have to fit in memory.
+			CURLOPT_WRITEFUNCTION => static fn ($handle, string $chunk): int => strlen($chunk),
 			CURLOPT_FOLLOWLOCATION => false,
 			CURLOPT_TIMEOUT => 30,
 			CURLOPT_CONNECTTIMEOUT => 10,
@@ -666,8 +688,7 @@ class BenchmarkService {
 			CURLOPT_PROTOCOLS => self::HTTP_ONLY,
 			CURLOPT_REDIR_PROTOCOLS => self::HTTP_ONLY,
 		]);
-		$body = curl_exec($curl);
-		if ($body === false) {
+		if (curl_exec($curl) === false) {
 			$error = curl_error($curl);
 			curl_close($curl);
 			throw new \RuntimeException($error !== '' ? $error : 'Request failed');
@@ -685,17 +706,11 @@ class BenchmarkService {
 		$first = $ms('starttransfer_time');
 		$total = $ms('total_time');
 
-		$headerSize = (int)($info['header_size'] ?? 0);
-		$headers = substr((string)$body, 0, $headerSize);
-		$location = preg_match('/^Location:\s*(\S+)/mi', $headers, $m) ? $m[1] : null;
-		if ($location === null && preg_match('/^Location:\s*(\S+)/mi', (string)$body, $m)) {
-			$location = $m[1];
-		}
-
 		return [
 			'url' => $info['url'] ?? $url,
 			'status' => (int)($info['http_code'] ?? 0),
-			'location' => $location,
+			// Where a redirect points, as a whole address (null when it is none).
+			'location' => ($info['redirect_url'] ?? '') !== '' ? $info['redirect_url'] : null,
 			'ip' => $info['primary_ip'] ?? '',
 			'port' => (int)($info['primary_port'] ?? 0),
 			'httpVersion' => $info['http_version'] ?? null,

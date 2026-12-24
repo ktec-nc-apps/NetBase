@@ -355,7 +355,8 @@ class ProbeService {
 		$packet = chr(0x1b) . str_repeat("\0", 47);
 		$errno = 0;
 		$errstr = '';
-		$socket = @stream_socket_client('udp://' . $host . ':123', $errno, $errstr, $timeout);
+		$target = str_contains($host, ':') ? '[' . $host . ']' : $host;
+		$socket = @stream_socket_client('udp://' . $target . ':123', $errno, $errstr, $timeout);
 		if ($socket === false) {
 			return ['host' => $host, 'ok' => false, 'error' => $errstr ?: 'Could not reach the server'];
 		}
@@ -370,6 +371,13 @@ class ProbeService {
 		}
 
 		$fields = unpack('C4head/Nroot_delay/Nroot_dispersion/a4ref_id/Nref_ts/Nref_frac/Norig_ts/Norig_frac/Nrecv_ts/Nrecv_frac/Ntx_ts/Ntx_frac', $response);
+		// Stratum 0 is not a time: it is a server that has not set its own clock
+		// yet, or one that turns the question down, with a code of four letters
+		// in place of its source (RFC 5905 7.4, "kiss-o'-death").
+		if (($fields['head2'] ?? 0) === 0 || ($fields['tx_ts'] ?? 0) === 0) {
+			$code = (string)preg_replace('/[^A-Z]/', '', substr($response, 12, 4));
+			return ['host' => $host, 'ok' => false, 'error' => $this->l->t('No answer from the time server') . ($code !== '' ? ' (' . $code . ')' : '')];
+		}
 		// NTP counts seconds from 1900; Unix counts from 1970.
 		$serverTime = ($fields['tx_ts'] ?? 0) - 2208988800 + (($fields['tx_frac'] ?? 0) / 4294967296);
 		$roundTrip = $received - $sent;
