@@ -117,6 +117,20 @@ namespace {
 	$text = implode("\n", $r['transcript']);
 	$check('nor does that of POP3', $r['ok'] && !preg_match('/correct|horse|battery|staple/', $text), $text);
 
+	// ---- a word from the server before its answer (RFC 3501 7.1: untagged OK, "may be sent at any time")
+
+	$imap = $serve('* OK ready', [
+		['LOGIN', "* OK [ALERT] The password runs out in 3 days\r\na3 OK done"],
+		['STATUS', "* STATUS INBOX (MESSAGES 3 UNSEEN 1 RECENT 0)\r\na4 OK done"],
+		['LIST', "* LIST () \"/\" INBOX\r\na5 OK done"],
+		['LOGOUT', "* BYE\r\na9 OK done"],
+	]);
+	$r = $mail->login(new EndpointEntity('imap', $imap, 'user'));
+	$check('a notice before the answer is not taken for a refusal', $r['ok'] && $r['details']['inbox']['messages'] === 3, $r);
+	$imap = $serve('* OK ready', [['LOGIN', 'a3 NO wrong password'], ['.', '* BYE']]);
+	$r = $mail->login(new EndpointEntity('imap', $imap, 'user'));
+	$check('a refusal still is one', !$r['ok'] && str_contains((string)$r['error'], 'wrong password'), $r);
+
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);
 }

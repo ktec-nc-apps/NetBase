@@ -2005,11 +2005,11 @@ class MailService {
 	private function command($stream, string $line, string $protocol, array &$transcript, ?string $shown = null, bool $multiline = false): string {
 		$transcript[] = '> ' . ($shown ?? $line);
 		@fwrite($stream, $line . self::CRLF);
-		return $this->readReply($stream, $protocol, $transcript, $multiline);
+		return $this->readReply($stream, $protocol, $transcript, $multiline, false);
 	}
 
 	/** @param array<int, string> $transcript */
-	private function readReply($stream, string $protocol, array &$transcript, bool $multiline = false): string {
+	private function readReply($stream, string $protocol, array &$transcript, bool $multiline = false, bool $greeting = true): string {
 		$lines = [];
 		while (true) {
 			$line = @fgets($stream, 8192);
@@ -2027,7 +2027,9 @@ class MailService {
 				if (preg_match('/^(a\d+|\*) (OK|NO|BAD)/i', $trimmed) && !str_starts_with($trimmed, '* ')) {
 					break;
 				}
-				if (preg_match('/^\* (OK|BYE|PREAUTH)/i', $trimmed) && count($lines) === 1) {
+				// The greeting is one untagged line. In front of the answer to a
+				// command such a line is a notice, and the answer is still to come.
+				if ($greeting && preg_match('/^\* (OK|BYE|PREAUTH)/i', $trimmed)) {
 					break;
 				}
 			} else {
