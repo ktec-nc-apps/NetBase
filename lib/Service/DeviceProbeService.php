@@ -188,16 +188,19 @@ class DeviceProbeService {
 		return [
 			'scheme' => $scheme,
 			'status' => $status,
-			'title' => $this->titleOf(is_string($body) ? $body : ''),
+			'title' => $this->titleOf(is_string($body) ? $body : '', (string)($headers['content-type'] ?? '')),
 			'server' => mb_substr((string)($headers['server'] ?? ''), 0, 80),
 		];
 	}
 
-	private function titleOf(string $body): string {
+	private function titleOf(string $body, string $type): string {
 		if (preg_match('#<title[^>]*>(.*?)</title>#is', $body, $m) !== 1) {
 			return '';
 		}
-		$title = html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+		// Older devices write Shift_JIS or EUC-JP, named in the header, in the page or nowhere.
+		$charset = preg_match('/charset\s*=\s*["\']?([\w-]+)/i', $type . ' ' . $body, $c) === 1 ? $c[1] : '';
+		$title = MimeMessage::toUtf8($m[1], mb_check_encoding($m[1], 'UTF-8') ? 'UTF-8' : $charset);
+		$title = html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 		$title = trim(preg_replace('/\s+/u', ' ', $title) ?? '');
 		return mb_substr($title, 0, 120);
 	}

@@ -102,6 +102,8 @@ PY);
 	$check('a port that wants HTTPS is opened with HTTPS', ($got[$tls]['scheme'] ?? '') === 'https' && $got[$tls]['status'] === 200 && $got[$tls]['title'] === 'Console', $got[$tls] ?? null);
 	$check('one that answers 400 over HTTP and has no HTTPS stays HTTP', ($got[$bad]['scheme'] ?? '') === 'http' && $got[$bad]['status'] === 400, $got[$bad] ?? null);
 
+	$check('a title in Shift_JIS, and one in EUC-JP that does not say so', [$got[$plain]['title'], $got[$euc]['title']] === ['無線LAN設定', '無線LAN設定'], [$got[$plain]['title'], $got[$euc]['title']]);
+
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);
 }
