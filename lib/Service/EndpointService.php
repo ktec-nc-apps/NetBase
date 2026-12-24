@@ -503,8 +503,14 @@ class EndpointService {
 			throw new \InvalidArgumentException('Unknown connection type');
 		}
 		// Each type is kept where that type was told to go, which is the whole
-		// point of the separation: SCP follows the SSH list, FTP need not.
-		$group = self::groupOf($kind);
+		// point of the separation: SCP follows the SSH list, FTP need not. One
+		// that is already kept stays where it is, whatever type it becomes, and
+		// is written the way that collection has its fields.
+		$found = $id !== null ? $this->locate($userId, $id) : null;
+		if ($id !== null && $found === null) {
+			throw new \RuntimeException('No such saved connection');
+		}
+		$group = $found['group'] ?? self::groupOf($kind);
 		if ($this->collectionGone($userId, $group)) {
 			// Not the same as never having chosen one. Saying "choose one" to
 			// somebody who did would send them looking for their own mistake.

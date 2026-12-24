@@ -312,20 +312,18 @@ class RegiBaseBridge {
 	 *
 	 * Used when a form is saved: the fields it did not show have to be carried
 	 * over untouched, and untouched means the ciphertext exactly as it stands.
+	 * A record that cannot be read is an error, not an empty one: what is saved
+	 * replaces all of it, and the password would be gone.
 	 *
 	 * @return array<string, string>
 	 */
 	public function rawValues(string $userId, int $recordId): array {
-		try {
-			$record = Server::get(\OCA\RegiBase\Service\RegiBaseService::class)->getRecord($userId, $recordId);
-			$out = [];
-			foreach ((array)($record['data'] ?? []) as $key => $value) {
-				$out[(string)$key] = is_scalar($value) ? (string)$value : '';
-			}
-			return $out;
-		} catch (\Throwable $e) {
-			return [];
+		$record = Server::get(\OCA\RegiBase\Service\RegiBaseService::class)->getRecord($userId, $recordId);
+		$out = [];
+		foreach ((array)($record['data'] ?? []) as $key => $value) {
+			$out[(string)$key] = is_scalar($value) ? (string)$value : '';
 		}
+		return $out;
 	}
 
 	/**
