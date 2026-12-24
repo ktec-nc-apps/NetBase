@@ -7,6 +7,7 @@
  * Run: php tests/device_probe_test.php
  */
 namespace OCP { if (!interface_exists(IConfig::class)) { interface IConfig {} } }
+namespace OCP\AppFramework\Db { class Entity {} }
 namespace OCA\NetBase\Service {
 	class DiscoveryService { public function isLocalTarget(string $ip): bool { return true; } }
 }
@@ -24,6 +25,7 @@ namespace {
 	use OCA\NetBase\Service\DiscoveryService;
 	use OCA\NetBase\Service\ToolService;
 
+	require __DIR__ . '/../lib/Db/DeviceEntity.php';
 	foreach (['ToolService', 'MimeMessage', 'DeviceProbeService'] as $c) { require __DIR__ . "/../lib/Service/$c.php"; }
 	class Settings implements \OCP\IConfig { public function getAppValue($a, $k, $d = '') { return $k === 'allow_self_targets' ? 'yes' : $d; } }
 	$make = static function (string $class, array $with) {

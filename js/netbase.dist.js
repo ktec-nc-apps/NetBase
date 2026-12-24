@@ -5161,9 +5161,12 @@ return function render(_ctx, _cache) {
                                   _createElementVNode("td", _hoisted_223, _toDisplayString(r.status), 1 /* TEXT */),
                                   _createElementVNode("td", _hoisted_224, [
                                     _createTextVNode(_toDisplayString(r.values.join(', ') || '—') + " ", 1 /* TEXT */),
-                                    _createElementVNode("span", {
-                                      class: _normalizeClass(["pill", r.agrees ? 'ok' : 'warn'])
-                                    }, _toDisplayString(r.agrees ? _ctx.t('same') : _ctx.t('differs')), 3 /* TEXT, CLASS */)
+                                    (r.agrees !== null)
+                                      ? (_openBlock(), _createElementBlock("span", {
+                                          key: 0,
+                                          class: _normalizeClass(["pill", r.agrees ? 'ok' : 'warn'])
+                                        }, _toDisplayString(r.agrees ? _ctx.t('same') : _ctx.t('differs')), 3 /* TEXT, CLASS */))
+                                      : _createCommentVNode("v-if", true)
                                   ])
                                 ]))
                               }), 128 /* KEYED_FRAGMENT */))
@@ -5288,9 +5291,12 @@ return function render(_ctx, _cache) {
                                     _createElementVNode("span", _hoisted_248, _toDisplayString(r.address), 1 /* TEXT */)
                                   ]),
                                   _createElementVNode("td", null, [
-                                    _createElementVNode("span", {
-                                      class: _normalizeClass(["pill", r.allowed ? 'bad' : 'ok'])
-                                    }, _toDisplayString(r.allowed ? _ctx.t('transfer allowed') : _ctx.t('refused')), 3 /* TEXT, CLASS */),
+                                    (r.allowed !== null)
+                                      ? (_openBlock(), _createElementBlock("span", {
+                                          key: 0,
+                                          class: _normalizeClass(["pill", r.allowed ? 'bad' : 'ok'])
+                                        }, _toDisplayString(r.allowed ? _ctx.t('transfer allowed') : _ctx.t('refused')), 3 /* TEXT, CLASS */))
+                                      : _createCommentVNode("v-if", true),
                                     _createTextVNode(),
                                     _createElementVNode("span", _hoisted_249, _toDisplayString(r.error || ''), 1 /* TEXT */)
                                   ]),
@@ -19357,6 +19363,7 @@ return function render(_ctx, _cache) {
         const decoder = new TextDecoder();
         let rest = '';
         let failure = '';
+        let answered = false;
         for (;;) {
           const { done, value } = await reader.read();
           if (done) break;
@@ -19375,8 +19382,9 @@ return function render(_ctx, _cache) {
               job.rate = said.bytesPerSecond || 0;
               job.left = said.secondsLeft;
             }
-            if (said.stage === 'exists') job.exists = said;
+            if (said.stage === 'exists') { answered = true; job.exists = said; }
             if (said.stage === 'done') {
+              answered = true;
               job.done = (said.bytes || 0) + (said.resumedAt || 0) || job.done;
               job.total = job.total || job.done;
               job.skipped = !!said.skipped;
@@ -19385,6 +19393,8 @@ return function render(_ctx, _cache) {
           }
         }
         if (failure) throw new Error(failure);
+        // Cut off in the middle, by a time limit there for one: not done.
+        if (!answered) throw new Error(T('The server did not answer.'));
       },
       stopQueue() {
         if (this.queueStop) this.queueStop();

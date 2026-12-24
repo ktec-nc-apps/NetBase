@@ -112,4 +112,15 @@ class DeviceEntity extends Entity implements \JsonSerializable {
 			'known' => (bool)$this->known,
 		];
 	}
+
+	/**
+	 * Ports as they are kept, in the 512 characters there are for them. A long
+	 * list is cut between two numbers: "8080" cut to "80" is another port.
+	 *
+	 * @param int[] $ports
+	 */
+	public static function portList(array $ports): string {
+		$list = implode(',', $ports);
+		return strlen($list) > 512 ? substr($list, 0, (int)strrpos(substr($list, 0, 513), ',')) : $list;
+	}
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OCA\NetBase\Service;
 
+use OCA\NetBase\Db\DeviceEntity;
 use OCA\NetBase\Db\DeviceMapper;
 use Psr\Log\LoggerInterface;
 
@@ -219,12 +220,7 @@ class DeviceProbeService {
 		}
 		if ($ports !== null) {
 			sort($ports);
-			$list = implode(',', $ports);
-			if (strlen($list) > 512) {
-				// Cut between two numbers: "8080" cut to "80" is another port.
-				$list = substr($list, 0, (int)strrpos(substr($list, 0, 513), ','));
-			}
-			$device->setPorts($list);
+			$device->setPorts(DeviceEntity::portList($ports));
 		}
 		if ($web !== null) {
 			$extra = json_decode((string)$device->getExtra(), true);

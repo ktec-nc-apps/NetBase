@@ -2702,7 +2702,12 @@ class TransferService {
 		if (in_array($format, ['tgz', 'gz'], true)) {
 			// One part after another (bgzip writes many), each to its own end.
 			$in = fopen($packed, 'rb');
-			$rest = '';
+			$rest = (string)fread($in, 65536);
+			if ($format === 'tgz' && $rest !== '' && !str_starts_with($rest, "\x1f\x8b")) {
+				// A tar that is not packed, only named so: it is read as it stands.
+				fclose($in);
+				return true;
+			}
 			do {
 				$z = inflate_init(ZLIB_ENCODING_GZIP);
 				$before = 0;

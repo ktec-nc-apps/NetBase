@@ -1513,7 +1513,7 @@ class ScanService {
 			$ports = isset($update['portsTested']) && is_array($update['portsTested'])
 				? self::mergePorts($device->getPorts(), $update['ports'], $update['portsTested'])
 				: $update['ports'];
-			$device->setPorts($ports === [] ? null : implode(',', $ports));
+			$device->setPorts($ports === [] ? null : DeviceEntity::portList($ports));
 		}
 		// A port a device announced is one to add to what is already known,
 		// never the whole list. A scan speaks for every port it tried and may
@@ -1535,7 +1535,7 @@ class ScanService {
 				}
 			}
 			sort($known);
-			$device->setPorts($known === [] ? null : mb_substr(implode(',', $known), 0, 512));
+			$device->setPorts($known === [] ? null : DeviceEntity::portList($known));
 		}
 		if (!empty($update['source'])) {
 			$sources = array_filter(explode(',', (string)$device->getSources()));
@@ -1903,7 +1903,7 @@ class ScanService {
 			}
 		}
 		sort($ports);
-		return mb_substr(implode(',', $ports), 0, 512);
+		return DeviceEntity::portList($ports);
 	}
 
 	/** Union of two comma-separated string sets, order preserved. */
