@@ -219,7 +219,12 @@ class DeviceProbeService {
 		}
 		if ($ports !== null) {
 			sort($ports);
-			$device->setPorts(mb_substr(implode(',', $ports), 0, 512));
+			$list = implode(',', $ports);
+			if (strlen($list) > 512) {
+				// Cut between two numbers: "8080" cut to "80" is another port.
+				$list = substr($list, 0, (int)strrpos(substr($list, 0, 513), ','));
+			}
+			$device->setPorts($list);
 		}
 		if ($web !== null) {
 			$extra = json_decode((string)$device->getExtra(), true);

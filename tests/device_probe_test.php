@@ -104,6 +104,17 @@ PY);
 
 	$check('a title in Shift_JIS, and one in EUC-JP that does not say so', [$got[$plain]['title'], $got[$euc]['title']] === ['無線LAN設定', '無線LAN設定'], [$got[$plain]['title'], $got[$euc]['title']]);
 
+	// ---- the column holds 512 characters: what does not fit is left out whole
+
+	$devices->row = new class {
+		public string $ports = '';
+		public function setPorts(string $p): void { $this->ports = $p; }
+	};
+	$ports = range(49152, 49400);
+	$probe->remember('127.0.0.1', $ports, null);
+	$kept = array_map('intval', explode(',', $devices->row->ports));
+	$check('a long list of ports is kept without a made-up number at its end', strlen($devices->row->ports) <= 512 && count($kept) === 85 && array_diff($kept, $ports) === [], $devices->row->ports);
+
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);
 }
