@@ -1,7 +1,7 @@
 {
     "hashes": {
         ".gitignore": "c779f80dc1a4f1b375d482de1b19185c23af7b3755cf0a88639159401ab5985a96d4ba4801600d0efa79675a6021a8d2e921c9ee9c95cd0244cf9f2d1420fd98",
-        "CHANGELOG.md": "76dc2d4cad6e11a54bbac34a5f138d4147d69c51888101f5a206ed572e06c09f09b62bc790d35dd567d3ec59e6907555ed134e1994baf5cdc2a3cc0622367a06",
+        "CHANGELOG.md": "fad14d372d6d58e141254b4dd45e8f6fdaaf67c4909b9419abaf2298464d96be8843cca0600f153a3e06b676f01c7f5fcb3ae311d1b51fc161c2336cf3f8eb39",
         "LICENSE": "3568a76677f3d55dbbc7fc33c4073b4714cc6f68d92cd842a9ca2b230e8bd2140e59c3fc3cce34be34ffed78d75ab6e9d991ba59bf7c4addde7fb96648d3375d",
         "README.md": "fa3063db035362b570fb469ad0a39448d416823ba97d0d906e4f21939c9bb0ef4940fa24e1fa14d831c42f69c4a6a3a5498c27c7ffa15a1d53295990dbe8f709",
         "appinfo\/ai-hub.json": "ff95490ce780420401ab66e379f040f3d93ad853c6f9680de9f36d722efb1d66f2e55c3aa1e056425286cba7ba4dbee53e05b853c80fd2fe59b5122549b2e40b",
@@ -76,7 +76,7 @@
         "lib\/Command\/Diagnose.php": "b391839b71c7b980c1f55d6ec4bcc09b1a5e0b91aefa58fa1e1c14215051427c7e6cedbfd8e55433257107db7468057f2d9b7e2f128ef700fb729fb30a3667be",
         "lib\/Command\/Scan.php": "eac48fc9cebdb1a043afbee9e45d24d8f0b5c87ac41283977e0767bd24992d1bce327c0c5dcea04f45b581871bcf3fc095185383303b76d8bfd203d8ae0cf40d",
         "lib\/Controller\/AiController.php": "176f032389c10a4c7807463250b39c92b4b5d730e198bea14adefb31a94d34c4b6520f1823e339a2b67cc4f0325cea5a6134561f582312bb5cd069676ce78582",
-        "lib\/Controller\/ApiController.php": "8da6f793c7e240f48d413a0404b658097fb2f54382c0f98d9ab494a8d71b7a392eb2de2f74ffcf477023a2df7451c4c6ef6b7789eb8b9d1c5b59402bec47c6db",
+        "lib\/Controller\/ApiController.php": "5b31d6d2da2588cc00bdf287f90c0cce2744af8e95c38b200c57bc687e36390c7979bc0238bf6e4cfccbb866ced3f3ff21e03e22dca5f5eb1e595119494569a3",
         "lib\/Controller\/PageController.php": "83ab04de61d589e5e3c372128e1c0c8f3cb972dba9c38ba7f43d7be905282b317b228233a55f82f01fb8002b73e23a15a102a9576ec967bfbb4af4ef459bb649",
         "lib\/Controller\/ProxyController.php": "86ac7ef2aecd4c7b81db8cc1b96bc74c15f59f1f94bcc1970c3c301baa4fb506a75f6c559cd1f4c123a08d4f4d2b6a200c3334d8d8a5e150d3781eb547b6a12f",
         "lib\/Db\/DeviceEntity.php": "75bb633facc85f6fa43db9e4c96b70856960a51c70e03f8f333e9445e8e582324a964e030f9053ae1a5c50ab47a6d0d1204249158d7dfbdc3976b2dbdff45e87",
@@ -109,7 +109,7 @@
         "lib\/Service\/DnsService.php": "a6f213d4000de4210730665c366a42ef2e75382dc7e9e52469fe0ae46e44358256e460905fa6baed7215d1c1a7bada0275f82888fb80f1968269d1c5b83f4005",
         "lib\/Service\/EndpointService.php": "f10ae1acaec143660d3f4bc44cc4d86c62eb920c41d3eb81a657dd5764358c36dfa532145954be7396468cf2d65af6aeb74dc3cacd31acae26cb3218a2880930",
         "lib\/Service\/ExecService.php": "3b94af3c82b34ac97d462e9eb2f525b912dbbd2340d1e65983416aeec89e3657ef51d06b52e28492e986d7fbba0cbbbd538dde80e4a250bb61d83de0d61e6281",
-        "lib\/Service\/FontService.php": "d0e88a89694c8a156d073aa1e43d1e3c7d110124a1c519927941c4953abac73c35abd7fb5638a7e00ccd8fcf5e8ebbb326f5c87137254ee944a89f27611ee179",
+        "lib\/Service\/FontService.php": "1b12ffdd19981c300ab70b153744aa5c5fa97ca9c68997b212e8e868026513fb3b0d0aeccead5addae7841b89f8d3e27233e5b125a3045ec01a8d92a695e5188",
         "lib\/Service\/ForbiddenException.php": "396efae45c6304cffd5b7591467ef32e32496414903c53e9d79b5f75a05d7d505353440a23ef2661ce1691c9ce99f7e6a0d689eb9f4b913f2401bfbdb187b723",
         "lib\/Service\/L10nService.php": "d80701e0b91c922331fff6479ef1faae6794220f319b56fb2a146c350b6059eab8fc8deabfafe5e98c376da50e6ec6a01e858d31b6ccc5442015bb74e0483b65",
         "lib\/Service\/MailService.php": "37a749baefbdd4a8bf84c8560347fc9198393250055d73dee572f7f41b2502947067bc6c622842cc570ef0f0073154051992aae0e229816d0e53c3f0f8014af4",
@@ -119,12 +119,12 @@
         "lib\/Service\/OuiService.php": "c00aac550da894cca614ea3b2d8568f7efd299e3b59969b40569ad33672c1afa1adf5d47c3becc918a2b947affa92c11b1062bbc056fef40c314722eaa5974bc",
         "lib\/Service\/PermissionService.php": "5c0394cf5660ae7266b50b753cca39fd9461858a262cd92014c5f99fb912043d0c8b07b11bdeca6d74d3bf09d07299490b430dffd3fe4c3f800f6d7a036223a9",
         "lib\/Service\/ProbeService.php": "2f4516f7083e75728e9b90cf36764608aac96a79b9ea509f30a57bd842b9ea587fa268dfb91c1996ff0c384e3ee546c79aafe638edc11459401bd8137d8b2103",
-        "lib\/Service\/ProxyService.php": "4a48c21bd28d7a7be4e709d6a7a1eea6c1303c147832549cd607f7c9f41591cbee148958ade38fd84b11eaaa96101cd35967463e29835221f822624ca1d0120a",
+        "lib\/Service\/ProxyService.php": "a5684e3b1bb45102863d7cdb2811766acd9b2ab5043f85a5016a2d0e14812960ce07c568b44969d5122def2767af282251f17671d68c67b55692e33616fc74a7",
         "lib\/Service\/PtyService.php": "9b5b5d17bebd9adf1cf286d32813e32f823b3ca0155770a3ef677c4da1cc04602dc2e21ace8b975d371c062f97b985faec852de5d6c228c79f3c1d726e8fa5eb",
         "lib\/Service\/RegiBaseBridge.php": "cff413d62ceb501954be20c0e571ee35787dee0005c6ed42ce75d9ce3d7fe1afcdcb93a6189456768217001c1d07dfc72a010332c57375bd7aa4ce2d6c7dc266",
         "lib\/Service\/RequirementsService.php": "7f6fab735e8f658daeb6fa00a41be0641ee03fafa644bccc0419b3879abfa829108d699b583f1700d550c018cc298ae4ef020da73985d7b7d43dbee7d971fca2",
         "lib\/Service\/ScanService.php": "dead6e807e02de2faf7eaec23678dcf1f433b6887baf3dc6c382312a7f3266732ab6e19a6588ff2ac014b8808c9028ff47c600cf00a6f5431c1124eb53420a09",
-        "lib\/Service\/ScpSession.php": "aaa5ff5dc22a324293756edb72576c1dfdf0d1eac3fd01f1ce5285eb2896a532f97207fafba7ad4699e93dad7ba095d637ae4eeeee1389acd92945d722b9a862",
+        "lib\/Service\/ScpSession.php": "3aa480383558c2b9e60e9038841fb4e8868880452cae9edf280c9ceb1b6bf78334a7f98760c07a2d3c69bf393437736a009c9e70ccf1325c93f2ed662839e7a7",
         "lib\/Service\/ScriptNames.php": "0485e589657489e5c5a4b116de5f766abad9b5c119457b45ae57c77a17a9307071d305b8a00e747259f7c65dbf721c2db3e82c60b226bdd43750c44e8bada6de",
         "lib\/Service\/ShellGateService.php": "06b8a32f82e7a21eb2939713c6590c99a0b0ae1d91eeda021badece68e28d2ee627d9c600820e67ff2e3de1af81c97b9677024f240c61e0d58899cf4e1c1a178",
         "lib\/Service\/SpeedStream.php": "f3408495df02dd626ecec3e94b41ee19def3c627f3999d818c62258520c72bfb3606d7fe5cc743f0cdb2975f5f78e7b8ffe9407420574443c43b34db5cb47099",
@@ -138,7 +138,7 @@
         "lib\/Service\/ToolService.php": "1c0a891ed271dc649208134135f59155c6f987beb9d288df73f306731c1680b4c6f8a70e42b4029cf2bbdd303b43ccd07d4838c46eefc1d4e454f3d62f22594f",
         "lib\/Service\/TransferService.php": "fec40a863a52200f705e482c3fe28e9f944cb70fdace3c9fa8ebd28097d1e2946cf5da74d96b4769433be8b4db32ceec2e6133de1b17505d240ab6f13aabd7d6",
         "lib\/Service\/WakeService.php": "6685b785e16d7000595706015c6264f7e439ac9bfad152341acdf7bc86cfdadb95b4779be93abc1a5ddfe762c7a070da865d95fdb4f434f888f55bfc3cd229bf",
-        "lib\/Service\/WhoisAvailabilityService.php": "e423953e79114c3aa43444c1add2d0a94136da1d3d8c8fd676176de5d2efed1c7c2e9027df2fb347e655485a103b86843ce1d7dfb7934609d5c53b7d0a996337",
+        "lib\/Service\/WhoisAvailabilityService.php": "1bcf62b78d824969e93a4f02421dab6ec11ce36744280cf89789baf9feded6bf7efd912fef5996462be2202f6d43defce809d826abf34d22647325fd287583aa",
         "lib\/Service\/Worded.php": "2a4d166c758617291b4881c60bf7a006dfbecfe82786f96125a535a0d40fbefea5f3197389e7e442198408d04262465c8d1ab431d2757b75732fedd76bca3dcd",
         "lib\/Service\/WordedInvalidArgumentException.php": "6b91554f8a5c1b96f2e6011d670384db0f589025573dd2afa2d261970ca2ab3bbb41f65c7983151a6db2f324079df5d1804eeb27dca6306a2f4c3782b34b094d",
         "lib\/Service\/WordedRuntimeException.php": "6951feea6a30869614dcca32e93ed49229a50fb32e545f31b5c417dc6d8a763f67ce8226cbff39a5d835cd179f6ba72caea63bc9542d1abd33f6bb04b552b135",
@@ -500,6 +500,6 @@
         "templates\/denied.php": "437cc858a7379a677da597481761e3b8537d13e02696cf4554a7607f600d5604c1a0e933574351216fa77f7293fad270165914b6d37c62896879ada8eb563ca6",
         "templates\/main.php": "1ba7d01be50758cd0e0b8ca70a1e6411efe5047876afa9d3adf57bad0be6b8e9385a127b11361364d00cb55b47a5efd963c3d3595c4e3d828a4a0e88a8c2a377"
     },
-    "signature": "bhX+u1zxTftb0PrIh8gZaEHgqOxI5+3t2+Zs3GWfgQFjxva2uFvdfV8AaGWOG2zkQ++F0f77aYRB9Fn5U1B2WO\/O3SdT4GrR\/udbheIM3xgYnBn1q7DWlEDusr1ZpeIMHzE55\/HyqvW6dvCG8TkMGYq+OEgg0qNjFfeJqbg1N2zRI6OCZNrAH2s9UA6R3BVu8Xd68Du3kKqJCCcJusEGAS5RwmsaSrZ0a\/7SjIWmzQhnA5GRVsMfmAGAJAkPniBGvwMEEJIG5FFCl7DMv28O5ByUWw1MP4V34C3H5DdTIf4hSmsVlvhFty0Jmmcm82iX1hgZXOJ4dh9VLveFg4Da\/ZtXGQIhsZ7kVAZDc1bmZvTdfp\/RWcfoPBIAGZjE8OBJDv\/ZPYZ7Tkok7ME73SfueU\/jUkKgasS9CIlPgiHhkXsxjS3EQZ3ld4HxNd9T6bU6MFf2+3O9jjPtOyg8ZZ0kaL+SHzN\/A8VKeKU7XjMPlLEGUIN67\/OMYxGmUgkZzxciTXgAf2OblTgZTjN5zmb1emWDLHRgtVYPN\/Mst2zI4flKJUK0E1yvfI2rivlo8zOqrrlmq1ar7byJ35qzLw2W\/0bHVBNvcaxxshP+oJvvH+IAh20e1nej7RQBFr1DoXWhJh5tka0rrUFHI9cM7cUsAWg4pb72dwYLIJMSxDw+rH4=",
+    "signature": "rS3WS\/zGJhLpblXOs+RlwsiIFqokxESnXCmagJ9n9xsAggjA6AZXJNL8eeK2kuWDbtPwtnmYVo+rwo4yXy93UuG\/6FwQWWq9d6omshSmKjPyzDGukhKHKwmtSHjNlOPiRm24ua7wIV3pYYdt31almCPN2CLM4lH\/iR45rM5z02H2Ndv\/NSS8+vysPqPNCZefcpXw9Yh3KA\/OB3QjHe53wfIjhNjAiOv\/hCywDuDT6aA7aUkHDgm2FRaLsjwNiZq29Et946a4NPw66JsvAZRGUD3sgU7XM7CGq0aaqvHoRIP4MLQVERjxKJCB7h7I1ocMcDSLHfg2RninolpOwD0lLdZiX5NB5aoKjRadBNhbrSMpP9y6dmB1fSB5\/MQj9KD42DzHlAPQepn0Ag\/goS32hWOzULYbQO8wwxsKsEFvYkp\/rdujQWhYFNcM79xOjssTgfx3vkihE4PwJ1MlF5O\/4ez+Q8T92SBtVc+aVGUSsNzkkU\/DVlj\/l7cAD8MH72vEBoRLxqmMlzLsdfkSREdnj+c53i2vkSpYlnFH1xNOlk7fYHitiCYwj44lqef2T7Ww99iZAET4pvMj\/chQNBWxNrHiZXVrZ8sDpYOsqw2aeXfr4hQI\/lHOf58NlFNGlV+BqJAOpf2xFKGhIxqsNqsyMXySb8N65+UfUPAp8vlnlSU=",
     "certificate": "-----BEGIN CERTIFICATE-----\r\nMIIEAjCCAuoCAhQGMA0GCSqGSIb3DQEBCwUAMHsxCzAJBgNVBAYTAkRFMRswGQYD\r\nVQQIDBJCYWRlbi1XdWVydHRlbWJlcmcxFzAVBgNVBAoMDk5leHRjbG91ZCBHbWJI\r\nMTYwNAYDVQQDDC1OZXh0Y2xvdWQgQ29kZSBTaWduaW5nIEludGVybWVkaWF0ZSBB\r\ndXRob3JpdHkwHhcNMjYwOTA0MTcxMTI4WhcNMzYxMjEwMTcxMTI4WjASMRAwDgYD\r\nVQQDDAduZXRiYXNlMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAxJYl\r\nCkqzFAiO4MRvrPqDTY5Ld8AZt7eMiR9G9E5yLdKOy+49HJZeYyQff0jjyJz9wnPi\r\nFaefWc6\/NASleMExcqRnSsxT9s\/cMZmNwf\/f8rzSSdlTWEwVdLAhkIHtU1o4TYgE\r\ncqGdu0gy2WbjFQbs8Auj6kV6NN2HhVkR0cXbpBoKvIHhYql+FVdl4DcgMGLXVUC4\r\nZwfsqUAqO1H4+9dV1KpINmw\/nebFrTVqsZTLyI50+7eXD0SBccHPzsYzFwcBI82U\r\nZHqXH7QassTVVCDKh03qQhjfWdSBn09OCNVKtHq2irPJgv7xffV5HluL4vDpnHaQ\r\ns9lvBQxXfR9Gr58dAZZjoyGj\/uUgU89DZpvF0NFiVWWx5C7K4GB42slT0vM6pfj6\r\nOM\/LuYabweqwSaJB6fCZizMp90ekNS\/IvQKJquVtUwCzVXdCaEi5tQ4lIuMCWTM1\r\n9FTLKbYTkmTQklsvT5YtNXjNwjLajFAvM7dV\/o5SrlU\/sRnKmF2BaCMVH\/5c7E4M\r\n+odmf6IQgSSBR+P9Z+Ibv0pjd9q5eBiej\/Nolk87A\/9QrWaHm9ggFEoriGM9+a2h\r\nZM1ubTbgjcj2BZrzYH3mY0oRzxPI3+tbNbRl\/hhLic05hv+Ni+9hhJ75nCJffrGG\r\nAVxvJ782J4b91nx2J\/lEvkGDRfdNozxG3sGmwnsCAwEAATANBgkqhkiG9w0BAQsF\r\nAAOCAQEAmeZn8CaDKmY2so3qmQh96qSUalr+knwEjX5skr7LnJCaxNK96DKCu\/4d\r\nbRZMRkbTypcvhDV8p4vr13EWErL43MF\/edxNRmZPfGM1MgunUkp5zdu97nba8YmJ\r\n4EYB8s\/v0Iql6HrMyBTCMXgPVwVzKCdmfrax8LER+XMDgoj4YZWJ+dMA0tSww7CA\r\n8FTLXt1XICT3yrg4Xy8dqDvyX4gNXjtM8zMrP2vPI8DOXTyZdcR+aflMCc7o4e9p\r\nPxUz\/PqzLbHWhuwWzrl0TIr03HHEqXuVWj8VxAh+fdRURhxbmscyj\/nsgr6\/EYqM\r\nUSwDscLXvONFUqUZyWnlW9O2HTlQ1g==\r\n-----END CERTIFICATE-----"
 }
