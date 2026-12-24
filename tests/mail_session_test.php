@@ -160,6 +160,23 @@ namespace {
 	$r = $mail->message(new EndpointEntity('pop3', $pop, 'user'), '', 'pop:1:abc');
 	$check('a long line in a message read over POP3 is not broken up', str_contains((string)$r['html'], $long) && str_contains((string)$r['html'], 'the end'), strlen((string)$r['html']));
 
+	// ---- names in the header, read back by Python's email package
+
+	$names = ['Suzuki, 花子', 'taro@home 太郎', '(KTEC) 山田', 'Dr. <Müller>; Hans', '佐藤, 太郎 (営業)', 'Sato, Taro', str_repeat('長い名前 ', 20) . '様', ''];
+	$to = array_map(static fn (string $n): array => ['name' => $n, 'address' => 'a@example.jp'], $names);
+	[$raw] = (new ReflectionMethod(MailService::class, 'buildMail'))->invoke($mail, 'me@example.jp', $to, [], 's', 'body', [], '', '');
+	$p = proc_open(['python3', '-I', '-c', <<<'PY'
+import sys, json, email
+from email.header import decode_header, make_header
+from email.utils import getaddresses
+m = email.message_from_bytes(sys.stdin.buffer.read())
+print(json.dumps([[str(make_header(decode_header(n))), a] for n, a in getaddresses([m["To"]])]))
+PY], [['pipe', 'r'], ['pipe', 'w']], $io);
+	fwrite($io[0], $raw);
+	fclose($io[0]);
+	$got = json_decode((string)stream_get_contents($io[1]), true);
+	$check('each name in the To header stays with its address', $got === array_map(static fn (string $n): array => [$n, 'a@example.jp'], $names), $got);
+
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);
 }

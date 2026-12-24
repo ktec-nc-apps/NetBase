@@ -1135,7 +1135,13 @@ class MailService {
 			return '<' . $a['address'] . '>';
 		}
 		if (preg_match('/[^\x20-\x7E]/', $name)) {
-			$name = mb_encode_mimeheader($name, 'UTF-8', 'B', "\r\n");
+			// All of it: a comma or a bracket among the plain words, left as it is,
+			// would be read as part of the address list. Eleven characters are at
+			// most 44 bytes, which keeps an encoded word under 75 (RFC 2047 2).
+			$name = implode(self::CRLF . ' ', array_map(
+				static fn (string $piece): string => '=?UTF-8?B?' . base64_encode($piece) . '?=',
+				mb_str_split($name, 11, 'UTF-8'),
+			));
 		} elseif (preg_match('/[(),.:;<>@\[\]"\\\\]/', $name)) {
 			$name = '"' . addcslashes($name, '"\\') . '"';
 		}
