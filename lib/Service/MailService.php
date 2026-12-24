@@ -668,9 +668,9 @@ class MailService {
 		if ($tls === null) {
 			$findings[] = $this->finding('bad', 'Encryption', $this->l->t('The session stayed in plain text. Passwords and mail would cross the network readable.'));
 		} else {
-			if (!empty($tls['expiresIn']) && $tls['expiresIn'] < 14) {
+			if (isset($tls['expiresIn']) && $tls['expiresIn'] < 14) {
 				$findings[] = $this->finding('bad', 'Certificate', $this->l->t('The certificate expires in %d days.', [$tls['expiresIn']]));
-			} elseif (!empty($tls['expiresIn']) && $tls['expiresIn'] < 30) {
+			} elseif (isset($tls['expiresIn']) && $tls['expiresIn'] < 30) {
 				$findings[] = $this->finding('warn', 'Certificate', $this->l->t('The certificate expires in %d days.', [$tls['expiresIn']]));
 			}
 			if (isset($tls['nameMatches']) && $tls['nameMatches'] === false) {

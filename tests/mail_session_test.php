@@ -177,6 +177,14 @@ PY], [['pipe', 'r'], ['pipe', 'w']], $io);
 	$got = json_decode((string)stream_get_contents($io[1]), true);
 	$check('each name in the To header stays with its address', $got === array_map(static fn (string $n): array => [$n, 'a@example.jp'], $names), $got);
 
+	// ---- the certificate, by the days it has left
+
+	$says = static fn (?int $days): array => array_column(array_filter((new ReflectionMethod(MailService::class, 'serverFindings'))->invoke($mail,
+		['ok' => true, 'protocol' => 'imap', 'auth' => [], 'tls' => ['protocol' => 'TLSv1.3', 'cipher' => 'x', 'expiresIn' => $days]]),
+		static fn (array $f): bool => $f['area'] === 'Certificate'), 'level');
+	$got = array_map($says, [90, 20, 5, 0, -1, null]);
+	$check('one that runs out today is reported like one that runs out tomorrow', $got === [[], ['warn'], ['bad'], ['bad'], ['bad'], []], $got);
+
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);
 }
