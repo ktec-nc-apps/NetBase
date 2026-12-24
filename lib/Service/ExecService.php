@@ -64,9 +64,13 @@ class ExecService {
 		$stderr = '';
 		$deadline = microtime(true) + $timeout;
 		$timedOut = false;
+		$exited = null;
 
 		while (true) {
 			$status = proc_get_status($process);
+			if (!$status['running']) {
+				$exited = (int)$status['exitcode'];
+			}
 			$read = [$pipes[1], $pipes[2]];
 			$write = null;
 			$except = null;
@@ -104,6 +108,11 @@ class ExecService {
 			@fclose($pipe);
 		}
 		$code = proc_close($process);
+		// Before PHP 8.3 the exit code is given out once, to whichever call sees
+		// the process end first, and proc_close() then answers -1.
+		if ($code === -1 && $exited !== null) {
+			$code = $exited;
+		}
 		if ($timedOut) {
 			$stderr .= "\n[timed out after " . $timeout . 's]';
 		}
