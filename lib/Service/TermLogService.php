@@ -385,6 +385,11 @@ class TermLogService {
 	 * through it — move the cursor here, paint this red, retitle the window.
 	 * Read back months later those are noise, so the colours and the cursor
 	 * moves come out and the words stay.
+	 *
+	 * What comes back is always whole UTF-8. A program may print bytes that are
+	 * not (a Latin-1 file, a binary), and a cut made by counting bytes can fall
+	 * inside a character; the database refuses such a row, or the page asking
+	 * for the session is refused the whole of it.
 	 */
 	private function clean(string $raw, int $limit): string {
 		$raw = str_replace("\0", '', $raw);
@@ -394,11 +399,12 @@ class TermLogService {
 		$raw = (string)preg_replace('/\x1b[@-_]/', '', $raw);
 		$raw = str_replace("\r\n", "\n", $raw);
 		$raw = str_replace("\r", "\n", $raw);
+		$raw = mb_scrub($raw, 'UTF-8');
 		if (strlen($raw) > $limit) {
 			// The beginning and the end are what say what happened; the middle
 			// of a long listing is the part nobody reads.
-			$head = substr($raw, 0, (int)($limit * 0.6));
-			$tail = substr($raw, -(int)($limit * 0.3));
+			$head = mb_strcut($raw, 0, (int)($limit * 0.6), 'UTF-8');
+			$tail = mb_strcut($raw, strlen($raw) - (int)($limit * 0.3), null, 'UTF-8');
 			$raw = $head . "\n…\n" . $tail;
 		}
 		return $raw;

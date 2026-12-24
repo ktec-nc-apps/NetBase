@@ -189,5 +189,48 @@ foreach (str_split('rm -rf /tmp/x') as $ch) { $log->typed($uid, $sess2, $ch); }
 $log->finish($uid, $sess2);
 $check('an unsent line is still kept', count($mapper->rows) === 1 && str_contains((string)$mapper->rows[0]->getTyped(), 'rm -rf'), (string)count($mapper->rows));
 
+// ---------------------------------------------------------------------------
+// Output that is not whole UTF-8: a character of several bytes where the text
+// is cut, or a program that prints another encoding. The row has to be text the
+// database takes and the page can be sent (JSON is UTF-8, RFC 8259 8.1).
+
+$check('a long step in Japanese is cut between characters', mb_check_encoding($call('clean', str_repeat('あ', 30000), 65536), 'UTF-8'));
+$check('bytes of another encoding do not spoil the step', mb_check_encoding($call('clean', "M\xfcnchen\n", 65536), 'UTF-8'));
+
+$mapper->rows = [];
+$sess3 = str_repeat('beaded', 4);
+$log->begin($uid, $sess3, 'shell', 'test');
+$log->typed($uid, $sess3, "cat latin1.txt\r");
+$log->said($uid, $sess3, "M\xfcnchen\r\n" . str_repeat('漢', 30000) . "\r\n$ ");
+$log->finish($uid, $sess3);
+$json = json_encode(array_map(static fn ($r) => $r->jsonSerialize(), $mapper->rows));
+$check('such a session can still be sent to the page', $json !== false && str_contains((string)json_decode($json, true)[0]['said'], 'nchen'), json_last_error_msg());
+
+/** Type a line at a prompt that ends $before, and give back what the log kept of it. */
+$atPrompt = static function (string $before, string $typed = 'S3cret') use ($log, $mapper, $uid): string {
+	static $n = 0;
+	$mapper->rows = [];
+	$sess = hash('md5', 'prompt' . $n++);
+	$log->begin($uid, $sess, 'shell', 'test');
+	$log->said($uid, $sess, '$ ');
+	$log->typed($uid, $sess, "command\r");
+	foreach (str_split($before, 8192) as $piece) { $log->said($uid, $sess, $piece); }
+	foreach (str_split($typed) as $ch) { $log->typed($uid, $sess, $ch); }
+	$log->typed($uid, $sess, "\r");
+	$log->said($uid, $sess, "\r\n$ ");
+	$log->finish($uid, $sess);
+	return implode('|', array_map(static fn ($r) => trim((string)$r->getTyped()), $mapper->rows));
+};
+$masked = 'command|' . TermLogService::MASKED;
+$prompt = '[sudo] password for taro: ';
+$check('an ordinary line is kept', $atPrompt("done\r\n$ ") === 'command|S3cret', $atPrompt("done\r\n$ "));
+$check('a line at a password prompt is not', $atPrompt($prompt) === $masked, $atPrompt($prompt));
+for ($i = 0; $i < 3; $i++) {
+	$got = $atPrompt(str_repeat('あ', 300) . str_repeat('x', $i) . "\r\n" . $prompt);
+	$check("nor after a page of Japanese ($i)", $got === $masked, $got);
+}
+$got = $atPrompt("M\xfcnchen\r\n" . $prompt);
+$check('nor after text in another encoding', $got === $masked, $got);
+
 echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 exit($fail === 0 ? 0 : 1);
