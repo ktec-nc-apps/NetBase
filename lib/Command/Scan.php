@@ -6,8 +6,10 @@ namespace OCA\NetBase\Command;
 
 use OCA\NetBase\Service\ScanService;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Formatter\OutputFormatter;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
+use Symfony\Component\Console\Output\ConsoleOutputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 class Scan extends Command {
@@ -58,7 +60,15 @@ class Scan extends Command {
 		if (!$json) {
 			$output->writeln('');
 		}
-		$devices = array_values(array_filter($result['devices'], static fn ($d) => $d['online']));
+		if ($result['scan']['state'] !== 'done') {
+			// It broke off: the devices are the ones on file from before.
+			$errors = $output instanceof ConsoleOutputInterface ? $output->getErrorOutput() : $output;
+			$errors->writeln('<error>' . OutputFormatter::escape((string)($result['scan']['message'] ?? $result['scan']['state'])) . '</error>');
+			return 1;
+		}
+		// The devices of networks this sweep did not look at stay marked online.
+		$plan = array_map(static fn ($target) => ['target' => $target], $result['scan']['targets']);
+		$devices = array_values(array_filter($result['devices'], static fn ($d) => $d['online'] && ScanService::inPlan($plan, (string)$d['ip'])));
 		usort($devices, static fn ($a, $b) => strcmp(str_pad($a['ip'] ?? '', 15), str_pad($b['ip'] ?? '', 15)));
 
 		if ($json) {
