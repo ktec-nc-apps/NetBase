@@ -542,16 +542,29 @@ class MailService {
 		}
 		$reversed = implode('.', array_reverse(explode('.', $ip)));
 		$out = [];
-		foreach (self::BLOCKLISTS as $zone => $name) {
-			$answers = @dns_get_record($reversed . '.' . $zone, DNS_A);
-			$codes = [];
-			foreach (is_array($answers) ? $answers : [] as $answer) {
-				$codes[] = (string)($answer['ip'] ?? '');
+		// The codes a list answers with, or null where it gives no usable answer.
+		// 127.255.255.x means "your query was refused" (usually a public
+		// resolver), not "listed" — reporting that as a hit would be a lie. An
+		// address outside 127.0.0.0/8 is not from a list at all (RFC 5782 2.3).
+		$ask = static function (string $what): ?array {
+			$answers = @dns_get_record($what, DNS_A);
+			if (!is_array($answers)) {
+				return null;
 			}
-			// 127.255.255.x means "your query was refused" (usually a public
-			// resolver), not "listed" — reporting that as a hit would be a lie.
-			$refused = $codes !== [] && preg_grep('/^127\.255\.255\./', $codes) !== [];
-			$listed = $codes !== [] && !$refused;
+			$codes = array_map(static fn (array $a): string => (string)($a['ip'] ?? ''), $answers);
+			return preg_grep('/^127\.(?!255\.255\.)/', $codes, PREG_GREP_INVERT) === [] ? $codes : null;
+		};
+		foreach (self::BLOCKLISTS as $zone => $name) {
+			$codes = $ask($reversed . '.' . $zone);
+			// Every list names 127.0.0.2 so that it can be tried, and never
+			// 127.0.0.1 (RFC 5782 5). Some hide themselves from public resolvers
+			// by saying that nothing is there, and one that has closed down may
+			// name every address or none: neither has told anything about this one.
+			$listed = $codes !== null && $codes !== [];
+			$refused = $codes === null
+				|| ($listed ? (bool)$ask('1.0.0.127.' . $zone) : !$ask('2.0.0.127.' . $zone));
+			$listed = $listed && !$refused;
+			$codes ??= [];
 			$reason = null;
 			if ($listed) {
 				$txt = @dns_get_record($reversed . '.' . $zone, DNS_TXT);
