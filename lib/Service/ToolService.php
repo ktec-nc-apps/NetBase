@@ -189,7 +189,17 @@ class ToolService {
 				break;
 			}
 			$seen[$server] = true;
-			$response = $this->whoisAsk($server, $query, $isIp);
+			try {
+				$response = $this->whoisAsk($server, $query, $isIp);
+			} catch (\InvalidArgumentException $e) {
+				// The name came out of the answer before this one, and it is no
+				// host to ask (a web address, a server NetBase does not go to).
+				// What has been learnt so far stands.
+				if ($chain === []) {
+					throw $e;
+				}
+				break;
+			}
 			$chain[] = ['server' => $server, 'response' => $response];
 			$next = $this->whoisReferral($response);
 			if ($next === null || $next === $server) {
@@ -198,8 +208,18 @@ class ToolService {
 			$server = $next;
 		}
 
+		// The last server has the last word. When it is down, does not know the
+		// name or speaks something else (rwhois), the one that named it is still
+		// right. IANA's own answer is about the ending or the whole /8, so it
+		// counts only when it is the only one.
 		$body = end($chain)['response'] ?? '';
-		$fields = $isIp ? $this->parseIpWhois($body) : $this->parseDomainWhois($body);
+		$fields = [];
+		foreach (array_reverse(count($chain) > 1 ? array_slice($chain, 1) : $chain) as $hop) {
+			$fields = $isIp ? $this->parseIpWhois($hop['response']) : $this->parseDomainWhois($hop['response']);
+			if ($fields !== []) {
+				break;
+			}
+		}
 		return [
 			'query' => $query,
 			'kind' => $isIp ? 'ip' : 'domain',
