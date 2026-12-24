@@ -81,6 +81,11 @@ PY);
 	$probe->ntp('2001:db8::123', 1.0);
 	$check('one at an IPv6 address is asked at that address', $went === 'udp://[2001:db8::123]:123', $went);
 
+	$r = $probe->ntp('127.0.0.4');
+	$check('one that turns the question down has not told the time', !$r['ok'] && str_contains($r['error'], 'RATE'), $r);
+	$r = $probe->ntp('127.0.0.5');
+	$check('nor has one whose own clock is not set', !$r['ok'], $r);
+
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);
 }
