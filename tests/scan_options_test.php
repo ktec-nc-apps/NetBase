@@ -14,7 +14,7 @@ use OCA\NetBase\Service\DiscoveryService;
 use OCA\NetBase\Service\ScanService;
 
 $warnings = [];
-set_error_handler(static function (int $no, string $text) use (&$warnings): bool { $warnings[] = $text; return true; });
+set_error_handler(static function (int $no, string $text) use (&$warnings): bool { if (error_reporting() & $no) { $warnings[] = $text; } return true; });   // (not what "@" silences)
 $scan = (new ReflectionClass(ScanService::class))->newInstanceWithoutConstructor();
 (new ReflectionProperty(ScanService::class, 'discovery'))->setValue($scan, (new ReflectionClass(DiscoveryService::class))->newInstanceWithoutConstructor());
 $options = static fn (array $in): array => (new ReflectionMethod(ScanService::class, 'normaliseOptions'))->invoke($scan, $in);
