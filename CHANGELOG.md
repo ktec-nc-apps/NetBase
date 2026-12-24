@@ -2,6 +2,26 @@
 
 All notable changes to NetBase are documented here.
 
+## 0.9.27 — 2026-12-25
+
+Fixes for the windows of devices, and for passwords, mail and checks. **Please update.**
+
+### Security
+
+- Security fixes.
+
+### Fixed
+
+- **Device windows: a "no" is a no.** Where a device's page asked first ("Restart now?") and the button opened another part of the window, the answer "Cancel" was not heeded and the page went on.
+- **Device windows: links and buttons that had done nothing since 0.9.26 work again,** and more pages are shown whole without compatibility mode. Pages made of frames, pages with addresses of their own and pages with a panel of ports are drawn as they are without NetBase.
+- **Passwords kept in RegiBase.** They are read and saved correctly in a collection shared together with its passwords, and after the master password was changed NetBase asks for it again. Before, a password saved in either case could not be opened any more. Changing the type of a saved connection keeps its values.
+- **File transfer.** One that breaks off at the server is shown as failed. An archive that was cut short is no longer opened as if it were whole, and a .bz2 made by several processors is read to its end.
+- **Mail.** A search with very many hits no longer leaves out the newest. Names with a comma stay with their address, a message without a header of its own keeps its first paragraph, and a notice sent ahead of the answer is not taken for a refused sign-in.
+- **Checks that said more than they knew.** A blocklist, name server, time server or registry that does not answer is said to give no answer, instead of being counted as "not listed", "different", "correct" or "free". SPF records that point to another one are followed, and DKIM keys without a version are found.
+- **Calculators.** `10.0.0.0/255.255.255.0` is understood, `10.0.0.0/` is no longer every address, and combining a range that starts at 0.0.0.0 gives that range.
+- **Scanning.** A device with a great many open ports no longer ends the scan. `occ netbase:scan` lists only what it scanned, and returns an error when the scan breaks off.
+- **PHP 8.1 and 8.2:** tools that run a command on the server reported a failure every time, and the speed test stopped at the upload.
+
 ## 0.9.26 — 2026-12-23
 
 Security fixes, and fixes for file transfer, mail and scanning. **Please update.**
