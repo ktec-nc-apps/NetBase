@@ -110,13 +110,17 @@ class DeviceProbeService {
 		}
 		$out = [];
 		foreach (array_slice($ports, 0, 200) as $port) {
+			$page = null;
 			foreach ($this->schemesFor($port) as $scheme) {
-				$page = $this->fetchHead($scheme, $ip, $port, $timeout);
-				if ($page === null) {
-					continue;
+				$page = $this->fetchHead($scheme, $ip, $port, $timeout) ?? $page;
+				// One answer per port is enough — except a 400 to plain http, which
+				// is how a port that speaks https turns down a caller who does not.
+				if ($page !== null && !($scheme === 'http' && $page['status'] === 400)) {
+					break;
 				}
+			}
+			if ($page !== null) {
 				$out[] = ['port' => $port] + $page;
-				break;                       // one answer per port is enough
 			}
 		}
 		return $out;
