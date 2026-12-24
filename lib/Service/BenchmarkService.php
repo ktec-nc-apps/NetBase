@@ -665,7 +665,9 @@ class BenchmarkService {
 		// reports a TLS handshake of zero, which would read as "no TLS".
 		$curl = curl_init($url);
 		curl_setopt_array($curl, [
-			CURLOPT_RETURNTRANSFER => true,
+			// Only the times are wanted: what arrives is let go as it comes, so
+			// the address of a large file does not have to fit in memory.
+			CURLOPT_WRITEFUNCTION => static fn ($handle, string $chunk): int => strlen($chunk),
 			CURLOPT_FOLLOWLOCATION => false,
 			CURLOPT_TIMEOUT => 30,
 			CURLOPT_CONNECTTIMEOUT => 10,

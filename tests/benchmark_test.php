@@ -86,6 +86,9 @@ ROUTER);
 	$check('a redirect tells where to', $r['status'] === 302 && $r['location'] === "$base/elsewhere?a=1", json_encode($r));
 	$r = $bench->httpTiming("$base/words");
 	$check('a page that has the word in it is no redirect', $r['status'] === 200 && $r['location'] === null, json_encode($r));
+	$before = memory_get_peak_usage();
+	$r = $bench->httpTiming("$base/down?bytes=60000000");
+	$check('a large file is timed without being kept', $r['bytes'] === 60000000 && memory_get_peak_usage() - $before < 20000000, (string)memory_get_peak_usage());
 
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);
