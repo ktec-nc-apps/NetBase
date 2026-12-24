@@ -247,7 +247,11 @@ class DnsService {
 			}
 		}
 		if ($findings === []) {
-			$findings[] = $this->finding('ok', 'Zone transfer', $this->l->t('No name server allowed a zone transfer, which is correct.'));
+			// null: that server could not be asked, which says nothing about it.
+			$asked = array_filter(array_column($results, 'allowed'), static fn ($v) => $v !== null);
+			$findings[] = $asked !== []
+				? $this->finding('ok', 'Zone transfer', $this->l->t('No name server allowed a zone transfer, which is correct.'))
+				: $this->finding('warn', 'Zone transfer', $this->l->t('The server did not answer.'));
 		}
 		return ['zone' => $zone, 'results' => $results, 'findings' => $findings];
 	}
@@ -288,6 +292,11 @@ class DnsService {
 			$parsed = $this->parse($message);
 			if ($parsed['status'] !== 'NOERROR') {
 				$error = $parsed['status'];
+				break;
+			}
+			// A zone starts with its SOA. "No error" with nothing in it, or with
+			// something else, is not a transfer (RFC 5936 2.2).
+			if (!$allowed && ($parsed['answers'][0]['type'] ?? '') !== 'SOA') {
 				break;
 			}
 			$allowed = true;

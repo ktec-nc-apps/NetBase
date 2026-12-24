@@ -78,6 +78,17 @@ namespace {
 	$check('the only one that answers is not the odd one out', array_column($r['rows'], 'agrees') === [true, null, null, null] && $r['variants'] === 1, $r);
 	$check('a refusal and a failure are named', str_contains($levels($r), 'REFUSED') && str_contains($levels($r), 'SERVFAIL'), $levels($r));
 
+	// ------------------------------------------------------- zone transfer
+	$axfr = static fn (string $server): array => $dns->zoneTransfer('example.org', $server, 2.0);
+	$r = $axfr('127.0.0.3');
+	$check('a server that hands its zone over is told', $r['results'][0]['allowed'] === true && $r['results'][0]['records'] === 3 && $r['findings'][0]['level'] === 'bad', $r);
+	$r = $axfr('127.0.0.2');
+	$check('one that refuses is right', $r['results'][0]['allowed'] === false && $r['findings'][0]['level'] === 'ok', $r);
+	$r = $axfr('127.0.0.4');
+	$check('an empty reply is not a zone', $r['results'][0]['allowed'] === false && $r['findings'][0]['level'] === 'ok', $r);
+	$r = $axfr('127.0.0.7');
+	$check('one that cannot be reached is not called right', $r['results'][0]['allowed'] === null && $r['findings'][0]['level'] === 'warn', $r);
+
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);
 }

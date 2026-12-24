@@ -1022,7 +1022,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                 <tbody>
                   <tr v-for="(r,i) in axfrResult.results" :key="i">
                     <td class="mono">{{ r.server }} <span class="dim tiny">{{ r.address }}</span></td>
-                    <td><span class="pill" :class="r.allowed ? 'bad' : 'ok'">{{ r.allowed ? t('transfer allowed') : t('refused') }}</span> <span class="dim tiny">{{ r.error || '' }}</span></td>
+                    <td><span class="pill" v-if="r.allowed !== null" :class="r.allowed ? 'bad' : 'ok'">{{ r.allowed ? t('transfer allowed') : t('refused') }}</span> <span class="dim tiny">{{ r.error || '' }}</span></td>
                     <td class="mono">{{ r.records || '' }}</td>
                   </tr>
                 </tbody>
