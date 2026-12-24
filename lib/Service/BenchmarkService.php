@@ -162,7 +162,7 @@ class BenchmarkService {
 		];
 	}
 
-	/** One A-record query, timed. Returns milliseconds, or null on timeout. */
+	/** One A-record query, timed. Returns milliseconds, or null when it was not answered. */
 	private function timeDnsQuery(string $resolver, string $domain, float $timeout = 2.0): ?float {
 		$id = random_bytes(2);
 		$qname = '';
@@ -186,6 +186,12 @@ class BenchmarkService {
 
 		// A reply that is not ours (or no reply at all) is not a measurement.
 		if (!is_string($answer) || strlen($answer) < 4 || substr($answer, 0, 2) !== $id) {
+			return null;
+		}
+		// Nor is one that carries no answer: a resolver that refuses, or that
+		// cannot look the name up, says so at once. The name's address (0,
+		// NOERROR) and "there is no such name" (3, NXDOMAIN) are answers.
+		if (!in_array(ord($answer[3]) & 0x0f, [0, 3], true)) {
 			return null;
 		}
 		return $elapsed;
