@@ -79,6 +79,31 @@ namespace {
 	$got = array_column($got, 'bits', 'selector');
 	$check('a DKIM key without "v=DKIM1" is found', $got === ['s1' => 2048, 's2' => 2048], $got);
 
+	// ---- SPF
+
+	$spf = static function (string $record, array $others = []) use ($mail): array {
+		$GLOBALS['dns'] = ['example.com' => ['TXT' => [$record]]] + array_map(static fn (string $v): array => ['TXT' => [$v]], $others);
+		$findings = [];
+		$r = (new ReflectionMethod(MailService::class, 'spf'))->invokeArgs($mail, ['example.com', &$findings]);
+		return [$r['lookups'], array_values(array_unique(array_column($findings, 'level')))];
+	};
+	// "redirect" hands the whole question to another record (6.1), its "all" included.
+	$got = $spf('v=spf1 redirect=_spf.example.net', ['_spf.example.net' => 'v=spf1 include:a.example.net include:b.example.net ~all',
+		'a.example.net' => 'v=spf1 ip4:192.0.2.0/24 ~all', 'b.example.net' => 'v=spf1 ip4:198.51.100.0/24 ~all']);
+	$check('a record that redirects to a good one is good, at 3 lookups', $got === [3, ['ok']], $got);
+	$got = $spf('v=spf1 redirect=_spf.example.net', ['_spf.example.net' => 'v=spf1 ip4:192.0.2.0/24']);
+	$check('one that redirects to a record without "all" is not', $got === [1, ['warn', 'ok']], $got);
+	$got = $spf('v=spf1 mx -all redirect=_spf.example.net', ['_spf.example.net' => 'v=spf1 a mx ptr ~all']);
+	$check('"redirect" next to "all" is ignored', $got === [1, ['ok']], $got);
+	// No sign means "+" (4.6.2).
+	$got = $spf('v=spf1 mx all');
+	$check('"all" without a sign allows everyone, as "+all" does', $got === [1, ['bad', 'ok']], $got);
+	// include, a, mx, ptr and exists each cost a lookup (4.6.4), with or without a name or a prefix length (5.3, 5.4).
+	$got = $spf('v=spf1 a/24 mx/24 a:www.example.com/24 include:a.example.net -all', ['a.example.net' => 'v=spf1 a mx a/24 mx//64 ptr ip4:192.0.2.1 -all']);
+	$check('every term that costs a lookup is counted: 4 here and 5 in the included record', $got[0] === 9, $got);
+	$got = $spf('v=spf1 include:a.example.net include:b.example.net -all', ['a.example.net' => 'v=spf1 a mx a:x.example mx:y.example -all', 'b.example.net' => 'v=spf1 a mx a:z.example mx:w.example a:v.example -all']);
+	$check('eleven of them are over the limit of ten', $got[0] === 11 && in_array('bad', $got[1], true), $got);
+
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);
 }

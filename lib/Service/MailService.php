@@ -202,41 +202,27 @@ class MailService {
 		}
 		$value = $records[0];
 		$terms = preg_split('/\s+/', trim($value)) ?: [];
-		$lookups = 0;
-		$all = null;
 		$includes = [];
 		foreach ($terms as $term) {
 			$bare = ltrim($term, '+-~?');
-			if (preg_match('/^(include|a|mx|ptr|exists|redirect)([:=]|$)/i', $bare, $m)) {
-				$lookups++;
-				if (strcasecmp($m[1], 'include') === 0) {
-					$includes[] = substr($bare, 8);
-				}
-				if (strcasecmp($m[1], 'ptr') === 0) {
-					$findings[] = $this->finding('warn', 'SPF', $this->l->t('The record uses "ptr", which is deprecated and slow. Replace it with a/mx/ip4.'));
-				}
+			if (stripos($bare, 'include:') === 0) {
+				$includes[] = substr($bare, 8);
 			}
-			if (preg_match('/^[+\-~?]?all$/i', $term)) {
-				$all = $term;
+			if (preg_match('/^ptr(:|$)/i', $bare)) {
+				$findings[] = $this->finding('warn', 'SPF', $this->l->t('The record uses "ptr", which is deprecated and slow. Replace it with a/mx/ip4.'));
 			}
 		}
+		$all = $this->spfAll($value);
 		if ($all === null) {
 			$findings[] = $this->finding('warn', 'SPF', $this->l->t('The record has no "all" term, so nothing is stated about servers you did not list.'));
-		} elseif (str_starts_with($all, '+')) {
+		} elseif (preg_match('/^\+?all$/i', $all)) {
 			$findings[] = $this->finding('bad', 'SPF', $this->l->t('"+all" allows the whole internet to send as this domain. Use "-all" or "~all".'));
 		} elseif (stripos($all, '?all') === 0) {
 			$findings[] = $this->finding('warn', 'SPF', $this->l->t('"?all" states no policy at all. "-all" or "~all" is what receivers act on.'));
 		}
 		// The published limit is ten DNS-lookup terms; nested includes count too,
 		// so a record already near the line breaks the moment a provider grows.
-		$nested = $lookups;
-		foreach (array_slice($includes, 0, 12) as $include) {
-			// The include's own DNS lookup is already in $lookups (counted when the
-			// term was seen), and countSpfLookups() also counts that fetch as its
-			// first lookup — so add only the FURTHER lookups it pulls in, or a
-			// working record with a few includes reads as over the limit.
-			$nested += max(0, $this->countSpfLookups($include, 1) - 1);
-		}
+		$nested = $this->countSpfLookups($value);
 		if ($nested > 10) {
 			$findings[] = $this->finding('bad', 'SPF', $this->l->t('About %d DNS lookups, over the limit of 10. Receivers return permerror and SPF stops working.', [$nested]));
 		} elseif ($nested >= 8) {
@@ -247,24 +233,41 @@ class MailService {
 		return ['record' => $value, 'terms' => $terms, 'lookups' => $nested, 'all' => $all, 'includes' => $includes, 'duplicates' => count($records)];
 	}
 
-	private function countSpfLookups(string $domain, int $depth): int {
-		if ($depth > 3 || $domain === '') {
-			return 1;
-		}
-		$count = 1;
-		foreach (@dns_get_record($domain, DNS_TXT) ?: [] as $record) {
-			$value = $this->txtValue($record);
-			if (stripos($value, 'v=spf1') !== 0) {
+	/**
+	 * The DNS lookups a record costs, those of the records it takes in with it
+	 * (RFC 7208 4.6.4): include, a, mx, ptr and exists, with or without a name or
+	 * a prefix length, and redirect — which counts for nothing next to "all" (6.1).
+	 */
+	private function countSpfLookups(string $record, int $depth = 0): int {
+		$count = 0;
+		$ends = preg_match('/\s[+\-~?]?all(\s|$)/i', $record) === 1;
+		foreach (preg_split('/\s+/', trim($record)) ?: [] as $term) {
+			if (!preg_match('/^[+\-~?]?(?:(include|a|mx|ptr|exists)(?:[:\/](.*))?|(redirect)=(.*))$/i', $term, $m)) {
 				continue;
 			}
-			foreach (preg_split('/\s+/', trim($value)) ?: [] as $term) {
-				$bare = ltrim($term, '+-~?');
-				if (preg_match('/^(include|a|mx|ptr|exists|redirect)([:=])(.+)$/i', $bare, $m)) {
-					$count += strcasecmp($m[1], 'include') === 0 ? $this->countSpfLookups($m[3], $depth + 1) : 1;
-				}
+			if (isset($m[3]) && $ends) {
+				continue;
+			}
+			$count++;
+			$other = isset($m[3]) ? $m[4] : (strcasecmp($m[1], 'include') === 0 ? ($m[2] ?? '') : '');
+			if ($other !== '' && $depth < 3) {
+				$count += $this->countSpfLookups($this->spfRecord($other), $depth + 1);
 			}
 		}
 		return $count;
+	}
+
+	/** What a record says of the servers it does not name: its "all", or that of the record it redirects to. */
+	private function spfAll(string $record, int $hops = 0): ?string {
+		if (preg_match('/\s([+\-~?]?all)(\s|$)/i', $record, $m)) {
+			return $m[1];
+		}
+		return $hops < 5 && preg_match('/\sredirect=(\S+)/i', $record, $m) ? $this->spfAll($this->spfRecord($m[1]), $hops + 1) : null;
+	}
+
+	/** The SPF record of a name, or an empty string. */
+	private function spfRecord(string $domain): string {
+		return (string)$this->txtMatching($domain, '/^v=spf1(\s|$)/i');
 	}
 
 	/** @param array<int, array<string, mixed>> $findings */
