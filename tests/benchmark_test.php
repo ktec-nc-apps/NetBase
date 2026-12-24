@@ -39,6 +39,8 @@ namespace {
 <?php
 switch (parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)) {
 	case '/down': for ($left = (int)$_GET['bytes']; $left > 0; $left -= 65536) { echo str_repeat('0', min($left, 65536)); } break;
+	case '/moved': http_response_code(302); header('Location: /elsewhere?a=1'); echo 'moved'; break;
+	case '/words': echo "One line\nLocation: nowhere\n"; break;
 	case '/up': file_get_contents('php://input'); echo 'ok'; break;
 	default: http_response_code(404); echo 'nothing here';
 }
@@ -77,6 +79,13 @@ ROUTER);
 	$check('the live speed test comes to its end', ($last['phase'] ?? '') === 'done', $error . json_encode($last));
 	$check('it has fetched what it was asked to', ($last['download']['bytes'] ?? 0) === 2000000, json_encode($last));
 	$check('it has sent as much', ($last['upload']['bytes'] ?? 0) === 2000000, json_encode($last));
+
+	// ------------------------------------------------- where the time goes
+
+	$r = $bench->httpTiming("$base/moved");
+	$check('a redirect tells where to', $r['status'] === 302 && $r['location'] === "$base/elsewhere?a=1", json_encode($r));
+	$r = $bench->httpTiming("$base/words");
+	$check('a page that has the word in it is no redirect', $r['status'] === 200 && $r['location'] === null, json_encode($r));
 
 	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
 	exit($fail === 0 ? 0 : 1);

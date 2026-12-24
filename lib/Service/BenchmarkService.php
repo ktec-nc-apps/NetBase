@@ -673,8 +673,7 @@ class BenchmarkService {
 			CURLOPT_PROTOCOLS => self::HTTP_ONLY,
 			CURLOPT_REDIR_PROTOCOLS => self::HTTP_ONLY,
 		]);
-		$body = curl_exec($curl);
-		if ($body === false) {
+		if (curl_exec($curl) === false) {
 			$error = curl_error($curl);
 			curl_close($curl);
 			throw new \RuntimeException($error !== '' ? $error : 'Request failed');
@@ -692,17 +691,11 @@ class BenchmarkService {
 		$first = $ms('starttransfer_time');
 		$total = $ms('total_time');
 
-		$headerSize = (int)($info['header_size'] ?? 0);
-		$headers = substr((string)$body, 0, $headerSize);
-		$location = preg_match('/^Location:\s*(\S+)/mi', $headers, $m) ? $m[1] : null;
-		if ($location === null && preg_match('/^Location:\s*(\S+)/mi', (string)$body, $m)) {
-			$location = $m[1];
-		}
-
 		return [
 			'url' => $info['url'] ?? $url,
 			'status' => (int)($info['http_code'] ?? 0),
-			'location' => $location,
+			// Where a redirect points, as a whole address (null when it is none).
+			'location' => ($info['redirect_url'] ?? '') !== '' ? $info['redirect_url'] : null,
 			'ip' => $info['primary_ip'] ?? '',
 			'port' => (int)($info['primary_port'] ?? 0),
 			'httpVersion' => $info['http_version'] ?? null,
