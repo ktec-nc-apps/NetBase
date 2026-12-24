@@ -1,0 +1,122 @@
+<?php
+/**
+ * Regression test: what MailService makes of the things mail servers say.
+ *
+ * Each case runs against a stand-in on the loopback (tests/mail/standin.py)
+ * that plays one conversation.
+ *
+ * Run: php tests/mail_session_test.php
+ */
+namespace OCP {
+	if (!interface_exists(IL10N::class)) { interface IL10N {} }
+	if (!interface_exists(IConfig::class)) { interface IConfig {} }
+	/** Hands out the one service MailService asks the container for. */
+	class Server { public static $tools; public static function get(string $class) { return self::$tools; } }
+}
+namespace Psr\Log { if (!interface_exists(LoggerInterface::class)) { interface LoggerInterface {} } }
+
+namespace OCA\NetBase\Db {
+	/** A saved connection, without a database. */
+	class EndpointEntity {
+		public function __construct(private string $kind, private int $port, private string $user) {}
+		public function getKind() { return $this->kind; }
+		public function getHost() { return '127.0.0.1'; }
+		public function getPort() { return $this->port; }
+		public function getUsername() { return $this->user; }
+	}
+}
+
+namespace OCA\NetBase\Service {
+	class EndpointService {
+		public string $secret = '';
+		public function secret($e): string { return $this->secret; }
+		public function option($e, string $name, $default = null) { return $name === 'mode' ? 'none' : $default; }
+		public function touch($e, string $result): void {}
+	}
+}
+
+namespace {
+	use OCA\NetBase\Db\EndpointEntity;
+	use OCA\NetBase\Service\EndpointService;
+	use OCA\NetBase\Service\L10nService;
+	use OCA\NetBase\Service\MailService;
+	use OCA\NetBase\Service\ToolService;
+
+	$lib = __DIR__ . '/../lib/Service';
+	foreach (['L10nService', 'ToolService', 'MimeMessage', 'MailService'] as $c) { require "$lib/$c.php"; }
+	foreach (glob("$lib/Worded*.php") as $f) { require_once $f; }
+	class Words extends L10nService {
+		public function __construct() {}
+		public function t(string $s, array $p = []): string { return $p === [] ? $s : vsprintf($s, $p); }
+		public function said(\Throwable $e): string { return $e->getMessage(); }
+	}
+	class Settings implements \OCP\IConfig { public function getAppValue($a, $k, $d = '') { return $k === 'allow_self_targets' ? 'yes' : $d; } }
+	$make = static function (string $class, array $with) {
+		$o = (new ReflectionClass($class))->newInstanceWithoutConstructor();
+		foreach ($with as $k => $v) { (new ReflectionProperty($class, $k))->setValue($o, $v); }
+		return $o;
+	};
+	$words = new Words();
+	$tools = $make(ToolService::class, ['config' => new Settings(), 'l' => $words]);
+	\OCP\Server::$tools = $tools;
+	$endpoints = new EndpointService();
+	$mail = $make(MailService::class, ['endpoints' => $endpoints, 'tools' => $tools, 'l' => $words]);
+
+	$fail = 0;
+	$check = static function (string $name, bool $ok, $got = '') use (&$fail): void {
+		$got = is_string($got) ? $got : (string)json_encode($got, JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR);
+		echo ($ok ? 'PASS' : 'FAIL') . "  $name" . ($ok ? '' : '  (' . substr($got, 0, 600) . ')') . "\n";
+		if (!$ok) { $fail++; }
+	};
+
+	/** Starts a server that plays this conversation; its port. */
+	$dir = sys_get_temp_dir() . '/nbmail-' . bin2hex(random_bytes(4));
+	mkdir($dir);
+	$servers = [];
+	$serve = static function (string $greeting, array $answers) use ($dir, &$servers): int {
+		$file = $dir . '/' . count($servers) . '.json';
+		file_put_contents($file, json_encode(['greeting' => $greeting, 'answers' => $answers]));
+		$servers[] = proc_open(['python3', __DIR__ . '/mail/standin.py', $file], [1 => ['pipe', 'w']], $pipes);
+		$GLOBALS['pipes'][] = $pipes;
+		return (int)fgets($pipes[1]);
+	};
+	register_shutdown_function(static function () use ($dir, &$servers): void {
+		foreach ($servers as $p) { proc_terminate($p); }
+		array_map('unlink', glob("$dir/*") ?: []);
+		rmdir($dir);
+	});
+
+	// ---- the conversation shown afterwards never holds the password
+
+	$smtp = $serve('220 mail.example ESMTP', [
+		['^EHLO', "250-mail.example\r\n250 AUTH LOGIN"],
+		['^AUTH LOGIN$', '334 VXNlcm5hbWU6'],
+		['^dXNlcg==$', '334 UGFzc3dvcmQ6'],
+		['^QUIT', '221 bye'],
+		['.', '235 ok'],
+	]);
+	$endpoints->secret = 'hunter22';
+	$r = $mail->login(new EndpointEntity('smtp', $smtp, 'user'));
+	$check('SMTP with AUTH LOGIN signs in', $r['ok'], $r);
+	$check('its conversation does not hold the password', !str_contains(implode("\n", $r['transcript']), base64_encode('hunter22')), $r['transcript']);
+
+	$imap = $serve('* OK ready', [
+		['LOGIN', 'a3 OK done'],
+		['STATUS', "* STATUS INBOX (MESSAGES 3 UNSEEN 1 RECENT 0)\r\na4 OK done"],
+		['LIST', "* LIST () \"/\" INBOX\r\na5 OK done"],
+		['LOGOUT', "* BYE\r\na9 OK done"],
+	]);
+	$endpoints->secret = 'correct horse "battery" staple';
+	$r = $mail->login(new EndpointEntity('imap', $imap, 'user'));
+	$text = implode("\n", $r['transcript']);
+	$check('IMAP signs in with a password of several words', $r['ok'] && $r['details']['inbox']['messages'] === 3, $r);
+	$check('its conversation holds no word of it', !preg_match('/correct|horse|battery|staple/', $text) && str_contains($text, 'LOGIN "user" ***'), $text);
+
+	$pop = $serve('+OK ready', [['^USER', '+OK'], ['^PASS', '+OK'], ['^STAT', '+OK 2 300'], ['^QUIT', '+OK']]);
+	$r = $mail->login(new EndpointEntity('pop3', $pop, 'user'));
+	$text = implode("\n", $r['transcript']);
+	$check('nor does that of POP3', $r['ok'] && !preg_match('/correct|horse|battery|staple/', $text), $text);
+
+	echo $fail === 0 ? "\nall good\n" : "\n$fail failed\n";
+	exit($fail === 0 ? 0 : 1);
+}

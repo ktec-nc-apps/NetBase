@@ -629,13 +629,13 @@ class MailService {
 				$result['auth'] = array_values(array_filter($caps, static fn ($c) => str_starts_with($c, 'AUTH=')));
 				$this->command($stream, 'a9 LOGOUT', $protocol, $transcript);
 			} else {
-				$reply = $this->command($stream, 'CAPA', $protocol, $transcript, false, true);
+				$reply = $this->command($stream, 'CAPA', $protocol, $transcript, null, true);
 				$caps = array_values(array_filter(array_map('trim', explode("\n", $reply)), static fn ($l) => $l !== '' && $l !== '.' && !str_starts_with($l, '+OK') && !str_starts_with($l, '-ERR')));
 				$result['starttls'] = in_array('STLS', $caps, true);
 				if ($mode === 'starttls' && $result['starttls']) {
 					$this->command($stream, 'STLS', $protocol, $transcript);
 					$result['tls'] = $this->enableCrypto($stream, $host);
-					$reply = $this->command($stream, 'CAPA', $protocol, $transcript, false, true);
+					$reply = $this->command($stream, 'CAPA', $protocol, $transcript, null, true);
 					$caps = array_values(array_filter(array_map('trim', explode("\n", $reply)), static fn ($l) => $l !== '' && $l !== '.' && !str_starts_with($l, '+OK')));
 				}
 				$result['capabilities'] = $caps;
@@ -780,7 +780,7 @@ class MailService {
 				if ($mode === 'starttls' && $tlsInfo === null) {
 					throw new \RuntimeException('STARTTLS was not established, so the password would be sent in the clear — stopped. Use TLS, or a port that offers STARTTLS.');
 				}
-				$reply = $this->command($stream, 'a3 LOGIN ' . $this->imapQuote($user) . ' ' . $this->imapQuote($pass), 'imap', $transcript, true);
+				$reply = $this->command($stream, 'a3 LOGIN ' . $this->imapQuote($user) . ' ' . $this->imapQuote($pass), 'imap', $transcript, 'a3 LOGIN ' . $this->imapQuote($user) . ' ********');
 				if (!preg_match('/^a3 OK/mi', $reply)) {
 					throw new WordedRuntimeException('Sign-in refused: %s', [trim(strtok($reply, "\n"))]);
 				}
@@ -803,7 +803,7 @@ class MailService {
 				$this->command($stream, 'a9 LOGOUT', 'imap', $transcript);
 			} else {
 				if ($mode === 'starttls') {
-					$reply = $this->command($stream, 'CAPA', 'pop3', $transcript, false, true);
+					$reply = $this->command($stream, 'CAPA', 'pop3', $transcript, null, true);
 					if (str_contains($reply, 'STLS')) {
 						$this->command($stream, 'STLS', 'pop3', $transcript);
 						$tlsInfo = $this->enableCrypto($stream, $host);
@@ -813,7 +813,7 @@ class MailService {
 					throw new \RuntimeException('STARTTLS was not established, so the password would be sent in the clear — stopped. Use TLS, or a port that offers STARTTLS.');
 				}
 				$reply = $this->command($stream, 'USER ' . $user, 'pop3', $transcript);
-				$reply = $this->command($stream, 'PASS ' . $pass, 'pop3', $transcript, true);
+				$reply = $this->command($stream, 'PASS ' . $pass, 'pop3', $transcript, 'PASS ********');
 				if (!str_starts_with(trim($reply), '+OK')) {
 					throw new WordedRuntimeException('Sign-in refused: %s', [trim($reply)]);
 				}
@@ -1611,13 +1611,13 @@ class MailService {
 				if ($mode === 'starttls' && $tlsInfo === null) {
 					throw new \RuntimeException('STARTTLS was not established, so the password would be sent in the clear — stopped. Use TLS, or a port that offers STARTTLS.');
 				}
-				$reply = $this->command($stream, 'a3 LOGIN ' . $this->imapQuote($user) . ' ' . $this->imapQuote($pass), 'imap', $transcript, true);
+				$reply = $this->command($stream, 'a3 LOGIN ' . $this->imapQuote($user) . ' ' . $this->imapQuote($pass), 'imap', $transcript, 'a3 LOGIN ' . $this->imapQuote($user) . ' ********');
 				if (!preg_match('/^a3 OK/mi', $reply)) {
 					throw new WordedRuntimeException('Sign-in refused: %s', [trim((string)strtok($reply, "\n"))]);
 				}
 			} else {
 				if ($mode === 'starttls') {
-					$reply = $this->command($stream, 'CAPA', 'pop3', $transcript, false, true);
+					$reply = $this->command($stream, 'CAPA', 'pop3', $transcript, null, true);
 					if (str_contains($reply, 'STLS')) {
 						$this->command($stream, 'STLS', 'pop3', $transcript);
 						$tlsInfo = $this->enableCrypto($stream, $host);
@@ -1627,7 +1627,7 @@ class MailService {
 					throw new \RuntimeException('STARTTLS was not established, so the password would be sent in the clear — stopped. Use TLS, or a port that offers STARTTLS.');
 				}
 				$this->command($stream, 'USER ' . $user, 'pop3', $transcript);
-				$reply = $this->command($stream, 'PASS ' . $pass, 'pop3', $transcript, true);
+				$reply = $this->command($stream, 'PASS ' . $pass, 'pop3', $transcript, 'PASS ********');
 				if (!str_starts_with(trim($reply), '+OK')) {
 					throw new WordedRuntimeException('Sign-in refused: %s', [trim($reply)]);
 				}
@@ -1998,9 +1998,12 @@ class MailService {
 		return false;
 	}
 
-	/** @param array<int, string> $transcript */
-	private function command($stream, string $line, string $protocol, array &$transcript, bool $secret = false, bool $multiline = false): string {
-		$transcript[] = '> ' . ($secret ? preg_replace('/\s+\S+$/', ' ********', $line) : $line);
+	/**
+	 * @param array<int, string> $transcript
+	 * @param ?string $shown what the transcript says in place of a line with a secret in it
+	 */
+	private function command($stream, string $line, string $protocol, array &$transcript, ?string $shown = null, bool $multiline = false): string {
+		$transcript[] = '> ' . ($shown ?? $line);
 		@fwrite($stream, $line . self::CRLF);
 		return $this->readReply($stream, $protocol, $transcript, $multiline);
 	}
@@ -2095,14 +2098,14 @@ class MailService {
 		}
 		if (in_array('PLAIN', $offered, true)) {
 			$token = base64_encode("\0" . $user . "\0" . $pass);
-			$reply = $this->command($stream, 'AUTH PLAIN ' . $token, 'smtp', $transcript, true);
+			$reply = $this->command($stream, 'AUTH PLAIN ' . $token, 'smtp', $transcript, 'AUTH PLAIN ********');
 			$this->expect($reply, '2', 'Authentication failed');
 			return;
 		}
 		if (in_array('LOGIN', $offered, true)) {
 			$this->expect($this->command($stream, 'AUTH LOGIN', 'smtp', $transcript), '3', 'Authentication failed');
-			$this->expect($this->command($stream, base64_encode($user), 'smtp', $transcript, true), '3', 'Authentication failed');
-			$this->expect($this->command($stream, base64_encode($pass), 'smtp', $transcript, true), '2', 'Authentication failed');
+			$this->expect($this->command($stream, base64_encode($user), 'smtp', $transcript, '********'), '3', 'Authentication failed');
+			$this->expect($this->command($stream, base64_encode($pass), 'smtp', $transcript, '********'), '2', 'Authentication failed');
 			return;
 		}
 		throw new WordedRuntimeException('Only %s offered; NetBase can use PLAIN or LOGIN', [implode(', ', $offered)]);
