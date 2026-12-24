@@ -133,12 +133,12 @@ class ApiController extends Controller {
 	 */
 	private function failure(\Throwable $e): JSONResponse {
 		if ($e instanceof \InvalidArgumentException) {
-			return new JSONResponse(['error' => $this->say($e)], Http::STATUS_BAD_REQUEST);
+			return $this->answer(['error' => $this->say($e)], Http::STATUS_BAD_REQUEST);
 		}
 		if ($e instanceof \RuntimeException) {
 			$key = $this->needsMasterKey($e);
 			$code = ($e instanceof \OCA\NetBase\Service\ForbiddenException || $key) ? Http::STATUS_FORBIDDEN : Http::STATUS_BAD_REQUEST;
-			return new JSONResponse(['error' => $this->say($e), 'needsKey' => $key], $code);
+			return $this->answer(['error' => $this->say($e), 'needsKey' => $key], $code);
 		}
 		$this->logger->error('NetBase: ' . $e->getMessage(), ['exception' => $e, 'app' => 'netbase']);
 		return new JSONResponse(['error' => $this->unexpected()], Http::STATUS_INTERNAL_SERVER_ERROR);
@@ -163,11 +163,24 @@ class ApiController extends Controller {
 		return $this->unexpected();
 	}
 
+	/**
+	 * An answer for the page. Much of what the tools hand back was written by
+	 * somebody else — a banner, a header, a TXT record, a server's own error —
+	 * and need not be UTF-8, which JSON has to be (RFC 8259 8.1). A byte that is
+	 * not is shown as the replacement character; without this one such byte
+	 * turned the whole answer into a fault of the server.
+	 *
+	 * @param array<string, mixed> $data
+	 */
+	private function answer(array $data, int $status = Http::STATUS_OK): JSONResponse {
+		return new JSONResponse($data, $status, [], JSON_INVALID_UTF8_SUBSTITUTE);
+	}
+
 	/** Wrap a handler so a validation or permission failure becomes a clean JSON error. */
 	private function guard(callable $handler, string $tool): JSONResponse {
 		try {
 			$this->permissions->require($tool);
-			return new JSONResponse($handler());
+			return $this->answer($handler());
 		} catch (\Throwable $e) {
 			return $this->failure($e);
 		}
@@ -284,7 +297,7 @@ class ApiController extends Controller {
 	private function guardAdmin(callable $handler): JSONResponse {
 		try {
 			$this->permissions->requireAdmin();
-			return new JSONResponse($handler());
+			return $this->answer($handler());
 		} catch (\Throwable $e) {
 			return $this->failure($e);
 		}
@@ -973,7 +986,7 @@ class ApiController extends Controller {
 			// removed. With false, PHP stopped mid-write and skipped all of that (review A1).
 			ignore_user_abort(true);
 			$emit = static function (array $line): bool {
-				echo json_encode($line, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
+				echo json_encode($line, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
 				@flush();
 				return connection_aborted() === 0;
 			};
@@ -1058,7 +1071,7 @@ class ApiController extends Controller {
 			@set_time_limit(0);
 			ignore_user_abort(true);
 			$emit = static function (array $line): bool {
-				echo json_encode($line, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
+				echo json_encode($line, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
 				@flush();
 				return connection_aborted() === 0;
 			};
@@ -1094,7 +1107,7 @@ class ApiController extends Controller {
 			@set_time_limit(0);
 			ignore_user_abort(true);
 			$emit = static function (array $line): bool {
-				echo json_encode($line, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
+				echo json_encode($line, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
 				@flush();
 				return connection_aborted() === 0;
 			};
@@ -1534,7 +1547,7 @@ class ApiController extends Controller {
 			// removed. With false, PHP stopped mid-write and skipped all of that (review A1).
 			ignore_user_abort(true);
 			$this->bench->speedTestStream($megabytes, $upload, function (array $sample): bool {
-				echo json_encode($sample, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
+				echo json_encode($sample, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
 				@flush();
 				return connection_aborted() === 0;
 			}, $via);
