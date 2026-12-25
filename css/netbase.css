@@ -1931,7 +1931,7 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
   #netbase-root .grid-scroll > table.grid td.c-dot .dot { order: 1; margin: 0; }
   #netbase-root .grid-scroll > table.grid td.c-pair { grid-column: 3; grid-row: 1; line-height: 24px; }
   #netbase-root .grid-scroll > table.grid td.c-name .pair-a { grid-column: 2; grid-row: 1; min-height: 24px; flex-wrap: wrap; gap: 2px 7px; }
-  #netbase-root .grid-scroll > table.grid td.c-name .pair-a .nm { font-size: 15px; overflow-wrap: anywhere; }
+  #netbase-root .grid-scroll > table.grid td.c-name .pair-a .nm { font-size: 15px; white-space: normal; overflow-wrap: anywhere; min-width: 0; }
   #netbase-root .grid-scroll > table.grid td.c-name .addr-line { grid-column: 2 / -1; flex-wrap: wrap; gap: 1px 10px; margin-top: 0; font-size: 13px; }
   #netbase-root .grid-scroll > table.grid td.c-name .addr-line.addr-sep { margin-top: 5px; padding-top: 5px; }
   #netbase-root .grid-scroll > table.grid td.c-name .addr-line .addr-net { flex: 0 0 auto; order: 1; }
@@ -1955,6 +1955,7 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
   }
   #netbase-root .dev-cards { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
   #netbase-root .dev-card :is(.dc-maker, .dc-ip, .dc-loc, .dc-note) { font-size: 12px; }
+  #netbase-root .dev-card { aspect-ratio: auto; min-height: 158px; }
   #netbase-root .card-tip { display: none; }
 
   /* --- the tools' own fields --- */
@@ -1971,6 +1972,7 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
   #netbase-root .sign-line .grp-addr .host { flex: 1 1 8.5em; }
   #netbase-root .sign-line .grp-cred { flex: 1 1 auto; }
   #netbase-root .sign-line .grp-cred :is(.short, select.tiny) { flex: 1 1 8.5em; width: auto; max-width: none; }
+  #netbase-root .avail-rows { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
   #netbase-root .path-bar { flex-wrap: wrap; }
   #netbase-root .path-bar > input:not(.pane-filter) { flex: 1 1 50%; min-width: 0; }
   #netbase-root .path-bar > span { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
@@ -2046,7 +2048,8 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
   #netbase-root .copy-one svg { width: 15px; height: 15px; }
   #netbase-root .drawer-body > .kv > div > code a { display: inline-block; padding: 5px 3px; }
   #netbase-root .port-open { flex-wrap: wrap; }
-  #netbase-root .port-open .btn { flex: 1 1 auto; }
+  #netbase-root .port-open .btn { flex: 1 1 auto; white-space: normal; }
+  #netbase-root .tool-line > .btn.sm:not(.ib) { white-space: normal; text-align: left; line-height: 1.35; }
   /* The named devices, one under the other, each field with its name beside it. */
   #netbase-root .reg-body { max-height: none; }
   #netbase-root .reg-table, #netbase-root .reg-table tbody { display: block; }
@@ -2063,6 +2066,9 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
   #netbase-root .modal table.grid.compact td:first-child a { display: block; padding: 6px 0; }
   #netbase-root .modal table.grid tr.search-hit td { padding: 9px 10px; word-break: break-all; }
   #netbase-root .modal table.grid.perm-grid { display: table; }
+  #netbase-root .modal table.grid.perm-grid :is(th, td) { padding: 6px; }
+  #netbase-root .modal table.grid.perm-grid th { text-transform: none; letter-spacing: 0; }
+  #netbase-root .modal table.grid.perm-grid td:first-child { min-width: 0; white-space: nowrap; }
   #netbase-root .compose-body { min-height: 9em; }
 
   /* --- windows: a device's page, a terminal, a text file --- */
@@ -2104,6 +2110,19 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
   #netbase-root .ai-msgs .ai-msg { max-width: calc(100% - 40px); }
   #netbase-root .ai-foot { padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); }
   #netbase-root .ai-thumb button { width: 28px; height: 28px; }
+}
+
+/* The words say it, and leave room for the button beside them in every language. */
+@media (max-width: 480px) {
+  #netbase-root .view-toggle .vt { padding: 0 10px; }
+  #netbase-root .view-toggle .vt svg { display: none; }
+}
+
+/* The narrowest ones still in use. */
+@media (max-width: 379px) {
+  #netbase-root .sign-line .grp-addr select.tiny { flex: 1 1 100%; max-width: none; }
+  #netbase-root .term-menu { max-width: 260px; }
+  #netbase-root .ai-head .ai-sub { display: none; }
 }
 
 /* On its side there are some 290px under Nextcloud's own header: one line for
