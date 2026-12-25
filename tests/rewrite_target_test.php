@@ -32,7 +32,7 @@ $out = $rewrite($in);
 $check('attribute _top rewritten to window', str_contains($out, 'target="_netbase_window"') && !str_contains($out, 'target="_top"'));
 
 // 2. Unquoted attribute, and _parent, outside a script.
-$check('unquoted target=_top rewritten', str_contains($rewrite('<a target=_top >x</a>'), 'target="_netbase_window"'));
+$check('unquoted target=_top rewritten', str_contains($rewrite('<a target=_top >x</a>'), '<a target=_netbase_window >'));
 $check('_parent rewritten', str_contains($rewrite('<a target="_parent">x</a>'), 'target="_netbase_window"'));
 
 // 3. BUG2: a script that builds HTML in a JS string must be left byte-for-byte
@@ -47,6 +47,14 @@ $mixed = '<a target="_top">real</a>' . $script . '<a target="_blank">also</a>';
 $out = $rewrite($mixed);
 $check('mixed: outside rewritten', substr_count($out, 'target="_netbase_window"') === 2);
 $check('mixed: script preserved', str_contains($out, $script));
+
+// 4b. A script the device sends as a page has no <script> around it (help_content.js
+//     of an ASUS router): the quotes stay as they were, or its strings end early.
+$file = 'help[3] = new Array("", "<p><a href=\'/a.asp\' target=\'_blank\'>time</a></p>", "<a target=_top>x</a>", \'<a target="_parent">y</a>\');';
+$out = $rewrite($file);
+$check('bare script: single quotes stay single', str_contains($out, "target='_netbase_window'>time"));
+$check('bare script: none added, double stay double', str_contains($out, '<a target=_netbase_window>x') && str_contains($out, '<a target="_netbase_window">y'));
+$check('bare script: as many quotes as before', substr_count($out, '"') === substr_count($file, '"') && substr_count($out, "'") === substr_count($file, "'"));
 
 // 5. Contrast — the OLD transform corrupts case 3 (proves the bug it fixes):
 $oldOut = $oldRewrite($script);

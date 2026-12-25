@@ -1347,6 +1347,10 @@ class ProxyService {
 	 * string early, the script stops on a syntax error, and everything it was
 	 * going to write — the page's labels — never appears. So a script block is
 	 * matched first and returned untouched; only what is left is an attribute.
+	 *
+	 * The same router sends a script of its own as a page (help_content.js), with
+	 * no <script> around it to tell. So the quotes stay the ones that were there,
+	 * and where there were none, none are added: the string around them holds.
 	 */
 	private static function rewriteTargets(string $body): string {
 		return preg_replace_callback(
@@ -1355,7 +1359,7 @@ class ProxyService {
 			. '|\btarget\s*=\s*_(?:top|parent|blank)(?=[\s>])#is',
 			static fn (array $m): string => ($m[1] ?? '') !== ''
 				? $m[1]
-				: 'target="' . self::WINDOW_NAME . '"',
+				: 'target=' . ($m[2] ?? '') . self::WINDOW_NAME . ($m[2] ?? ''),
 			$body,
 		) ?? $body;
 	}
