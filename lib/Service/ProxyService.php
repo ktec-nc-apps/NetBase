@@ -1405,6 +1405,9 @@ class ProxyService {
 			$body,
 		) ?? $body;
 		$body = preg_replace('#\.\s*location\s*\.\s*pathname\b(?!\s*=[^=])#', '.__nbPlace.pathname', $body) ?? $body;
+		// Angular keeps it as "_location", and there the answer depends on the
+		// page: see __nbRoute() in the shim.
+		$body = preg_replace('#\bthis\s*\.\s*_location\s*\.\s*pathname\b(?!\s*=[^=])#', 'window.__nbRoute(this._location)', $body) ?? $body;
 
 		// Going somewhere. An assignment to location.href cannot be intercepted
 		// at run time — the property is unforgeable — so the object being
@@ -1650,7 +1653,8 @@ class ProxyService {
 			height: b ? b.scrollHeight : 0, shown: b ? !!(b.offsetWidth || b.offsetHeight) : false };
 		var off = [], nodes = document.querySelectorAll('[src],[href],form[action]');
 		for (var i = 0; i < nodes.length && off.length < 8; i++) {
-			var n = nodes[i], v = n.getAttribute('src') || n.getAttribute('href') || n.getAttribute('action') || '';
+			var n = nodes[i], read = Element.prototype.getAttribute;
+			var v = read.call(n, 'src') || read.call(n, 'href') || read.call(n, 'action') || '';
 			if (/^\s*(https?:)?\/\//i.test(v)) {
 				var a;
 				try { a = new URL(v, location.href); } catch (e) { continue; }
@@ -1717,6 +1721,21 @@ JS;
 	window.__nbPath = function () {
 		var path = location.pathname;
 		return path.lastIndexOf(P, 0) === 0 ? (path.slice(P.length) || '/') : path;
+	};
+	// Angular finds its place by the address less what <base> says, and both hold
+	// the prefix here, so an app that has asked <base> gets the address as it is.
+	// One that is told its start by its own script never asks: a FortiGate's
+	// sign-in page is told "/", took the prefix for part of its route and showed
+	// "page not found" (2026-12-25). That one gets the device's own path.
+	var baseAsked = false;
+	if (window.HTMLBaseElement) {
+		HTMLBaseElement.prototype.getAttribute = function (name) {
+			if (String(name).toLowerCase() === 'href') { baseAsked = true; }
+			return Element.prototype.getAttribute.call(this, name);
+		};
+	}
+	window.__nbRoute = function (kept) {
+		return kept === location && !baseAsked ? window.__nbPath() : kept.pathname;
 	};
 	// <a href="javascript:…">, location = "javascript:…": in a frame with a
 	// sandbox browsers pass over such an address without a word, and a device
@@ -2074,7 +2093,7 @@ JS;
 		}
 		for (var i = 0; i < attributes.length; i++) {
 			var name = attributes[i];
-			var value = node.getAttribute(name);
+			var value = Element.prototype.getAttribute.call(node, name); // ours, not the page's: see baseAsked
 			if (!value) { continue; }
 			if (name === 'target') {
 				// Anything aimed outside the window is aimed at the window.

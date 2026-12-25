@@ -2,6 +2,12 @@
 
 All notable changes to NetBase are documented here.
 
+## 0.9.28 — unreleased
+
+### Fixed
+
+- **Sign-in page of FortiGate firewalls:** it said that the page was not found. It is shown.
+
 ## 0.9.27 — 2026-12-25
 
 Fixes for the windows of devices, and for passwords, mail and checks. **Please update.**
