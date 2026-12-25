@@ -2,7 +2,7 @@
 
 All notable changes to NetBase are documented here.
 
-## 0.9.28 — unreleased
+## 0.9.28 — 2026-12-25
 
 ### Fixed
 
