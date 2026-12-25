@@ -651,6 +651,9 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         <button class="btn sm menu-btn" :title="t('The list of tools')" :aria-label="t('The list of tools')" @click="menu = !menu">☰</button>
         <div class="title"><span class="ic" v-html="tabIcon(currentTab.id)"></span><span class="nm">{{ t(currentTab.label) }}</span><span class="desc">{{ t(currentTab.hint) }}</span></div>
         <div class="spacer"></div>
+        <!-- On a phone only: the buttons below are icons there, two of them the same, and
+             there is no pointer to ask what they are. One menu names them all. -->
+        <button class="btn sm ib result-btn" aria-haspopup="menu" :aria-label="resultActions().filter((a) => a.label).map((a) => a.label).join(', ')" @click="openResultMenu($event)">⋯</button>
         <div class="topbar-actions">
           <!-- What belongs to this tab alone. On a phone it takes a line of its
                own, so the buttons every tab has keep their place beside the title. -->
@@ -703,7 +706,10 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
               <button class="vt" :class="{on: deviceView==='list'}" @click="setDeviceView('list')" :title="t('List view')"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="vt-lb">{{ t('List view') }}</span></button>
               <button class="vt" :class="{on: deviceView==='card'}" @click="setDeviceView('card')" :title="t('Card view')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="vt-lb">{{ t('Card view') }}</span></button>
           </div>
-          <div class="card scan-card" v-if="allowed('scan')">
+          <div class="card scan-card" :class="{open: scanOpen}" v-if="allowed('scan')">
+            <!-- On a phone only: the settings are folded away, so that the list is on
+                 the screen and not one page below it. -->
+            <button class="btn sm scan-more" :aria-expanded="scanOpen ? 'true' : 'false'" @click="scanOpen = !scanOpen">{{ t('⚙ Settings') }} <span aria-hidden="true">{{ scanOpen ? '▴' : '▾' }}</span></button>
             <!-- Two boxes, one per button, each holding the settings that button
                  uses (owner, 2026-11-09: which setting belongs to the ARP side and
                  which to the port scan was not clear). "Refresh devices" finds the
@@ -777,13 +783,13 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
             <!-- What belongs to neither box: stopping a scan, the record of a
                  scan, a device added by hand, and how the list is shown. -->
             <div class="scan-foot">
-              <button class="btn" v-if="scanning" @click="cancelScan">{{ t('Stop') }}</button>
+              <button class="btn scan-stop" v-if="scanning" @click="cancelScan">{{ t('Stop') }}</button>
               <label class="scan-diag" :title="t('Records what the next scan does, step by step, and shows it when the scan ends, to copy into a report. Device names are replaced by labels (name-1, name-2 …) and MAC addresses lose their last three bytes.')"><input type="checkbox" v-model="scanDiag"> {{ t('Diagnose the scan') }}</label>
               <!-- The record of the last scan, kept until the page is loaded again. -->
-              <button class="btn sm" v-if="diagLast" @click="diagView = { ...diagLast, open: true }">🩺 {{ t('What the scan did') }}</button>
+              <button class="btn sm scan-last" v-if="diagLast" @click="diagView = { ...diagLast, open: true }">🩺 {{ t('What the scan did') }}</button>
               <!-- For a device the scan cannot see: no port to probe, or NetBase in a
                    container whose bridge hides the LAN (Nextcloud AIO, Docker). -->
-              <button class="btn" :disabled="scanning" @click="openAddDevice" :title="t('Add a device the scan does not find, by its IP address.')">{{ t('Add by address') }}</button>
+              <button class="btn scan-add" :disabled="scanning" @click="openAddDevice" :title="t('Add a device the scan does not find, by its IP address.')">{{ t('Add by address') }}</button>
               <!-- 一覧とカードの切り替え（上の solo と同じもの）。行の右端に寄せる。 -->
               <div class="view-toggle dev-vt" role="group" :aria-label="t('View')">
                 <button class="vt" :class="{on: deviceView==='list'}" @click="setDeviceView('list')" :title="t('List view')"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="vt-lb">{{ t('List view') }}</span></button>
@@ -1959,7 +1965,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                         @click="pickRow('local', e, $event)"
                         @dblclick="e.directory ? browseLocal(e.path) : null"
                         @contextmenu.prevent="openLocalMenu(e, $event)">
-                      <td><span class="nm">{{ e.directory ? '📁' : '📄' }} {{ e.name }}</span><span class="cmp-tag" v-if="compareTag('local', e)">{{ compareTag('local', e) }}</span></td>
+                      <td><span class="nm">{{ e.directory ? '📁' : '📄' }} {{ e.name }}</span><span class="cmp-tag" v-if="compareTag('local', e)">{{ compareTag('local', e) }}</span><button class="btn xs ib row-more" aria-haspopup="menu" :aria-label="e.name" @click.stop="openLocalMenu(e, $event)" @dblclick.stop>⋯</button></td>
                       <td class="mono dim">{{ e.directory ? '' : fmtBytes(e.size) }}</td>
                       <td class="dim">{{ e.modified ? ago(e.modified) : '' }}</td>
                     </tr>
@@ -2040,7 +2046,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                         @click="pickRow('remote', e, $event)"
                         @dblclick="openEntry(e)"
                         @contextmenu.prevent="openFileMenu(e, $event)">
-                      <td><span class="nm" :title="e.link && e.target ? e.name + ' → ' + e.target : null">{{ e.directory ? '📁' : '📄' }}{{ e.link ? '🔗' : '' }} {{ e.name }}</span><span class="cmp-tag" v-if="compareTag('remote', e)">{{ compareTag('remote', e) }}</span></td>
+                      <td><span class="nm" :title="e.link && e.target ? e.name + ' → ' + e.target : null">{{ e.directory ? '📁' : '📄' }}{{ e.link ? '🔗' : '' }} {{ e.name }}</span><span class="cmp-tag" v-if="compareTag('remote', e)">{{ compareTag('remote', e) }}</span><button class="btn xs ib row-more" aria-haspopup="menu" :aria-label="e.name" @click.stop="openFileMenu(e, $event)" @dblclick.stop>⋯</button></td>
                       <td class="mono dim">{{ e.directory ? '' : fmtBytes(e.size) }}</td>
                       <td class="dim">{{ e.modified ? ago(e.modified) : '' }}</td>
                       <td class="mono dim tiny">{{ e.permissions }}</td>
@@ -2481,15 +2487,15 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
             <thead><tr><th>{{ t('Name') }}</th><th>{{ t('Type') }}</th><th v-for="f in whereFields" :key="f.key">{{ t(f.label) }}</th><th>{{ t('Notes') }}</th><th class="reg-id">{{ t('IPv4') }} / {{ t('MAC address') }}</th><th></th></tr></thead>
             <tbody>
               <tr v-for="r in editRegRows" :key="r.id" :class="{'reg-del': r.remove}" :title="r.error">
-                <td><input v-model="r.label" :placeholder="r.hostname || r.ip" :disabled="r.remove"></td>
-                <td><div class="type-pick">
+                <td :data-l="t('Name')"><input v-model="r.label" :placeholder="r.hostname || r.ip" :disabled="r.remove"></td>
+                <td :data-l="t('Type')"><div class="type-pick">
                   <select v-if="r.type !== customType" v-model="r.type" :disabled="r.remove" :aria-label="t('Type')" @change="focusOwnType($event)"><optgroup v-for="cg in typeOptions" :key="cg.label" :label="cg.label"><option v-for="o in cg.items" :key="o.v" :value="o.v">{{ o.label }}</option></optgroup><option :value="customType">{{ t('Other (enter your own)') }}</option></select>
                   <span v-else class="type-own">
                     <input v-model="r.typeText" :disabled="r.remove" maxlength="32" :placeholder="t('Enter a type')" :aria-label="t('Enter a type')" @keydown.esc.stop="r.type = typeBack(r.oldType)">
                     <button type="button" class="btn xs ib type-back" :disabled="r.remove" :title="t('Choose from the list')" :aria-label="t('Choose from the list')" @click="r.type = typeBack(r.oldType)"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
                   </span>
                 </div></td>
-                <td v-for="f in whereFields" :key="f.key"><div class="type-pick">
+                <td v-for="f in whereFields" :key="f.key" :data-l="t(f.label)"><div class="type-pick">
                   <select v-if="!r.own[f.key]" :value="r[f.key]" :class="{unset: !r[f.key]}" :disabled="r.remove" :aria-label="t(f.label)" @change="pickWhereRow(r, f.key, $event)">
                     <option value="">{{ t('Not set') }}</option>
                     <optgroup v-for="g in whereChoices(f, r[f.key])" :key="g.label" :label="g.label"><option v-for="o in g.items" :key="o.v" :value="o.v">{{ o.label }}</option></optgroup>
@@ -2500,7 +2506,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                     <button type="button" class="btn xs ib type-back" :disabled="r.remove" :title="t('Choose from the list')" :aria-label="t('Choose from the list')" @click="r.own[f.key] = false"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
                   </span>
                 </div></td>
-                <td><input v-model="r.notes" :disabled="r.remove"></td>
+                <td :data-l="t('Notes')"><input v-model="r.notes" :disabled="r.remove"></td>
                 <td class="reg-id mono dim">{{ r.ip }}<br>{{ r.mac || '—' }}</td>
                 <td><button class="btn xs ib" :title="r.remove ? t('Keep') : t('Remove')" :aria-label="r.remove ? t('Keep') : t('Remove')" @click="r.remove = !r.remove"><svg v-if="!r.remove" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg><svg v-else viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.3 5.6"/><path d="M4 20v-5h5"/></svg></button></td>
               </tr>
@@ -3107,7 +3113,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
     <!-- One line of text, or a yes, asked in the page rather than by the
          browser: a native prompt() freezes an embedded window. -->
     <div v-if="ask.open" class="drawer-backdrop centred topmost" :style="ask.above ? { zIndex: windowTop + 10 } : null">
-      <div class="modal narrow">
+      <div class="modal narrow short">
         <div class="drawer-head">
           <span class="ic big">{{ ask.icon }}</span>
           <div><strong>{{ ask.title }}</strong><div class="dim">{{ ask.subject }}</div></div>
@@ -3169,7 +3175,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
 
     <!-- Copy, move, compress and permissions: what is to be done, and where. -->
     <div v-if="fileOp.open" class="drawer-backdrop centred">
-      <div class="modal narrow">
+      <div class="modal narrow short">
         <div class="drawer-head">
           <span class="ic big">{{ {copy: '📋', move: '➡️', compress: '🗜️', extract: '📦', chmod: '🔒'}[fileOp.kind] }}</span>
           <div><strong>{{ fileOpTitle }}</strong><div class="dim mono">{{ fileOp.rows.length === 1 ? fileOp.rows[0].name : t('{n} chosen', {n: fileOp.rows.length}) }}</div></div>
@@ -3370,7 +3376,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
     <!-- A name that is already taken where something is going. Nothing has
          been done yet; the choice is made once for all of them. -->
     <div v-if="clash.open" class="drawer-backdrop centred topmost">
-      <div class="modal narrow">
+      <div class="modal narrow short">
         <div class="drawer-head">
           <span class="ic big">⚠️</span>
           <div><strong>{{ t('The name is already taken') }}</strong><div class="dim">{{ t('{n} of them have a name that is already there.', {n: clash.items.length}) }}</div></div>
@@ -3463,7 +3469,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
 
     <!-- ============ ping one device from the list ============ -->
     <div v-if="pingBox.open" class="drawer-backdrop centred topmost" @click.self="pingBox.open = false">
-      <div class="modal narrow">
+      <div class="modal narrow short">
         <div class="drawer-head">
           <span class="ic big">📡</span>
           <div>
@@ -3710,7 +3716,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
 
     <!-- ============ saved connection editor ============ -->
     <div v-if="keyAsk" class="drawer-backdrop centred topmost">
-      <div class="modal narrow">
+      <div class="modal narrow short">
         <div class="drawer-head">
           <span class="ic big">🔑</span>
           <div><strong>{{ t('RegiBase master key') }}</strong><div class="dim">{{ t('Held for this browser session only.') }}</div></div>
@@ -4206,6 +4212,13 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
     { id: 'dark', label: 'Dark', hint: 'Always dark, whatever Nextcloud does' },
   ];
 
+  // A phone held sideways: low, and worked with a finger. Some are more than 900px
+  // wide that way, and would otherwise be given the layout of a desktop.
+  // Keep in step with the media queries in netbase.css.
+  const LOW_TOUCH = window.matchMedia('(max-height: 480px) and (pointer: coarse)');
+  const isNarrow = () => window.innerWidth <= 900 || LOW_TOUCH.matches;
+  const isSideways = () => window.innerWidth >= 560 && LOW_TOUCH.matches;
+
   const app = createApp({
     template: TEMPLATE,
     data() {
@@ -4213,7 +4226,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         version: '', tab: 'devices', banner: null, noteTimer: null, authenticated: true,
         // On a narrow screen the tool list is a drawer rather than a column,
         // and a device's page fills the screen instead of floating over it.
-        menu: false, narrow: window.innerWidth <= 900,
+        menu: false, narrow: isNarrow(), sideways: isSideways(),
         // The AI assistant: shown only when AI-Hub is there and the administrator
         // allows this person; always shut when the page opens. Its width is set
         // in Settings → AI assistant, not in the column's own header.
@@ -4244,6 +4257,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         // deliberate thing to ask for rather than the first thing that happens.
         opts: { names: true, multicast: true, ports: true, portScan: 'common', portWait: 0.9, rdns: true },
         scanDiag: false,
+        // Whether the scan settings are unfolded (phones only; elsewhere they are always shown).
+        scanOpen: false,
         // The record of the last scan that was diagnosed, to show again.
         diagLast: null,
         // Which button started the running scan, so that button shows it is working.
@@ -5037,9 +5052,9 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           this.$nextTick(() => { const ta = this.$el && this.$el.querySelector('.ai-col textarea'); if (ta) { ta.focus(); } this.aiScroll(); });
         }
       },
-      /** The triangle on the handle points the way the assistant opens: in from the right, or up from below on a phone. */
+      /** The triangle on the handle points the way the assistant opens: in from the right, or up from below on a phone held upright. */
       aiTriangle() {
-        if (this.narrow) { return this.ai.open ? '▼' : '▲'; }
+        if (this.narrow && !this.sideways) { return this.ai.open ? '▼' : '▲'; }
         return this.ai.open ? '▶' : '◀';
       },
       /** A fresh conversation token: random where the browser can, otherwise time plus chance. */
@@ -6795,7 +6810,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       },
       focusWindow(w) { w.z = ++this.windowTop; },
       onViewportResize() {
-        this.narrow = window.innerWidth <= 900;
+        this.narrow = isNarrow();
+        this.sideways = isSideways();
         if (this.narrow) return;
         // Turning a phone back to a desktop width would otherwise leave the
         // windows off the edge of the screen, with no title bar to drag.
@@ -8669,6 +8685,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         this.mailShow = r.html ? 'html' : 'text';
         this.mailMoveTo = '';
         if (mark) m.seen = true;
+        // One column: the message is under the list, out of sight.
+        if (this.narrow) this.$nextTick(() => { const v = this.$el.querySelector('.mail-view'); if (v) v.scrollIntoView({ block: 'start' }); });
       },
       saveMailMarkSeen() { try { localStorage.setItem('netbase.mailMarkSeen', this.mailMarkSeen ? '1' : '0'); } catch (e) { /* private window */ } },
       /** "Name <a@b>", quoted when the name holds a comma or the like. */
@@ -11077,6 +11095,25 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       /** One row on its own: the value, not the label, because that is what gets pasted. */
       copyField(label, value) {
         this.copyText(String(value == null ? '' : value).trim(), T('{field} copied', { field: label }));
+      },
+      /** What the buttons at the right of the title do, by name: the menu a phone has in their place. */
+      resultActions() {
+        const none = !this.hasResult;
+        const out = [];
+        if (this.tab === 'devices') {
+          if (this.allowed('scan')) out.push({ icon: '✎', label: T('Edit named'), run: () => this.openRegEditor() });
+          out.push({ icon: '⤓', label: T('Download as a file') + ' (CSV)', disabled: !this.shownDevices.length, run: () => this.exportCsv() }, { sep: true });
+        }
+        out.push(
+          { icon: '⧉', label: T('Copy'), disabled: none, run: () => this.copyResult() },
+          { icon: '⤓', label: T('Download as a file') + (this.tab === 'devices' ? ' (TXT)' : ''), disabled: none, run: () => this.downloadResult() },
+          { icon: '💾', label: T('Save it to your Nextcloud files'), disabled: none, run: () => this.saveResultToFiles() },
+        );
+        return out;
+      },
+      openResultMenu(event) {
+        const r = event.currentTarget.getBoundingClientRect();
+        this.ctxmOpen(r.right - 290, r.bottom + 4, '', this.resultActions());
       },
       downloadResult() {
         const bundle = this.resultBundle();

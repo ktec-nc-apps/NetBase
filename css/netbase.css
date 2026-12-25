@@ -1334,7 +1334,9 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
 #netbase-root .menu-btn,
 #netbase-root .nav-backdrop { display: none; }
 
-@media (max-width: 900px) {
+/* A phone held sideways can be wider than 900px; it is low, and has no mouse
+   (in step with LOW_TOUCH in netbase.js). */
+@media (max-width: 900px), (max-height: 480px) and (pointer: coarse) {
   /* The way to every other tool: filled in, the colour of the app, and big
      enough for a thumb — not a grey square someone has to go looking for. */
   #netbase-root .menu-btn {
@@ -1377,12 +1379,12 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
   #netbase-root .devwin-grip { display: none; }
   #netbase-root .devwin-help { top: 46px; }
 }
-@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 900px) and (prefers-reduced-motion: reduce), (max-height: 480px) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
   #netbase-root .sidebar { transition: none; }
 }
 /* On a phone the assistant stacks under the work instead of standing beside
    it; its handle is a strip along the bottom, the triangle pointing up. */
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-height: 480px) and (pointer: coarse) {
   #netbase-root .layout.has-ai { flex-direction: column; }
   #netbase-root .layout.has-ai .main { flex: 1 1 auto; min-height: 0; }
   #netbase-root .ai-col {
@@ -1823,3 +1825,336 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
 #netbase-root .sign-line input[type=number] { appearance: textfield; -moz-appearance: textfield; }
 #netbase-root .sign-line input[type=number]::-webkit-inner-spin-button,
 #netbase-root .sign-line input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ---------- phones (2026-12-26) ----------
+   Upright (up to 720px) and on its side (low, worked with a finger). What a
+   person came for gets most of the screen, everything pressed is as big as a
+   fingertip, and a dialog fills the screen with its title and its buttons
+   always in view. Kept at the end so that it wins over the rules above. */
+#netbase-root .btn.result-btn, #netbase-root .btn.scan-more, #netbase-root .btn.row-more { display: none; }
+
+@media (max-width: 720px), (max-height: 480px) and (pointer: coarse) {
+  /* --- sizes --- */
+  #netbase-root .btn { min-height: 40px; }
+  #netbase-root .btn.xs, #netbase-root .seg-btn { min-height: 36px; }
+  #netbase-root .seg-btn { padding: 6px 12px; font-size: 13px; }
+  #netbase-root .btn.ib { min-width: 40px; }
+  #netbase-root .btn.xs.ib { min-width: 36px; }
+  #netbase-root .drawer-head > .btn.xs.ib { min-width: 40px; min-height: 40px; }
+  /* 16px or more: iOS zooms the page in on a smaller field. The margin is
+     Nextcloud's, and made every field a little narrower than the button under it. */
+  #netbase-root :is(input, select, textarea):not([type='checkbox'], [type='radio'], .shell-code, .xterm-helper-textarea) { font-size: 16px !important; margin: 0; }
+  #netbase-root :is(input, select):not([type='checkbox'], [type='radio'], .xterm-helper-textarea) { min-height: 40px; }
+  #netbase-root :is(input[type='checkbox'], input[type='radio']) { width: 22px; height: 22px; min-width: 22px; min-height: 22px; }
+  #netbase-root input[type='checkbox']:checked::after { left: 6px; top: 2px; width: 6px; height: 10px; }
+  #netbase-root input[type='radio']:checked::after { left: 4px; top: 4px; width: 10px; height: 10px; }
+  #netbase-root :is(.scan-opts label, .scan-what label, .scan-diag, .avail-scope-opt, .chips label, .inline-check, .opt, .check, .switch) { min-height: 36px; }
+  #netbase-root :is(.inline-check, .opt) { white-space: normal; }
+  #netbase-root .opt { margin-top: 0; }
+  #netbase-root summary { padding: 8px 0; }
+  /* The rest of a wide table: a shadow on the side where there is more of it. */
+  #netbase-root table.grid.compact:not(.files-grid), #netbase-root .modal table.grid {
+    background:
+      linear-gradient(to right, var(--surface) 40%, transparent) 0 0 / 36px 100% no-repeat local,
+      linear-gradient(to left, var(--surface) 40%, transparent) 100% 0 / 36px 100% no-repeat local,
+      linear-gradient(to right, color-mix(in srgb, var(--text) 26%, transparent), transparent) 0 0 / 12px 100% no-repeat scroll,
+      linear-gradient(to left, color-mix(in srgb, var(--text) 26%, transparent), transparent) 100% 0 / 12px 100% no-repeat scroll,
+      var(--surface);
+  }
+
+  /* --- the bar: the tool's name, its explanation under it, and one button --- */
+  #netbase-root .topbar { flex-wrap: wrap; gap: 8px; padding: 7px 10px; min-height: 0; }
+  #netbase-root .topbar > .spacer { display: none; }
+  #netbase-root .topbar .title {
+    flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1px 7px;
+  }
+  #netbase-root .topbar .title .nm { font-size: 16px; line-height: 1.25; white-space: normal; }
+  #netbase-root .topbar .title .ic, #netbase-root .topbar .title .ic svg { width: 19px; height: 19px; }
+  #netbase-root .topbar .title .desc { grid-column: 1 / -1; font-size: 12px; line-height: 1.35; }
+  #netbase-root .topbar-actions { display: contents; }
+  #netbase-root .topbar-actions .btn.keep { display: none; }
+  #netbase-root .btn.result-btn { display: inline-flex; order: 1; width: 42px; min-height: 42px; font-size: 20px; line-height: 1; }
+  #netbase-root .tab-actions { display: flex; flex: 1 1 100%; flex-wrap: nowrap; align-items: center; gap: 10px; min-width: 0; order: 2; }
+  #netbase-root .topbar-actions .filter { flex: 1 1 0; width: auto; min-width: 0; }
+
+  #netbase-root .content { padding: 10px 10px 24px; }
+  #netbase-root .card { padding: 12px; margin-bottom: 10px; border-radius: 12px; }
+  #netbase-root .banner { margin-bottom: 10px; padding: 8px 10px; flex-wrap: wrap; }
+  #netbase-root .banner > span { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; }
+
+  /* --- devices: two buttons, the settings folded, then the list --- */
+  #netbase-root .scan-card { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; }
+  #netbase-root .btn.scan-more { display: inline-flex; align-items: center; gap: 5px; }
+  #netbase-root .scan-foot { display: contents; }
+  #netbase-root .scan-foot > * { order: 4; }
+  #netbase-root .scan-foot .dev-vt { order: 1; }
+  #netbase-root .view-toggle .vt { height: 38px; }
+  #netbase-root .scan-foot .scan-stop, #netbase-root .scan-foot .scan-last { order: 3; }
+  #netbase-root .scan-card:not(.open) :is(.scan-groups, .scan-group, .scan-actions) { display: contents; }
+  #netbase-root .scan-card:not(.open) .scan-actions > .btn.primary { order: 2; flex: 1 1 40%; }
+  #netbase-root .scan-card:not(.open) :is(.scan-what, .scan-row, .scan-opts, .scan-sub, .arp-clear, .scan-diag, .scan-add) { display: none; }
+  #netbase-root .scan-card.open .scan-groups { order: 3; flex: 1 1 100%; }
+  #netbase-root .scan-card > .progress, #netbase-root .scan-card > .hint { order: 5; flex: 1 1 100%; margin-top: 0; min-width: 0; }
+  #netbase-root .scan-card > .hint code { display: block; overflow-wrap: anywhere; }
+  #netbase-root .scan-group { padding: 10px 12px; gap: 8px; }
+  #netbase-root .scan-row .fl { flex: 1 1 100%; max-width: none; }
+  #netbase-root .scan-group .scan-sub { grid-template-columns: max-content minmax(0, 1fr); }
+  #netbase-root .scan-sub select { padding: 7px 10px; }
+
+  /* A device to a row, in the width there is: its name and type, its address,
+     its maker, and its ports as things to press. */
+  #netbase-root .grid-scroll { overflow: hidden; }
+  #netbase-root .grid-scroll > table.grid, #netbase-root .grid-scroll > table.grid > tbody { display: block; }
+  #netbase-root .grid-scroll > table.grid > thead { display: block; background: var(--surface-2); border-bottom: 1px solid var(--border); overflow-x: auto; }
+  #netbase-root .grid-scroll > table.grid > thead tr { display: flex; padding: 0 4px; }
+  #netbase-root .grid-scroll > table.grid > thead :is(th, .th-sub) { display: contents; }
+  #netbase-root .grid-scroll > table.grid > thead :is(.c-dot, .th-sep, .th-line.plain) { display: none; }
+  #netbase-root .grid-scroll > table.grid > thead > tr > .c-extra { display: none; }
+  #netbase-root .grid-scroll > table.grid > thead .th-line {
+    display: flex; align-items: center; min-height: 40px; padding: 0 8px; white-space: nowrap;
+    font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; opacity: 1; color: var(--muted);
+  }
+  #netbase-root .grid-scroll > table.grid > thead th.c-pair .th-line:last-child { font-weight: 600; opacity: 1; }
+  #netbase-root .grid-scroll > table.grid > thead .th-line.sorted { color: var(--primary); }
+  #netbase-root .grid-scroll > table.grid > tbody > tr {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 1px 8px; align-items: start;
+    padding: 9px 10px; border-bottom: 1px solid var(--border);
+  }
+  #netbase-root .grid-scroll > table.grid > tbody > tr:last-child { border-bottom: 0; }
+  #netbase-root .grid-scroll > table.grid > tbody > tr.offline { opacity: .6; }
+  #netbase-root .grid-scroll > table.grid > tbody > tr > td { padding: 0; border: 0; opacity: 1; }
+  #netbase-root .grid-scroll > table.grid td.c-name { display: contents; }
+  #netbase-root .grid-scroll > table.grid td.c-extra { display: none; }
+  #netbase-root .grid-scroll > table.grid td.c-dot {
+    grid-column: 1; grid-row: 1 / span 3; width: auto; display: flex; flex-direction: column; align-items: center; gap: 7px;
+  }
+  #netbase-root .grid-scroll > table.grid td.c-dot .dot { order: 1; margin: 0; }
+  #netbase-root .grid-scroll > table.grid td.c-pair { grid-column: 3; grid-row: 1; line-height: 24px; }
+  #netbase-root .grid-scroll > table.grid td.c-name .pair-a { grid-column: 2; grid-row: 1; min-height: 24px; flex-wrap: wrap; gap: 2px 7px; }
+  #netbase-root .grid-scroll > table.grid td.c-name .pair-a .nm { font-size: 15px; overflow-wrap: anywhere; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line { grid-column: 2 / -1; flex-wrap: wrap; gap: 1px 10px; margin-top: 0; font-size: 13px; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line.addr-sep { margin-top: 5px; padding-top: 5px; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line .addr-net { flex: 0 0 auto; order: 1; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line .addr-ip { flex: 0 0 auto; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line .addr-mac { flex: 0 0 auto; order: 2; font-size: 12px; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line .addr-vendor { flex: 0 1 auto; min-width: 0; order: 3; font-size: 12px; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line .addr-ports { flex: 1 1 100%; order: 4; align-items: center; gap: 5px 6px; margin-top: 3px; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line > span:empty { display: none; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-ports .addr-ports-label { font-size: 12px; opacity: .8; }
+  /* The comma after a port is loose text: without a size it is not there. */
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-ports .port-one { font-size: 0; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-ports .port-one > * {
+    display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
+  }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-ports .port-one > a {
+    min-width: 40px; min-height: 32px; padding: 0 9px; border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border)); border-radius: 8px; background: var(--surface);
+  }
+  #netbase-root .grid-scroll > table.grid td.c-name :is(.pair-loc, .pair-note) {
+    grid-column: 2 / -1; max-width: none; font-size: 12.5px; white-space: normal; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  }
+  #netbase-root .dev-cards { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+  #netbase-root .dev-card :is(.dc-maker, .dc-ip, .dc-loc, .dc-note) { font-size: 12px; }
+  #netbase-root .card-tip { display: none; }
+
+  /* --- the tools' own fields --- */
+  #netbase-root .tool-row, #netbase-root .fl-row, #netbase-root .bench-head { flex-wrap: wrap; }
+  #netbase-root .tool-row > .btn { flex: 1 1 auto; }
+  #netbase-root .tool-row > .spacer { display: none; }
+  #netbase-root .tool-row > select.short { flex: 1 1 12em; max-width: 24em; }
+  #netbase-root .tool-row > .mail-search { flex: 1 1 100%; min-width: 0; }
+  #netbase-root .fl-row > input.grow, #netbase-root .with-button > input { flex: 1 1 0; width: 0; min-width: 8em; }
+  #netbase-root .tool-row :is(input, select).tiny { max-width: 8em; }
+  #netbase-root .sign-line .grp { gap: 8px; }
+  #netbase-root .sign-line .grp-addr select.tiny { flex: 0 0 6.2em; }
+  #netbase-root .sign-line .grp-addr input.tiny { flex: 0 0 4.6em; }
+  #netbase-root .sign-line .grp-addr .host { flex: 1 1 8.5em; }
+  #netbase-root .sign-line .grp-cred { flex: 1 1 auto; }
+  #netbase-root .sign-line .grp-cred :is(.short, select.tiny) { flex: 1 1 8.5em; width: auto; max-width: none; }
+  #netbase-root .path-bar { flex-wrap: wrap; }
+  #netbase-root .path-bar > input:not(.pane-filter) { flex: 1 1 50%; min-width: 0; }
+  #netbase-root .path-bar > span { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+  #netbase-root .set-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 14px; }
+  #netbase-root .set-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  #netbase-root .set-tab { min-height: 42px; padding: 6px 8px; margin: 0 -1px -1px 0; font-size: 13px; line-height: 1.3; white-space: normal; overflow-wrap: anywhere; border-radius: 0; }
+
+  /* --- file transfer: a file to a row, everything known about it under its name,
+     and a button for what the right button of a mouse gives --- */
+  #netbase-root .panes.card { padding: 8px; }
+  #netbase-root .pane-head { gap: 6px; padding: 8px; }
+  #netbase-root .pane-head > .spacer { display: none; }
+  #netbase-root .pane-head > strong { flex: 1 1 auto; overflow-wrap: anywhere; }
+  #netbase-root .pane .path-bar { padding: 8px; margin: 0; gap: 6px; }
+  #netbase-root .path-bar .pane-filter { flex: 1 1 100%; max-width: none; }
+  #netbase-root .pane > .note-line, #netbase-root .pane > .sudo-row, #netbase-root .pane > .root-on { margin: 0; padding: 8px 8px 0; }
+  #netbase-root .pane-body { max-height: 56dvh; overscroll-behavior: contain; }
+  #netbase-root table.grid.files-grid, #netbase-root table.grid.files-grid tbody { display: block; border: 0; border-radius: 0; overflow: visible; }
+  #netbase-root table.grid.files-grid thead { display: block; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  #netbase-root table.grid.files-grid thead tr { display: flex; padding: 0 2px; }
+  #netbase-root table.grid.files-grid th { padding: 0; border: 0; text-transform: none; letter-spacing: 0; font-size: 13px; }
+  #netbase-root table.grid.files-grid th:not(:has(.th-line)) { display: none; }
+  #netbase-root table.grid.files-grid th .th-line { display: flex; align-items: center; min-height: 38px; padding: 0 8px; }
+  #netbase-root table.grid.files-grid tbody tr {
+    display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 1px 12px; position: relative;
+    min-height: 46px; padding: 6px 48px 6px 10px; border-bottom: 1px solid var(--border); touch-action: manipulation;
+  }
+  #netbase-root table.grid.files-grid tbody td { padding: 0; border: 0; font-size: 12px; white-space: normal; }
+  #netbase-root table.grid.files-grid tbody td:first-child { flex: 1 1 100%; min-width: 0; }
+  #netbase-root table.grid.files-grid tbody td:empty { display: none; }
+  #netbase-root table.grid.files-grid .nm { font-size: 14.5px; overflow-wrap: anywhere; }
+  #netbase-root .btn.row-more { display: inline-flex; position: absolute; right: 4px; top: calc(50% - 20px); width: 40px; min-height: 40px; font-size: 18px; line-height: 1; border-color: transparent; background: transparent; }
+  #netbase-root .queue-card .job { flex-wrap: wrap; gap: 3px 10px; padding: 7px 0; }
+  #netbase-root .queue-card .job .nm { flex: 1 1 calc(100% - 40px); white-space: normal; overflow-wrap: anywhere; }
+  #netbase-root .queue-card .job > .dim { flex: 1 1 0; min-width: 5em; }
+
+  /* --- menus: a finger high, inside the screen --- */
+  #netbase-root .nb-ctxmenu { max-height: calc(100dvh - 12px); }
+  #netbase-root .nb-ctxmenu .ci { min-height: 42px; font-size: 15px; }
+  #netbase-root .nb-ctxmenu .ci .lbl { white-space: normal; }
+  #netbase-root .nb-ctxmenu .hd { max-width: none; }
+  #netbase-root .row-menu { max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+  #netbase-root .row-menu-item { min-height: 42px; font-size: 15px; }
+  #netbase-root .bookmark-row .row-menu-item { white-space: normal; overflow-wrap: anywhere; }
+  #netbase-root .pill { white-space: nowrap; }
+  #netbase-root .admin-note { font-size: 11px; }
+
+  /* --- dialogs --- */
+  #netbase-root .drawer { width: 100%; }
+  #netbase-root .modal, #netbase-root .modal.narrow, #netbase-root .modal.wide, #netbase-root .modal.compose { width: 100%; height: 100%; max-height: none; border-radius: 0; }
+  #netbase-root .modal.short, #netbase-root .drawer.shell-modal { width: calc(100% - 20px); height: auto; max-height: calc(100% - 16px); border-radius: 14px; }
+  #netbase-root .drawer-backdrop:has(> .shell-modal) { align-items: center; justify-content: center; }
+  #netbase-root .drawer-head { flex: 0 0 auto; padding: 8px 10px 8px 12px; gap: 10px; }
+  #netbase-root .drawer-head .ic.big { font-size: 22px; line-height: 1; }
+  #netbase-root .drawer-head .dv-slot.big { width: 32px; height: 32px; flex-basis: 32px; }
+  #netbase-root .drawer-head .dv-slot.big .dv-ico { width: 32px; height: 32px; }
+  #netbase-root .drawer-head .dim { font-size: 12.5px; line-height: 1.45; }
+  #netbase-root .drawer-head > .spacer { display: none; }
+  #netbase-root .drawer-body { min-height: 0; padding: 12px; overscroll-behavior: contain; }
+  #netbase-root .drawer-foot { flex: 0 0 auto; flex-wrap: wrap; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  #netbase-root .drawer-foot { justify-content: flex-end; }
+  #netbase-root .drawer-foot > .spacer { flex: 1 1 0; }
+  /* The record of a scan: the text takes what is left, its buttons stay in view. */
+  #netbase-root .drawer-body:has(> .diag-text) { display: flex; flex-direction: column; }
+  #netbase-root .drawer-body > .diag-text { flex: 1 1 auto; height: auto; min-height: 120px; resize: none; font-size: 12px !important; }
+  #netbase-root .drawer-body > .row { display: flex; gap: 8px; }
+  /* A property to a row, its copy button at the end of it. */
+  #netbase-root .kv { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #netbase-root .kv > div { min-height: 36px; align-items: center; padding: 4px 0; }
+  #netbase-root .kv > div > span { flex: 0 0 36%; }
+  #netbase-root .kv > div > code { flex: 1 1 0; line-height: 1.5; }
+  #netbase-root .copy-one { margin: -4px 0; min-height: 36px; opacity: .8; }
+  #netbase-root .copy-one svg { width: 15px; height: 15px; }
+  #netbase-root .drawer-body > .kv > div > code a { display: inline-block; padding: 5px 3px; }
+  #netbase-root .port-open { flex-wrap: wrap; }
+  #netbase-root .port-open .btn { flex: 1 1 auto; }
+  /* The named devices, one under the other, each field with its name beside it. */
+  #netbase-root .reg-body { max-height: none; }
+  #netbase-root .reg-table, #netbase-root .reg-table tbody { display: block; }
+  #netbase-root .reg-table thead { display: none; }
+  #netbase-root .reg-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 10px 0 14px; border-bottom: 2px solid var(--border); }
+  #netbase-root .reg-table td { display: flex; align-items: center; gap: 8px; grid-column: 1 / -1; padding: 0; border: 0; }
+  #netbase-root .reg-table td[data-l]::before { content: attr(data-l); flex: 0 0 5.4em; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+  #netbase-root .reg-table td > :is(input, .type-pick) { flex: 1 1 0; width: auto; min-width: 0; }
+  #netbase-root .reg-table td.reg-id { display: block; grid-column: 1; grid-row: 1; font-size: 13px; }
+  #netbase-root .reg-table td:last-child { grid-column: 2; grid-row: 1; }
+  #netbase-root .type-own .type-back { min-height: 36px; }
+  /* A long name or path in a list is read whole. */
+  #netbase-root .modal table.grid.compact td:first-child { white-space: normal; overflow-wrap: anywhere; width: 100%; min-width: 9em; }
+  #netbase-root .modal table.grid.compact td:first-child a { display: block; padding: 6px 0; }
+  #netbase-root .modal table.grid tr.search-hit td { padding: 9px 10px; word-break: break-all; }
+  #netbase-root .modal table.grid.perm-grid { display: table; }
+  #netbase-root .compose-body { min-height: 9em; }
+
+  /* --- windows: a device's page, a terminal, a text file --- */
+  #netbase-root .devwin-head { padding: 5px 8px; gap: 4px 5px; }
+  #netbase-root .devwin-head .btn.xs, #netbase-root .devwin-bar .btn.xs { min-width: 36px; min-height: 36px; justify-content: center; }
+  #netbase-root .devwin-head > .spacer { display: none; }
+  #netbase-root .devwin-bar { overflow-x: auto; overflow-y: hidden; gap: 5px; padding: 4px 6px; }
+  #netbase-root .devwin-bar > * { flex: 0 0 auto; }
+  #netbase-root .devwin-bar > .spacer { flex: 1 1 0; }
+  #netbase-root .devwin-bar .btn.xs svg { width: 16px; height: 16px; }
+  /* The address is in the line above. */
+  #netbase-root .devwin-bar > .dim.mono { display: none; }
+  #netbase-root .devwin-head .tiny, #netbase-root .devwin-warn, #netbase-root .devwin-diag, #netbase-root .devwin-help { font-size: 12.5px; }
+  /* --color-error is a pale fill in newer Nextclouds, not a colour to write in. */
+  #netbase-root .devwin-note.error { color: var(--danger); }
+  #netbase-root .devwin-help { max-height: calc(100% - 56px); overflow-y: auto; }
+  #netbase-root .term-menu { max-width: 292px; }
+  #netbase-root .term-menu .btn.key { min-width: 44px; min-height: 40px; }
+  #netbase-root .term-menu-head { font-size: 12px; }
+  #netbase-root .term-signin input { flex: 1 1 9em; }
+
+  /* --- mail --- */
+  #netbase-root .mail-reader { padding: 8px; }
+  #netbase-root .mail-panes { min-height: 0; }
+  #netbase-root .mail-list { max-height: 46dvh; overscroll-behavior: contain; }
+  #netbase-root .mail-view { max-height: none; }
+  #netbase-root .mail-html { height: 60dvh; }
+
+  /* --- the assistant --- */
+  #netbase-root .ai-bar { flex-basis: 36px; position: relative; }
+  /* The whole strip opens it, not the triangle alone. */
+  #netbase-root .ai-bar .hnd::after { content: ''; position: absolute; inset: 0; }
+  #netbase-root .ai-col { flex: 0 0 max(46%, min(300px, 82%)) !important; }
+  #netbase-root .ai-head { min-height: 44px; padding: 3px 6px 3px 10px; }
+  #netbase-root .ai-head .ai-sub { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  #netbase-root .ai-head :is(.ai-ic, .hnd) { width: 36px; height: 36px; padding: 0; }
+  #netbase-root .ai-head .ai-new { min-width: 36px; justify-content: center; }
+  #netbase-root .ai-copy { width: 34px; height: 34px; }
+  #netbase-root .ai-msgs .ai-msg { max-width: calc(100% - 40px); }
+  #netbase-root .ai-foot { padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); }
+  #netbase-root .ai-thumb button { width: 28px; height: 28px; }
+}
+
+/* On its side there are some 290px under Nextcloud's own header: one line for
+   the bar, one for a window's or a dialog's title, and the assistant at the
+   edge, where it takes no height. */
+@media (min-width: 560px) and (max-height: 480px) and (pointer: coarse) {
+  #netbase-root .topbar { flex-wrap: nowrap; padding: 4px 10px; }
+  #netbase-root .topbar .title { flex: 1 1 auto; }
+  #netbase-root .tab-actions { flex: 0 1 46%; order: 1; }
+  #netbase-root .btn.result-btn { order: 2; }
+  #netbase-root .content { padding: 8px 10px 16px; }
+  #netbase-root .scan-foot .dev-vt { order: 3; }
+  #netbase-root .set-tabs { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  #netbase-root .set-tab:last-child:nth-child(odd) { grid-column: auto; }
+  #netbase-root .scan-card { padding: 8px; }
+  #netbase-root .scan-card:not(.open) .scan-actions > .btn.primary { flex: 0 1 auto; }
+  #netbase-root .scan-card.open .dev-vt { order: 1; }
+  #netbase-root .grid-scroll > table.grid > thead > tr > .c-extra { display: contents; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line { grid-column: 2; }
+  #netbase-root .grid-scroll > table.grid td.c-extra { display: block; grid-column: 3; grid-row: 2; text-align: right; font-size: 12px; }
+  #netbase-root .dev-cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  #netbase-root .pane-body { max-height: 68dvh; }
+  #netbase-root .mail-panes { grid-template-columns: minmax(200px, 38%) minmax(0, 1fr); }
+  #netbase-root .mail-list { max-height: 68dvh; }
+  #netbase-root .tool-row > .mail-search { flex: 1 1 8em; }
+  #netbase-root .path-bar .pane-filter { flex: 0 1 12em; }
+
+  #netbase-root .sidebar { width: min(560px, 84vw); }
+  #netbase-root .brand { padding: 8px 14px 4px; }
+  #netbase-root .nav-list { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 1px 8px; }
+  #netbase-root .nav-item.ends-group { margin-bottom: 0; padding-bottom: 10px; border-bottom: 0; border-radius: 10px; }
+  #netbase-root .sidebar-foot { flex-direction: row; padding: 6px 10px; }
+  #netbase-root .sidebar-foot .btn { flex: 1 1 0; width: auto; white-space: normal; padding: 4px 8px; }
+
+  #netbase-root .drawer { width: min(620px, 100%); }
+  #netbase-root .drawer-head { padding: 4px 8px 4px 12px; min-height: 46px; }
+  #netbase-root .drawer-head > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+  #netbase-root .drawer-foot { padding-top: 5px; padding-bottom: calc(5px + env(safe-area-inset-bottom, 0px)); }
+  #netbase-root .modal.short { width: min(560px, calc(100% - 20px)); max-height: calc(100% - 8px); }
+
+  #netbase-root .devwin-head { flex-wrap: nowrap; }
+  #netbase-root .devwin-head .nm { flex: 0 1 auto; }
+  #netbase-root .devwin-head .addr { flex: 1 1 0; order: 0; }
+
+  #netbase-root .layout.has-ai { flex-direction: row; }
+  /* Half the width is left beside it: the filter goes under the name. */
+  #netbase-root .layout:has(.ai-col) .topbar { flex-wrap: wrap; }
+  #netbase-root .layout:has(.ai-col) .topbar .desc { display: none; }
+  #netbase-root .layout:has(.ai-col) .tab-actions { flex: 1 1 100%; order: 3; }
+  #netbase-root .ai-col { flex: 0 0 48% !important; width: 48% !important; border-top: 0; border-left: 1px solid var(--border); }
+  #netbase-root .ai-bar { flex: 0 0 34px; width: 34px; flex-direction: column; justify-content: flex-start; padding: 8px 0; border-top: 0; border-left: 1px solid var(--border); }
+  #netbase-root .ai-bar .hnd { padding: 10px 7px; }
+  #netbase-root .ai-bar .ai-lb { writing-mode: vertical-rl; }
+}
