@@ -8686,7 +8686,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         this.mailMoveTo = '';
         if (mark) m.seen = true;
         // One column: the message is under the list, out of sight.
-        if (this.narrow) this.$nextTick(() => { const v = this.$el.querySelector('.mail-view'); if (v) v.scrollIntoView({ block: 'start' }); });
+        if (this.narrow) this.$nextTick(() => { const v = this.$el && this.$el.querySelector ? this.$el.querySelector('.mail-view') : null; if (v) v.scrollIntoView({ block: 'start' }); });
       },
       saveMailMarkSeen() { try { localStorage.setItem('netbase.mailMarkSeen', this.mailMarkSeen ? '1' : '0'); } catch (e) { /* private window */ } },
       /** "Name <a@b>", quoted when the name holds a comma or the like. */
@@ -11206,6 +11206,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       if (this.liveTimer) clearInterval(this.liveTimer);
       window.removeEventListener('message', this.onWindowMessage);
       window.removeEventListener('resize', this.onViewportResize);
+      LOW_TOUCH.removeEventListener('change', this.onViewportResize);
       const root = document.getElementById('netbase-root');
       if (root) root.removeEventListener('contextmenu', this.onRootCtxMenu);
       if (root) for (const ev of ROOT_ACTIONS) root.removeEventListener(ev, this.onRootAction, true);
@@ -11221,6 +11222,8 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       } catch (e) { /* private window or nothing saved */ }
       window.addEventListener('message', this.onWindowMessage);
       window.addEventListener('resize', this.onViewportResize);
+      // Safari answers with the old value while it is still resizing.
+      LOW_TOUCH.addEventListener('change', this.onViewportResize);
       const root = document.getElementById('netbase-root');
       // The right button is NetBase's own everywhere inside the app (the terminal
       // keeps its own); Escape or a scroll puts the menu away.
