@@ -2,6 +2,21 @@
 
 All notable changes to NetBase are documented here.
 
+## 0.9.31 — 2026-12-27
+
+Photos for the AI assistant, taken with a phone, and a better screen on a tablet. Nothing changes on a computer.
+
+### Added
+
+- On a smartphone or tablet, the AI assistant has a button to choose photos, up to four at a time.
+- On a tablet, each device and file has a ⋯ button that opens its menu, as on a smartphone.
+
+### Fixed
+
+- On a tablet, windows open where all of them can be seen. Their close button could be off the right edge of the screen.
+- On a tablet, the list of devices and the files fit the screen. A long file name goes on in a second line.
+- On a tablet held sideways, the list of tools waits behind ☰ while the AI assistant is open, and leaves its room to the work.
+
 ## 0.9.30 — 2026-12-26
 
 The menu of a device can be opened on every smartphone. Nothing changes on a computer's full-size window.
