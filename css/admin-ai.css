@@ -13,3 +13,11 @@
 	background: color-mix(in srgb, var(--color-warning, #c98600) 10%, transparent);
 }
 #netbase-ai-admin .nb-ai-warn { margin: 6px 0 0 28px; color: var(--color-main-text); font-size: 13px; line-height: 1.5; }
+
+/* Phones: the box stays in front of the words when they take a second line. */
+@media (max-width: 720px), (max-height: 480px) and (pointer: coarse) {
+	#netbase-ai-admin :is(input.checkbox, input.radio) + label { display: flex; align-items: flex-start; min-height: 32px; }
+	#netbase-ai-admin :is(input.checkbox, input.radio) + label::before { flex: 0 0 auto; margin-top: 3px; }
+	#netbase-ai-admin .nb-ai-warn { margin-left: 0; }
+	#netbase-ai-admin .nb-ai-save button { min-height: 40px; }
+}

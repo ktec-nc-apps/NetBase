@@ -104,3 +104,20 @@
 #netbase-admin .nb-diag-out[hidden] {
 	display: none;
 }
+
+/* ---------- phones, upright and on their side (2026-12-26) ---------- */
+@media (max-width: 720px), (max-height: 480px) and (pointer: coarse) {
+	/* The explanation goes under its checkbox: beside it, both were columns a word wide. */
+	#netbase-admin .nb-check { flex-wrap: wrap; }
+	#netbase-admin .nb-check .nb-sub { flex: 1 1 100%; margin: 0 0 0 28px; }
+	/* The box stays in front of the words when they take a second line. */
+	#netbase-admin .nb-check input.checkbox + label { display: flex; align-items: flex-start; flex: 1 1 0; min-width: 0; min-height: 32px; font-size: 14px; }
+	#netbase-admin .nb-check input.checkbox + label::before { flex: 0 0 auto; margin-top: 3px; }
+	/* 16px or more: iOS zooms the page in on a smaller field. */
+	#netbase-admin :is(input[type='text'], input[type='number'], select) { font-size: 16px; min-height: 40px; }
+	#netbase-admin .nb-tools td:first-child { white-space: normal; overflow-wrap: anywhere; }
+	#netbase-admin .nb-actions { flex-wrap: wrap; }
+	#netbase-admin .nb-actions button { min-height: 40px; }
+	#netbase-admin .nb-facts .nb-dim { overflow-wrap: anywhere; }
+	#netbase-admin .nb-diag-out { height: 60dvh; }
+}
