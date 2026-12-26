@@ -2317,7 +2317,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       </div>
       <div class="ai-msgs" ref="aiMsgs">
         <p class="ai-hint" v-if="!ai.msgs.length">{{ t('Ask what the result on the screen means, or how to do something in NetBase.') }}</p>
-        <p class="ai-hint" v-if="!ai.msgs.length && ai.imagesOk">{{ t('You can also paste (Ctrl+V) or drop images here.') }}</p>
+        <p class="ai-hint ai-by-key" v-if="!ai.msgs.length && ai.imagesOk">{{ t('You can also paste (Ctrl+V) or drop images here.') }}</p>
         <!-- A command the administrator's tools will not run until the administrator
              approves it arrives as a marker in the answer; the marker is taken out of the
              text and shown as a button, and pressing it sends the approval as the

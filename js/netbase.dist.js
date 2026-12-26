@@ -2120,7 +2120,7 @@ const _hoisted_954 = {
 }
 const _hoisted_955 = {
   key: 1,
-  class: "ai-hint"
+  class: "ai-hint ai-by-key"
 }
 const _hoisted_956 = { class: "ai-bubble" }
 const _hoisted_957 = {

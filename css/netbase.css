@@ -184,6 +184,8 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
 #netbase-root .ai-bar .hnd:hover, #netbase-root .ai-head .hnd:hover { background: var(--primary); color: var(--primary-ink, #fff); }
 #netbase-root .ai-msgs { flex: 1 1 auto; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
 #netbase-root .ai-hint { color: var(--muted); margin: 4px 0; }
+/* a phone or tablet has neither Ctrl+V nor anything to drop */
+@media (pointer: coarse) { #netbase-root .ai-hint.ai-by-key { display: none; } }
 #netbase-root .ai-msg { display: flex; flex-direction: column; max-width: 92%; }
 #netbase-root .ai-msg.user { align-self: flex-end; align-items: flex-end; }
 #netbase-root .ai-msg.assistant { align-self: flex-start; }
