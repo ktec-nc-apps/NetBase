@@ -2632,12 +2632,12 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
 
           <template v-else-if="!termLog.session">
             <p class="dim" v-if="!termLog.sessions.length">{{ t('Nothing has been kept yet. Set a number of steps above, then open a terminal.') }}</p>
-            <table class="grid" v-else>
+            <table class="grid log-table" v-else>
               <thead><tr><th>{{ t('Where') }}</th><th>{{ t('Steps') }}</th><th>{{ t('Last used') }}</th><th></th></tr></thead>
               <tbody>
                 <tr v-for="s in termLog.sessions" :key="s.session">
                   <td><span class="pill">{{ s.kind === 'shell' ? t('Shell') : 'SSH' }}</span> <span class="mono">{{ s.target }}</span></td>
-                  <td>{{ s.steps }}</td>
+                  <td :data-l="t('Steps')">{{ s.steps }}</td>
                   <td class="dim">{{ ago(s.last) }}</td>
                   <td class="row-actions">
                     <button class="btn xs" @click="readTermLog(s)">{{ t('Open') }}</button>
