@@ -2,6 +2,18 @@
 
 All notable changes to NetBase are documented here.
 
+## 0.9.30 — 2026-12-26
+
+The menu of a device can be opened on every smartphone. Nothing changes on a computer's full-size window.
+
+### Added
+
+- **Devices:** on a smartphone, each device has a ⋯ button, in the list and on the cards. It opens the menu that a right-click opens on a computer, with "Ping this device". An iPhone had no way to this menu.
+
+### Fixed
+
+- The AI assistant no longer speaks of Ctrl+V and dragging on a smartphone or tablet.
+
 ## 0.9.29 — 2026-12-26
 
 NetBase on a smartphone: easier to read and to use, upright and on its side. Nothing changes on a computer's full-size window.
