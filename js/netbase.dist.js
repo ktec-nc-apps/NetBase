@@ -13686,6 +13686,7 @@ return function render(_ctx, _cache) {
   // wide that way, and would otherwise be given the layout of a desktop.
   // Keep in step with the media queries in netbase.css.
   const LOW_TOUCH = window.matchMedia('(max-height: 480px) and (pointer: coarse)');
+  const TOUCH = window.matchMedia('(pointer: coarse)');
   const isNarrow = () => window.innerWidth <= 900 || LOW_TOUCH.matches;
   const isSideways = () => window.innerWidth >= 560 && LOW_TOUCH.matches;
 
@@ -18155,8 +18156,12 @@ return function render(_ctx, _cache) {
         this.mailShow = r.html ? 'html' : 'text';
         this.mailMoveTo = '';
         if (mark) m.seen = true;
-        // One column: the message is under the list, out of sight.
-        if (this.narrow) this.$nextTick(() => { const v = this.$el && this.$el.querySelector ? this.$el.querySelector('.mail-view') : null; if (v) v.scrollIntoView({ block: 'start' }); });
+        // On a phone the message is under the list, out of sight.
+        if (TOUCH.matches) this.$nextTick(() => {
+          const v = this.$el && this.$el.querySelector ? this.$el.querySelector('.mail-view') : null;
+          const above = v && v.previousElementSibling;
+          if (above && v.offsetTop >= above.offsetTop + above.offsetHeight) v.scrollIntoView({ block: 'start' });
+        });
       },
       saveMailMarkSeen() { try { localStorage.setItem('netbase.mailMarkSeen', this.mailMarkSeen ? '1' : '0'); } catch (e) { /* private window */ } },
       /** "Name <a@b>", quoted when the name holds a comma or the like. */
