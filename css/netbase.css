@@ -2005,6 +2005,10 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
   #netbase-root table.grid.files-grid tbody td:first-child { flex: 1 1 100%; min-width: 0; }
   #netbase-root table.grid.files-grid tbody td:empty { display: none; }
   #netbase-root table.grid.files-grid .nm { font-size: 14.5px; overflow-wrap: anywhere; }
+  #netbase-root .grid-scroll > table.grid td.c-pair .btn.row-more { position: static; vertical-align: top; margin: -6px -8px -6px 0; min-height: 36px; }
+  #netbase-root .dev-card { position: relative; }
+  #netbase-root .dev-card .btn.row-more { top: 2px; right: 2px; }
+  #netbase-root .dev-card .dot { margin: 12px 38px 0 0; }
   #netbase-root .btn.row-more { display: inline-flex; position: absolute; right: 4px; top: calc(50% - 20px); width: 40px; min-height: 40px; font-size: 18px; line-height: 1; border-color: transparent; background: transparent; }
   #netbase-root .queue-card .job { flex-wrap: wrap; gap: 3px 10px; padding: 7px 0; }
   #netbase-root .queue-card .job .nm { flex: 1 1 calc(100% - 40px); white-space: normal; overflow-wrap: anywhere; }

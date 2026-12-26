@@ -867,7 +867,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                   <div class="pair-note" v-if="g.rep.notes" :title="g.rep.notes">📝 {{ g.rep.notes }}</div>
                 </td>
                 <td class="c-pair">
-                  <span class="tchip">{{ typeText(g.rep.type) }}</span>
+                  <span class="tchip">{{ typeText(g.rep.type) }}</span><!-- On a phone only: an iPhone tells a page nothing of a long press, and ping is in this menu alone. --><button class="btn xs ib row-more" aria-haspopup="menu" :aria-label="listName(g.rep).text" @click.stop="nbCtxDevice(g.rep, $event)">⋯</button>
                 </td>
                 <td class="dim c-extra">{{ ago(g.lastSeen) }}</td>
               </tr>
@@ -880,7 +880,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
               <div class="dcs-head mono" v-if="deviceCardSections.length > 1">{{ sec.label }}</div>
               <div class="dev-cards">
                 <div v-for="g in sec.groups" :key="g.key" class="dev-card" :class="{offline: !g.online}" @mouseenter="showCardTip(g, $event)" @mouseleave="hideCardTip" @click="hideCardTip(); openDevice(g.rep)" @contextmenu.prevent="nbCtxDevice(g.rep, $event)">
-                  <div class="dc-top"><span class="dv-slot big" v-html="icon(g.rep)"></span><span class="dot" :class="{on: g.online}" :title="g.online ? t('Online') : t('Not seen in the last sweep')"></span></div>
+                  <div class="dc-top"><span class="dv-slot big" v-html="icon(g.rep)"></span><span class="dot" :class="{on: g.online}" :title="g.online ? t('Online') : t('Not seen in the last sweep')"></span><button class="btn xs ib row-more" aria-haspopup="menu" :aria-label="listName(g.rep).text" @click.stop="nbCtxDevice(g.rep, $event)">⋯</button></div>
                   <div class="dc-maker" v-if="vendorShort(g.rep)">{{ vendorShort(g.rep) }}</div>
                   <div class="dc-name" :class="{unnamed: !listName(g.rep).named}">{{ listName(g.rep).text }}</div>
                   <div class="dc-type"><span class="tchip">{{ typeText(g.rep.type) }}</span></div>
