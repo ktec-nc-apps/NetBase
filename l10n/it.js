@@ -2047,7 +2047,8 @@ OC.L10N.register(
         "%1$s was replaced, but the old file could not be deleted. It is still there as %2$s.": "%1$s è stato sostituito, ma il vecchio file non è stato eliminato. È ancora presente come %2$s.",
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "Impossibile leggere la cartella, quindi non si sa se %s è già presente. Non è stato modificato nulla.",
         "The transfer could not be counted": "Impossibile misurare il trasferimento",
-        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Vale per tutte le porte di questo indirizzo IP. Se NetBase non conosce l’indirizzo MAC del dispositivo, vale anche per qualsiasi altro dispositivo che riceva questo indirizzo in seguito."
+        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Vale per tutte le porte di questo indirizzo IP. Se NetBase non conosce l’indirizzo MAC del dispositivo, vale anche per qualsiasi altro dispositivo che riceva questo indirizzo in seguito.",
+        "Add images": "Aggiungi immagini"
     },
     "nplurals=2; plural=(n != 1);"
 );

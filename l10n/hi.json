@@ -2046,7 +2046,8 @@
         "%1$s was replaced, but the old file could not be deleted. It is still there as %2$s.": "%1$s को बदल दिया गया, लेकिन पुरानी फ़ाइल हटाई नहीं जा सकी। वह अब भी %2$s नाम से मौजूद है।",
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "फ़ोल्डर पढ़ा नहीं जा सका, इसलिए पता नहीं कि %s वहाँ पहले से है या नहीं। कुछ भी नहीं बदला गया।",
         "The transfer could not be counted": "ट्रांसफ़र को मापा नहीं जा सका",
-        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "यह इस IP पते के सभी पोर्ट पर लागू होता है। अगर NetBase को डिवाइस का MAC पता मालूम नहीं है, तो यह उस दूसरे डिवाइस पर भी लागू होगा जिसे बाद में यह पता मिले।"
+        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "यह इस IP पते के सभी पोर्ट पर लागू होता है। अगर NetBase को डिवाइस का MAC पता मालूम नहीं है, तो यह उस दूसरे डिवाइस पर भी लागू होगा जिसे बाद में यह पता मिले।",
+        "Add images": "छवियाँ जोड़ें"
     },
     "pluralForm": "nplurals=2; plural=(n != 1);"
 }

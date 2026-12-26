@@ -2047,7 +2047,8 @@ OC.L10N.register(
         "%1$s was replaced, but the old file could not be deleted. It is still there as %2$s.": "%1$s 已替换，但无法删除旧文件。它仍以 %2$s 的名称保留。",
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "无法读取文件夹，因此不知道 %s 是否已经存在。未做任何更改。",
         "The transfer could not be counted": "无法统计传输量",
-        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "它适用于此 IP 地址的所有端口。如果 NetBase 不知道设备的 MAC 地址，它也适用于以后获得此地址的其他设备。"
+        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "它适用于此 IP 地址的所有端口。如果 NetBase 不知道设备的 MAC 地址，它也适用于以后获得此地址的其他设备。",
+        "Add images": "添加图片"
     },
     "nplurals=1; plural=0;"
 );

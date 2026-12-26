@@ -268,6 +268,16 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
 }
 #netbase-root .ai-thumb button:hover, #netbase-root .ai-thumb button:focus-visible { background: var(--danger, #c00); }
 #netbase-root .ai-attnote { flex: 1 0 100%; margin: 0; color: var(--danger); font-size: 12.5px; }
+/* photos from the phone: shown where a finger is used; with a mouse there are Ctrl+V and dropping */
+#netbase-root .ai-foot .ai-photo { display: none; }
+@media (pointer: coarse) {
+  #netbase-root .ai-foot .ai-photo {
+    flex: 0 0 44px; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 0; min-height: 0; margin: 0; padding: 0;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; touch-action: manipulation;
+  }
+  #netbase-root .ai-foot .ai-photo:disabled { opacity: .4; cursor: default; }
+  #netbase-root .ai-foot .ai-photo svg { display: block; }
+}
 #netbase-root .ai-col.is-drop { outline: 2px dashed var(--primary); outline-offset: -4px; }
 #netbase-root .ai-bar {
   flex: 0 0 28px; width: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 10px;

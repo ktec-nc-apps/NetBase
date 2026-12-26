@@ -2047,7 +2047,8 @@ OC.L10N.register(
         "%1$s was replaced, but the old file could not be deleted. It is still there as %2$s.": "%1$s değiştirildi, ancak eski dosya silinemedi. Hâlâ %2$s adıyla duruyor.",
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "Klasör okunamadı, bu yüzden %s öğesinin orada olup olmadığı bilinmiyor. Hiçbir şey değiştirilmedi.",
         "The transfer could not be counted": "Aktarım ölçülemedi",
-        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Bu IP adresinin tüm bağlantı noktaları için geçerlidir. NetBase cihazın MAC adresini bilmiyorsa, bu adresi sonradan alan başka bir cihaz için de geçerli olur."
+        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Bu IP adresinin tüm bağlantı noktaları için geçerlidir. NetBase cihazın MAC adresini bilmiyorsa, bu adresi sonradan alan başka bir cihaz için de geçerli olur.",
+        "Add images": "Görsel ekle"
     },
     "nplurals=2; plural=(n > 1);"
 );

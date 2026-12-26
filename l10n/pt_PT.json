@@ -2046,7 +2046,8 @@
         "%1$s was replaced, but the old file could not be deleted. It is still there as %2$s.": "%1$s foi substituído, mas não foi possível eliminar o ficheiro antigo. Continua lá como %2$s.",
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "Não foi possível ler a pasta, pelo que não se sabe se %s já lá está. Nada foi alterado.",
         "The transfer could not be counted": "Não foi possível medir a transferência",
-        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Aplica-se a todas as portas deste endereço IP. Se o NetBase não souber o endereço MAC do dispositivo, aplica-se também a qualquer outro que venha a receber este endereço."
+        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Aplica-se a todas as portas deste endereço IP. Se o NetBase não souber o endereço MAC do dispositivo, aplica-se também a qualquer outro que venha a receber este endereço.",
+        "Add images": "Adicionar imagens"
     },
     "pluralForm": "nplurals=2; plural=(n > 1);"
 }

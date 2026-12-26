@@ -2046,7 +2046,8 @@
         "%1$s was replaced, but the old file could not be deleted. It is still there as %2$s.": "%1$s замінено, але старий файл не вдалося видалити. Він залишився під назвою %2$s.",
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "Не вдалося прочитати теку, тому невідомо, чи є там уже %s. Нічого не змінено.",
         "The transfer could not be counted": "Не вдалося виміряти передавання",
-        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Він діє для всіх портів цієї IP-адреси. Якщо NetBase не знає MAC-адреси пристрою, він діятиме й для будь-якого іншого пристрою, який згодом отримає цю адресу."
+        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Він діє для всіх портів цієї IP-адреси. Якщо NetBase не знає MAC-адреси пристрою, він діятиме й для будь-якого іншого пристрою, який згодом отримає цю адресу.",
+        "Add images": "Додати зображення"
     },
     "pluralForm": "nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100 >=11 && n % 100 <=14 )) ? 2: 3);"
 }

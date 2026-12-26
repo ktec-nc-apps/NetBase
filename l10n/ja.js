@@ -2047,7 +2047,8 @@ OC.L10N.register(
         "%1$s was replaced, but the old file could not be deleted. It is still there as %2$s.": "%1$sを置き換えましたが、古いファイルを削除できませんでした。%2$sとして残っています。",
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "フォルダーを読み取れなかったため、%sがすでにあるかどうか分かりません。何も変更していません。",
         "The transfer could not be counted": "転送した量を数えられませんでした",
-        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "この設定は、このIPアドレスのすべてのポートに適用されます。NetBaseが機器のMACアドレスを確認できない場合は、後でこのアドレスを使う別の機器にも適用されます。"
+        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "この設定は、このIPアドレスのすべてのポートに適用されます。NetBaseが機器のMACアドレスを確認できない場合は、後でこのアドレスを使う別の機器にも適用されます。",
+        "Add images": "画像を追加"
     },
     "nplurals=1; plural=0;"
 );

@@ -2047,7 +2047,8 @@ OC.L10N.register(
         "%1$s was replaced, but the old file could not be deleted. It is still there as %2$s.": "%1$s telah diganti, tetapi berkas lama tidak dapat dihapus. Berkas itu masih ada sebagai %2$s.",
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "Folder tidak dapat dibaca, jadi tidak diketahui apakah %s sudah ada. Tidak ada yang diubah.",
         "The transfer could not be counted": "Transfer tidak dapat dihitung",
-        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Mode ini berlaku untuk semua port pada alamat IP ini. Jika NetBase tidak mengetahui alamat MAC perangkat, mode ini juga berlaku untuk perangkat lain yang kelak memakai alamat ini."
+        "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Mode ini berlaku untuk semua port pada alamat IP ini. Jika NetBase tidak mengetahui alamat MAC perangkat, mode ini juga berlaku untuk perangkat lain yang kelak memakai alamat ini.",
+        "Add images": "Tambah gambar"
     },
     "nplurals=1; plural=0;"
 );
