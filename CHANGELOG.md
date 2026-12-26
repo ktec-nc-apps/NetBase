@@ -2,6 +2,21 @@
 
 All notable changes to NetBase are documented here.
 
+## 0.9.29 — 2026-12-26
+
+NetBase on a smartphone: easier to read and to use, upright and on its side. Nothing changes on a computer's full-size window.
+
+### Improved
+
+- **The list of devices is on the screen.** The settings of the scan filled it, and no device was to be seen. They are folded away under "⚙ Settings", with "Clear the ARP table", what to scan and "Add by address". Each device has its name, addresses and open ports in view, and the ports are large enough for a finger.
+- **Files:** each file has a ⋯ button for what a right-click does on a computer, and shows its size and date.
+- **Buttons that were off the screen** are on it: "Open" and "Delete" of the recorded sessions, and the fields for editing the devices with a name.
+- **The buttons at the top** are in one ⋯ menu, with their names. Two of them had the same icon.
+- **On its side,** dialogs fill the screen and the menu shows all tools at once.
+- **Mail:** the message opened comes into view. It was below the list.
+- Buttons and fields are larger, and an iPhone no longer enlarges the page when a field is touched.
+- **Administration settings:** the explanations have the width of the screen.
+
 ## 0.9.28 — 2026-12-25
 
 ### Fixed
