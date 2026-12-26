@@ -4837,7 +4837,7 @@ return function render(_ctx, _cache) {
                                   ]),
                                   _createElementVNode("td", _hoisted_147, [
                                     _createElementVNode("span", _hoisted_148, _toDisplayString(_ctx.typeText(g.rep.type)), 1 /* TEXT */),
-                                    _createCommentVNode(" On a phone only: an iPhone tells a page nothing of a long press, and ping is in this menu alone. "),
+                                    _createCommentVNode(" On a phone and a tablet only: an iPhone tells a page nothing of a long press, and ping is in this menu alone. "),
                                     _createElementVNode("button", {
                                       class: "btn xs ib row-more",
                                       "aria-haspopup": "menu",
@@ -13755,6 +13755,14 @@ return function render(_ctx, _cache) {
   const LOW_TOUCH = window.matchMedia('(max-height: 480px) and (pointer: coarse)');
   const TOUCH = window.matchMedia('(pointer: coarse)');
   const isNarrow = () => window.innerWidth <= 900 || LOW_TOUCH.matches;
+  // On a tablet a window is opened, and stays, where all of it can be seen: its × was off the right edge.
+  const keepWhole = (w) => {
+    if (TOUCH.matches && !isNarrow()) {
+      w.x = Math.max(0, Math.min(w.x, window.innerWidth - w.w));
+      w.y = Math.max(0, Math.min(w.y, window.innerHeight - w.h));
+    }
+    return w;
+  };
   const isSideways = () => window.innerWidth >= 560 && LOW_TOUCH.matches;
 
   const app = createApp({
@@ -15976,7 +15984,7 @@ return function render(_ctx, _cache) {
           w: this.narrow ? window.innerWidth : Math.min(1040, window.innerWidth - 60),
           h: this.narrow ? window.innerHeight : Math.min(700, window.innerHeight - 140),
         };
-        this.windows.push(w);
+        this.windows.push(keepWhole(w));
         // Vue watches the copy it stored, not the object that was handed in.
         const live = this.windows[this.windows.length - 1];
         this.selected = null;
@@ -16365,7 +16373,7 @@ return function render(_ctx, _cache) {
         if (this.narrow) return;
         // Turning a phone back to a desktop width would otherwise leave the
         // windows off the edge of the screen, with no title bar to drag.
-        for (const w of [...this.windows, ...this.terms]) {
+        for (const w of [...this.windows, ...this.terms, ...(TOUCH.matches ? this.textWins : [])]) {
           // A maximised window keeps filling the browser as it grows or shrinks.
           if (w.full) {
             Object.assign(w, { x: 12, y: 60, w: window.innerWidth - 24, h: window.innerHeight - 76 });
@@ -16375,6 +16383,7 @@ return function render(_ctx, _cache) {
           w.h = Math.min(w.h, window.innerHeight - 100);
           w.x = Math.max(0, Math.min(w.x, window.innerWidth - 120));
           w.y = Math.max(0, Math.min(w.y, window.innerHeight - 60));
+          keepWhole(w);
         }
       },
       /** The device window a message came from: the page in it, or a frame inside that page. */
@@ -16881,7 +16890,7 @@ return function render(_ctx, _cache) {
           w: this.narrow ? window.innerWidth : Math.min(860, window.innerWidth - 60),
           h: this.narrow ? window.innerHeight : Math.min(520, window.innerHeight - 150),
         };
-        this.terms.push(w);
+        this.terms.push(keepWhole(w));
         const live = this.terms[this.terms.length - 1];
         this.selected = null;
         // Both the SSH terminal and the local shell are real screens driven by
@@ -19589,7 +19598,7 @@ return function render(_ctx, _cache) {
         const r = await this.guarded('text', () => api('files/read', { method: 'POST', body: JSON.stringify(this.textQuery(path, at)) }));
         if (!r) return;
         const offset = (this.textWins.length % 6) * 26;
-        this.textWins.push({
+        this.textWins.push(keepWhole({
           // Saved back to where it was read from, whatever is connected by then.
           at, where: this.serverName(at),
           id: ++this.windowSeq, path: r.path, name: r.name, text: r.text, original: r.text,
@@ -19599,7 +19608,7 @@ return function render(_ctx, _cache) {
           y: this.narrow ? 0 : 80 + offset,
           w: this.narrow ? window.innerWidth : Math.min(840, window.innerWidth - 60),
           h: this.narrow ? window.innerHeight : Math.min(620, window.innerHeight - 140),
-        });
+        }));
       },
       /**
        * The body of a request to read one file: the connection and the path.

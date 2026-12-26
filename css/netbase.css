@@ -2208,3 +2208,49 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
   #netbase-root .ai-bar .hnd { padding: 10px 7px; }
   #netbase-root .ai-bar .ai-lb { writing-mode: vertical-rl; }
 }
+
+/* ---------- a tablet (2026-12-27) ----------
+   Wider than a phone and worked with a finger: an iPad tells a page nothing of a long press, so the ⋯
+   of a device and of a file is shown here as well, and the assistant leaves half of the room. */
+@media (min-width: 721px) and (min-height: 481px) and (pointer: coarse) {
+  #netbase-root .btn.row-more { display: inline-flex; align-items: center; justify-content: center; width: 38px; min-height: 36px; margin: -6px 0; padding: 0; font-size: 18px; line-height: 1; vertical-align: middle; border-color: transparent; background: transparent; }
+  #netbase-root .grid-scroll > table.grid td.c-pair { white-space: nowrap; }
+  /* one address under another: in one line the ports, the kind of the device and its ⋯ ran off the page */
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line { flex-wrap: wrap; gap: 1px 12px; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line > .addr-net, #netbase-root .grid-scroll > table.grid td.c-name .addr-line > .addr-ip, #netbase-root .grid-scroll > table.grid td.c-name .addr-line > .addr-mac { flex: 0 0 auto; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line > .addr-net:empty, #netbase-root .grid-scroll > table.grid td.c-name .addr-line > .addr-vendor:empty, #netbase-root .grid-scroll > table.grid td.c-name .addr-line > .addr-ports:empty { display: none; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line > .addr-vendor { flex: 0 1 auto; min-width: 0; }
+  #netbase-root .grid-scroll > table.grid td.c-name .addr-line > .addr-ports { flex: 1 1 100%; }
+  /* a long name of a file goes on in a second line instead of pushing the size, the time and the ⋯ out of sight */
+  #netbase-root table.grid.files-grid .nm { white-space: normal; overflow-wrap: anywhere; }
+  #netbase-root table.grid.files-grid td:has(> .nm) { white-space: normal; min-width: 11em; }
+  #netbase-root table.grid.files-grid td:has(> .row-more) { position: relative; padding-right: 44px; }
+  #netbase-root table.grid.files-grid .btn.row-more { position: absolute; right: 2px; top: calc(50% - 18px); margin: 0; }
+  #netbase-root .dev-card { position: relative; aspect-ratio: auto; min-height: 172px; }
+  #netbase-root .dev-card .btn.row-more { position: absolute; top: 2px; right: 2px; margin: 0; }
+  #netbase-root .dev-card .dot { margin: 12px 38px 0 0; }
+}
+/* The assistant beside the work: three columns do not fit, so while it is open the list of tools waits
+   behind ☰, as it does on a tablet held upright. */
+@media (min-width: 901px) and (max-width: 1400px) and (min-height: 481px) and (pointer: coarse) {
+  #netbase-root .layout:has(.ai-col) .ai-col { max-width: calc((100vw - var(--sidebar-w)) / 2); }
+  #netbase-root .layout:has(.ai-col) .menu-btn {
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    width: 42px; height: 42px; padding: 0; font-size: 21px; line-height: 1;
+    background: var(--primary); border-color: var(--primary); color: var(--primary-ink);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 45%, transparent);
+  }
+  #netbase-root .layout:has(.ai-col) .sidebar {
+    position: fixed; top: var(--header-height, 50px); bottom: 0; left: 0; z-index: 2200; width: 300px; flex: 0 0 auto;
+    transform: translateX(-101%); box-shadow: 0 10px 40px rgba(15, 23, 42, .35);
+  }
+  #netbase-root .layout:has(.ai-col) .sidebar.open { transform: none; transition: transform .18s ease; }
+  #netbase-root .layout:has(.ai-col) .nav-backdrop { display: block; position: fixed; inset: 0; z-index: 2100; background: rgba(15, 23, 42, .45); }
+  #netbase-root .layout:has(.ai-col) .nav-item { padding: 10px; font-size: 15px; }
+  #netbase-root .layout:has(.ai-col) .tool-row, #netbase-root .layout:has(.ai-col) .bench-head { flex-wrap: wrap; }
+  #netbase-root .layout:has(.ai-col) .bench-head > h3 { flex: 1 1 100%; }
+  #netbase-root .layout:has(.ai-col) .tool-row > input:not(.tiny, [type=checkbox], [type=radio]) { min-width: 9em; }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) and (pointer: coarse) {
+  #netbase-root .layout:has(.ai-col) .sidebar.open { transition: none; }
+}
