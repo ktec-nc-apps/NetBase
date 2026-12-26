@@ -277,7 +277,11 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
   }
   #netbase-root .ai-foot .ai-photo:disabled { opacity: .4; cursor: default; }
   #netbase-root .ai-foot .ai-photo svg { display: block; }
+  #netbase-root .ai-foot .ai-photo.wait { opacity: 1; }
+  #netbase-root .ai-foot .ai-photo.wait svg { display: none; }
+  #netbase-root .ai-foot .ai-photo.wait::after { content: ''; width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: nb-photo-wait .8s linear infinite; }
 }
+@keyframes nb-photo-wait { to { transform: rotate(1turn); } }
 #netbase-root .ai-col.is-drop { outline: 2px dashed var(--primary); outline-offset: -4px; }
 #netbase-root .ai-bar {
   flex: 0 0 28px; width: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 10px;
