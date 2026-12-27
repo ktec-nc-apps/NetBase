@@ -1763,13 +1763,29 @@ JS;
 	// somebody stopped on its way, which does not stop the link.
 	function afterwards(kind, act, missed) {
 		var seen = null;
-		window.addEventListener(kind, function (e) {
-			setTimeout(function () { if (seen !== e && !e.defaultPrevented) { missed(e); } }, 0);
-		}, true);
-		window.addEventListener(kind, function (e) {
+		function take(e) {
+			if (seen === e) { return; }
 			seen = e;
 			if (!e.defaultPrevented && act(e)) { e.preventDefault(); }
-		});
+		}
+		window.addEventListener(kind, function (e) {
+			// A handler of the page's own may stop the event where it stands, and
+			// the window never hears of it: the menu of a Buffalo switch does
+			// (BSL-WS-G2116M). The link then goes ahead by itself, and a frame that
+			// may not fill the frame beside it opens a new window instead. So each
+			// step of the way is listened to as well, behind the page's handlers.
+			var path = e.composedPath ? e.composedPath() : [];
+			var heard = [];
+			function stopped(ev) { if (ev === e && e.cancelBubble) { take(e); } }
+			for (var i = 0; i < path.length; i++) {
+				if (path[i] !== window && path[i].addEventListener) { path[i].addEventListener(kind, stopped); heard.push(path[i]); }
+			}
+			setTimeout(function () {
+				for (var i = 0; i < heard.length; i++) { heard[i].removeEventListener(kind, stopped); }
+				if (seen !== e && !e.defaultPrevented) { missed(e); }
+			}, 0);
+		}, true);
+		window.addEventListener(kind, take);
 	}
 	// What a script assigns to when it means to go somewhere. The real
 	// What a script assigns to when it means to go somewhere. The real
