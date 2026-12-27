@@ -2241,7 +2241,11 @@ JS;
 		return true;
 	}
 	var send = HTMLFormElement.prototype.submit;
-	HTMLFormElement.prototype.submit = function () { return runsAction(this) ? undefined : send.apply(this, arguments); };
+	HTMLFormElement.prototype.submit = function () {
+		if (runsAction(this)) { return undefined; }
+		noteSent(this); // sent by a script, which no event tells of
+		return send.apply(this, arguments);
+	};
 	afterwards('submit', function (event) {
 		var form = event.target;
 		if (!form) { return false; }
@@ -2285,10 +2289,47 @@ JS;
 	// click looked as if it had done nothing (forum, NetBase thread #58). NetBase
 	// is told that the next page is on its way, and again when a page is here,
 	// from a frame of a frameset as well as from the window's own page.
+	// Only a page left because of something the person did is waited for on screen.
+	// One that reloads itself keeps nobody waiting: a Buffalo switch
+	// (BSL-WS-G2116M) reads its port lamps through a frame of no height every ten
+	// seconds, and the whole window was covered with "Loading…" each time. NetBase
+	// still hears of it (quiet), to drop what it had said about the page.
+	// What they did is kept on the window's root: a click in a menu's frame
+	// leaves the page in the frame beside it.
+	function acted() {
+		try { windowRoot().__netbaseActed = Date.now(); } catch (e) {}
+	}
+	function justActed() {
+		return Date.now() - (windowRoot().__netbaseActed || 0) < 3000;
+	}
+	// A frame nobody sees is waited for only when their form was sent into it.
+	function noteSent(form) {
+		try {
+			var aim = aimOf(form);
+			if (justActed()) { windowRoot().__netbaseSentTo = aim && aim !== '_self' ? aim : window.name; }
+		} catch (e) {}
+	}
+	['mousedown', 'click', 'change', 'keydown'].forEach(function (kind) {
+		window.addEventListener(kind, function (event) {
+			if (event.isTrusted && (kind !== 'keydown' || event.key === 'Enter')) { acted(); }
+		}, true);
+	});
+	window.addEventListener('submit', function (event) { noteSent(event.target); }, true);
+	// The answer to a question can come long after the click that asked it.
+	['alert', 'confirm', 'prompt'].forEach(function (name) {
+		var ask = window[name];
+		window[name] = function () {
+			var answer = ask.apply(window, arguments);
+			acted();
+			return answer;
+		};
+	});
+	function awaited() {
+		return justActed() && ((window.innerWidth > 0 && window.innerHeight > 0) || windowRoot().__netbaseSentTo === window.name);
+	}
 	function busy(state) {
 		try {
-			var r = windowRoot();
-			if (window.top !== window) { window.top.postMessage({ netbase: 'busy', state: state }, location.origin); }
+			if (window.top !== window) { window.top.postMessage({ netbase: 'busy', state: state, quiet: state === 'loading' && !awaited() }, location.origin); }
 		} catch (e) {}
 	}
 	window.addEventListener('beforeunload', function () { busy('loading'); });

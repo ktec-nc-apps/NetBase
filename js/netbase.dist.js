@@ -16413,6 +16413,10 @@ return function render(_ctx, _cache) {
           const w = this.windowOfSource(event.source);
           if (!w || w.error) return;
           if (data.state === 'loading') {
+            // A page that leaves by itself does not cover the window. When the
+            // next one began is still noted: what was said about this one
+            // (that it is built from frames) goes with it.
+            if (data.quiet) { w.loadAt = Date.now(); return; }
             w.navPending = true;
             this.startWindowLoad(w);
             clearTimeout(w.navGuard);
