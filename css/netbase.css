@@ -1135,18 +1135,20 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
 .devwin-note.error { color: var(--color-error, #c0392b); }
 
 /* What the person should know about the page below (compatibility mode): white
-   on a dark orange, about two and a half letters high, so that it is seen
-   without taking the page's room. White on this colour is 5:1. */
+   on the app's blue, about two and a half letters high, so that it is seen
+   without taking the page's room, and without looking like an alarm (the owner,
+   2026-12-28). The blue is fixed: the dark theme's lighter one is too pale for
+   white letters. */
 .devwin-warn {
   padding: 6px 10px; font-size: 12px; font-weight: 600; line-height: 1.5;
-  background: #b45309; color: #fff;
+  background: #2563eb; color: #fff;
 }
 #netbase-root .devwin-warn .btn.xs {
   display: inline-block; vertical-align: top; position: relative; box-sizing: border-box;
   height: 22px; min-height: 0; margin: -2px 0 -2px 10px; padding: 0 10px; line-height: 1; border-radius: 5px;
-  background: #fff; border-color: #fff; color: #92400e;
+  background: #fff; border-color: #fff; color: #1d4ed8;
 }
-#netbase-root .devwin-warn .btn.xs:hover:not(:disabled) { background: #ffedd5; border-color: #ffedd5; color: #7c2d12; }
+#netbase-root .devwin-warn .btn.xs:hover:not(:disabled) { background: #dbeafe; border-color: #dbeafe; color: #1e3a8a; }
 .devwin-warn > span + span { margin-left: 8px; }
 /* A finger needs more than what is drawn: the button answers a little around it. */
 @media (pointer: coarse) {
