@@ -2,6 +2,19 @@
 
 All notable changes to NetBase are documented here.
 
+## 0.9.32 — 2026-12-28
+
+Device windows: a menu that opened new browser windows, and a "Loading…" that kept coming back.
+
+### Fixed
+
+- On some devices whose page is built from frames, a click in the menu opened a new browser window. The page now opens in the frame beside the menu. Seen on a Buffalo switch (BSL-WS-G2116M).
+- "Loading…" no longer covers a device's page each time the page reloads something by itself, which the same switch does every ten seconds. It is still shown after a click.
+
+### Improved
+
+- The bar about compatibility mode takes less room, and is blue instead of yellow.
+
 ## 0.9.31 — 2026-12-27
 
 Photos for the AI assistant, taken with a phone, and a better screen on a tablet. Nothing changes on a computer.
