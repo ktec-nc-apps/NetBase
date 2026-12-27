@@ -1134,14 +1134,22 @@ html.nb-col-resizing, html.nb-col-resizing * { cursor: col-resize !important; -w
 }
 .devwin-note.error { color: var(--color-error, #c0392b); }
 
-/* What the person should know about the page below (compatibility mode). */
+/* What the person should know about the page below (compatibility mode). One
+   line high and no more: it stays above the device's page all the time. */
 .devwin-warn {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 5px 8px; font-size: 12px; line-height: 1.5;
+  padding: 0 8px; font-size: 12px; line-height: 1.5;
   border-bottom: 1px solid var(--border);
   background: #fff3cd; color: #5c4400;
 }
-.devwin-warn .btn.xs { flex: none; }
+#netbase-root .devwin-warn .btn.xs {
+  display: inline-block; vertical-align: top; position: relative; box-sizing: border-box;
+  height: 1.5em; min-height: 0; margin-left: 8px; padding: 0 8px; line-height: 1; border-radius: 4px;
+}
+.devwin-warn > span + span { margin-left: 8px; }
+/* A finger needs more than what is drawn: the button answers a little around it. */
+@media (pointer: coarse) {
+  #netbase-root .devwin-warn .btn.xs::after { content: ''; position: absolute; inset: -8px -6px -3px; }
+}
 
 /* A message about a window, shown inside it (see windowToast): the window sits
    above the app's banner, so a note there would be hidden behind it. Absolute
