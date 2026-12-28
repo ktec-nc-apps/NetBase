@@ -226,6 +226,14 @@
   };
   // A type the user typed in their own words has no drawing; this tag stands in.
   const CUSTOM_TYPE_SVG = '<svg viewBox="0 0 24 24" class="dv-ico"><path d="M7 4h6.5a2 2 0 0 1 1.4 .6l5 5a2 2 0 0 1 0 2.8l-6.5 6.5a2 2 0 0 1 -2.8 0l-5 -5a2 2 0 0 1 -.6 -1.4V6a2 2 0 0 1 2 -2z"/><circle cx="9.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/></svg>';
+  // What a device is filed under: its type as such, and the three parts of where it is. The same
+  // drawing stands on the button that groups by it, on the heading and on the tag of a device.
+  const CLASS_ICON = {
+    type: '<svg viewBox="0 0 24 24" class="dv-ico"><path d="M4 4h6v6h-6z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6h-6z"/><path d="M14 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg>',
+    location: '<svg viewBox="0 0 24 24" class="dv-ico"><path d="M3 21h18"/><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16"/><path d="M9 8h1M9 12h1M9 16h1M14 8h1M14 12h1M14 16h1"/></svg>',
+    room: '<svg viewBox="0 0 24 24" class="dv-ico"><path d="M3 21h18"/><path d="M6 21v-16a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v16"/><path d="M14 12v.01"/></svg>',
+    mount: '<svg viewBox="0 0 24 24" class="dv-ico"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></svg>',
+  };
   // Every template but "container" is one a scan can guess; "container" is
   // only ever chosen by hand, so scans leave it alone (ScanService::AUTO_TYPES).
   const TYPE_LABEL = {
@@ -344,6 +352,31 @@
       { label: 'loc:Where it is mounted', items: ['loc:Ceiling', 'loc:Above the ceiling', 'loc:Wall', 'loc:Under the floor', 'loc:Shelf', 'loc:Rack', 'loc:Server rack', 'loc:Distribution board', 'loc:Multimedia box', 'loc:TV stand', 'loc:Behind the TV', 'loc:By the window', 'loc:Pillar', 'loc:Cabinet'] },
     ] },
   ];
+  /**
+   * The name of a type with the places where a narrow card may break it (U+200B): between the words
+   * of a Japanese or Chinese compound (スマート|スピーカー), which a browser by itself breaks after
+   * any letter.
+   */
+  const WORDS = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
+  function breakable(text) {
+    if (!WORDS || !/[\u3040-\u30ff\u4e00-\u9fff]/.test(text)) return text;
+    const words = [];
+    for (const { segment: s } of WORDS.segment(text.replace(/(スマート|タイム)(?=[ァ-ヶ]{2})/g, '$1\u200b'))) {
+      const last = words[words.length - 1] || '';
+      // One letter alone, or what may not begin a line, stays with the word before it.
+      if (last && (last.length < 2 || s.length < 2 || /[（(・/]$/.test(last) || /^[ーァィゥェォッャュョ）)・/]/.test(s))) words[words.length - 1] += s;
+      else words.push(s);
+    }
+    return words.reduce((r, w) => r + (/^[ァ-ヶー]{1,2}$/.test(w) ? '' : '\u200b') + w);
+  }
+  /** Words in the reader's alphabet, their numbers by value; places by floor first (B3 … 10F). */
+  const ABC = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+  const floorOf = (w) => { const m = /^(?:B(\d{1,2})F?|(\d{1,3})F)$/i.exec(w); return m ? (m[1] ? -m[1] : +m[2]) : null; };
+  function compareWhere(field, a, b) {
+    if (!a !== !b) return a ? -1 : 1;   // without one: last
+    const x = field === 'location' ? floorOf(a) : null; const y = field === 'location' ? floorOf(b) : null;
+    return x !== null && y !== null ? x - y : ((y !== null) - (x !== null) || ABC.compare(a, b));
+  }
   /**
    * The bytes behind the terminal's key buttons.
    *
@@ -697,15 +730,6 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
 
         <!-- ============ devices ============ -->
         <section v-if="tab==='devices'">
-          <!-- 一覧とカードの切り替え。機器一覧の上の枠（スキャンする対象）の右上に出す。
-               枠が無い人（スキャンの権限が無い）には、同じ場所にボタンだけ出る（オーナー 2026-09-27・28）。
-               枠がある人には、枠の一行目（スキャン対象）の右端に並べて出す（下の scan-what の中）。重ねると
-               幅が足りない時に「ネットワーク範囲指定」を覆って押せなくなったため（2026-10-06）。
-               この切り替えは二か所にある。変える時は両方を同じに変える。 -->
-          <div v-if="!allowed('scan')" class="view-toggle dev-vt solo" role="group" :aria-label="t('View')">
-              <button class="vt" :class="{on: deviceView==='list'}" @click="setDeviceView('list')" :title="t('List view')"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="vt-lb">{{ t('List view') }}</span></button>
-              <button class="vt" :class="{on: deviceView==='card'}" @click="setDeviceView('card')" :title="t('Card view')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="vt-lb">{{ t('Card view') }}</span></button>
-          </div>
           <div class="card scan-card" :class="{open: scanOpen}" v-if="allowed('scan')">
             <!-- On a phone only: the settings are folded away, so that the list is on
                  the screen and not one page below it. -->
@@ -807,6 +831,24 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
             </p>
           </div>
 
+          <!-- 分類（種別・場所・部屋・設置場所）ごとに分けて見せる（オーナー 2026-12-28）。一覧とカードで共通。
+               分けないとき、一覧は「なし」、カードは今までどおりネットワークごと。
+               右端は、一覧とカードの切り替え。枠（スキャンする対象）がある人には、枠の中の右端に出す（上の
+               scan-foot）。枠が無い人（スキャンの権限が無い）には、ここに出す（オーナー 2026-09-27・28）。
+               この切り替えは二か所にある。変える時は両方を同じに変える。 -->
+          <div class="dev-bar">
+            <div v-if="devices.length" class="dev-grp" role="group" :aria-label="t('Group by')">
+              <span class="dev-grp-lb">{{ t('Group by') }}</span>
+              <div class="view-toggle grp-vt">
+                <button v-for="c in groupChoices" :key="c.id" class="vt" :class="{on: deviceGroupBy===c.id}" :aria-pressed="deviceGroupBy===c.id ? 'true' : 'false'" @click="setGroupBy(c.id)"><span class="cls-ic" v-if="c.icon" v-html="c.icon"></span><span class="vt-lb">{{ c.label }}</span></button>
+              </div>
+            </div>
+            <div v-if="!allowed('scan')" class="view-toggle dev-vt solo" role="group" :aria-label="t('View')">
+                <button class="vt" :class="{on: deviceView==='list'}" @click="setDeviceView('list')" :title="t('List view')"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="vt-lb">{{ t('List view') }}</span></button>
+                <button class="vt" :class="{on: deviceView==='card'}" @click="setDeviceView('card')" :title="t('Card view')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="vt-lb">{{ t('Card view') }}</span></button>
+            </div>
+          </div>
+
           <div v-if="!shownDevices.length" class="empty-hint">{{ allowed('scan') ? t('No devices recorded yet. Start a scan to build the list.') : t('No devices have been recorded yet. An administrator has to run a scan first.') }}</div>
           <template v-else>
           <!-- The list keeps every column; when the work area is narrower than the
@@ -821,7 +863,13 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                      line's fields (IPv4, MAC, vendor) beneath, each one its own
                      sort with an arrow showing the direction. -->
                 <th class="c-name">
-                  <span class="th-line head" @click="sortBy('name')" :class="sortClass('name')" :title="t('The name a device reports over NetBIOS, mDNS or reverse DNS. A name you type yourself is shown instead when set.')">{{ t('Name') }}</span>
+                  <span class="th-top">
+                    <span class="th-line head" @click="sortBy('name')" :class="sortClass('name')" :title="t('The name a device reports over NetBIOS, mDNS or reverse DNS. A name you type yourself is shown instead when set.')">{{ t('Name') }}</span>
+                    <span class="th-sub th-cls">
+                      <span class="th-line" @click="sortBy('type')" :class="sortClass('type')">{{ t('Type') }}</span>
+                      <template v-for="f in whereFields" :key="f.key"><span class="th-sep">·</span><span class="th-line" @click="sortBy(f.key)" :class="sortClass(f.key)">{{ t(f.label) }}</span></template>
+                    </span>
+                  </span>
                   <span class="th-sub">
                     <span class="th-line" @click="sortBy('ip')" :class="sortClass('ip')">{{ t('IPv4') }}</span>
                     <span class="th-sep">·</span>
@@ -832,17 +880,20 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                     <span class="th-line plain">{{ t('Open ports') }}</span>
                   </span>
                 </th>
-                <th class="c-pair">
-                  <span class="th-line head" @click="sortBy('type')" :class="sortClass('type')">{{ t('Type') }}</span>
-                </th>
+                <th class="c-pair"></th>
                 <th class="c-extra"><span class="th-line head" @click="sortBy('lastSeen')" :class="sortClass('lastSeen')">{{ t('Last seen') }}</span></th>
               </tr>
             </thead>
-            <tbody>
-              <tr v-for="g in deviceGroups" :key="g.key" @click="openDevice(g.rep)" @contextmenu.prevent="nbCtxDevice(g.rep, $event)" :class="{offline: !g.online}">
+            <tbody v-for="sec in deviceListSections" :key="sec.key">
+              <tr v-if="sec.label" class="grp-row"><td colspan="4"><div class="grp-head" :class="{unset: sec.unset}"><span class="cls-ic" v-html="sec.icon"></span><span class="grp-path" v-for="(w,i) in sec.path" :key="i">{{ w }}<span class="grp-gt" aria-hidden="true">›</span></span><span class="grp-name">{{ sec.label }}</span><span class="grp-n">{{ sec.groups.length }}</span></div></td></tr>
+              <tr v-for="g in sec.groups" :key="g.key" @click="openDevice(g.rep)" @contextmenu.prevent="nbCtxDevice(g.rep, $event)" :class="{offline: !g.online}">
                 <td class="c-dot"><span class="dot" :class="{on: g.online}" :title="g.online ? t('Online') : t('Not seen in the last sweep')"></span><span class="dv-slot" v-html="icon(g.rep)"></span></td>
                 <td class="c-name">
-                  <div class="pair-a"><span class="nm" :class="{unnamed: !listName(g.rep).named}">{{ listName(g.rep).text }}</span><span class="badge self" v-if="g.isSelf">{{ t('this server') }}</span><span class="badge" v-if="g.rep.label">{{ t('named') }}</span></div>
+                  <div class="pair-a">
+                    <div class="nm-box"><span class="nm" :class="{unnamed: !listName(g.rep).named}">{{ listName(g.rep).text }}</span><span class="badge self" v-if="g.isSelf">{{ t('this server') }}</span><span class="badge" v-if="g.rep.label">{{ t('named') }}</span></div>
+                    <!-- What it is and where it is, each with its own icon, beside the name. -->
+                    <div class="cls-line"><span class="cls kind" :class="{none: !knownKind(g.rep)}" :title="t('Type')"><span class="cls-ic" v-html="icon(g.rep)"></span><span class="cls-tx">{{ typeText(g.rep.type) }}</span></span><span class="cls" v-for="w in whereParts(g.rep)" :key="w.key" :title="w.label"><span class="cls-ic" v-html="w.icon"></span><span class="cls-tx">{{ w.text }}</span></span></div>
+                  </div>
                   <!-- Ports belong to the address they are open on, so they sit
                        on each address line and open a window on THAT IP — a
                        device with several addresses shows each one's ports. -->
@@ -863,28 +914,28 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
                       <span class="addr-ports" v-else></span>
                     </div>
                   </template>
-                  <div class="pair-loc" v-if="whereText(g.rep)" :title="whereText(g.rep)">📍 {{ whereText(g.rep) }}</div>
                   <div class="pair-note" v-if="g.rep.notes" :title="g.rep.notes">📝 {{ g.rep.notes }}</div>
                 </td>
                 <td class="c-pair">
-                  <span class="tchip">{{ typeText(g.rep.type) }}</span><!-- On a phone and a tablet only: an iPhone tells a page nothing of a long press, and ping is in this menu alone. --><button class="btn xs ib row-more" aria-haspopup="menu" :aria-label="listName(g.rep).text" @click.stop="nbCtxDevice(g.rep, $event)">⋯</button>
+                  <!-- On a phone and a tablet only: an iPhone tells a page nothing of a long press, and ping is in this menu alone. --><button class="btn xs ib row-more" aria-haspopup="menu" :aria-label="listName(g.rep).text" @click.stop="nbCtxDevice(g.rep, $event)">⋯</button>
                 </td>
                 <td class="dim c-extra">{{ ago(g.lastSeen) }}</td>
               </tr>
             </tbody>
           </table>
           </div>
-          <!-- カード表示：ネットワークが一つならそのまま、複数あればネットワークごとに見出しを付けて分ける（オーナー 2026-09-28）。 -->
+          <!-- カード表示：分類を選んでいなければ、ネットワークが一つならそのまま、複数あればネットワークごとに見出しを
+               付けて分ける（オーナー 2026-09-28）。分類を選べば、その分類ごとに分ける。 -->
           <div v-else class="dev-card-sections">
             <div v-for="sec in deviceCardSections" :key="sec.key" class="dev-card-section">
-              <div class="dcs-head mono" v-if="deviceCardSections.length > 1">{{ sec.label }}</div>
+              <div v-if="deviceGroupBy" class="grp-head" :class="{unset: sec.unset}"><span class="cls-ic" v-html="sec.icon"></span><span class="grp-path" v-for="(w,i) in sec.path" :key="i">{{ w }}<span class="grp-gt" aria-hidden="true">›</span></span><span class="grp-name">{{ sec.label }}</span><span class="grp-n">{{ sec.groups.length }}</span></div>
+              <div class="dcs-head mono" v-else-if="deviceCardSections.length > 1">{{ sec.label }}</div>
               <div class="dev-cards">
                 <div v-for="g in sec.groups" :key="g.key" class="dev-card" :class="{offline: !g.online}" @mouseenter="showCardTip(g, $event)" @mouseleave="hideCardTip" @click="hideCardTip(); openDevice(g.rep)" @contextmenu.prevent="nbCtxDevice(g.rep, $event)">
-                  <div class="dc-top"><span class="dv-slot big" v-html="icon(g.rep)"></span><span class="dot" :class="{on: g.online}" :title="g.online ? t('Online') : t('Not seen in the last sweep')"></span><button class="btn xs ib row-more" aria-haspopup="menu" :aria-label="listName(g.rep).text" @click.stop="nbCtxDevice(g.rep, $event)">⋯</button></div>
+                  <div class="dc-top" :class="{none: !knownKind(g.rep)}"><span class="dv-slot big" v-html="icon(g.rep)"></span><span class="dc-kind">{{ kindWords(g.rep.type) }}</span><span class="dot" :class="{on: g.online}" :title="g.online ? t('Online') : t('Not seen in the last sweep')"></span><button class="btn xs ib row-more" aria-haspopup="menu" :aria-label="listName(g.rep).text" @click.stop="nbCtxDevice(g.rep, $event)">⋯</button></div>
                   <div class="dc-maker" v-if="vendorShort(g.rep)">{{ vendorShort(g.rep) }}</div>
                   <div class="dc-name" :class="{unnamed: !listName(g.rep).named}">{{ listName(g.rep).text }}</div>
-                  <div class="dc-type"><span class="tchip">{{ typeText(g.rep.type) }}</span></div>
-                  <div class="dc-loc" v-if="whereText(g.rep)">📍 {{ whereText(g.rep) }}</div>
+                  <div class="cls-line" v-if="whereText(g.rep)"><span class="cls" v-for="w in whereParts(g.rep)" :key="w.key"><span class="cls-ic" v-html="w.icon"></span><span class="cls-tx">{{ w.text }}</span></span></div>
                   <div class="dc-note" v-if="g.rep.notes">📝 {{ g.rep.notes }}</div>
                   <div class="dc-ip mono">{{ g.rep.ip }}</div>
                 </div>
@@ -894,8 +945,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
           <div v-if="cardTip && deviceView==='card'" class="card-tip" :style="{ left: cardTip.x + 'px', top: cardTip.y + 'px' }">
             <div class="ct-maker" v-if="vendorShort(cardTip.g.rep)">{{ vendorShort(cardTip.g.rep) }}</div>
             <div class="ct-name">{{ listName(cardTip.g.rep).text }}</div>
-            <div class="ct-type"><span class="tchip">{{ typeText(cardTip.g.rep.type) }}</span></div>
-            <div class="ct-row" v-if="whereText(cardTip.g.rep)">📍 {{ whereText(cardTip.g.rep) }}</div>
+            <div class="cls-line"><span class="cls kind" :class="{none: !knownKind(cardTip.g.rep)}"><span class="cls-ic" v-html="icon(cardTip.g.rep)"></span><span class="cls-tx">{{ typeText(cardTip.g.rep.type) }}</span></span><span class="cls" v-for="w in whereParts(cardTip.g.rep)" :key="w.key"><span class="cls-ic" v-html="w.icon"></span><span class="cls-tx">{{ w.text }}</span></span></div>
             <div class="ct-row ct-note" v-if="cardTip.g.rep.notes">📝 {{ cardTip.g.rep.notes }}</div>
             <div class="ct-row mono" v-for="m in cardTip.g.members" :key="m.id">{{ m.ip }}<span class="dim" v-if="m.mac"> · {{ m.mac }}</span></div>
           </div>
@@ -4282,6 +4332,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
         filter: '', onlyOnline: true, sortKey: 'ip', sortDir: 1,
         cardTip: null, cardTipTimer: null,
         deviceView: (function(){try{return localStorage.getItem('netbase.deviceView')==='card'?'card':'list';}catch(e){return 'list';}})(),
+        deviceGroupBy: (function(){try{const v=localStorage.getItem('netbase.deviceGroup');return Object.keys(CLASS_ICON).includes(v)?v:'';}catch(e){return '';}})(),
         selected: null, editLabel: '', editNotes: '', editWakeMac: '', wolConn: '', wolBusy: false, editWhere: { location: '', room: '', mount: '' }, whereOwn: { location: false, room: false, mount: false }, whereFields: WHERE_FIELDS, editType: 'unknown', editTypeText: '', customType: CUSTOM_TYPE,
         shellModal: false, shellStage: 'idle', shellCode: '', shellEmail: '', shellError: '', shellBusy: false,
         busy: {},
@@ -4850,13 +4901,56 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
             .filter(Boolean).some((v) => String(v).toLowerCase().includes(needle)));
         }
         const key = this.sortKey;
+        const where = WHERE_FIELDS.some((f) => f.key === key);
         return list.slice().sort((a, b) => {
           let x = a[key]; let y = b[key];
           if (key === 'ip') { x = ipSortKey(a.ip); y = ipSortKey(b.ip); }
           if (key === 'lastSeen') { x = a.lastSeen || 0; y = b.lastSeen || 0; }
+          // Where a device is: those without it come last, whichever way it is sorted.
+          if (where) { x = String(x || '').trim(); y = String(y || '').trim(); return compareWhere(key, x, y) * (x && y ? this.sortDir : 1); }
           if (typeof x === 'string' || typeof y === 'string') { x = String(x || ''); y = String(y || ''); return this.sortDir * x.localeCompare(y); }
           return this.sortDir * ((x || 0) - (y || 0));
         });
+      },
+      /** What the devices can be put into groups by. Without any, the cards are in their networks. */
+      groupChoices() {
+        return [{ id: '', label: this.t(this.deviceView === 'card' ? 'Networks' : 'None'), icon: '' },
+          { id: 'type', label: this.t('Type'), icon: CLASS_ICON.type },
+          ...WHERE_FIELDS.map((f) => ({ id: f.key, label: this.t(f.label), icon: CLASS_ICON[f.key] }))];
+      },
+      /**
+       * The devices by type, or by where they are: a heading and its devices for each.
+       *
+       * A room goes by its place as well, and a mounting by its room, so the "Office" of two
+       * buildings is two groups. The types are in the order of the picker (networking first),
+       * the floors among the places in theirs (B3 … 10F), the rest in the reader's alphabet; what
+       * has not been filled in comes last. Null when nothing is chosen.
+       */
+      classSections() {
+        const by = this.deviceGroupBy;
+        if (!by) return null;
+        const at = WHERE_FIELDS.findIndex((f) => f.key === by);
+        const types = TYPE_CATEGORY.flatMap((c) => c.types).filter((k) => k !== 'unknown');
+        const secs = {};
+        for (const g of this.deviceGroups) {
+          let s;
+          if (by === 'type') {
+            const type = this.knownKind(g.rep) ? g.rep.type : 'unknown';
+            const n = types.indexOf(type);
+            s = { key: 'type:' + type, unset: type === 'unknown', order: n < 0 ? types.length : n, words: [this.typeText(type)], path: [], label: this.typeText(type), icon: this.icon({ type }) };
+          } else {
+            const words = WHERE_FIELDS.slice(0, at + 1).map((f) => String(g.rep[f.key] || '').trim());
+            const unset = !words[at];
+            s = { key: by + ':' + (unset ? '' : words.join('\n')), unset, order: 0, words, path: unset ? [] : words.slice(0, at).filter(Boolean), label: words[at] || this.t('Not set'), icon: CLASS_ICON[by] };
+          }
+          (secs[s.key] || (secs[s.key] = Object.assign(s, { groups: [] }))).groups.push(g);
+        }
+        return Object.values(secs).sort((a, b) => (a.unset - b.unset) || (a.order - b.order)
+          || a.words.reduce((r, w, i) => r || compareWhere(by === 'type' ? by : WHERE_FIELDS[i].key, w, b.words[i]), 0));
+      },
+      /** The list: one run of rows, or a heading and its rows for each group. */
+      deviceListSections() {
+        return this.classSections || [{ key: 'all', label: '', path: [], groups: this.deviceGroups }];
       },
       // One entry per physical device: rows that share a MAC (the server's two
       // addresses, say) are folded together and their addresses listed under
@@ -4868,6 +4962,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
        */
       deviceCardSections() {
         const ipn = (ip) => String(ip || '').split('.').reduce((n, o) => (n * 256) + Number(o), 0);
+        if (this.classSections) return this.classSections.map((s) => ({ ...s, groups: s.groups.slice().sort((a, b) => ipn(a.rep.ip) - ipn(b.rep.ip)) }));
         const nets = [];
         const add = (cidr) => {
           const m = String(cidr || '').match(/^(\d+\.\d+\.\d+\.\d+)\/(\d+)$/);
@@ -5463,6 +5558,14 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       },
       // "1F Guest room Wall": the three parts in one line, empty ones left out.
       whereText(d) { return d ? [d.location, d.room, d.mount].filter(Boolean).join(' ') : ''; },
+      // The same, each part on its own with its icon, for the tags of a device.
+      whereParts(d) {
+        return WHERE_FIELDS.filter((f) => String((d && d[f.key]) || '').trim())
+          .map((f) => ({ key: f.key, label: this.t(f.label), text: String(d[f.key]).trim(), icon: CLASS_ICON[f.key] }));
+      },
+      kindWords(type) { return breakable(this.typeText(type)); },
+      /** Whether anything is known of what a device is. */
+      knownKind(d) { return !!(d && d.type && d.type !== 'unknown'); },
       ago, stamp,
       progressText(scan) {
         const p = scan && scan.progress;
@@ -5574,6 +5677,7 @@ sudo dnf install nmap        # Fedora / RHEL</pre>
       },
       hideCardTip() { clearTimeout(this.cardTipTimer); this.cardTip = null; },
       setDeviceView(v) { this.deviceView = v; try { localStorage.setItem('netbase.deviceView', v); } catch (e) {} },
+      setGroupBy(v) { this.deviceGroupBy = v; try { localStorage.setItem('netbase.deviceGroup', v); } catch (e) { /* private window */ } },
       sortClass(key) { return this.sortKey === key ? (this.sortDir > 0 ? 'sorted asc' : 'sorted desc') : ''; },
       fail(e) {
         clearTimeout(this.noteTimer);

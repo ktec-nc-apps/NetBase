@@ -2047,7 +2047,9 @@
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "폴더를 읽지 못해 %s 항목이 이미 있는지 알 수 없습니다. 아무것도 변경하지 않았습니다.",
         "The transfer could not be counted": "전송량을 셀 수 없습니다",
         "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "이 IP 주소의 모든 포트에 적용됩니다. NetBase가 장치의 MAC 주소를 모르면 나중에 이 주소를 받는 다른 장치에도 적용됩니다.",
-        "Add images": "이미지 추가"
+        "Add images": "이미지 추가",
+        "Group by": "그룹화 기준",
+        "Networks": "네트워크"
     },
     "pluralForm": "nplurals=1; plural=0;"
 }

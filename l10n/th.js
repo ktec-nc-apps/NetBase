@@ -2048,7 +2048,9 @@ OC.L10N.register(
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "อ่านโฟลเดอร์ไม่ได้ จึงไม่ทราบว่ามี %s อยู่แล้วหรือไม่ ไม่มีการเปลี่ยนแปลงใด ๆ",
         "The transfer could not be counted": "วัดปริมาณการถ่ายโอนไม่ได้",
         "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "มีผลกับทุกพอร์ตของที่อยู่ IP นี้ หาก NetBase ไม่ทราบที่อยู่ MAC ของอุปกรณ์ จะมีผลกับอุปกรณ์อื่นที่ได้รับที่อยู่นี้ในภายหลังด้วย",
-        "Add images": "เพิ่มรูปภาพ"
+        "Add images": "เพิ่มรูปภาพ",
+        "Group by": "จัดกลุ่มตาม",
+        "Networks": "เครือข่าย"
     },
     "nplurals=1; plural=0;"
 );

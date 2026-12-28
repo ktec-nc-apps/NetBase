@@ -162,7 +162,7 @@ OC.L10N.register(
         "Phone": "スマートフォン",
         "IoT": "IoT機器",
         "AV device": "AV機器",
-        "Single-board": "シングルボードコンピューターコンピューター",
+        "Single-board": "シングルボードコンピューター",
         "Server": "サーバー",
         "Host": "ホスト",
         "Unknown": "不明",
@@ -1365,7 +1365,7 @@ OC.L10N.register(
         "ONU / modem": "ONU・モデム",
         "Firewall": "ファイアウォール",
         "VPN gateway": "VPN機器",
-        "Load balancer": "ロードバランサーー",
+        "Load balancer": "ロードバランサー",
         "Gateway": "ゲートウェイ",
         "Laptop": "ノートPC",
         "Hypervisor": "仮想化ホスト",
@@ -1395,7 +1395,7 @@ OC.L10N.register(
         "Solar panel": "太陽光パネル",
         "Power conditioner": "パワーコンディショナー",
         "Storage battery": "蓄電池",
-        "Charge controller": "充電コントローラーー",
+        "Charge controller": "充電コントローラー",
         "EV charger": "EV充電器",
         "Smart meter": "スマートメーター",
         "HEMS": "HEMS",
@@ -2048,7 +2048,9 @@ OC.L10N.register(
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "フォルダーを読み取れなかったため、%sがすでにあるかどうか分かりません。何も変更していません。",
         "The transfer could not be counted": "転送した量を数えられませんでした",
         "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "この設定は、このIPアドレスのすべてのポートに適用されます。NetBaseが機器のMACアドレスを確認できない場合は、後でこのアドレスを使う別の機器にも適用されます。",
-        "Add images": "画像を追加"
+        "Add images": "画像を追加",
+        "Group by": "グループ表示",
+        "Networks": "ネットワーク"
     },
     "nplurals=1; plural=0;"
 );

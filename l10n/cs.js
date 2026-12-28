@@ -2048,7 +2048,9 @@ OC.L10N.register(
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "Složku se nepodařilo přečíst, takže není známo, zda v ní %s už je. Nic se nezměnilo.",
         "The transfer could not be counted": "Přenos se nepodařilo změřit",
         "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Platí pro všechny porty této IP adresy. Pokud NetBase nezná MAC adresu zařízení, platí i pro jakékoli jiné zařízení, které tuto adresu později dostane.",
-        "Add images": "Přidat obrázky"
+        "Add images": "Přidat obrázky",
+        "Group by": "Seskupit podle",
+        "Networks": "Síť"
     },
     "nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;"
 );

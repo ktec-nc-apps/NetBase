@@ -2047,7 +2047,9 @@
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "پوشه خوانده نشد، پس معلوم نیست %s از قبل آنجا هست یا نه. چیزی تغییر نکرد.",
         "The transfer could not be counted": "اندازه‌گیری انتقال ممکن نشد",
         "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "این حالت برای همهٔ درگاه‌های این نشانی IP اعمال می‌شود. اگر NetBase نشانی MAC دستگاه را نداند، برای هر دستگاه دیگری که بعداً این نشانی را بگیرد هم اعمال می‌شود.",
-        "Add images": "افزودن تصویر"
+        "Add images": "افزودن تصویر",
+        "Group by": "گروه‌بندی بر اساس",
+        "Networks": "شبکه"
     },
     "pluralForm": "nplurals=2; plural=(n > 1);"
 }

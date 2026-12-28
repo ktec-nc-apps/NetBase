@@ -2048,7 +2048,9 @@ OC.L10N.register(
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "تعذّرت قراءة المجلد، لذا لا يُعرف هل %s موجود فيه بالفعل. لم يتغير شيء.",
         "The transfer could not be counted": "تعذّر قياس النقل",
         "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "ينطبق على جميع منافذ عنوان IP هذا. وإذا كان NetBase لا يعرف عنوان MAC للجهاز، فسينطبق أيضًا على أي جهاز آخر يحصل على هذا العنوان لاحقًا.",
-        "Add images": "إضافة صور"
+        "Add images": "إضافة صور",
+        "Group by": "تجميع حسب",
+        "Networks": "الشبكة"
     },
     "nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);"
 );

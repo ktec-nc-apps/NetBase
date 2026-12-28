@@ -2047,7 +2047,9 @@
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "Le dossier n’a pas pu être lu ; on ne sait donc pas si %s s’y trouve déjà. Rien n’a été modifié.",
         "The transfer could not be counted": "Le transfert n’a pas pu être mesuré",
         "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Il s’applique à tous les ports de cette adresse IP. Si NetBase ne connaît pas l’adresse MAC de l’appareil, il s’applique aussi à tout autre appareil qui recevra cette adresse plus tard.",
-        "Add images": "Ajouter des images"
+        "Add images": "Ajouter des images",
+        "Group by": "Grouper par",
+        "Networks": "Réseau"
     },
     "pluralForm": "nplurals=2; plural=(n > 1);"
 }

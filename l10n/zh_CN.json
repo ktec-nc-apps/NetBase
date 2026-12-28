@@ -2047,7 +2047,9 @@
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "无法读取文件夹，因此不知道 %s 是否已经存在。未做任何更改。",
         "The transfer could not be counted": "无法统计传输量",
         "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "它适用于此 IP 地址的所有端口。如果 NetBase 不知道设备的 MAC 地址，它也适用于以后获得此地址的其他设备。",
-        "Add images": "添加图片"
+        "Add images": "添加图片",
+        "Group by": "分组依据",
+        "Networks": "网络"
     },
     "pluralForm": "nplurals=1; plural=0;"
 }

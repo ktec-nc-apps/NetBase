@@ -2048,7 +2048,9 @@ OC.L10N.register(
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "Không đọc được thư mục nên không biết %s đã có ở đó hay chưa. Không có gì bị thay đổi.",
         "The transfer could not be counted": "Không thể đo lượng dữ liệu đã truyền",
         "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Chế độ này áp dụng cho mọi cổng của địa chỉ IP này. Nếu NetBase không biết địa chỉ MAC của thiết bị, nó cũng áp dụng cho bất kỳ thiết bị nào khác nhận địa chỉ này về sau.",
-        "Add images": "Thêm ảnh"
+        "Add images": "Thêm ảnh",
+        "Group by": "Nhóm theo",
+        "Networks": "Mạng"
     },
     "nplurals=1; plural=0;"
 );

@@ -2047,7 +2047,9 @@
         "The folder could not be read, so it is not known whether %s is already there. Nothing was changed.": "Klasör okunamadı, bu yüzden %s öğesinin orada olup olmadığı bilinmiyor. Hiçbir şey değiştirilmedi.",
         "The transfer could not be counted": "Aktarım ölçülemedi",
         "It applies to every port of this IP address. If NetBase does not know the device’s MAC address, it also applies to any other device that gets this address later.": "Bu IP adresinin tüm bağlantı noktaları için geçerlidir. NetBase cihazın MAC adresini bilmiyorsa, bu adresi sonradan alan başka bir cihaz için de geçerli olur.",
-        "Add images": "Görsel ekle"
+        "Add images": "Görsel ekle",
+        "Group by": "Gruplandırma ölçütü",
+        "Networks": "Ağ"
     },
     "pluralForm": "nplurals=2; plural=(n > 1);"
 }

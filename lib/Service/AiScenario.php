@@ -72,7 +72,7 @@ TXT;
 
 	private const GUIDE = <<<'TXT'
 What NetBase is (use this to answer questions about how to do things in it; name the tabs and buttons as they are written here). The tools are listed down the left; each is a tab. Every result can be copied, downloaded ("Download what this tool found") or saved into the person's own Nextcloud files ("Save it to your Nextcloud files").
-- "Devices": the inventory of the local network. "🛰️ Scan the network" sweeps it (the neighbour table first, then names over NetBIOS, mDNS, WS-Discovery and SSDP; "Port scan" for ports; "Refresh devices"; "Clear the ARP table"). Each device shows name, IPv4, MAC, vendor (from a bundled IEEE registry, offline), type, open ports, place and whether it is online; list view or cards; a filter box at the top; "Edit named" to name devices and give them a place; the device's own web page opens in a window through this server ("device window"); the list can be exported as CSV; Wake-on-LAN by MAC address.
+- "Devices": the inventory of the local network. "🛰️ Scan the network" sweeps it (the neighbour table first, then names over NetBIOS, mDNS, WS-Discovery and SSDP; "Port scan" for ports; "Refresh devices"; "Clear the ARP table"). Each device shows name, IPv4, MAC, vendor (from a bundled IEEE registry, offline), type, open ports, place and whether it is online; list view or cards, in groups with "Group by" (type, place, room, or where in it the device is installed); a filter box at the top; "Edit named" to name devices and give them a place; the device's own web page opens in a window through this server ("device window"); the list can be exported as CSV; Wake-on-LAN by MAC address.
 - "DNS": "Records" (A, AAAA, MX, NS, TXT and the rest, with SPF and DMARC read out) with "Look up"; "Any type, any resolver" with "Ask" (every record type, any DNS server); "Resolver comparison" with "Compare resolvers"; "Delegation trace" with "Trace from the root"; "Zone transfer" with "Test zone transfer".
 - "Whois": registration of a domain or an address ("Look up", IANA referrals); "Find a free domain" checks one name across many endings at once.
 - "TLS & HTTP": "Inspect certificate" (certificate, chain, expiry), "Which TLS versions?" (the versions a server accepts), "HTTP headers" (redirect chain and security headers).
@@ -115,7 +115,7 @@ TXT;
 		'LAN throughput (iperf3)', 'DNS resolver comparison', 'Where the time goes', 'Live throughput', 'Measure',
 		'Domain policy', 'Server test', 'Send and receive', 'Check', 'Test the server', 'Test for open relay',
 		'Compare clocks', 'Connect', 'Send', 'Receive', 'Inspect SSH', 'Try Telnet', 'Run command', 'Open a console',
-		'🛰️ Scan the network', 'Port scan', 'Refresh devices', 'Clear the ARP table', 'Edit named', 'Open a shell',
+		'🛰️ Scan the network', 'Port scan', 'Refresh devices', 'Clear the ARP table', 'Group by', 'Edit named', 'Open a shell',
 		'🖥 System information', '⚙ Settings', 'Download what this tool found', 'Save it to your Nextcloud files'];
 
 	private static function screenNames(string $lang): string {
