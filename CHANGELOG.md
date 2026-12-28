@@ -2,6 +2,23 @@
 
 All notable changes to NetBase are documented here.
 
+## 0.9.33 — 2026-12-28
+
+Devices in groups, and a clearer view of what each device is and where it is.
+
+### Added
+
+- The list and the cards of devices can be grouped by type, place, room, or where they are installed. Each group has a heading with an icon and the number of devices.
+- The list can also be sorted by place, room, and where the device is installed.
+
+### Improved
+
+- Type, place, room, and where a device is installed are shown as labels with icons. In the list they are beside the name. On a card, the type is in a band at the top, and the cards are a little taller.
+
+### Fixed
+
+- Three type names were misspelled in Japanese.
+
 ## 0.9.32 — 2026-12-28
 
 Device windows: a menu that opened new browser windows, and a "Loading…" that kept coming back.
